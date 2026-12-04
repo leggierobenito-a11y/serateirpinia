@@ -207,11 +207,16 @@ header .btn{background:var(--y);border-color:var(--y);color:#0B0F17}
 .ct{font-size:.85rem;opacity:.7}
 .sn{font:800 clamp(1.6rem,7vw,2.4rem)/1 var(--head);font-style:italic;text-transform:uppercase;text-wrap:balance;margin:4px 0}
 .info p{margin:0 0 12px;opacity:.85}
-.mq{position:relative;z-index:4;margin:-14px -18px 0;background:var(--y);color:#0B0F17;overflow:hidden;white-space:nowrap;padding:10px 0;transform:rotate(-1.6deg)}
-.mq div{display:inline-block;animation:mq 26s linear infinite;font:800 clamp(1.7rem,7vw,2.7rem)/1 var(--head);font-style:italic;text-transform:uppercase}
-.mq span{margin:0 .6em}
-.mq span::after{content:"✦";margin-left:1.2em}
-@keyframes mq{to{transform:translateX(-50%)}}
+.mq{position:relative;z-index:4;display:flex;align-items:center;gap:16px;margin:6px 0 0;padding:18px 0;color:var(--muted)}
+.mq::before,.mq::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(245,184,46,.45))}
+.mq::after{background:linear-gradient(90deg,rgba(245,184,46,.45),transparent)}
+.mq div{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 0;font:600 .72rem/1.6 var(--body);letter-spacing:.22em;text-transform:uppercase;max-width:80%}
+.mq span{display:inline-flex;align-items:center}
+.mq span+span::before{content:"";width:3px;height:3px;border-radius:50%;background:var(--y);margin:0 .9em}
+.mq div{flex-wrap:nowrap;white-space:nowrap;max-width:none}
+.mq::before,.mq::after{min-width:24px;height:1px;background:linear-gradient(90deg,transparent,rgba(245,184,46,.7))}
+.mq::after{background:linear-gradient(90deg,rgba(245,184,46,.7),transparent)}
+@media (max-width:520px){.mq span:nth-child(n+5){display:none}.mq div{letter-spacing:.2em;font-size:.7rem}}
 @media (prefers-reduced-motion:reduce){.show,.mq{display:none}header{position:static;transform:none;width:auto}header .logo{color:var(--ink)}}
 
 /* ASPETTO FUTURISTICO */
@@ -304,7 +309,7 @@ body:has(dialog[open]){overflow:hidden}
       <a class="go2" href="#esplora">Tutti gli eventi ↓</a>
     </div>
   </section>
-  <div class="mq" id="mq" aria-hidden="true"><div><span>Sagre</span><span>Concerti</span><span>DJ set</span><span>Feste</span><span>Natale</span><span>Tradizioni</span><span>Sagre</span><span>Concerti</span><span>DJ set</span><span>Feste</span><span>Natale</span><span>Tradizioni</span></div></div>
+  <div class="mq" id="mq" aria-hidden="true"><div><span>Sagre</span><span>Concerti</span><span>DJ set</span><span>Feste</span><span>Natale</span><span>Tradizioni</span></div></div>
 
 
   <h2 class="sec" id="evid">Eventi in evidenza</h2>
