@@ -1,4 +1,6 @@
 // Configurazione del Worker "serateirpinia" su Cloudflare (usata dalla generazione automatica da GitHub).
+// I collegamenti (ASSETS e SERATE) sono definiti qui: ogni pubblicazione da GitHub li ripristina.
+// Non serve aggiungerli dal pannello di Cloudflare; lì va impostato solo il segreto ADMIN_PASSWORD.
 {
   "name": "serateirpinia",
   "main": "worker/index.js",
