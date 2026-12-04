@@ -10,9 +10,7 @@ Rigenera la sezione "Calendario eventi in Irpinia" (solo eventi non ancora finit
 
 ## Proposte di eventi ("Pubblica un evento")
 Le proposte inviate dal modulo restano in attesa finché non le approvi su `/admin.html`.
-Funziona con le Cloudflare Pages Functions (cartella `functions/`) e richiede, nelle impostazioni
-del progetto Pages su Cloudflare:
-- un namespace **KV** collegato con il nome `SERATE`;
-- una variabile segreta `ADMIN_PASSWORD` (almeno 8 caratteri) per entrare in `/admin.html`.
-Gli eventi approvati compaiono da soli sia nella griglia sia nel "Calendario eventi in Irpinia"
-(lo fa `functions/_middleware.js` a ogni apertura della home).
+Gli eventi approvati compaiono da soli nella griglia e nel "Calendario eventi in Irpinia".
+Il sito è un Worker con file statici (`wrangler.jsonc`, codice in `worker/`). Servono:
+- un namespace **KV** collegato come `SERATE` (l'ID va scritto in `wrangler.jsonc`);
+- un segreto `ADMIN_PASSWORD` (almeno 8 caratteri) nelle impostazioni del Worker su Cloudflare.

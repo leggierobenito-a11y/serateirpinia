@@ -1,0 +1,23 @@
+// Worker del sito: serve i file statici e gestisce le proposte di eventi.
+// Collegamenti (wrangler.jsonc): ASSETS = i file del sito, SERATE = namespace KV delle proposte.
+// Segreto da impostare su Cloudflare: ADMIN_PASSWORD (per /admin.html).
+import { onRequestPost as proposte } from "./proposte.js";
+import { onRequestGet as eventi } from "./eventi.js";
+import { onRequestGet as locandina } from "./locandina.js";
+import { onRequest as admin } from "./admin.js";
+import { onRequest as home } from "./home.js";
+
+const nonPermesso = () => new Response("Metodo non permesso", { status: 405 });
+
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url), p = url.pathname, m = request.method;
+    const ctx = { request, env };
+    if (p === "/api/proposte") return m === "POST" ? proposte(ctx) : nonPermesso();
+    if (p === "/api/eventi") return m === "GET" ? eventi(ctx) : nonPermesso();
+    if (p.startsWith("/api/locandina/")) return m === "GET" ? locandina({ ...ctx, params: { id: p.slice(15) } }) : nonPermesso();
+    if (p === "/api/admin") return admin(ctx);
+    if (p.startsWith("/api/")) return new Response("Non trovato", { status: 404 });
+    return home({ ...ctx, next: () => env.ASSETS.fetch(request) });
+  },
+};
