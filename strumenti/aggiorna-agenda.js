@@ -1,0 +1,43 @@
+// Rigenera il "Calendario eventi in Irpinia" in index.html a partire dall'elenco EVENTI,
+// e aggiorna la data in sitemap.xml. Uso: node strumenti/aggiorna-agenda.js [AAAA-MM-GG]
+const fs = require("fs"), path = require("path");
+const root = path.join(__dirname, ".."), file = path.join(root, "index.html");
+let html = fs.readFileSync(file, "utf8");
+const a = html.indexOf("const EVENTI="), b = html.indexOf("\n];", a);
+const EVENTI = Function("return " + html.slice(a + 13, b + 3))();
+const oggiS = process.argv[2] || new Date().toISOString().slice(0, 10);
+const iso = s => { const [y, m, d] = s.split("-").map(Number); return new Date(Date.UTC(y, m - 1, d)); };
+const oggi = iso(oggiS), anno = oggi.getUTCFullYear();
+const GG = ["domenica", "lunedì", "martedì", "mercoledì", "giovedì", "venerdì", "sabato"];
+const MM = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"];
+const esc = s => String(s).replace(/[&<>"]/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[m]));
+const g = (d, y) => GG[d.getUTCDay()] + " " + d.getUTCDate() + " " + MM[d.getUTCMonth()] + (y ? " " + d.getUTCFullYear() : "");
+const cap = s => s[0].toUpperCase() + s.slice(1);
+const fine = e => e.e || e.s;
+const quando = e => {
+  if (e.r) {
+    const anni = e.r.some(r => iso(r[0]).getUTCFullYear() !== anno || iso(r[1]).getUTCFullYear() !== anno);
+    return cap(e.r.map(([x, y]) => x === y ? g(iso(x), anni) : "dal " + g(iso(x)) + " al " + g(iso(y), anni)).join(", "));
+  }
+  const s = iso(e.s), f = iso(fine(e)), y = f.getUTCFullYear() !== anno;
+  return e.e && e.e !== e.s ? "Dal " + g(s) + " al " + g(f, y) : cap(g(s, y));
+};
+const prezzo = e => e.p > 0 ? "Prezzo: " + e.p + " €." + (e.pt ? " " + e.pt : "") : e.p === 0 ? (e.pt || "Ingresso gratuito") : (e.pt || "");
+const L = EVENTI.map((e, i) => [e, i]).filter(([e]) => iso(fine(e)) >= oggi)
+  .sort((x, y) => iso(x[0].s) - iso(y[0].s) || x[1] - y[1]).map(([e]) => e);
+const art = e => {
+  const extra = [e.h, prezzo(e)].filter(Boolean).join(" · ");
+  return '<article class="ag"><h3>' + esc(e.n) + '</h3><p class="agm"><time datetime="' + e.s + '">' + esc(quando(e)) + "</time> · " +
+    esc(e.z) + ", " + esc(e.l) + " · " + esc(e.c) + "</p>" + (extra ? '<p class="agm">' + esc(extra) + "</p>" : "") +
+    (e.x ? "<p>" + esc(e.x) + "</p>" : "") + "</article>";
+};
+const d = iso(oggiS);
+const blocco = "<!-- AGENDA:INIZIO (generata in automatico, non modificare a mano) -->\n" +
+  '<p class="lead">Tutti i prossimi appuntamenti in Irpinia, in ordine di data. Elenco aggiornato al ' + d.getUTCDate() + " " + MM[d.getUTCMonth()] + " " + d.getUTCFullYear() + ".</p>\n" +
+  L.map(art).join("\n") + "\n<!-- AGENDA:FINE -->";
+html = html.replace(/<!-- AGENDA:INIZIO[\s\S]*?<!-- AGENDA:FINE -->/, blocco)
+  .replace(/(<summary[^>]*>Mostra tutti gli eventi )\(\d+\)/, "$1(" + L.length + ")");
+fs.writeFileSync(file, html);
+const sm = path.join(root, "sitemap.xml");
+if (fs.existsSync(sm)) fs.writeFileSync(sm, fs.readFileSync(sm, "utf8").replace(/<lastmod>[^<]*<\/lastmod>/, "<lastmod>" + oggiS + "</lastmod>"));
+console.log("Agenda aggiornata: " + L.length + " eventi");
