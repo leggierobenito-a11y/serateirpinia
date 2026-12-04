@@ -89,6 +89,10 @@ h2.sec{font:700 2rem/1.1 var(--head);margin:34px 0 10px}
 .fm .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .fm .chk{display:flex;gap:10px;align-items:center;font-weight:400}
 .fm .chk input{width:22px;min-height:22px;margin:0;flex:none}
+.fm .up{position:relative}
+.fm .upb{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:6px;min-height:56px;border:2px dashed rgba(245,184,46,.6);border-radius:12px;color:var(--y);font-weight:600;cursor:pointer;background:rgba(245,184,46,.06)}
+.fm .upi{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0}
+.fm .up:focus-within .upb{outline:3px solid var(--hot);outline-offset:2px}
 .fm .prev{display:none;max-height:220px;border-radius:12px;margin:8px 0 0}
 .fm .msg{margin:12px 0 0;font-size:.95rem}
 .fm .msg.err{color:#ff8a7a}
@@ -411,7 +415,7 @@ body:has(dialog[open]){overflow:hidden}
   <label class="chk"><input type="checkbox" name="gratis"> Ingresso gratuito</label>
   <div class="two" id="przw"><label>Prezzo in € <small>(facoltativo)</small><input name="p" inputmode="decimal" maxlength="8" placeholder="Es. 10"></label><label>Note sul prezzo <small>(facoltativo)</small><input name="pt" maxlength="200" placeholder="Es. Drink incluso"></label></div>
   <label>Descrizione <small>(facoltativa)</small><textarea name="x" maxlength="1200" placeholder="Programma, ospiti, cosa si mangia…"></textarea></label>
-  <label>Locandina<input name="locandina" type="file" accept="image/*" required><img class="prev" id="pubprev" alt="Anteprima della locandina"></label>
+  <label class="up">Locandina<span class="upb" id="upb"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg><span id="upt">Scegli la locandina</span></span><input class="upi" name="locandina" type="file" accept="image/*" required><img class="prev" id="pubprev" alt="Anteprima della locandina"></label>
   <label>Il tuo contatto <small>(Instagram o telefono, non viene pubblicato)</small><input name="contatto" required maxlength="160" placeholder="@illocale oppure 333 1234567"></label>
   <input class="hp" name="sito" tabindex="-1" autocomplete="off" aria-hidden="true">
   <button class="btn" type="submit" id="pubsend">Invia la proposta</button>
@@ -671,7 +675,7 @@ f.elements.s.onchange=()=>{f.elements.e.min=f.elements.s.value;};
 f.elements.s.min=new Date(Date.now()-864e5).toISOString().slice(0,10);
 /* la locandina viene ridimensionata nel telefono prima dell'invio */
 f.elements.locandina.onchange=async e=>{
-  img=null;prev.style.display="none";const file=e.target.files[0];if(!file)return;
+  img=null;prev.style.display="none";const file=e.target.files[0];$("upt").textContent=file?"Cambia locandina":"Scegli la locandina";if(!file)return;
   try{
     const u=URL.createObjectURL(file),im=new Image();im.src=u;await im.decode();
     const k=Math.min(1,1000/im.naturalWidth,1500/im.naturalHeight),w=Math.round(im.naturalWidth*k),h=Math.round(im.naturalHeight*k);
