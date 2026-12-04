@@ -1,0 +1,79 @@
+// /api/admin: solo per te. Serve la password impostata su Cloudflare come ADMIN_PASSWORD.
+// GET: proposte in attesa ed eventi approvati. POST {azione, id, evento}: approva, rifiuta, rimuovi.
+const CAT = ["Sagre", "Concerti", "DJ set", "Serate e feste", "Natale e mercatini", "Tradizioni e cultura"];
+const j = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" } });
+const txt = (v, n) => String(v ?? "").replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, "").trim().slice(0, n);
+const dataOk = s => /^\d{4}-\d{2}-\d{2}$/.test(s) && !isNaN(Date.parse(s + "T00:00:00Z"));
+
+async function autorizzato(request, env) {
+  const pw = env.ADMIN_PASSWORD || "";
+  const dato = (request.headers.get("authorization") || "").replace(/^Bearer /, "");
+  if (pw.length < 8 || !dato) return false;
+  const enc = new TextEncoder();
+  const [a, b] = await Promise.all([pw, dato].map(s => crypto.subtle.digest("SHA-256", enc.encode(s))));
+  const x = new Uint8Array(a), y = new Uint8Array(b);
+  let d = 0; for (let i = 0; i < x.length; i++) d |= x[i] ^ y[i];
+  return d === 0;
+}
+const approvati = async env => JSON.parse(await env.SERATE.get("approvati") || "[]");
+
+export async function onRequest({ request, env }) {
+  if (!env.SERATE) return j({ errore: "Manca il collegamento KV SERATE su Cloudflare." }, 503);
+  if (!env.ADMIN_PASSWORD) return j({ errore: "Manca la password ADMIN_PASSWORD su Cloudflare." }, 503);
+  if (!(await autorizzato(request, env))) {
+    await new Promise(r => setTimeout(r, 800));
+    return j({ errore: "Password sbagliata." }, 401);
+  }
+  if (request.method === "GET") {
+    const proposte = [];
+    let cursor;
+    do {
+      const r = await env.SERATE.list({ prefix: "p:", cursor });
+      for (const k of r.keys) { const v = await env.SERATE.get(k.name); if (v) proposte.push(JSON.parse(v)); }
+      cursor = r.list_complete ? null : r.cursor;
+    } while (cursor);
+    proposte.sort((a, b) => a.creato < b.creato ? -1 : 1);
+    return j({ proposte, approvati: await approvati(env) });
+  }
+  if (request.method !== "POST") return j({ errore: "Metodo non permesso." }, 405);
+
+  let q; try { q = await request.json(); } catch { return j({ errore: "Richiesta non valida." }, 400); }
+  const id = txt(q.id, 40);
+  if (!/^[a-z0-9]{6,40}$/.test(id)) return j({ errore: "Evento non valido." }, 400);
+
+  if (q.azione === "rifiuta") {
+    await env.SERATE.delete("p:" + id); await env.SERATE.delete("img:" + id);
+    return j({ ok: true });
+  }
+  if (q.azione === "rimuovi") {
+    const L = (await approvati(env)).filter(e => e.id !== id);
+    await env.SERATE.put("approvati", JSON.stringify(L)); await env.SERATE.delete("img:" + id);
+    return j({ ok: true });
+  }
+  if (q.azione === "approva") {
+    const orig = JSON.parse(await env.SERATE.get("p:" + id) || "null");
+    if (!orig) return j({ errore: "Proposta non trovata: forse è già stata gestita." }, 404);
+    const m = q.evento || {};
+    const ev = {
+      id, s: txt(m.s, 10), e: txt(m.e, 10), h: txt(m.h, 200), n: txt(m.n, 120), l: txt(m.l, 120), z: txt(m.z, 60),
+      c: CAT.includes(m.c) ? m.c : "Serate e feste", pt: txt(m.pt, 200), x: txt(m.x, 1200),
+      im: "u" + id, src: "/api/locandina/" + id, ar: orig.ar || 0.75,
+    };
+    const p = txt(m.p, 8);
+    if (p !== "" && /^\d{1,5}(\.\d{1,2})?$/.test(p)) ev.p = Number(p);
+    if (m.top) ev.top = 1;
+    if (!ev.n || !ev.l || !ev.z || !dataOk(ev.s)) return j({ errore: "Servono almeno titolo, data, luogo e paese." }, 400);
+    if (ev.e && (!dataOk(ev.e) || ev.e < ev.s)) return j({ errore: "La data di fine non è valida." }, 400);
+    for (const k of ["e", "h", "pt", "x"]) if (!ev[k]) delete ev[k];
+    if (ev.e === ev.s) delete ev.e;
+    const L = (await approvati(env)).filter(e => e.id !== id);
+    const oggi = new Date().toISOString().slice(0, 10);
+    const vivi = L.filter(e => (e.e || e.s) >= oggi), vecchi = L.filter(e => (e.e || e.s) < oggi);
+    vivi.push(ev);
+    await env.SERATE.put("approvati", JSON.stringify(vivi));
+    await env.SERATE.delete("p:" + id);
+    for (const v of vecchi) await env.SERATE.delete("img:" + v.id);
+    return j({ ok: true });
+  }
+  return j({ errore: "Azione sconosciuta." }, 400);
+}
