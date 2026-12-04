@@ -420,9 +420,10 @@ body:has(dialog[open]){overflow:hidden}
 </form></dialog>
 <dialog id="inst" aria-label="Scarica l’app"><button class="xb" type="button" data-chiudi aria-label="Chiudi">✕</button><div class="fm inst" id="instb"></div></dialog>
 
+<!-- EVENTI_APPROVATI -->
 <script>
 /* gli eventi approvati da /admin.html arrivano da /api/eventi e si aggiungono a quelli qui sotto */
-(async()=>{let x=[];try{const c=new AbortController(),t=setTimeout(()=>c.abort(),1500);const r=await fetch("/api/eventi",{signal:c.signal,cache:"no-cache"});clearTimeout(t);if(r.ok&&(r.headers.get("content-type")||"").includes("json"))x=await r.json();}catch(_){}avvia(Array.isArray(x)?x:[]);})();
+(async()=>{let x=[];if(Array.isArray(window.EVENTI_APPROVATI))return avvia(window.EVENTI_APPROVATI);try{const c=new AbortController(),t=setTimeout(()=>c.abort(),1500);const r=await fetch("/api/eventi",{signal:c.signal,cache:"no-cache"});clearTimeout(t);if(r.ok&&(r.headers.get("content-type")||"").includes("json"))x=await r.json();}catch(_){}avvia(Array.isArray(x)?x:[]);})();
 function avvia(EXTRA){
 /* MODIFICA QUI: gli eventi del sito.
    s = primo giorno (AAAA-MM-GG), e = ultimo giorno (se dura più giorni), r = più periodi separati, es. [["2026-12-19","2026-12-20"],["2026-12-23","2026-12-24"]], h = orari (facoltativo),

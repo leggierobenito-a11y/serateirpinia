@@ -1,0 +1,49 @@
+// Quando qualcuno apre la home, aggiunge gli eventi approvati da /admin.html:
+// - nel "Calendario eventi in Irpinia" (testo letto anche da Google), in ordine di data;
+// - nella pagina, così il sito li mostra subito senza un'altra richiesta.
+const GG = ["domenica", "lunedì", "martedì", "mercoledì", "giovedì", "venerdì", "sabato"];
+const MM = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"];
+const esc = s => String(s).replace(/[&<>"]/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[m]));
+const iso = s => { const [y, m, d] = s.split("-").map(Number); return new Date(Date.UTC(y, m - 1, d)); };
+const g = (d, y) => GG[d.getUTCDay()] + " " + d.getUTCDate() + " " + MM[d.getUTCMonth()] + (y ? " " + d.getUTCFullYear() : "");
+const cap = s => s[0].toUpperCase() + s.slice(1);
+
+function articolo(e, anno) {
+  const s = iso(e.s), f = iso(e.e || e.s), y = f.getUTCFullYear() !== anno;
+  const quando = e.e && e.e !== e.s ? "Dal " + g(s) + " al " + g(f, y) : cap(g(s, y));
+  const prezzo = e.p > 0 ? "Prezzo: " + e.p + " €." + (e.pt ? " " + e.pt : "") : e.p === 0 ? (e.pt || "Ingresso gratuito") : (e.pt || "");
+  const extra = [e.h, prezzo].filter(Boolean).join(" · ");
+  return '<article class="ag"><h3>' + esc(e.n) + '</h3><p class="agm"><time datetime="' + esc(e.s) + '">' + esc(quando) + "</time> · " +
+    esc(e.z) + ", " + esc(e.l) + " · " + esc(e.c) + "</p>" + (extra ? '<p class="agm">' + esc(extra) + "</p>" : "") +
+    (e.x ? "<p>" + esc(e.x) + "</p>" : "") + "</article>";
+}
+
+export async function onRequest({ request, next, env }) {
+  const res = await next();
+  const url = new URL(request.url);
+  if (request.method !== "GET" || !env.SERATE || !(url.pathname === "/" || url.pathname === "/index.html")) return res;
+  if (!(res.headers.get("content-type") || "").includes("text/html") || res.status !== 200) return res;
+  let L;
+  try { L = JSON.parse(await env.SERATE.get("approvati") || "[]"); } catch { return res; }
+  const oggi = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Rome" }).format(new Date());
+  L = L.filter(e => e && e.s && e.n && (e.e || e.s) >= oggi);
+
+  let html = await res.text();
+  const dati = "<script>window.EVENTI_APPROVATI=" + JSON.stringify(L).replace(/</g, "\\u003c") + ";</script>";
+  html = html.replace("<!-- EVENTI_APPROVATI -->", dati);
+  if (L.length) {
+    const m = html.match(/(<!-- AGENDA:INIZIO[^\n]*\n<p class="lead">[^\n]*\n)([\s\S]*?)(\n<!-- AGENDA:FINE -->)/);
+    if (m) {
+      const anno = iso(oggi).getUTCFullYear();
+      const righe = m[2].split("\n").filter(Boolean).map(r => [(r.match(/datetime="([^"]+)"/) || [])[1] || "", r]);
+      L.forEach(e => righe.push([e.s, articolo(e, anno)]));
+      righe.sort((a, b) => a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0);
+      html = html.replace(m[0], m[1] + righe.map(r => r[1]).join("\n") + m[3])
+        .replace(/(<summary[^>]*>Mostra tutti gli eventi )\((\d+)\)/, (_, a, n) => a + "(" + righe.length + ")");
+    }
+  }
+  const h = new Headers(res.headers);
+  h.delete("content-length"); h.delete("etag");
+  h.set("cache-control", "no-cache");
+  return new Response(html, { status: res.status, headers: h });
+}
