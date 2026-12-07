@@ -595,14 +595,15 @@ addEventListener("resize",()=>{const n=innerWidth<640?2:innerWidth<980?3:4;if(n!
 (()=>{
   const show=$("show"),stick=show.firstElementChild,cf=$("cf"),mq=$("mq"),dots=$("dots");
   const big=stick.querySelector(".big"),flo=stick.querySelector(".floor i"),bgs=[...stick.querySelectorAll(".bgc")];
-  /* weekend: da venerdì a domenica (in corso se oggi è ven, sab o dom) */
-  const ws=new Date(oggi),dw=oggi.getDay();if(dw>=1&&dw<=4)ws.setDate(ws.getDate()+(5-dw));
-  const we=new Date(ws);we.setDate(ws.getDate()+(7-ws.getDay())%7);
-  const byDate=(a,b)=>st(a)-st(b);
-  const pin=vivi.filter(e=>e.top).sort(byDate);
-  let L=vivi.filter(e=>days(e,ws,we,()=>true)&&!e.top).sort(byDate),tag="weekend "+fmt2(ws,we);
+  /* solo gli eventi dei prossimi 10 giorni (oggi compreso), in ordine di prossima data */
+  const f10=new Date(oggi);f10.setDate(f10.getDate()+9);
+  const prox=e=>{for(let x=new Date(Math.max(st(e),oggi));x<=en(e);x.setDate(x.getDate()+1))if(ranges(e).some(r=>x>=r[0]&&x<=r[1]))return +x;return +en(e);};
+  const byDate=(a,b)=>prox(a)-prox(b);
+  const vic=vivi.filter(e=>days(e,oggi,f10,()=>true));
+  const pin=vic.filter(e=>e.top).sort(byDate);
+  let L=vic.filter(e=>!e.top).sort(byDate),tag="prossimi 10 giorni";
   if(L.length+pin.length<3){L=L.concat(vivi.filter(e=>!e.top&&!L.includes(e)).sort(byDate)).slice(0,Math.max(0,3-pin.length));tag="in evidenza";}
-  L=pin.concat(L).slice(0,10);const N=L.length;
+  L=pin.concat(L);const N=L.length;
   if(N<3){show.style.display="none";mq.style.display="none";return;}
   cf.innerHTML=L.map((e,i)=>'<button class="cv" type="button" data-k="'+i+'" aria-label="'+esc(e.n)+'"><img src="'+SRC[e.im]+'" alt="" decoding="async" draggable="false"></button>').join("");
   dots.innerHTML=L.map(()=>"<i></i>").join("");
