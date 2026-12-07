@@ -27,7 +27,7 @@ const L = EVENTI.map((e, i) => [e, i]).filter(([e]) => iso(fine(e)) >= oggi)
   .sort((x, y) => iso(x[0].s) - iso(y[0].s) || x[1] - y[1]).map(([e]) => e);
 const art = e => {
   const extra = [e.h, prezzo(e)].filter(Boolean).join(" · ");
-  return '<article class="ag"><h3>' + esc(e.n) + '</h3><p class="agm"><time datetime="' + e.s + '">' + esc(quando(e)) + "</time> · " +
+  return '<article class="ag"><h3><a href="/eventi/' + e.im + '">' + esc(e.n) + '</a></h3><p class="agm"><time datetime="' + e.s + '">' + esc(quando(e)) + "</time> · " +
     esc(e.z) + ", " + esc(e.l) + " · " + esc(e.c) + "</p>" + (extra ? '<p class="agm">' + esc(extra) + "</p>" : "") +
     (e.x ? "<p>" + esc(e.x) + "</p>" : "") + "</article>";
 };
@@ -38,6 +38,8 @@ const blocco = "<!-- AGENDA:INIZIO (generata in automatico, non modificare a man
 html = html.replace(/<!-- AGENDA:INIZIO[\s\S]*?<!-- AGENDA:FINE -->/, blocco)
   .replace(/(<summary[^>]*>Mostra tutti gli eventi )\(\d+\)/, "$1(" + L.length + ")");
 fs.writeFileSync(file, html);
-const sm = path.join(root, "sitemap.xml");
-if (fs.existsSync(sm)) fs.writeFileSync(sm, fs.readFileSync(sm, "utf8").replace(/<lastmod>[^<]*<\/lastmod>/, "<lastmod>" + oggiS + "</lastmod>"));
+// pagine di eventi, paesi e categorie + sitemap.xml
+const a2 = html.indexOf("const AR={"), AR = Function("return " + html.slice(a2 + 9, html.indexOf("};", a2) + 1))();
+const r = require("./pagine.js")({ EVENTI, AR, oggiS, quando, prezzo });
+console.log("Pagine generate: " + r.eventi + " eventi, " + r.paesi + " paesi, " + r.categorie + " categorie");
 console.log("Agenda aggiornata: " + L.length + " eventi");
