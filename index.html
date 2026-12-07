@@ -88,7 +88,12 @@ h2.sec{font:700 2rem/1.1 var(--head);margin:34px 0 10px}
 .fm input,.fm select,.fm textarea{display:block;width:100%;margin-top:6px;font:inherit;font-weight:400;color:var(--ink);background:rgba(255,255,255,.05);border:1.5px solid rgba(255,255,255,.14);border-radius:12px;padding:10px 14px;min-height:44px}
 .fm textarea{min-height:96px;resize:vertical}
 .fm select option{color:#111}
-.fm .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fm .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:end}
+.fm .two label{min-width:0}
+/* iPhone: il campo data ha una larghezza sua che sborda e un'altezza diversa: lo riportiamo uguale agli altri */
+.fm input[type=date]{-webkit-appearance:none;appearance:none;min-width:0;max-width:100%;height:48px;line-height:1.2;text-align:left}
+.fm input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0}
+.fm input[type=date]::-webkit-calendar-picker-indicator{filter:invert(1);opacity:.7}
 .fm .chk{display:flex;gap:10px;align-items:center;font-weight:400}
 .fm .chk input{width:22px;min-height:22px;margin:0;flex:none}
 .fm .up{position:relative}
@@ -431,7 +436,7 @@ body:has(dialog[open]){overflow:hidden}
   <h3>Pubblica il tuo evento</h3>
   <p class="lead">Compila i dati e carica la locandina. Controlliamo ogni proposta prima di pubblicarla: di solito entro un giorno.</p>
   <label>Nome dell’evento<input name="n" required maxlength="120" placeholder="Es. Sagra della castagna"></label>
-  <div class="two"><label>Primo giorno<input name="s" type="date" required></label><label>Ultimo giorno <small>(se dura più giorni)</small><input name="e" type="date"></label></div>
+  <div class="two"><label>Primo giorno<input name="s" type="date" required></label><label>Ultimo giorno <small>(se più giorni)</small><input name="e" type="date"></label></div>
   <label>Orari <small>(facoltativo)</small><input name="h" maxlength="200" placeholder="Es. Dalle 19:00"></label>
   <div class="two"><label>Paese<select name="z" required><option value="">Scegli</option></select></label><label>Categoria<select name="c" required><option>Sagre</option><option>Concerti</option><option>DJ set</option><option selected>Serate e feste</option><option>Natale e mercatini</option><option>Tradizioni e cultura</option></select></label></div>
   <label>Luogo<input name="l" required maxlength="120" placeholder="Es. Piazza Roma, oppure il nome del locale"></label>
