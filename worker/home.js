@@ -42,6 +42,26 @@ export async function onRequest({ request, next, env }) {
         .replace(/(<summary[^>]*>Mostra tutti gli eventi )\((\d+)\)/, (_, a, n) => a + "(" + righe.length + ")");
     }
   }
+  // link condiviso (?e=nome): l'anteprima su WhatsApp/Instagram mostra la locandina e il nome dell'evento
+  const id = url.searchParams.get("e");
+  if (id && /^[\w-]{1,80}$/.test(id)) {
+    let nome = "", img = "";
+    const k = L.find(e => e.im === id);
+    if (k) { nome = k.n; img = k.src || ""; }
+    else {
+      const m = html.match(new RegExp('\\n\\{[^\\n]*?n:"([^"]*)"[^\\n]*?im:"' + id + '"'));
+      if (m) { nome = m[1]; img = "/locandine/" + id + ".webp"; }
+    }
+    if (nome) {
+      const abs = img ? new URL(img, url.origin).href : "";
+      const t = esc(nome + " · Serate Irpinia");
+      html = html.replace(/<meta property="og:title" content="[^"]*">/, '<meta property="og:title" content="' + t + '">')
+        .replace(/<meta property="og:url" content="[^"]*">/, '<meta property="og:url" content="' + esc(url.origin + "/?e=" + id) + '">');
+      if (abs) html = html.replace(/<meta property="og:image" content="[^"]*">/, '<meta property="og:image" content="' + esc(abs) + '">')
+        .replace(/<meta property="og:image:(width|height)" content="[^"]*">\n?/g, "")
+        .replace(/<meta name="twitter:image" content="[^"]*">/, '<meta name="twitter:image" content="' + esc(abs) + '">');
+    }
+  }
   const h = new Headers(res.headers);
   h.delete("content-length"); h.delete("etag");
   h.set("cache-control", "no-cache");
