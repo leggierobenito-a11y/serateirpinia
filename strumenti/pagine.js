@@ -76,7 +76,8 @@ module.exports = function genera({ EVENTI, AR, oggiS, quando, prezzo }) {
       '<div><dl class="info">' + righe + "</dl>" +
       "<h2>Di cosa si tratta</h2><p>" + esc(e.x) + "</p>" +
       '<p class="nota">Informazioni prese dalla locandina ufficiale dell’evento. Orari, prezzi e programma possono cambiare: prima di partire conferma sempre con chi organizza.</p>' +
-      '<p><a class="btn" href="' + urlP(e.z) + '">Tutti gli eventi a ' + esc(e.z) + '</a> <a class="btn alt" href="' + urlC(e.c) + '">' + esc(e.c) + " in Irpinia</a></p></div></div>" +
+      '<p><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=' + encodeURIComponent(e.z + ", AV, Italia") + '" target="_blank" rel="noopener">📍 Portami a ' + esc(e.z) + '</a></p>' +
+      '<p><a class="btn alt" href="' + urlP(e.z) + '">Tutti gli eventi a ' + esc(e.z) + '</a> <a class="btn alt" href="' + urlC(e.c) + '">' + esc(e.c) + " in Irpinia</a></p></div></div>" +
       (stessoPaese.length ? "<h2>Altri eventi a " + esc(e.z) + "</h2>" + lista(stessoPaese) : "") +
       (stessaCat.length ? "<h2>Altri eventi: " + esc(e.c.toLowerCase()) + "</h2>" + lista(stessaCat) : "");
     scrivi(urlE(e), pagina({ titolo: e.n + " – " + e.z + " | Serate Irpinia", descr, url: urlE(e), corpo, ld, img: "/locandine/" + e.im + ".webp", nav }));
@@ -165,12 +166,12 @@ module.exports = function genera({ EVENTI, AR, oggiS, quando, prezzo }) {
     titolo: "Contatti | Serate Irpinia", url: "/contatti", nav,
     descr: "Come contattare Serate Irpinia: segnalazioni di eventi, correzioni, collaborazioni con locali e organizzatori.",
     corpo: "<h1>Contatti</h1>" +
-      "<p class=\"lead\">Il modo più veloce per raggiungerci è Instagram: rispondiamo ai messaggi diretti di " + IG + ".</p>" +
+      "<p class=\"lead\">Il modo più veloce per raggiungerci è Instagram: rispondiamo ai messaggi diretti di " + IG + ". Puoi anche scriverci per email a <a href=\"mailto:serateirpinia@gmail.com\">serateirpinia@gmail.com</a>.</p>" +
       "<h2>Vuoi segnalare un evento</h2><p>Usa il modulo <a href=\"/#pubblica\">Pubblica un evento</a> sul sito, oppure mandaci la locandina con " + DM + ". Trovi tutti i passaggi nella pagina <a href=\"/come-pubblicare\">Come pubblicare un evento</a>.</p>" +
       "<h2>Hai trovato un errore</h2><p>Una data sbagliata, un orario cambiato, un evento annullato? Scrivici su Instagram indicando il nome dell’evento e cosa va corretto: aggiorniamo la pagina il prima possibile.</p>" +
       "<h2>Hai un locale o organizzi eventi</h2><p>Per fissare la tua locandina in prima posizione sul sito o farla uscire nelle storie Instagram, mandaci " + DM + " e ti diamo tutte le informazioni.</p>" +
       "<h2>Privacy</h2><p>Per qualsiasi richiesta sui dati personali leggi l’<a href=\"/privacy\">informativa privacy e cookie</a>.</p>" +
-      '<p><a class="btn" href="https://ig.me/m/serateirpinia" target="_blank" rel="noopener">Scrivici su Instagram</a></p>'
+      '<p><a class="btn" href="https://ig.me/m/serateirpinia" target="_blank" rel="noopener">Scrivici su Instagram</a> <a class="btn alt" href="mailto:serateirpinia@gmail.com">serateirpinia@gmail.com</a></p>'
   }));
 
   fs.writeFileSync(path.join(root, "sitemap.xml"), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
