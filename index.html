@@ -284,6 +284,16 @@ body:has(dialog[open]){overflow:hidden}
 .stat{flex:1;padding:16px 14px;border-radius:18px;border:1px solid rgba(245,184,46,.4);background:rgba(255,255,255,.04);box-shadow:0 0 30px rgba(245,184,46,.12)}
 .stat b{display:block;font:800 clamp(2.2rem,11vw,3.6rem)/1 var(--head);font-style:italic;color:var(--y);text-shadow:0 0 20px rgba(245,184,46,.5);font-variant-numeric:tabular-nums}
 .stat span{display:block;margin-top:4px;color:var(--muted);font-size:.9rem}
+
+/* scheda evento: locandina più bassa (tocca per ingrandire) e pulsanti sempre visibili in basso */
+#dlg .po.full{cursor:zoom-in;background:#05070b}
+#dlg .po.full img{max-height:44vh;max-height:44svh;width:100%;object-fit:contain}
+#dlg .po.full.big{cursor:zoom-out}
+#dlg .po.full.big img{max-height:none}
+#dlg .db{padding-bottom:0}
+#dlg .acts{position:sticky;bottom:0;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:14px -20px 0;padding:10px 16px calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(rgba(12,17,27,0),rgba(12,17,27,.97) 16%);z-index:3}
+#dlg .acts .btn{display:flex;align-items:center;margin:0;padding:8px 6px;font-size:.88rem;min-height:40px;white-space:nowrap;justify-content:center;text-align:center}
+#dlg .acts .go{grid-column:1/-1}
 </style>
 </head>
 <body>
@@ -564,8 +574,8 @@ $("z").onchange=e=>{S.z=e.target.value;vt(lista);};
 document.addEventListener("click",ev=>{
   const b=ev.target.closest("[data-i]");if(!b)return;
   const e=EVENTI[b.dataset.i];
-  $("dbody").innerHTML='<button class="xb" type="button" id="cl0" aria-label="Chiudi">✕</button>'+po(e,1)+'<div class="db"><h3 class="dh">'+esc(e.n)+'</h3><p class="r"><b>Quando</b> '+lab(e)+(e.h?'<br>'+esc(e.h):'')+'</p><p class="r"><b>Dove</b> '+esc(e.l)+', '+esc(e.z)+'</p>'+(e.pt||e.p>=0?'<p class="r"><b>Prezzo</b> '+prz(e)+'</p>':'')+'<p>'+esc(e.x||"")+'</p><div class="acts"><a class="btn" href="https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(e.z+", AV, Italia")+'" target="_blank" rel="noopener">Portami a '+esc(e.z)+'</a><a class="btn alt" href="https://ig.me/m/serateirpinia" target="_blank" rel="noopener">Chiedi info su Instagram</a><button class="btn alt" type="button" id="shr">Condividi</button><button class="btn alt" type="button" id="cal">Aggiungi al calendario</button><button class="btn alt" type="button" id="cl">Chiudi</button></div></div>';
-  $("dlg").showModal();$("cl").onclick=()=>$("dlg").close();$("cl0").onclick=()=>$("dlg").close();
+  $("dbody").innerHTML='<button class="xb" type="button" id="cl0" aria-label="Chiudi">✕</button>'+po(e,1)+'<div class="db"><h3 class="dh">'+esc(e.n)+'</h3><p class="r"><b>Quando</b> '+lab(e)+(e.h?'<br>'+esc(e.h):'')+'</p><p class="r"><b>Dove</b> '+esc(e.l)+', '+esc(e.z)+'</p>'+(e.pt||e.p>=0?'<p class="r"><b>Prezzo</b> '+prz(e)+'</p>':'')+'<p>'+esc(e.x||"")+'</p><div class="acts"><a class="btn go" href="https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(e.z+", AV, Italia")+'" target="_blank" rel="noopener">📍 Portami a '+esc(e.z)+'</a><button class="btn alt" type="button" id="shr">Condividi</button><button class="btn alt" type="button" id="cal">Calendario</button><a class="btn alt" href="https://ig.me/m/serateirpinia" target="_blank" rel="noopener">Instagram</a></div></div>';
+  $("dlg").showModal();$("dlg").scrollTop=0;const pf=$("dbody").querySelector(".po.full");if(pf)pf.onclick=()=>pf.classList.toggle("big");$("cl0").onclick=()=>$("dlg").close();
   $("cal").onclick=()=>ics(e);
   $("shr").onclick=()=>{const d={title:e.n,text:e.n+" · "+lab(e)+", "+e.z+" · Serate Irpinia",url:location.href.split("#")[0]};
     if(navigator.share)navigator.share(d).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(d.text+" "+d.url).then(()=>{$("shr").textContent="Copiato";});};
