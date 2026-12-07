@@ -305,6 +305,17 @@ body:has(dialog[open]){overflow:hidden}
 .zx{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:12px;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(0,0,0,.6);color:#fff;font-size:20px;z-index:2;cursor:pointer}
 #dlg .acts .btn{gap:7px}
 #dlg .acts .btn svg{flex:none}
+
+/* proposta sponsor nel modulo "Pubblica" */
+.spn{margin:0 0 16px;padding:16px;border:1.5px solid rgba(245,184,46,.55);border-radius:16px;background:rgba(245,184,46,.08);text-align:left}
+.spn>b{display:block;font-size:1.05rem;margin-bottom:4px}
+.spn p{margin:0 0 8px;color:var(--muted);font-size:.92rem}
+.spn ul{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px}
+.spn li{display:flex;gap:10px;font-size:.92rem;line-height:1.35}
+.spn li span{flex:none}
+.spn .btn{width:100%;justify-content:center;text-align:center;margin:0}
+.spn2{margin:12px 0 0;padding:12px 14px;border:1px dashed rgba(245,184,46,.5);border-radius:12px;font-size:.86rem;color:var(--muted)}
+.spn2 b{color:var(--ink)}
 </style>
 </head>
 <body>
@@ -455,7 +466,8 @@ body:has(dialog[open]){overflow:hidden}
   <input class="hp" name="sito" tabindex="-1" autocomplete="off" aria-hidden="true">
   <button class="btn" type="submit" id="pubsend">Invia la proposta</button>
   <p class="msg" id="pubmsg" role="status" aria-live="polite"></p>
-  <p class="lead" style="margin:14px 0 0;font-size:.85rem">Inviando accetti l’<a href="/privacy.html">informativa privacy</a>. Vuoi la locandina fissata in prima posizione? <a href="https://ig.me/m/serateirpinia" target="_blank" rel="noopener">Scrivici su Instagram</a>.</p>
+  <p class="lead" style="margin:14px 0 0;font-size:.85rem">Inviando accetti l’<a href="/privacy.html">informativa privacy</a>.</p>
+  <p class="spn2">✨ <b>Pubblicare è gratis.</b> Se vuoi più visibilità, puoi anche avere la locandina <b>fissata in prima posizione</b> nella vetrina o farla uscire nelle <b>storie Instagram</b> di Serate Irpinia: <a href="https://ig.me/m/serateirpinia" target="_blank" rel="noopener">chiedici info</a>.</p>
 </form></dialog>
 <dialog id="inst" aria-label="Scarica l’app"><button class="xb" type="button" data-chiudi aria-label="Chiudi">✕</button><div class="fm inst" id="instb"></div></dialog>
 
@@ -757,7 +769,7 @@ f.onsubmit=async ev=>{
     const r=await fetch("/api/proposte",{method:"POST",body:d});
     const o=await r.json().catch(()=>({}));
     if(!r.ok||!o.ok)throw new Error(o.errore||"");
-    f.innerHTML='<div class="ok"><h3>Grazie!</h3><p class="lead" style="margin:10px auto 18px">Abbiamo ricevuto il tuo evento. Lo controlliamo e, se va bene, lo pubblichiamo sul sito.</p><button class="btn" type="button" data-chiudi>Chiudi</button></div>';
+    f.innerHTML='<div class="ok"><h3>Grazie!</h3><p class="lead" style="margin:10px auto 18px">Abbiamo ricevuto il tuo evento. Lo controlliamo e, se va bene, lo pubblichiamo sul sito.</p><div class="spn"><b>Vuoi che lo vedano ancora più persone?</b><p>Oltre alla pubblicazione gratuita, possiamo spingere il tuo evento:</p><ul><li><span>📌</span><div>Locandina <b>fissata in prima posizione</b> nella vetrina del sito, fino al giorno dell’evento</div></li><li><span>📱</span><div>Locandina nelle <b>storie Instagram</b> di @serateirpinia, davanti a decine di migliaia di persone ogni mese</div></li></ul><a class="btn" href="https://ig.me/m/serateirpinia" target="_blank" rel="noopener">Chiedi info su Instagram</a></div><button class="btn alt" type="button" data-chiudi>No grazie, chiudi</button></div>';
     f.querySelector("[data-chiudi]").onclick=()=>$("pub").close();
   }catch(e){
     msg.className="msg err";msg.innerHTML=(e.message?e.message.replace(/[<>&]/g,""):"Non è stato possibile inviare la proposta.")+' Puoi anche mandarci la locandina su <a href="https://ig.me/m/serateirpinia" target="_blank" rel="noopener">Instagram</a>.';
