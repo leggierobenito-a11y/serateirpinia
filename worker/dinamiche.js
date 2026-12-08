@@ -99,7 +99,7 @@ function pagina({ titolo, descr, url, corpo, img }) {
 <link rel="stylesheet" href="/pagine.css">
 </head>
 <body>
-<header class="top"><div class="wrap"><a class="logo" href="/"><img src="/icon-192.png" alt="" width="36" height="36"><span>Serate Irpinia</span></a><a class="btn sm" href="/come-pubblicare">Pubblica<span class="lg"> un evento</span></a></div></header>
+<header class="top"><div class="wrap"><a class="logo" href="/"><img src="/icon-192.png" alt="" width="36" height="36"><span>Serate Irpinia</span></a><a class="btn sm" href="/#pubblica" data-pubblica>Pubblica</a></div></header>
 <main class="wrap">
 ${corpo}
 </main>
@@ -108,7 +108,7 @@ ${nav}
 <nav class="nv" aria-label="Informazioni"><a href="/chi-siamo">Chi siamo</a><a href="/come-pubblicare">Come pubblicare un evento</a><a href="/pubblicizza">Pubblicizza il tuo evento</a><a href="/contatti">Contatti</a><a href="/privacy">Privacy e cookie</a></nav>
 <p>© Serate Irpinia · Tutti gli eventi, le sagre, i concerti e le serate in provincia di Avellino. Orari e prezzi possono cambiare: conferma sempre con l’organizzatore.</p>
 </footer>
-<script>/* toccando una locandina si apre la sua scheda completa (dettagli, Condividi, Scarica, Instagram) */document.addEventListener("click",function(v){if(v.metaKey||v.ctrlKey||v.shiftKey||v.button)return;var a=v.target.closest&&v.target.closest("a.ev[data-im],img.loc[data-im]");if(!a)return;v.preventDefault();location.href="/?e="+encodeURIComponent(a.getAttribute("data-im"));});</script>
+<script defer src="/scheda.js"></script>
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8eddb8d7ff1e4193a5c62293e74c5583"}'></script>
 </body>
 </html>

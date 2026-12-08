@@ -20,7 +20,7 @@
 <link rel="stylesheet" href="/pagine.css">
 </head>
 <body>
-<header class="top"><div class="wrap"><a class="logo" href="/"><img src="/icon-192.png" alt="" width="36" height="36"><span>Serate Irpinia</span></a><a class="btn sm" href="/come-pubblicare">Pubblica<span class="lg"> un evento</span></a></div></header>
+<header class="top"><div class="wrap"><a class="logo" href="/"><img src="/icon-192.png" alt="" width="36" height="36"><span>Serate Irpinia</span></a><a class="btn sm" href="/#pubblica" data-pubblica>Pubblica</a></div></header>
 <main class="wrap">
 <h1>Contatti</h1><p class="lead">Il modo più veloce per raggiungerci è Instagram: rispondiamo ai messaggi diretti di <a href="https://instagram.com/serateirpinia" target="_blank" rel="noopener">@serateirpinia</a>. Puoi anche scriverci per email a <a href="mailto:serateirpinia@gmail.com">serateirpinia@gmail.com</a>.</p><h2>Vuoi segnalare un evento</h2><p>Usa il modulo <a href="/#pubblica">Pubblica un evento</a> sul sito, oppure mandaci la locandina con <a href="https://ig.me/m/serateirpinia" target="_blank" rel="noopener">un messaggio su Instagram</a>. Trovi tutti i passaggi nella pagina <a href="/come-pubblicare">Come pubblicare un evento</a>.</p><h2>Hai trovato un errore</h2><p>Una data sbagliata, un orario cambiato, un evento annullato? Scrivici su Instagram indicando il nome dell’evento e cosa va corretto: aggiorniamo la pagina il prima possibile.</p><h2>Hai un locale o organizzi eventi</h2><p>Per fissare la tua locandina in prima posizione sul sito o farla uscire nelle storie Instagram, mandaci <a href="https://ig.me/m/serateirpinia" target="_blank" rel="noopener">un messaggio su Instagram</a> e ti diamo tutte le informazioni.</p><h2>Privacy</h2><p>Per qualsiasi richiesta sui dati personali leggi l’<a href="/privacy">informativa privacy e cookie</a>.</p><p><a class="btn" href="https://ig.me/m/serateirpinia" target="_blank" rel="noopener">Scrivici su Instagram</a> <a class="btn alt" href="mailto:serateirpinia@gmail.com">serateirpinia@gmail.com</a></p>
 </main>
@@ -29,7 +29,7 @@
 <nav class="nv" aria-label="Informazioni"><a href="/chi-siamo">Chi siamo</a><a href="/come-pubblicare">Come pubblicare un evento</a><a href="/pubblicizza">Pubblicizza il tuo evento</a><a href="/contatti">Contatti</a><a href="/privacy">Privacy e cookie</a></nav>
 <p>© Serate Irpinia · Tutti gli eventi, le sagre, i concerti e le serate in provincia di Avellino. Orari e prezzi possono cambiare: conferma sempre con l’organizzatore.</p>
 </footer>
-<script>/* toccando una locandina si apre la sua scheda completa (dettagli, Condividi, Scarica, Instagram) */document.addEventListener("click",function(v){if(v.metaKey||v.ctrlKey||v.shiftKey||v.button)return;var a=v.target.closest&&v.target.closest("a.ev[data-im],img.loc[data-im]");if(!a)return;v.preventDefault();location.href="/?e="+encodeURIComponent(a.getAttribute("data-im"));});</script>
+<script defer src="/scheda.js"></script>
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8eddb8d7ff1e4193a5c62293e74c5583"}'></script>
 </body>
 </html>
