@@ -112,7 +112,7 @@ async function apri(im){
   const url=location.origin+"/?e="+encodeURIComponent(e.im);
   $("si-b").innerHTML='<button class="xb" type="button" aria-label="Chiudi">✕</button><div class="po"><img src="'+esc(MIN(e))+'" alt="Locandina di '+esc(e.n)+'" style="aspect-ratio:'+(e.ar||.75)+'"><div class="band"><img src="/logo.webp" alt=""><span><b>SERATE IRPINIA</b><small>serateirpinia.it · tutti gli eventi in Irpinia</small></span></div></div>'
    +'<div class="db"><h3 class="dh">'+esc(e.n)+'</h3><p class="r"><b>Quando</b> '+esc(quando(e))+(e.h?'<br>'+esc(e.h):'')+'</p><p class="r"><b>Dove</b> '+esc(e.l)+', '+esc(e.z)+'</p>'+(e.pt||e.p>=0?'<p class="r"><b>Prezzo</b> '+prz(e)+'</p>':'')+'<p>'+esc(e.x||"")+'</p>'
-   +(e.src?'':'<a class="pag" href="/eventi/'+esc(e.im)+'">Apri la pagina dell’evento</a>')
+   +(e.src||location.pathname.startsWith("/mappa")?'':'<a class="pag" href="/eventi/'+esc(e.im)+'">Apri la pagina dell’evento</a>')
    +'<div class="acts"><a class="b go" href="https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(e.z+", AV, Italia")+'" target="_blank" rel="noopener">'+IC.nav+'Portami a '+esc(e.z)+'</a><button class="b" type="button" data-a="shr">'+IC.shr+'<span>Condividi</span></button><button class="b" type="button" data-a="dl">'+IC.dl+'<span>Scarica</span></button><a class="b" href="https://www.instagram.com/serateirpinia/" target="_blank" rel="noopener">'+IC.ig+'Instagram</a></div></div>';
   const B=$("si-b"),pi=B.querySelector(".po>img");
   if(MIN(e)!==SRC(e)){const g=new Image();g.onload=()=>{pi.src=g.src;};g.onerror=()=>{};g.src=SRC(e);}
@@ -181,9 +181,10 @@ document.addEventListener("click",async v=>{
   if(v.defaultPrevented||v.metaKey||v.ctrlKey||v.shiftKey||v.button)return;
   const p=v.target.closest&&v.target.closest('a[href="/#pubblica"],a[data-pubblica]');
   if(p&&typeof HTMLDialogElement==="function"){v.preventDefault();pubblica();return;}
-  const a=v.target.closest&&v.target.closest('a.ev[data-im],img.loc[data-im],a[href^="/?e="]');
+  const a=v.target.closest&&v.target.closest('a.ev[data-im],img.loc[data-im],a[href^="/?e="],.leaflet-popup a[href^="/eventi/"]');
   if(!a||typeof HTMLDialogElement!=="function")return;
-  const im=a.getAttribute("data-im")||decodeURIComponent((a.getAttribute("href")||"").slice(4));
+  const h=a.getAttribute("href")||"";
+  const im=a.getAttribute("data-im")||decodeURIComponent(h.startsWith("/eventi/")?h.slice(8).replace(/[?#].*$/,""):h.slice(4));
   v.preventDefault();
   if(!(await apri(im)))location.href="/?e="+encodeURIComponent(im);
 });
