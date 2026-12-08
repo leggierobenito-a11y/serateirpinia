@@ -4,10 +4,32 @@ const fs = require("fs"), path = require("path");
 const root = path.join(__dirname, ".."), file = path.join(root, "index.html");
 let html = fs.readFileSync(file, "utf8");
 const a = html.indexOf("const EVENTI="), b = html.indexOf("\n];", a);
-const EVENTI = Function("return " + html.slice(a + 13, b + 3))();
 const oggiS = process.argv[2] || new Date().toISOString().slice(0, 10);
 const iso = s => { const [y, m, d] = s.split("-").map(Number); return new Date(Date.UTC(y, m - 1, d)); };
 const oggi = iso(oggiS), anno = oggi.getUTCFullYear();
+
+// toglie da index.html gli eventi già finiti (riga dell'evento, rapporto in AR e file della locandina)
+{
+  const righe = html.slice(a, b).split("\n");
+  const tolti = [];
+  const tieni = righe.filter(r => {
+    if (!r.startsWith("{")) return true;
+    const ev = Function("return " + r.replace(/,\s*$/, ""))();
+    if (iso(ev.e || ev.s) >= oggi) return true;
+    tolti.push(ev.im); return false;
+  });
+  if (tolti.length) {
+    html = html.slice(0, a) + tieni.join("\n") + html.slice(b);
+    for (const im of tolti) {
+      html = html.replace(new RegExp('"' + im + '": [0-9.]+, ?'), "").replace(new RegExp(', "' + im + '": [0-9.]+'), "");
+      const f = path.join(root, "locandine", im + ".webp");
+      if (fs.existsSync(f)) fs.unlinkSync(f);
+    }
+    console.log("Tolti " + tolti.length + " eventi passati: " + tolti.join(", "));
+  }
+}
+const a1 = html.indexOf("const EVENTI="), b1 = html.indexOf("\n];", a1);
+const EVENTI = Function("return " + html.slice(a1 + 13, b1 + 3))();
 const GG = ["domenica", "lunedì", "martedì", "mercoledì", "giovedì", "venerdì", "sabato"];
 const MM = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"];
 const esc = s => String(s).replace(/[&<>"]/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[m]));
@@ -41,5 +63,7 @@ fs.writeFileSync(file, html);
 // pagine di eventi, paesi e categorie + sitemap.xml
 const a2 = html.indexOf("const AR={"), AR = Function("return " + html.slice(a2 + 9, html.indexOf("};", a2) + 1))();
 const r = require("./pagine.js")({ EVENTI, AR, oggiS, quando, prezzo });
+// eventi.json: gli eventi in corso e futuri, letti da mappa, storie e pagine "Stasera"/"Weekend"
+fs.writeFileSync(path.join(root, "eventi.json"), JSON.stringify(L.map(e => Object.assign({}, e, { ar: AR[e.im] || 0.75 }))));
 console.log("Pagine generate: " + r.eventi + " eventi, " + r.paesi + " paesi, " + r.categorie + " categorie");
 console.log("Agenda aggiornata: " + L.length + " eventi");

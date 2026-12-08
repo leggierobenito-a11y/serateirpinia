@@ -1,0 +1,29 @@
+# Ogni notte: toglie gli eventi finiti, rifà calendario, pagine e sitemap, e pubblica (Cloudflare aggiorna il sito da main).
+name: Aggiorna il sito ogni notte
+on:
+  schedule:
+    - cron: "17 0 * * *"   # circa l'1:17 di notte in Italia
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency: aggiorna-sito
+jobs:
+  aggiorna:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Rigenera il sito con la data di oggi (ora italiana)
+        run: node strumenti/aggiorna-agenda.js "$(TZ=Europe/Rome date +%F)"
+      - name: Pubblica se qualcosa è cambiato
+        run: |
+          git config user.name "Serate Irpinia (automatico)"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "Niente da aggiornare"; exit 0; fi
+          git commit -m "Aggiornamento automatico del $(TZ=Europe/Rome date +%F)"
+          git push origin HEAD:main
