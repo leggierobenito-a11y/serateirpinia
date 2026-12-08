@@ -55,7 +55,7 @@ td button{font:600 .8rem system-ui;padding:5px 9px;border-radius:99px;border:1px
     <p class="err" id="lerr"></p>
   </form>
   <div id="app" hidden>
-    <div class="acts"><button class="btn o" type="button" id="agg">Aggiorna</button><button class="btn o" type="button" id="esci">Esci</button></div>
+    <div class="acts"><a class="btn" href="/storia.html" target="_blank" rel="noopener">📱 Crea la storia di oggi</a><button class="btn o" type="button" id="agg">Aggiorna</button><button class="btn o" type="button" id="esci">Esci</button></div>
     <details class="box" id="nuovo"><summary>➕ Aggiungi un evento</summary>
       <form id="nf">
         <label>Locandina<input type="file" name="locandina" accept="image/*" required></label>
@@ -151,11 +151,11 @@ async function nomi(app){
 function statistiche(S){
   const righe=Object.entries(S).map(([im,c])=>({im,n:(NOMI[im]&&NOMI[im].n)||im,c})).sort((a,b)=>(b.c.v||0)+(b.c.pg||0)-(a.c.v||0)-(a.c.pg||0));
   if(!righe.length){$("stat").innerHTML='<p class="vuoto">Ancora nessun dato: i numeri arrivano man mano che le persone aprono le locandine.</p>';return;}
-  $("stat").innerHTML='<div class="tw"><table><thead><tr><th>Evento</th><th>Aperture</th><th>Pagina</th><th>Portami lì</th><th>Condivisi</th><th>Calendario</th><th>Instagram</th><th></th></tr></thead><tbody>'+
-   righe.map((r,i)=>'<tr><td>'+esc(r.n)+'</td><td>'+(r.c.v||0)+'</td><td>'+(r.c.pg||0)+'</td><td>'+(r.c.nav||0)+'</td><td>'+(r.c.shr||0)+'</td><td>'+(r.c.cal||0)+'</td><td>'+(r.c.ig||0)+'</td><td><button type="button" data-k="'+i+'">Copia report</button></td></tr>').join("")+'</tbody></table></div>';
+  $("stat").innerHTML='<div class="tw"><table><thead><tr><th>Evento</th><th>Aperture</th><th>Pagina</th><th>Portami lì</th><th>Condivisi</th><th>Calendario</th><th>Instagram</th><th>Salvati ♥</th><th></th></tr></thead><tbody>'+
+   righe.map((r,i)=>'<tr><td>'+esc(r.n)+'</td><td>'+(r.c.v||0)+'</td><td>'+(r.c.pg||0)+'</td><td>'+(r.c.nav||0)+'</td><td>'+(r.c.shr||0)+'</td><td>'+(r.c.cal||0)+'</td><td>'+(r.c.ig||0)+'</td><td>'+(r.c.sv||0)+'</td><td><button type="button" data-k="'+i+'">Copia report</button></td></tr>').join("")+'</tbody></table></div>';
   $("stat").querySelectorAll("[data-k]").forEach(b=>b.onclick=async()=>{
     const r=righe[+b.dataset.k],c=r.c;
-    const t="📊 «"+r.n+"» su Serate Irpinia\n"+((c.v||0)+(c.pg||0))+" persone hanno aperto la locandina\n"+(c.nav||0)+" hanno chiesto le indicazioni per arrivare\n"+(c.shr||0)+" l’hanno condivisa\n"+(c.cal||0)+" l’hanno salvata nel calendario\n\nVuoi la locandina fissata in prima posizione o nelle storie Instagram? Scrivici!";
+    const t="📊 «"+r.n+"» su Serate Irpinia\n"+((c.v||0)+(c.pg||0))+" persone hanno aperto la locandina\n"+(c.nav||0)+" hanno chiesto le indicazioni per arrivare\n"+(c.shr||0)+" l’hanno condivisa\n"+(c.cal||0)+" l’hanno salvata nel calendario\n"+(c.sv||0)+" l’hanno salvata tra i preferiti\n\nVuoi la locandina fissata in prima posizione o nelle storie Instagram? Scrivici!";
     try{await navigator.clipboard.writeText(t);b.textContent="Copiato ✓";}catch(_){prompt("Copia il testo:",t);}
   });
 }

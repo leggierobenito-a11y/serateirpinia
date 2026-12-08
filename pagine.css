@@ -35,3 +35,24 @@ footer p{color:var(--muted)}
 @media (max-width:720px){.ev1{grid-template-columns:1fr}.loc{max-width:420px}}
 .btn.sm{white-space:nowrap}
 @media (max-width:480px){.btn.sm .lg{display:none}.logo{font-size:1.1rem}}
+.num{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+.num div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.num b{display:block;font:800 2rem/1 "Arial Narrow",Impact,sans-serif;color:var(--hot)}
+.num span{color:var(--muted);font-size:.9rem}
+.pk{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.pk div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.pk h3{margin:0 0 6px}.pk p{margin:0}
+#mappa{height:min(68vh,620px);border-radius:16px;border:1px solid var(--line);overflow:hidden;background:#1a1f2b;margin:12px 0}
+#mappa .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.9) contrast(.9) saturate(.6)}
+.mf{display:flex;flex-wrap:wrap;gap:8px}
+.mf button{font:600 .9rem inherit;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:40px}
+.mf button.on{background:var(--hot);color:#0B0F17;border-color:var(--hot)}
+#mappa .leaflet-popup-content-wrapper,#mappa .leaflet-popup-tip{background:#161B26;color:var(--ink)}
+#mappa .leaflet-popup-content{margin:12px 14px;min-width:220px}
+.pp b{display:block;font-size:1rem;margin-bottom:6px}
+.pp a.e{display:flex;gap:8px;align-items:center;text-decoration:none;color:var(--ink);padding:6px 0;border-top:1px solid var(--line)}
+.pp a.e img{width:40px;border-radius:5px;flex:none}
+.pp a.e small{display:block;color:var(--muted)}
+.pp .go{display:block;text-align:center;margin-top:8px;background:var(--hot);color:#0B0F17;font-weight:700;border-radius:999px;padding:8px;text-decoration:none}
+#mappa a.leaflet-popup-close-button{color:#fff}
+.nb{background:var(--hot);color:#0B0F17;border:2px solid #0B0F17;border-radius:50%;display:flex;align-items:center;justify-content:center;font:800 14px/1 system-ui;box-shadow:0 0 0 4px rgba(245,184,46,.25)}

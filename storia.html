@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0B0F17">
+<title>Serate Irpinia: crea la storia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;1,800&family=Barlow:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0B0F17;--ink:#F4F1E8;--muted:#9AA0B0;--card:#161B26;--line:#2A3040;--y:#F5B82E;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.w{max-width:980px;margin:0 auto;padding:18px 16px 60px;display:grid;grid-template-columns:1fr 340px;gap:22px;align-items:start}
+h1{font-size:1.4rem;margin:0 0 4px}
+p.m{color:var(--muted);margin:0 0 14px;font-size:.95rem}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.seg button,.btn{font:600 .95rem system-ui,sans-serif;padding:10px 16px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:44px}
+.seg button.on,.btn{background:var(--y);color:#0B0F17;border-color:var(--y)}
+.btn.o{background:transparent;color:var(--ink);border-color:var(--line)}
+.lst{display:grid;gap:8px;margin:0 0 16px}
+.lst label{display:flex;gap:10px;align-items:center;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:8px 10px;cursor:pointer}
+.lst label.on{border-color:var(--y)}
+.lst input{width:20px;height:20px;flex:none}
+.lst img{width:38px;border-radius:6px;flex:none}
+.lst small{display:block;color:var(--muted)}
+canvas{width:100%;height:auto;border-radius:18px;border:1px solid var(--line);display:block;position:sticky;top:12px}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+@media (max-width:760px){.w{grid-template-columns:1fr}canvas{position:static;max-width:360px;margin:0 auto}}
+</style>
+</head>
+<body>
+<div class="w">
+  <div>
+    <h1>Crea la storia per Instagram</h1>
+    <p class="m">Scegli il giorno e gli eventi (fino a 6): l’immagine 1080×1920 si crea da sola. Poi tocca <b>Scarica</b> o <b>Condividi</b> e pubblicala nelle storie. Le locandine fissate (sponsor) sono già selezionate per prime.</p>
+    <div class="seg" id="giorno"><button type="button" data-g="oggi" class="on">Stasera</button><button type="button" data-g="domani">Domani</button><button type="button" data-g="weekend">Weekend</button></div>
+    <div class="lst" id="lst"></div>
+    <div class="acts"><button class="btn" type="button" id="scarica">Scarica l’immagine</button><button class="btn o" type="button" id="condividi">Condividi</button></div>
+  </div>
+  <canvas id="cv" width="1080" height="1920" aria-label="Anteprima della storia"></canvas>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+const GG=["domenica","lunedì","martedì","mercoledì","giovedì","venerdì","sabato"],MM=["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agosto","settembre","ottobre","novembre","dicembre"];
+const iso=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d);};
+const oggi=new Date();oggi.setHours(0,0,0,0);const piu=n=>new Date(oggi.getTime()+n*864e5);
+const per=e=>e.r?e.r.map(([a,b])=>[iso(a),iso(b)]):[[iso(e.s),iso(e.e||e.s)]];
+const tocca=(e,a,b)=>per(e).some(([x,y])=>x<=b&&y>=a);
+const src=e=>e.src||"/locandine/"+e.im+".webp";
+let E=[],G="oggi",SEL=[];const IMG={};
+const carica=u=>IMG[u]||(IMG[u]=new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=u;}));
+function periodo(){
+  const dow=oggi.getDay();
+  if(G==="oggi")return[oggi,oggi,"STASERA","in Irpinia",GG[dow]+" "+oggi.getDate()+" "+MM[oggi.getMonth()]];
+  if(G==="domani"){const d=piu(1);return[d,d,"DOMANI","in Irpinia",GG[d.getDay()]+" "+d.getDate()+" "+MM[d.getMonth()]];}
+  const a=dow===0||dow===6?oggi:piu(5-dow),b=dow===0?oggi:piu((7-dow)%7);
+  return[a,b,"WEEKEND","in Irpinia",(a.getTime()===b.getTime()?"":a.getDate()+(a.getMonth()!==b.getMonth()?" "+MM[a.getMonth()]:"")+" – ")+b.getDate()+" "+MM[b.getMonth()]];
+}
+function lista(){
+  const[a,b]=periodo();
+  const L=E.filter(e=>tocca(e,a,b)).sort((x,y)=>(y.top?1:0)-(x.top?1:0));
+  SEL=L.slice(0,6).map(e=>e.im);
+  $("lst").innerHTML=L.length?L.map(e=>'<label class="'+(SEL.includes(e.im)?"on":"")+'"><input type="checkbox" value="'+esc(e.im)+'"'+(SEL.includes(e.im)?" checked":"")+'><img src="'+esc(src(e))+'" alt=""><span>'+(e.top?"📌 ":"")+esc(e.n)+'<small>'+esc(e.z)+" · "+esc(e.c)+'</small></span></label>').join(""):'<p class="m">Nessun evento in questo periodo.</p>';
+  $("lst").querySelectorAll("input").forEach(i=>i.onchange=()=>{
+    if(i.checked){if(SEL.length>=6){i.checked=false;alert("Massimo 6 eventi per storia.");return;}SEL.push(i.value);}else SEL=SEL.filter(x=>x!==i.value);
+    i.closest("label").classList.toggle("on",i.checked);disegna();
+  });
+  disegna();
+}
+function testo(c,t,x,y,max,font,col,al){c.font=font;c.fillStyle=col;c.textAlign=al||"left";let s=t;while(c.measureText(s).width>max&&s.length>3)s=s.slice(0,-2);if(s!==t)s=s.replace(/\s*\S?$/,"")+"…";c.fillText(s,x,y);}
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
+let gen=0;
+async function disegna(){
+  const my=++gen;const cv=$("cv"),c=cv.getContext("2d");const W=1080,H=1920;
+  const[, ,T1,T2,DT]=periodo();
+  const es=SEL.map(im=>E.find(e=>e.im===im)).filter(Boolean);
+  const imgs=await Promise.all(es.map(e=>carica(src(e))));const logo=await carica("/icon-512.png");
+  await document.fonts.ready;if(my!==gen)return;
+  // sfondo
+  c.fillStyle="#0B0F17";c.fillRect(0,0,W,H);
+  let g=c.createRadialGradient(W*.85,140,20,W*.85,140,900);g.addColorStop(0,"rgba(245,184,46,.28)");g.addColorStop(1,"rgba(245,184,46,0)");c.fillStyle=g;c.fillRect(0,0,W,H);
+  g=c.createRadialGradient(80,H-120,20,80,H-120,800);g.addColorStop(0,"rgba(245,184,46,.16)");g.addColorStop(1,"rgba(245,184,46,0)");c.fillStyle=g;c.fillRect(0,0,W,H);
+  // intestazione
+  if(logo)c.drawImage(logo,70,96,130,130);
+  testo(c,"SERATE IRPINIA",224,152,700,"italic 800 50px 'Barlow Condensed'","#F4F1E8");
+  testo(c,"Eventi · Sagre · Concerti",226,204,700,"500 34px Barlow","#9AA0B0");
+  testo(c,T1,70,400,940,"italic 800 190px 'Barlow Condensed'","#F5B82E");
+  testo(c,T2+" · "+DT,74,470,940,"700 46px Barlow","#F4F1E8");
+  // locandine
+  const n=es.length,top=530,bot=1640,cols=n<=1?1:n<=4?2:3,rows=Math.ceil(n/cols)||1,gap=26;
+  const cw=(W-140-gap*(cols-1))/cols,ch=(bot-top-gap*(rows-1))/rows,lab=n>4?96:110,ph=ch-lab;
+  es.forEach((e,i)=>{
+    const col=i%cols,row=Math.floor(i/cols);let x=70+col*(cw+gap);const y=top+row*(ch+gap);
+    const inRow=Math.min(cols,n-row*cols);if(inRow<cols)x+=(cols-inRow)*(cw+gap)/2;
+    const im=imgs[i];c.save();rr(c,x,y,cw,ph,22);c.fillStyle="#161B26";c.fill();c.clip();
+    if(im){const k=Math.min(cw/im.width,ph/im.height),w=im.width*k,h=im.height*k;
+      const kb=Math.max(cw/im.width,ph/im.height);c.globalAlpha=.25;c.drawImage(im,x+(cw-im.width*kb)/2,y+(ph-im.height*kb)/2,im.width*kb,im.height*kb);c.globalAlpha=1;
+      c.drawImage(im,x+(cw-w)/2,y+(ph-h)/2,w,h);}
+    c.restore();
+    c.strokeStyle=e.top?"#F5B82E":"rgba(255,255,255,.14)";c.lineWidth=e.top?6:2;rr(c,x,y,cw,ph,22);c.stroke();
+    const fs=n>4?34:n>2?38:46;
+    testo(c,e.n,x+cw/2,y+ph+fs+8,cw,"italic 800 "+fs+"px 'Barlow Condensed'","#F4F1E8","center");
+    testo(c,"📍 "+e.z,x+cw/2,y+ph+fs*2+10,cw,"600 "+Math.round(fs*.72)+"px Barlow","#F5B82E","center");
+  });
+  if(!n){testo(c,"Nessun evento selezionato",W/2,1000,900,"700 50px Barlow","#9AA0B0","center");}
+  // piede
+  rr(c,70,1700,W-140,150,75);c.fillStyle="#F5B82E";c.fill();
+  testo(c,"Tutti gli eventi su serateirpinia.it",W/2,1772,W-200,"italic 800 62px 'Barlow Condensed'","#0B0F17","center");
+  testo(c,"link in bio ↑",W/2,1824,W-200,"700 34px Barlow","#0B0F17","center");
+}
+const blob=()=>new Promise(r=>$("cv").toBlob(r,"image/png"));
+const nome=()=>"serate-irpinia-"+G+"-"+oggi.toISOString().slice(0,10)+".png";
+$("scarica").onclick=async()=>{const b=await blob(),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=nome();a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);};
+$("condividi").onclick=async()=>{const f=new File([await blob()],nome(),{type:"image/png"});
+  if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f]}).catch(()=>{});else $("scarica").click();};
+document.querySelectorAll("#giorno button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#giorno button").forEach(x=>x.classList.toggle("on",x===b));G=b.dataset.g;lista();});
+(async()=>{
+  const get=async u=>{try{const r=await fetch(u,{cache:"no-cache"});return r.ok?await r.json():[];}catch(_){return[];}};
+  const[a,b]=await Promise.all([get("/eventi.json"),get("/api/eventi")]);
+  E=a.concat(Array.isArray(b)?b:[]).filter(e=>e&&e.s&&e.n&&e.im);
+  lista();
+})();
+</script>
+</body>
+</html>

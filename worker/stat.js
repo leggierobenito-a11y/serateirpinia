@@ -1,7 +1,7 @@
 // POST /api/stat: conta, per ogni locandina, quante volte viene aperta e quanti premono i pulsanti.
 // Il sito manda un solo pacchetto per visita (quando si chiude o si lascia la pagina).
 // I numeri si vedono in /admin.html e servono da mostrare ai locali che pagano la locandina fissata.
-const AZ = ["v", "pg", "nav", "shr", "cal", "ig"];
+const AZ = ["v", "pg", "nav", "shr", "cal", "ig", "sv"];
 export async function onRequestPost({ request, env }) {
   const ok = new Response(null, { status: 204 });
   if (!env.SERATE) return ok;

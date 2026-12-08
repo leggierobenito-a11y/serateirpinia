@@ -165,6 +165,30 @@ module.exports = function genera({ EVENTI, AR, oggiS, quando, prezzo }) {
       "<h2>Vuoi più visibilità?</h2><p>Se vuoi la locandina fissata in prima posizione nella vetrina del sito, o nelle storie Instagram di Serate Irpinia, mandaci " + DM + ".</p>" +
       '<p><a class="btn" href="/#pubblica">Pubblica il tuo evento</a></p>'
   }));
+  scrivi("/pubblicizza", pagina({
+    titolo: "Pubblicizza il tuo evento in Irpinia | Serate Irpinia", url: "/pubblicizza", nav,
+    descr: "Locandina fissata in prima posizione sul sito e storie Instagram di Serate Irpinia: fai conoscere il tuo evento in tutta la provincia di Avellino.",
+    corpo: "<h1>Pubblicizza il tuo evento</h1>" +
+      "<p class=\"lead\">Pubblicare un evento su Serate Irpinia è gratis. Se vuoi che lo vedano più persone, puoi metterlo in evidenza sul sito e nelle storie Instagram di " + IG + ", dove ogni giorno migliaia di persone cercano cosa fare in provincia di Avellino.</p>" +
+      '<div class="num"><div><b>8.250</b><span>follower su Instagram</span></div><div><b>40.000</b><span>visualizzazioni al mese su Instagram</span></div><div><b>' + L.length + '</b><span>eventi in calendario adesso</span></div></div>' +
+      "<h2>Cosa possiamo fare per te</h2>" +
+      '<div class="pk"><div><h3>📌 Locandina fissata</h3><p>La tua locandina in prima posizione nella vetrina, la prima cosa che si vede appena si apre il sito, e in cima alla lista fino al giorno dell’evento. Compare anche per prima nelle pagine <a href="/stasera">Stasera</a> e <a href="/weekend">Weekend</a>.</p></div>' +
+      '<div><h3>📱 Storie Instagram</h3><p>La tua locandina nelle storie di @serateirpinia, con il link per arrivare all’evento. Possiamo farla uscire nei giorni prima e il giorno stesso.</p></div>' +
+      '<div><h3>🚀 Tutto insieme</h3><p>Locandina fissata sul sito più storie Instagram: il modo più forte per riempire una serata, una sagra o un concerto.</p></div></div>' +
+      "<h2>I numeri della tua locandina</h2><p>Per ogni locandina contiamo quante persone l’hanno aperta, quante hanno chiesto le indicazioni per arrivare, quante l’hanno condivisa o salvata nel calendario. Dopo l’evento ti mandiamo il resoconto, così vedi cosa hai ottenuto.</p>" +
+      "<h2>Prezzi</h2><p>Dipendono dai giorni e da cosa scegli: scrivici con la data e il tipo di evento e ti facciamo una proposta. Per locali e organizzatori che pubblicano spesso facciamo pacchetti mensili.</p>" +
+      '<p><a class="btn" href="https://ig.me/m/serateirpinia" target="_blank" rel="noopener">Scrivici su Instagram</a> <a class="btn alt" href="mailto:serateirpinia@gmail.com">serateirpinia@gmail.com</a></p>'
+  }));
+  scrivi("/mappa", pagina({
+    titolo: "Mappa degli eventi in Irpinia | Serate Irpinia", url: "/mappa", nav,
+    descr: "Tutti gli eventi della provincia di Avellino su una mappa: scopri sagre, concerti, serate e mercatini vicino a te.",
+    testa: '<link rel="stylesheet" href="/vendor/leaflet/leaflet.css"><script defer src="/vendor/leaflet/leaflet.js"></script><script defer src="/mappa.js"></script>',
+    corpo: "<h1>Mappa degli eventi</h1>" +
+      '<p class="lead">Tutti gli eventi in Irpinia sulla mappa, paese per paese. Tocca un cerchio per vedere cosa c’è e farti portare lì. Più è grande il cerchio, più eventi ci sono.</p>' +
+      '<div class="mf" role="group" aria-label="Quando"><button type="button" class="on" data-q="tutti">Tutti</button><button type="button" data-q="oggi">Stasera</button><button type="button" data-q="weekend">Weekend</button><button type="button" id="vicino">📍 Vicino a me</button></div>' +
+      '<div id="mappa" aria-label="Mappa degli eventi"></div><p class="nota" id="mnota"></p>' +
+      "<h2>Eventi per paese</h2><p class=\"tags\">" + paesi.map(z => '<a href="' + urlP(z) + '">' + esc(z) + "</a>").join("") + "</p>"
+  }));
   scrivi("/contatti", pagina({
     titolo: "Contatti | Serate Irpinia", url: "/contatti", nav,
     descr: "Come contattare Serate Irpinia: segnalazioni di eventi, correzioni, collaborazioni con locali e organizzatori.",
@@ -183,7 +207,7 @@ module.exports = function genera({ EVENTI, AR, oggiS, quando, prezzo }) {
 };
 
 /* ---------- modello comune delle pagine (usato anche per le pagine fisse) ---------- */
-function pagina({ titolo, descr, url, corpo, ld, img, nav }) {
+function pagina({ titolo, descr, url, corpo, ld, img, nav, testa }) {
   return `<!DOCTYPE html>
 <html lang="it">
 <head>
@@ -204,7 +228,7 @@ function pagina({ titolo, descr, url, corpo, ld, img, nav }) {
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 ${ld ? '<script type="application/ld+json">' + JSON.stringify(ld).replace(/</g, "\\u003c") + "</script>\n" : ""}<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8376123176336019" crossorigin="anonymous"></script>
 <link rel="stylesheet" href="/pagine.css">
-</head>
+${testa || ""}</head>
 <body>
 <header class="top"><div class="wrap"><a class="logo" href="/"><img src="/icon-192.png" alt="" width="36" height="36"><span>Serate Irpinia</span></a><a class="btn sm" href="/come-pubblicare">Pubblica<span class="lg"> un evento</span></a></div></header>
 <main class="wrap">
