@@ -54,6 +54,7 @@ td button{font:600 .8rem system-ui;padding:5px 9px;border-radius:99px;border:1px
 .ap .mini{display:block;font-size:.82rem;margin-top:2px}
 .ap .bb{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .ap .bb button{font:600 .8rem system-ui;padding:6px 10px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;min-height:34px}
+.ap .bb a.sb{font:600 .8rem system-ui;padding:6px 10px;border-radius:99px;border:1px solid var(--y);color:var(--y);text-decoration:none;display:inline-flex;align-items:center;min-height:34px}
 .ap .bb button.r{border-color:#ff8a7a;color:#ff8a7a}
 .ap.nas{opacity:.55}
 .fl{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
@@ -76,7 +77,7 @@ tfoot td{font-weight:700;color:var(--y)}
     <p class="err" id="lerr"></p>
   </form>
   <div id="app" hidden>
-    <div class="acts"><a class="btn" href="/storia.html" target="_blank" rel="noopener">📱 Crea la storia di oggi</a><button class="btn o" type="button" id="agg">Aggiorna</button><button class="btn o" type="button" id="esci">Esci</button></div>
+    <div class="acts"><a class="btn" href="/storia.html" target="_blank" rel="noopener">📱 Crea la storia di oggi</a><a class="btn o" href="/storia.html?sp=" target="_blank" rel="noopener">⭐ Storia sponsor</a><button class="btn o" type="button" id="agg">Aggiorna</button><button class="btn o" type="button" id="esci">Esci</button></div>
     <div class="pano" id="pano"></div>
     <h2>Prossimi 14 giorni</h2>
     <p class="leg">Quanti eventi ci sono ogni giorno. <span style="color:#ff8a7a">Rosso</span> = nessuno, <span style="color:var(--y)">giallo</span> = pochi: sono i giorni in cui cercare locandine. Tocca un giorno per vedere i suoi eventi.</p>
@@ -224,7 +225,7 @@ function riga(e){
   d.innerHTML='<a href="'+esc(img(e))+'" target="_blank" rel="noopener"><img src="'+esc(img(e))+'" alt="" loading="lazy"></a><div class="ed"><b>'+esc(e.n)+'</b><span>'+esc(e.e&&e.e!==e.s?giornoBreve(e.s)+" – "+giornoBreve(e.e):giornoBreve(e.s))+" · "+esc(e.z)+" · "+esc(e.c)+'</span>'
    +(ff?'<span class="tg">📌 Fissata fino al '+esc(giornoBreve(ff))+'</span>':e.top?'<span class="tg">In evidenza (dal sito)</span>':"")+(nas?'<span class="tg n">🙈 Nascosto</span>':"")+(e.kv?'<span class="tg k">Aggiunto da qui</span>':"")
    +'<span class="mini">👁 '+((c.v||0)+(c.pg||0))+" aperture · 📍 "+(c.nav||0)+" Portami lì · ↗ "+(c.shr||0)+" condivisi · ♥ "+(c.sv||0)+" · ⬇ "+(c.dl||0)+'</span>'
-   +'<div class="bb"><button type="button" data-a="cap">📝 Didascalia</button><button type="button" data-a="link">🔗 Link</button>'
+   +'<div class="bb"><a class="sb" href="/storia.html?sp='+encodeURIComponent(e.im)+'" target="_blank" rel="noopener">📱 Storia sponsor</a><button type="button" data-a="cap">📝 Didascalia</button><button type="button" data-a="link">🔗 Link</button>'
    +(ff?'<button type="button" data-a="sfissa">📌 Togli dal fisso</button>':'<button type="button" data-a="fissa">📌 Fissa</button>')
    +(nas?'<button type="button" data-a="mostra">👁 Mostra di nuovo</button>':'<button type="button" data-a="nascondi">🙈 Nascondi</button>')
    +(e.kv?'<button type="button" data-a="mod">✏️ Modifica</button><button type="button" class="r" data-a="togli">🗑 Togli</button>':"")
