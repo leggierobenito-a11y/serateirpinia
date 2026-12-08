@@ -7,6 +7,7 @@
 const fs = require("fs"), path = require("path");
 const root = path.join(__dirname, ".."), SITO = "https://serateirpinia.it";
 
+const a_ = z => (/^[AaÀà]/.test(z) ? "ad " : "a ") + z;
 const esc = s => String(s).replace(/[&<>"]/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[m]));
 const slug = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[’']/g, "-").toLowerCase()
   .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -23,7 +24,7 @@ const CAT = {
 module.exports = function genera({ EVENTI, AR, oggiS, quando, prezzo }) {
   const iso = s => { const [y, m, d] = s.split("-").map(Number); return new Date(Date.UTC(y, m - 1, d)); };
   const MM = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"];
-  const oggi = iso(oggiS), oggiTxt = oggi.getUTCDate() + " " + MM[oggi.getUTCMonth()] + " " + oggi.getUTCFullYear();
+  const anno = oggiS.slice(0, 4), oggi = iso(oggiS), oggiTxt = oggi.getUTCDate() + " " + MM[oggi.getUTCMonth()] + " " + oggi.getUTCFullYear();
   const fine = e => e.e || e.s;
   const L = EVENTI.map((e, i) => [e, i]).filter(([e]) => iso(fine(e)) >= oggi)
     .sort((x, y) => iso(x[0].s) - iso(y[0].s) || x[1] - y[1]).map(([e]) => e);
@@ -69,7 +70,7 @@ module.exports = function genera({ EVENTI, AR, oggiS, quando, prezzo }) {
     if (e.p >= 0 && e.p !== undefined) ld.offers = { "@type": "Offer", price: String(e.p), priceCurrency: "EUR", url: SITO + urlE(e) };
     const descr = corto(quando(e) + ", " + e.z + ". " + e.x, 158);
     const corpo =
-      '<p class="crumb"><a href="/">Serate Irpinia</a> › <a href="' + urlP(e.z) + '">Eventi a ' + esc(e.z) + "</a></p>" +
+      '<p class="crumb"><a href="/">Serate Irpinia</a> › <a href="' + urlP(e.z) + '">Eventi ' + esc(a_(e.z)) + "</a></p>" +
       "<h1>" + esc(e.n) + "</h1>" +
       '<p class="sub">' + esc(quando(e)) + " · " + esc(e.z) + "</p>" +
       '<div class="ev1"><img class="loc" src="/locandine/' + e.im + '.webp" alt="Locandina di ' + esc(e.n) + '" style="aspect-ratio:' + (AR[e.im] || .75) + '">' +
@@ -77,22 +78,22 @@ module.exports = function genera({ EVENTI, AR, oggiS, quando, prezzo }) {
       "<h2>Di cosa si tratta</h2><p>" + esc(e.x) + "</p>" +
       '<p class="nota">Informazioni prese dalla locandina ufficiale dell’evento. Orari, prezzi e programma possono cambiare: prima di partire conferma sempre con chi organizza.</p>' +
       '<p><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=' + encodeURIComponent(e.z + ", AV, Italia") + '" target="_blank" rel="noopener">📍 Portami a ' + esc(e.z) + '</a></p>' +
-      '<p><a class="btn alt" href="' + urlP(e.z) + '">Tutti gli eventi a ' + esc(e.z) + '</a> <a class="btn alt" href="' + urlC(e.c) + '">' + esc(e.c) + " in Irpinia</a></p></div></div>" +
-      (stessoPaese.length ? "<h2>Altri eventi a " + esc(e.z) + "</h2>" + lista(stessoPaese) : "") +
+      '<p><a class="btn alt" href="' + urlP(e.z) + '">Tutti gli eventi ' + esc(a_(e.z)) + '</a> <a class="btn alt" href="' + urlC(e.c) + '">' + esc(e.c) + " in Irpinia</a></p></div></div>" +
+      (stessoPaese.length ? "<h2>Altri eventi " + esc(a_(e.z)) + "</h2>" + lista(stessoPaese) : "") +
       (stessaCat.length ? "<h2>Altri eventi: " + esc(e.c.toLowerCase()) + "</h2>" + lista(stessaCat) : "");
     const stat = '<script>(function(){var q=[["' + e.im + '","pg"]];function s(){if(q.length){navigator.sendBeacon&&navigator.sendBeacon("/api/stat",JSON.stringify(q.splice(0)));}}' +
       'document.addEventListener("click",function(v){var a=v.target.closest("a");if(a&&a.href.indexOf("google.com/maps")>-1)q.push(["' + e.im + '","nav"]);});' +
       'addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden")s();});addEventListener("pagehide",s);})();</script>';
-    scrivi(urlE(e), pagina({ titolo: e.n + " – " + e.z + " | Serate Irpinia", descr, url: urlE(e), corpo: corpo + stat, ld, img: "/locandine/" + e.im + ".webp", nav }));
+    scrivi(urlE(e), pagina({ titolo: e.n + " " + a_(e.z) + " – " + quando(e) + " | Serate Irpinia", descr, url: urlE(e), corpo: corpo + stat, ld, img: "/locandine/" + e.im + ".webp", nav }));
     urls.push([urlE(e), "weekly"]);
   }
 
   /* ---------- elenco di tutti gli eventi ---------- */
   scrivi("/eventi/", pagina({
-    titolo: "Eventi in Irpinia: calendario completo | Serate Irpinia",
+    titolo: "Eventi in Irpinia " + anno + ": calendario di sagre, concerti e feste | Serate Irpinia",
     descr: "Il calendario di tutti gli eventi in Irpinia e in provincia di Avellino: sagre, concerti, DJ set, feste, mercatini di Natale e tradizioni.",
     url: "/eventi/", nav,
-    corpo: "<h1>Tutti gli eventi in Irpinia</h1>" +
+    corpo: "<h1>Eventi in Irpinia e ad Avellino: il calendario completo</h1>" +
       "<p class=\"lead\">Il calendario completo dei prossimi appuntamenti in provincia di Avellino, in ordine di data: " + L.length +
       " eventi tra sagre, concerti, DJ set, feste e tradizioni in " + paesi.length + " paesi. Aggiornato al " + oggiTxt +
       ". Apri un evento per vedere la locandina, gli orari, il luogo e la descrizione completa.</p>" + lista(L)
@@ -104,12 +105,12 @@ module.exports = function genera({ EVENTI, AR, oggiS, quando, prezzo }) {
     const cz = [...new Set(es.map(e => e.c.toLowerCase()))];
     const altri = paesi.filter(p => p !== z);
     scrivi(urlP(z), pagina({
-      titolo: "Eventi a " + z + ": cosa fare | Serate Irpinia",
-      descr: corto("Cosa fare a " + z + " (AV): " + es.map(e => e.n).join(", ") + ". Date, orari, luoghi e locandine.", 158),
+      titolo: "Eventi " + a_(z) + " oggi e nei prossimi giorni | Serate Irpinia",
+      descr: corto("Cosa fare " + a_(z) + " (AV): " + es.map(e => e.n).join(", ") + ". Date, orari, luoghi e locandine.", 158),
       url: urlP(z), nav,
       corpo: '<p class="crumb"><a href="/">Serate Irpinia</a> › <a href="/paesi/">Paesi</a></p>' +
-        "<h1>Eventi a " + esc(z) + "</h1>" +
-        '<p class="lead">' + (es.length === 1 ? "C’è un evento in programma" : "Ci sono " + es.length + " eventi in programma") + " a " + esc(z) +
+        "<h1>Eventi " + esc(a_(z)) + ": cosa fare oggi e nei prossimi giorni</h1>" +
+        '<p class="lead">' + (es.length === 1 ? "C’è un evento in programma" : "Ci sono " + es.length + " eventi in programma") + " " + esc(a_(z)) +
         ", in provincia di Avellino (" + cz.join(", ") + "). Qui trovi le date, gli orari, il luogo esatto e la locandina originale di ogni appuntamento. Elenco aggiornato al " + oggiTxt + ".</p>" +
         lista(es) +
         "<h2>Eventi negli altri paesi dell’Irpinia</h2><p class=\"tags\">" + altri.map(p => '<a href="' + urlP(p) + '">' + esc(p) + "</a>").join("") + "</p>"
@@ -128,11 +129,11 @@ module.exports = function genera({ EVENTI, AR, oggiS, quando, prezzo }) {
   for (const c of cats) {
     const es = L.filter(e => e.c === c);
     scrivi(urlC(c), pagina({
-      titolo: c + " in Irpinia | Serate Irpinia",
+      titolo: (c === "Serate e feste" ? "Feste e serate" : c) + " in Irpinia " + anno + ": date e programma | Serate Irpinia",
       descr: corto(CAT[c], 158),
       url: urlC(c), nav,
       corpo: '<p class="crumb"><a href="/">Serate Irpinia</a> › <a href="/eventi/">Eventi</a></p>' +
-        "<h1>" + esc(c) + " in Irpinia</h1><p class=\"lead\">" + esc(CAT[c]) + " Al momento ne abbiamo in calendario " + es.length + ", aggiornati al " + oggiTxt + ".</p>" + lista(es)
+        "<h1>" + esc(c === "Serate e feste" ? "Feste e serate" : c) + " in Irpinia e ad Avellino</h1><p class=\"lead\">" + esc(CAT[c]) + " Al momento ne abbiamo in calendario " + es.length + ", aggiornati al " + oggiTxt + ".</p>" + lista(es)
     }));
     urls.push([urlC(c), "daily"]);
   }
@@ -180,7 +181,7 @@ module.exports = function genera({ EVENTI, AR, oggiS, quando, prezzo }) {
       '<p><a class="btn" href="https://ig.me/m/serateirpinia" target="_blank" rel="noopener">Scrivici su Instagram</a> <a class="btn alt" href="mailto:serateirpinia@gmail.com">serateirpinia@gmail.com</a></p>'
   }));
   scrivi("/mappa", pagina({
-    titolo: "Mappa degli eventi in Irpinia | Serate Irpinia", url: "/mappa", nav,
+    titolo: "Mappa degli eventi in Irpinia e provincia di Avellino | Serate Irpinia", url: "/mappa", nav,
     descr: "Tutti gli eventi della provincia di Avellino su una mappa: scopri sagre, concerti, serate e mercatini vicino a te.",
     testa: '<link rel="stylesheet" href="/vendor/leaflet/leaflet.css"><script defer src="/vendor/leaflet/leaflet.js"></script><script defer src="/mappa.js"></script>',
     corpo: "<h1>Mappa degli eventi</h1>" +

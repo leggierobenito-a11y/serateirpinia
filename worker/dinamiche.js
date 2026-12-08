@@ -33,16 +33,16 @@ export async function onRequest({ request, env }) {
   let a, b, titolo, h1, intro, descr;
   if (quale === "/stasera") {
     a = b = oggi;
-    titolo = "Cosa fare stasera in Irpinia e ad Avellino | Serate Irpinia";
-    h1 = "Cosa fare stasera in Irpinia";
+    titolo = "Eventi oggi ad Avellino e in Irpinia: cosa fare stasera | Serate Irpinia";
+    h1 = "Eventi oggi ad Avellino e in Irpinia";
     descr = "Gli eventi di oggi, " + g(oggi) + ", ad Avellino e in provincia: serate, concerti, DJ set, sagre e mercatini.";
   } else {
     const dow = oggi.getUTCDay(); // 0 domenica … 6 sabato
     a = dow === 0 ? piu(oggi, -2) : dow === 6 ? piu(oggi, -1) : piu(oggi, 5 - dow);
     if (a < oggi) a = oggi;
     b = dow === 0 ? oggi : piu(oggi, (7 - dow) % 7);
-    titolo = "Cosa fare questo weekend in Irpinia | Serate Irpinia";
-    h1 = "Cosa fare questo weekend in Irpinia";
+    titolo = "Eventi nel weekend ad Avellino e in Irpinia | Serate Irpinia";
+    h1 = "Eventi del weekend ad Avellino e in Irpinia";
     descr = "Gli eventi del weekend (" + g(a) + (fmt(a) === fmt(b) ? "" : " – " + g(b)) + ") ad Avellino e in provincia: serate, concerti, DJ set, sagre e mercatini.";
   }
   const es = L.filter(e => tocca(e, a, b));
