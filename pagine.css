@@ -24,7 +24,8 @@ p,li,dd{color:#D9D6CD}
 .nota{font-size:.88rem;color:var(--muted)}
 .evs{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin:14px 0}
 .ev{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;text-decoration:none;color:var(--ink)}
-.ev:hover{border-color:var(--hot)}
+@media (hover:hover) and (pointer:fine){.ev:hover{border-color:var(--hot)}}
+a,button{-webkit-tap-highlight-color:transparent}
 .ev img{width:78px;height:auto;object-fit:cover;border-radius:8px;flex:none;align-self:flex-start}
 .ev span{display:flex;flex-direction:column;gap:3px;min-width:0}
 .ev b{line-height:1.2}.ev small{color:var(--muted);font-size:.83rem;line-height:1.3}

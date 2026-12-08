@@ -30,7 +30,8 @@ async function tutti(request, env) {
 const img = e => e.src || "/locandine/" + e.im + ".webp";
 const link = e => e.src ? "/?e=" + encodeURIComponent(e.im) : "/eventi/" + e.im;
 const quando = e => e.e && e.e !== e.s ? "Dal " + g(iso(e.s)) + " al " + g(iso(e.e)) : g(iso(e.s));
-const card = e => '<a class="ev" href="' + link(e) + '"><img src="' + esc(img(e)) + '" alt="" loading="lazy" decoding="async" style="aspect-ratio:' + (e.ar || .75) + '">' +
+const mini = e => e.src || "/locandine/min/" + e.im + ".webp";
+const card = e => '<a class="ev" href="' + link(e) + '"><img src="' + esc(mini(e)) + '" alt="" loading="lazy" decoding="async"' + (e.src ? "" : ' onerror="this.onerror=null;this.src=\'' + esc(img(e)) + '\'"') + ' style="aspect-ratio:' + (e.ar || .75) + '">' +
   "<span><b>" + esc(e.n) + "</b><small>" + esc(quando(e)) + (e.h ? " · " + esc(e.h.length > 60 ? e.h.slice(0, 58) + "…" : e.h) : "") + "</small><small>" + esc(e.z) + " · " + esc(e.c) + "</small></span></a>";
 
 export async function onRequest({ request, env }) {

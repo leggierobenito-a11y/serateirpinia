@@ -1,0 +1,12 @@
+/locandine/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/vendor/*
+  Cache-Control: public, max-age=2592000
+/logo.webp
+  Cache-Control: public, max-age=604800
+/comuni.json
+  Cache-Control: public, max-age=604800
+/pagine.css
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+/mappa.js
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400

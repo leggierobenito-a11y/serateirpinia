@@ -42,7 +42,7 @@ module.exports = function genera({ EVENTI, AR, oggiS, quando, prezzo }) {
     fs.writeFileSync(f, html);
   };
 
-  const card = e => '<a class="ev" href="' + urlE(e) + '"><img src="/locandine/' + e.im + '.webp" alt="" loading="lazy" decoding="async" style="aspect-ratio:' + (AR[e.im] || .75) + '">' +
+  const card = e => '<a class="ev" href="' + urlE(e) + '"><img src="/locandine/min/' + e.im + '.webp" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=\'/locandine/' + e.im + '.webp\'" style="aspect-ratio:' + (AR[e.im] || .75) + '">' +
     '<span><b>' + esc(e.n) + '</b><small>' + esc(quando(e)) + "</small><small>" + esc(e.z) + " · " + esc(e.c) + "</small></span></a>";
   const lista = es => '<div class="evs">' + es.map(card).join("") + "</div>";
 

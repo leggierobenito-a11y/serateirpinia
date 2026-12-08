@@ -22,8 +22,8 @@ const oggi = iso(oggiS), anno = oggi.getUTCFullYear();
     html = html.slice(0, a) + tieni.join("\n") + html.slice(b);
     for (const im of tolti) {
       html = html.replace(new RegExp('"' + im + '": [0-9.]+, ?'), "").replace(new RegExp(', "' + im + '": [0-9.]+'), "");
-      const f = path.join(root, "locandine", im + ".webp");
-      if (fs.existsSync(f)) fs.unlinkSync(f);
+      for (const f of [path.join(root, "locandine", im + ".webp"), path.join(root, "locandine", "min", im + ".webp")])
+        if (fs.existsSync(f)) fs.unlinkSync(f);
     }
     console.log("Tolti " + tolti.length + " eventi passati: " + tolti.join(", "));
   }

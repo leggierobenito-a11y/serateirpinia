@@ -28,7 +28,7 @@
       const n = es.length, r = 22 + Math.min(n, 8) * 2;
       const ic = window.L.divIcon({ className: "", html: '<div class="nb" style="width:' + r + "px;height:" + r + 'px">' + n + "</div>", iconSize: [r, r], iconAnchor: [r / 2, r / 2] });
       const html = '<div class="pp"><b>' + esc(z) + " · " + n + (n === 1 ? " evento" : " eventi") + "</b>" +
-        es.map(e => '<a class="e" href="' + (e.src ? "/?e=" + encodeURIComponent(e.im) : "/eventi/" + e.im) + '"><img src="' + esc(e.src || "/locandine/" + e.im + ".webp") + '" alt=""><span>' + esc(e.n) + "<small>" + esc(quando(e)) + "</small></span></a>").join("") +
+        es.map(e => '<a class="e" href="' + (e.src ? "/?e=" + encodeURIComponent(e.im) : "/eventi/" + e.im) + '"><img src="' + esc(e.src || "/locandine/min/" + e.im + ".webp") + '" alt=""><span>' + esc(e.n) + "<small>" + esc(quando(e)) + "</small></span></a>").join("") +
         '<a class="go" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(z + ", AV, Italia") + '">Portami a ' + esc(z) + "</a></div>";
       window.L.marker(C[z], { icon: ic, title: z }).bindPopup(html, { maxWidth: 280 }).addTo(strato);
       pt.push(C[z]);
