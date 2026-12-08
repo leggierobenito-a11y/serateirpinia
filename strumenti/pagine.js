@@ -42,7 +42,7 @@ module.exports = function genera({ EVENTI, AR, oggiS, quando, prezzo }) {
     fs.writeFileSync(f, html);
   };
 
-  const card = e => '<a class="ev" href="' + urlE(e) + '"><img src="/locandine/min/' + e.im + '.webp" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=\'/locandine/' + e.im + '.webp\'" style="aspect-ratio:' + (AR[e.im] || .75) + '">' +
+  const card = e => '<a class="ev" data-im="' + e.im + '" href="' + urlE(e) + '"><img src="/locandine/min/' + e.im + '.webp" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=\'/locandine/' + e.im + '.webp\'" style="aspect-ratio:' + (AR[e.im] || .75) + '">' +
     '<span><b>' + esc(e.n) + '</b><small>' + esc(quando(e)) + "</small><small>" + esc(e.z) + " · " + esc(e.c) + "</small></span></a>";
   const lista = es => '<div class="evs">' + es.map(card).join("") + "</div>";
 
@@ -73,7 +73,7 @@ module.exports = function genera({ EVENTI, AR, oggiS, quando, prezzo }) {
       '<p class="crumb"><a href="/">Serate Irpinia</a> › <a href="' + urlP(e.z) + '">Eventi ' + esc(a_(e.z)) + "</a></p>" +
       "<h1>" + esc(e.n) + "</h1>" +
       '<p class="sub">' + esc(quando(e)) + " · " + esc(e.z) + "</p>" +
-      '<div class="ev1"><img class="loc" src="/locandine/' + e.im + '.webp" alt="Locandina di ' + esc(e.n) + '" style="aspect-ratio:' + (AR[e.im] || .75) + '">' +
+      '<div class="ev1"><img class="loc" data-im="' + e.im + '" src="/locandine/' + e.im + '.webp" alt="Locandina di ' + esc(e.n) + '" style="aspect-ratio:' + (AR[e.im] || .75) + '">' +
       '<div><dl class="info">' + righe + "</dl>" +
       "<h2>Di cosa si tratta</h2><p>" + esc(e.x) + "</p>" +
       '<p class="nota">Informazioni prese dalla locandina ufficiale dell’evento. Orari, prezzi e programma possono cambiare: prima di partire conferma sempre con chi organizza.</p>' +
@@ -240,6 +240,7 @@ ${nav || ""}
 <nav class="nv" aria-label="Informazioni"><a href="/chi-siamo">Chi siamo</a><a href="/come-pubblicare">Come pubblicare un evento</a><a href="/pubblicizza">Pubblicizza il tuo evento</a><a href="/contatti">Contatti</a><a href="/privacy">Privacy e cookie</a></nav>
 <p>© Serate Irpinia · Tutti gli eventi, le sagre, i concerti e le serate in provincia di Avellino. Orari e prezzi possono cambiare: conferma sempre con l’organizzatore.</p>
 </footer>
+<script>/* toccando una locandina si apre la sua scheda completa (dettagli, Condividi, Scarica, Instagram) */document.addEventListener("click",function(v){if(v.metaKey||v.ctrlKey||v.shiftKey||v.button)return;var a=v.target.closest&&v.target.closest("a.ev[data-im],img.loc[data-im]");if(!a)return;v.preventDefault();location.href="/?e="+encodeURIComponent(a.getAttribute("data-im"));});</script>
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8eddb8d7ff1e4193a5c62293e74c5583"}'></script>
 </body>
 </html>

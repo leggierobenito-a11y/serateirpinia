@@ -32,7 +32,7 @@ const img = e => e.src || "/locandine/" + e.im + ".webp";
 const link = e => e.src ? "/?e=" + encodeURIComponent(e.im) : "/eventi/" + e.im;
 const quando = e => e.e && e.e !== e.s ? "Dal " + g(iso(e.s)) + " al " + g(iso(e.e)) : g(iso(e.s));
 const mini = e => e.src || "/locandine/min/" + e.im + ".webp";
-const card = e => '<a class="ev" href="' + link(e) + '"><img src="' + esc(mini(e)) + '" alt="" loading="lazy" decoding="async"' + (e.src ? "" : ' onerror="this.onerror=null;this.src=\'' + esc(img(e)) + '\'"') + ' style="aspect-ratio:' + (e.ar || .75) + '">' +
+const card = e => '<a class="ev" data-im="' + esc(e.im) + '" href="' + link(e) + '"><img src="' + esc(mini(e)) + '" alt="" loading="lazy" decoding="async"' + (e.src ? "" : ' onerror="this.onerror=null;this.src=\'' + esc(img(e)) + '\'"') + ' style="aspect-ratio:' + (e.ar || .75) + '">' +
   "<span><b>" + esc(e.n) + "</b><small>" + esc(quando(e)) + (e.h ? " · " + esc(e.h.length > 60 ? e.h.slice(0, 58) + "…" : e.h) : "") + "</small><small>" + esc(e.z) + " · " + esc(e.c) + "</small></span></a>";
 
 export async function onRequest({ request, env }) {
@@ -108,6 +108,7 @@ ${nav}
 <nav class="nv" aria-label="Informazioni"><a href="/chi-siamo">Chi siamo</a><a href="/come-pubblicare">Come pubblicare un evento</a><a href="/pubblicizza">Pubblicizza il tuo evento</a><a href="/contatti">Contatti</a><a href="/privacy">Privacy e cookie</a></nav>
 <p>© Serate Irpinia · Tutti gli eventi, le sagre, i concerti e le serate in provincia di Avellino. Orari e prezzi possono cambiare: conferma sempre con l’organizzatore.</p>
 </footer>
+<script>/* toccando una locandina si apre la sua scheda completa (dettagli, Condividi, Scarica, Instagram) */document.addEventListener("click",function(v){if(v.metaKey||v.ctrlKey||v.shiftKey||v.button)return;var a=v.target.closest&&v.target.closest("a.ev[data-im],img.loc[data-im]");if(!a)return;v.preventDefault();location.href="/?e="+encodeURIComponent(a.getAttribute("data-im"));});</script>
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8eddb8d7ff1e4193a5c62293e74c5583"}'></script>
 </body>
 </html>

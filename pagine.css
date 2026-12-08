@@ -18,7 +18,7 @@ p,li,dd{color:#D9D6CD}
 .btn.alt{background:transparent;color:var(--hot);border:1.5px solid var(--hot)}
 .btn.sm{padding:8px 14px;font-size:.9rem;margin:0}
 .ev1{display:grid;grid-template-columns:minmax(0,380px) 1fr;gap:26px;align-items:start}
-.loc{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);background:var(--card)}
+.loc{cursor:pointer;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);background:var(--card)}
 .info{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
 .info dt{color:var(--muted);font-size:.9rem}.info dd{margin:0}
 .nota{font-size:.88rem;color:var(--muted)}
@@ -57,3 +57,10 @@ footer p{color:var(--muted)}
 .pp .go{display:block;text-align:center;margin-top:8px;background:var(--hot);color:#0B0F17;font-weight:700;border-radius:999px;padding:8px;text-decoration:none}
 #mappa a.leaflet-popup-close-button{color:#fff}
 .nb{background:var(--hot);color:#0B0F17;border:2px solid #0B0F17;border-radius:50%;display:flex;align-items:center;justify-content:center;font:800 14px/1 system-ui;box-shadow:0 0 0 4px rgba(245,184,46,.25)}
+
+/* sfondo come la home: griglia sottile con un faro di luce che la attraversa */
+body{background:var(--bg)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(80% 50% at 50% 110%,rgba(245,184,46,.10),transparent 70%),repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 32px),repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 32px)}
+body::after{content:"";position:fixed;z-index:-1;pointer-events:none;width:120vmax;height:120vmax;left:-60vmax;top:-60vmax;background:radial-gradient(circle,rgba(245,184,46,.16),transparent 55%);animation:faro 18s ease-in-out infinite alternate;will-change:transform}
+@keyframes faro{0%{transform:translate(10vw,10vh)}50%{transform:translate(90vw,45vh)}100%{transform:translate(30vw,95vh)}}
+@media (prefers-reduced-motion:reduce){body::after{animation:none}}
