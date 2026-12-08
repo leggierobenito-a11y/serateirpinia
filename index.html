@@ -300,6 +300,12 @@ body:has(dialog[open]){overflow:hidden}
 #dlg .po.full{cursor:zoom-in;background:#05070b}
 #dlg .po.full img{max-height:44vh;max-height:44svh;width:100%;object-fit:contain}
 #dlg .po.full .band{display:flex;align-items:center;gap:10px;padding:8px 14px;background:#0B0F17;border-top:3px solid var(--y)}
+#dlg[open] .po.full .band{animation:striscione .7s cubic-bezier(.2,.9,.25,1.15) .15s both}
+#dlg[open] .po.full .band img{animation:rotola .7s cubic-bezier(.2,.9,.25,1) .15s both}
+#dlg[open] .po.full .band span{animation:entra .5s ease-out .55s both}
+@keyframes striscione{from{transform:translateX(105%)}to{transform:none}}
+@keyframes rotola{from{transform:translateX(120px) rotate(360deg)}to{transform:none}}
+@keyframes entra{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
 #dlg .po.full .band img{width:36px;height:36px;max-height:none;aspect-ratio:1;flex:none}
 #dlg .po.full .band span{display:flex;flex-direction:column;line-height:1.1;text-align:left}
 #dlg .po.full .band b{font:italic 800 1.15rem/1 var(--head);color:var(--ink);letter-spacing:.01em}
