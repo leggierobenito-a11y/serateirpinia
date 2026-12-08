@@ -138,6 +138,12 @@ h2.sec,h1.sec{font:700 2rem/1.1 var(--head);margin:34px 0 10px}
 .chips{gap:8px}
 .chip{flex:0 0 auto;font:600 .92rem var(--body);color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:99px;padding:8px 16px;cursor:pointer;white-space:nowrap}
 .chip[aria-pressed="true"]{background:var(--hot);color:var(--on-hot);border-color:var(--hot)}
+.chip{transition:background-color .25s,color .25s,border-color .25s,box-shadow .3s,transform .15s;-webkit-tap-highlight-color:transparent}
+.chip:active{transform:scale(.94)}
+.grid{transition:opacity .17s ease,transform .17s ease}
+.grid.esce{opacity:0;transform:translateY(8px)}
+.grid.entra .card{animation:compare .5s cubic-bezier(.2,.8,.2,1) calc(var(--n,0)*45ms) both!important}
+@keyframes compare{from{translate:0 18px;scale:.96;filter:blur(3px)}to{translate:0 0;scale:1;filter:none}}
 .bar{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
 .bar input,.bar select{font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:10px 14px}
 .bar input{flex:1 1 220px}
@@ -683,7 +689,7 @@ function chips(){
     const b=document.createElement("button");
     b.className="chip";b.type="button";b.textContent=t;
     b.setAttribute("aria-pressed",String(S.c===v));
-    b.onclick=()=>{S.c=v;vt(()=>{chips();lista();});};
+    b.dataset.v=v;b.onclick=()=>{if(S.c===v)return;S.c=v;premi($("chips"),b);filtra();};
     box.appendChild(b);
   });
 }
@@ -694,7 +700,18 @@ COMUNI.sort((a,b)=>a.localeCompare(b,"it")).forEach(z=>{
   const o=document.createElement("option");o.value=o.textContent=z;$("z").appendChild(o);
 });
 $("q").oninput=e=>{S.q=e.target.value;lista();};
-$("z").onchange=e=>{S.z=e.target.value;vt(lista);};
+$("z").onchange=e=>{S.z=e.target.value;filtra();};
+/* filtri: il pulsante scelto si accende senza ricostruire la fila (che resta dov'è),
+   le locandine escono piano e rientrano una dopo l'altra */
+function premi(box,b){box.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
+  const r=b.getBoundingClientRect(),br=box.getBoundingClientRect();if(r.left<br.left+20||r.right>br.right-20)box.scrollBy({left:r.left+r.width/2-(br.left+br.width/2),behavior:"smooth"});}
+let FT=0;
+function filtra(){
+  const g=$("grid"),my=++FT;g.style.minHeight=g.offsetHeight+"px";g.classList.remove("entra");g.classList.add("esce");
+  setTimeout(()=>{if(my!==FT)return;lista();g.querySelectorAll(".card").forEach((c,i)=>{c.dataset.o="1";c.classList.add("on");c.style.setProperty("--n",Math.min(i,8));});
+    g.classList.remove("esce");void g.offsetWidth;g.classList.add("entra");
+    setTimeout(()=>{if(my!==FT)return;g.classList.remove("entra");g.style.minHeight="";},900);},170);
+}
 /* statistiche: un solo invio per visita, quando la pagina viene chiusa o nascosta */
 const STQ=[];const traccia=(im,a)=>{if(im&&!STQ.some(x=>x[0]===im&&x[1]===a))STQ.push([im,a]);};
 const stInvia=()=>{if(!STQ.length)return;const b=JSON.stringify(STQ.splice(0));if(navigator.sendBeacon)navigator.sendBeacon("/api/stat",b);else fetch("/api/stat",{method:"POST",body:b,keepalive:true}).catch(()=>{});};
@@ -784,7 +801,7 @@ if(!nativo&&!ridotto){
 }
 /* vetrina a scorrimento laterale */
 const WD=[["","Tutte le date"],["oggi","Oggi"],["weekend","Questo weekend"],["7","Prossimi 7 giorni"],["gratis","Gratis"],["salvati","♥ Salvati"]];
-function wchips(){const box=$("wchips");box.innerHTML="";WD.forEach(([v,t])=>{const b=document.createElement("button");b.className="chip";b.type="button";b.textContent=t;b.setAttribute("aria-pressed",String(S.w===v));b.onclick=()=>{S.w=v;vt(()=>{wchips();lista();});};box.appendChild(b);});}
+function wchips(){const box=$("wchips");box.innerHTML="";WD.forEach(([v,t])=>{const b=document.createElement("button");b.className="chip";b.type="button";b.textContent=t;b.setAttribute("aria-pressed",String(S.w===v));b.onclick=()=>{if(S.w===v)return;S.w=v;premi($("wchips"),b);filtra();};box.appendChild(b);});}
 addEventListener("resize",()=>{const n=innerWidth<640?2:innerWidth<980?3:4;if(n!==window._nc)lista();},{passive:true});
 (()=>{
   const show=$("show"),stick=show.firstElementChild,cf=$("cf"),mq=$("mq"),dots=$("dots");
