@@ -33,7 +33,8 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;1,800&family=Barlow:wght@400;600&family=Caveat:wght@600&display=swap">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;1,800&family=Barlow:wght@400;600&family=Caveat:wght@600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;1,800&family=Barlow:wght@400;600&family=Caveat:wght@600&display=swap" rel="stylesheet"></noscript>
-<script>addEventListener("keydown",e=>{if(e.key==="Tab")document.documentElement.classList.add("kb")});addEventListener("pointerdown",()=>document.documentElement.classList.remove("kb"));</script>
+<script>/* prova animazioni: ?anim=1 le accende, ?anim=0 le spegne */{const q=location.search;try{if(/[?&]anim=1/.test(q))sessionStorage.si_anim="1";if(/[?&]anim=0/.test(q))sessionStorage.removeItem("si_anim");if(sessionStorage.si_anim==="1")document.documentElement.classList.add("anim");}catch(_){}}
+addEventListener("keydown",e=>{if(e.key==="Tab")document.documentElement.classList.add("kb")});addEventListener("pointerdown",()=>document.documentElement.classList.remove("kb"));</script>
 <style>
 :root{
   --bg:#070a10;--ink:#F4F1E8;--muted:#9AA0B0;--card:#121824;--line:#242c3d;
@@ -341,6 +342,23 @@ body:has(dialog[open]){overflow:hidden}
 .sv[aria-pressed="true"]{background:var(--hot);color:var(--on-hot)}
 .hs{font-style:normal;color:#ff6b8a}
 .qk{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}
+/* movimenti leggeri mentre si scorre (in prova con ?anim=1) */
+@keyframes galla{0%,100%{translate:0 0}50%{translate:0 -7px}}
+@keyframes respira{from{transform:scale(1)}to{transform:scale(1.07) translateY(-1.5%)}}
+@keyframes luce{from{background-position:120% 0}to{background-position:-120% 0}}
+@keyframes gira{from{transform:rotate(45deg)}to{transform:rotate(405deg)}}
+@keyframes pulsa{0%,100%{box-shadow:0 0 18px rgba(245,184,46,.15)}50%{box-shadow:0 0 38px rgba(245,184,46,.42)}}
+@keyframes saltella{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-5px) rotate(-6deg)}}
+@supports (animation-timeline:view()){.anim .grid .card{animation:rise linear both,galla 6s ease-in-out infinite;animation-timeline:view(),auto;animation-range:entry 0% entry 55%,normal;animation-delay:0s,var(--fd,0s)}}
+@supports not (animation-timeline:view()){.anim .grid .card{animation:galla 6s ease-in-out var(--fd,0s) infinite}}
+.anim .rail .card{animation:galla 6s ease-in-out var(--fd,0s) infinite}
+.anim .grid .card:nth-child(4n+2),.anim .rail .card:nth-child(4n+2){--fd:-1.5s}.anim .grid .card:nth-child(4n+3),.anim .rail .card:nth-child(4n+3){--fd:-3s}.anim .grid .card:nth-child(4n),.anim .rail .card:nth-child(4n){--fd:-4.5s}
+.anim .grid .card .po img,.anim .rail .card .po img{animation:respira 8s ease-in-out infinite alternate;animation-delay:var(--fd,0s)}
+.anim .card .tg.y{background:linear-gradient(100deg,var(--y) 35%,#fff3c4 50%,var(--y) 65%);background-size:250% 100%;animation:luce 2.8s linear infinite}
+.anim h1.sec::before,.anim h2.sec::before{animation:gira 5s linear infinite}
+.anim .qk2 .mapc{animation:pulsa 3s ease-in-out infinite}
+.anim .qk2 .mapc .mi,.anim .qk2 a>span{display:inline-block;animation:saltella 2.6s ease-in-out infinite}
+.anim .qk2 a:nth-child(3)>span{animation-delay:-.6s}.anim .qk2 a:nth-child(4)>span{animation-delay:-1.2s}
 .qk2{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 18px}
 .qk2 a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;text-decoration:none;color:var(--ink);padding:10px 6px;border-radius:16px;border:1.5px solid var(--line);background:var(--card);font:600 .85rem/1.2 var(--body);min-height:64px}
 .qk2 a>span{font-size:1.3rem;line-height:1}
