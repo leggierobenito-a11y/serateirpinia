@@ -246,11 +246,11 @@ body{background:radial-gradient(70% 38% at 85% 0%,rgba(245,184,46,.09),transpare
 .card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);transition:border-color .25s,box-shadow .25s}
 @media (hover:hover) and (pointer:fine){.card:hover{border-color:var(--y);box-shadow:0 0 26px rgba(245,184,46,.28)}}
 .chip{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.14)}
-.chip[aria-pressed="true"]{box-shadow:0 0 20px rgba(245,184,46,.55)}
+.chip[aria-pressed="true"]{box-shadow:none}
 .bar input,.bar select{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.14)}
-.btn{box-shadow:0 0 22px rgba(245,184,46,.28)}
+.btn{box-shadow:none}
 .plan{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.12)}
-.tg.y{box-shadow:0 0 10px rgba(245,184,46,.6)}
+.tg.y{box-shadow:none}
 h2.sec::before,h1.sec::before{content:"";display:inline-block;width:10px;height:10px;margin-right:10px;background:var(--y);box-shadow:0 0 14px var(--y);transform:rotate(45deg)}
 .grid.mas{display:flex;align-items:flex-start;gap:14px}
 .mas .col{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:14px}
@@ -300,7 +300,7 @@ body:has(dialog[open]){overflow:hidden}
 
 /* NUMERI E PROMO */
 .stats{display:flex;gap:12px;margin:0 0 20px}
-.stat{flex:1;padding:16px 14px;border-radius:18px;border:1px solid rgba(245,184,46,.4);background:rgba(255,255,255,.04);box-shadow:0 0 30px rgba(245,184,46,.12)}
+.stat{flex:1;padding:16px 14px;border-radius:18px;border:1px solid rgba(245,184,46,.4);background:rgba(255,255,255,.04);box-shadow:none}
 .stat b{display:block;font:800 clamp(2.2rem,11vw,3.6rem)/1 var(--head);font-style:italic;color:var(--y);text-shadow:0 0 20px rgba(245,184,46,.5);font-variant-numeric:tabular-nums}
 .stat span{display:block;margin-top:4px;color:var(--muted);font-size:.9rem}
 
@@ -421,6 +421,14 @@ html[class*=" sf"] body,html[class^="sf"] body{background:var(--bg)}
 .faq summary{cursor:pointer;font-weight:700}
 .faq p{margin:8px 0 0;color:var(--muted)}
 .faq a{color:var(--hot)}
+.cta2{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:26px}
+.cta2 .btn.c1{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:9px;margin:0;padding:13px 24px;font-size:1rem;font-weight:700;background:var(--y);border-color:var(--y);color:#0B0F17}
+.anim .cta2 .btn.c1::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 40%,rgba(255,255,255,.45) 50%,transparent 60%) no-repeat;background-size:250% 100%;animation:onda 3.6s ease-in-out infinite;pointer-events:none}
+.cta2 .c2{display:inline-flex;align-items:center;gap:6px;color:var(--ink);font:600 .98rem var(--body);text-decoration:none;padding:6px 0;border-bottom:1.5px solid rgba(245,184,46,.55)}
+.cta2 .c2 span{color:var(--y);transition:transform .2s}
+.cta2 .c2:active span{transform:translateX(4px)}
+@media (hover:hover) and (pointer:fine){.cta2 .c2:hover span{transform:translateX(4px)}}
+@media (max-width:520px){.cta2{flex-direction:column;align-items:stretch}.cta2 .btn.c1{width:100%}.cta2 .c2{align-self:center}}
 </style>
 </head>
 <body>
@@ -566,7 +574,7 @@ html[class*=" sf"] body,html[class^="sf"] body{background:var(--bg)}
       <div class="plan"><h3>Storie su Instagram</h3><p>La tua locandina nelle storie di Serate Irpinia, davanti a migliaia di persone che cercano cosa fare in Irpinia.</p></div>
       <div class="plan"><h3>Tutto insieme</h3><p>Locandina fissata sul sito e storie su Instagram, per spingere il tuo evento su tutti i fronti. Prezzi su richiesta.</p></div>
     </div>
-    <a class="btn" href="https://ig.me/m/serateirpinia" target="_blank" rel="noopener">Scrivici per fissare la tua locandina</a> <a class="btn alt" href="/pubblicizza">Scopri come funziona</a>
+    <div class="cta2"><a class="btn c1" href="https://ig.me/m/serateirpinia" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Scrivici su Instagram</a><a class="c2" href="/pubblicizza">Prezzi e dettagli <span aria-hidden="true">→</span></a></div>
   </section>
 
   <footer>
@@ -833,7 +841,7 @@ $("dlg").addEventListener("click",e=>{if(e.target===$("dlg"))$("dlg").close();})
 const nativo=CSS.supports("animation-timeline","view()");
 const ridotto=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const vt=f=>(document.startViewTransition&&!ridotto)?document.startViewTransition(f):f();
-document.querySelectorAll(".sec,.chips,.bar,.hero,.locali h2,.lead,.stat,.plan,.locali .btn,footer").forEach(el=>el.classList.add("rv"));
+document.querySelectorAll(".sec,.chips,.bar,.hero,.locali h2,.lead,.stat,.plan,.locali .cta2,footer").forEach(el=>el.classList.add("rv"));
 window.osserva=()=>{};
 if(!nativo&&!ridotto){
   const bp=document.querySelector(".bar-p");let raf;
