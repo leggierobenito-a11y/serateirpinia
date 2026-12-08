@@ -33,7 +33,7 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;1,800&family=Barlow:wght@400;600&family=Caveat:wght@600&display=swap">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;1,800&family=Barlow:wght@400;600&family=Caveat:wght@600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;1,800&family=Barlow:wght@400;600&family=Caveat:wght@600&display=swap" rel="stylesheet"></noscript>
-<script>/* prova animazioni: ?anim=1 le accende, ?anim=0 le spegne */{const q=location.search;try{if(/[?&]anim=1/.test(q))sessionStorage.si_anim="1";if(/[?&]anim=0/.test(q))sessionStorage.removeItem("si_anim");if(sessionStorage.si_anim==="1")document.documentElement.classList.add("anim");}catch(_){}}
+<script>/* movimenti leggeri delle locandine e dei pulsanti mentre si scorre */document.documentElement.classList.add("anim");
 addEventListener("keydown",e=>{if(e.key==="Tab")document.documentElement.classList.add("kb")});addEventListener("pointerdown",()=>document.documentElement.classList.remove("kb"));</script>
 <style>
 :root{
@@ -357,8 +357,14 @@ body:has(dialog[open]){overflow:hidden}
 .anim .card .tg.y{background:linear-gradient(100deg,var(--y) 35%,#fff3c4 50%,var(--y) 65%);background-size:250% 100%;animation:luce 2.8s linear infinite}
 .anim h1.sec::before,.anim h2.sec::before{animation:gira 5s linear infinite}
 .anim .qk2 .mapc{animation:pulsa 3s ease-in-out infinite}
-.anim .qk2 .mapc .mi,.anim .qk2 a>span{display:inline-block;animation:saltella 2.6s ease-in-out infinite}
-.anim .qk2 a:nth-child(3)>span{animation-delay:-.6s}.anim .qk2 a:nth-child(4)>span{animation-delay:-1.2s}
+@keyframes fluttua{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes spingi{0%,60%,100%{transform:translateX(0)}30%{transform:translateX(6px)}}
+@keyframes riflesso{0%,55%{transform:translateX(-120%) skewX(-20deg)}85%,100%{transform:translateX(260%) skewX(-20deg)}}
+.anim .qk2 .mapc .mi{display:inline-block;animation:fluttua 3s ease-in-out infinite}
+.anim .qk2 .mapc i{display:inline-block;animation:spingi 2.4s ease-in-out infinite}
+.anim .qk2 .mapc::after{content:"";position:absolute;top:0;bottom:0;left:0;width:35%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.10),transparent);animation:riflesso 5s ease-in-out infinite;pointer-events:none}
+.anim .qk2 a:not(.mapc)>span{display:inline-block;animation:fluttua 3s ease-in-out infinite}
+.anim .qk2 a:nth-child(3)>span{animation-delay:-1s}.anim .qk2 a:nth-child(4)>span{animation-delay:-2s}
 .qk2{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 18px}
 .qk2 a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;text-decoration:none;color:var(--ink);padding:10px 6px;border-radius:16px;border:1.5px solid var(--line);background:var(--card);font:600 .85rem/1.2 var(--body);min-height:64px}
 .qk2 a>span{font-size:1.3rem;line-height:1}
