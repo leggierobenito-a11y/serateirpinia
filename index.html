@@ -299,6 +299,11 @@ body:has(dialog[open]){overflow:hidden}
 /* scheda evento: locandina più bassa (tocca per ingrandire) e pulsanti sempre visibili in basso */
 #dlg .po.full{cursor:zoom-in;background:#05070b}
 #dlg .po.full img{max-height:44vh;max-height:44svh;width:100%;object-fit:contain}
+#dlg .po.full .band{display:flex;align-items:center;gap:10px;padding:8px 14px;background:#0B0F17;border-top:3px solid var(--y)}
+#dlg .po.full .band img{width:36px;height:36px;max-height:none;aspect-ratio:1;flex:none}
+#dlg .po.full .band span{display:flex;flex-direction:column;line-height:1.1;text-align:left}
+#dlg .po.full .band b{font:italic 800 1.15rem/1 var(--head);color:var(--ink);letter-spacing:.01em}
+#dlg .po.full .band small{font:600 .72rem/1.3 var(--body);color:var(--y)}
 #dlg .db{padding-bottom:0}
 #dlg .acts{position:sticky;bottom:0;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:14px -20px 0;padding:10px 16px calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(rgba(12,17,27,0),rgba(12,17,27,.97) 16%);z-index:3}
 #dlg .acts .btn{display:flex;align-items:center;margin:0;padding:8px 6px;font-size:.88rem;min-height:40px;white-space:nowrap;justify-content:center;text-align:center}
@@ -594,7 +599,7 @@ const ics=e=>{const b=new Date(en(e));b.setDate(b.getDate()+1);const q=s=>String
 const days=(e,a,b,f)=>{for(let x=new Date(Math.max(st(e),a));x<=Math.min(en(e),b);x.setDate(x.getDate()+1))if(ranges(e).some(r=>x>=r[0]&&x<=r[1])&&f(x))return true;return false;};
 const prz=e=>e.pt||(e.p===0?"Ingresso gratuito":e.p>0?"Da "+e.p+" €":"Info in DM");
 const tags=e=>'<span class="tgs">'+(e.org?'<span class="tg y">Organizza '+esc(e.org)+'</span>':e.top?'<span class="tg y">In evidenza</span>':'')+(days(e,oggi,oggi,()=>true)?'<span class="tg y">In corso</span>':'')+'<span class="tg">'+esc(e.c)+'</span></span>';
-const po=(e,big)=>'<div class="po'+(big?' full':'')+'"'+(big?'':' style="aspect-ratio:'+AR[e.im]+'"')+'><img src="'+(big?SRC:MIN)[e.im]+'" alt="Locandina di '+esc(e.n)+'"'+(big?'':' loading="lazy" decoding="async" onerror="mancaMin(this)"')+'>'+tags(e)+'</div>';
+const po=(e,big)=>'<div class="po'+(big?' full':'')+'"'+(big?'':' style="aspect-ratio:'+AR[e.im]+'"')+'><img src="'+MIN[e.im]+'" alt="Locandina di '+esc(e.n)+'"'+(big?' style="aspect-ratio:'+AR[e.im]+'" onerror="mancaMin(this)"':' loading="lazy" decoding="async" onerror="mancaMin(this)"')+'>'+tags(e)+(big?'<div class="band"><img src="/logo.webp" alt=""><span><b>SERATE IRPINIA</b><small>serateirpinia.it · tutti gli eventi in Irpinia</small></span></div>':'')+'</div>';
 const card=e=>'<button class="card" type="button" data-i="'+EVENTI.indexOf(e)+'">'+po(e)+'<div class="in"><b>'+(SAV.includes(e.im)?'<i class="hs" aria-label="Salvato">♥</i> ':'')+esc(e.n)+'</b><span class="dt">'+lab(e)+rel(e)+'</span><span>'+esc(e.z)+'</span></div></button>';
 const vivi=EVENTI.filter(e=>en(e)>=oggi);
 const SRC={},MIN={};
@@ -691,7 +696,9 @@ function apri(i){
   /* locandina con il logo di Serate Irpinia sotto: è quella che si scarica, si condivide e si vede a schermo intero */
   let FILE=null,ZURL="";$("dlg").dataset.im=e.im;
   const pronto=conLogo(e).then(b=>{if(!b)throw 0;FILE=new File([b],e.im+"-serateirpinia.jpg",{type:"image/jpeg"});ZURL=URL.createObjectURL(b);
-    if($("dlg").dataset.im===e.im){const pi=$("dbody").querySelector(".po.full img");if(pi)pi.src=ZURL;}return FILE;});
+    return FILE;});
+  /* si vede subito la miniatura (già scaricata per la griglia), poi arriva quella nitida */
+  {const pi=$("dbody").querySelector(".po.full img");if(pi&&SRC[e.im]!==MIN[e.im]){const g=new Image();g.onload=()=>{if($("dlg").dataset.im===e.im)pi.src=g.src;};g.src=SRC[e.im];}}
   pronto.catch(()=>{});
   if(pf)pf.onclick=()=>{$("zimg").src=ZURL||SRC[e.im];$("zimg").alt="Locandina di "+e.n;$("zoom").showModal();};
   const puoFile=()=>FILE&&navigator.canShare&&navigator.canShare({files:[FILE]});
