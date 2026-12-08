@@ -303,6 +303,8 @@ body:has(dialog[open]){overflow:hidden}
 #dlg .acts{position:sticky;bottom:0;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:14px -20px 0;padding:10px 16px calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(rgba(12,17,27,0),rgba(12,17,27,.97) 16%);z-index:3}
 #dlg .acts .btn{display:flex;align-items:center;margin:0;padding:8px 6px;font-size:.88rem;min-height:40px;white-space:nowrap;justify-content:center;text-align:center}
 #dlg .acts .go{grid-column:1/-1}
+#dlg .acts{grid-template-columns:repeat(4,1fr)}
+#dlg .acts .btn:not(.go){flex-direction:column;gap:3px;font-size:.76rem;padding:7px 2px;line-height:1.1}
 
 /* locandina a schermo intero */
 #zoom{margin:0;padding:0;width:100vw;max-width:100vw;height:100vh;height:100dvh;max-height:none;border:0;border-radius:0;background:#000;box-shadow:none;animation:none;overflow:auto}
@@ -652,6 +654,7 @@ addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")
 const IC={
  nav:'<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M21.7 2.3a1 1 0 0 0-1.1-.2l-18 8a1 1 0 0 0 .1 1.9l7.4 2 2 7.4a1 1 0 0 0 1.9.1l8-18a1 1 0 0 0-.3-1.2z"/></svg>',
  shr:'<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>',
+ dl:'<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>',
  cal:'<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M12 13.5v4M10 15.5h4"/></svg>',
  ig:'<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>'
 };
@@ -659,16 +662,53 @@ document.addEventListener("click",ev=>{
   const b=ev.target.closest("[data-i]");if(!b)return;
   apri(+b.dataset.i);
 });
+/* disegna la locandina con sotto una fascia col logo e il sito */
+const LOGO=new Image();
+const img1=u=>new Promise((ok,ko)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=ko;i.src=u;});
+async function conLogo(e){
+  if(!LOGO.src)LOGO.src="/logo.webp";
+  const[im]=await Promise.all([img1(SRC[e.im]),LOGO.decode().catch(()=>{}),document.fonts?document.fonts.load('italic 800 60px "Barlow Condensed"').catch(()=>{}):0]);
+  const W=Math.min(1400,im.naturalWidth),H=Math.round(im.naturalHeight*W/im.naturalWidth),B=Math.round(W*.13);
+  const c=document.createElement("canvas");c.width=W;c.height=H+B;const x=c.getContext("2d");
+  x.drawImage(im,0,0,W,H);
+  x.fillStyle="#0B0F17";x.fillRect(0,H,W,B);
+  x.fillStyle="#F5B82E";x.fillRect(0,H,W,Math.max(3,Math.round(B*.04)));
+  const L=Math.round(B*.66),p=Math.round(B*.24),tx=p+L+Math.round(B*.2);
+  if(LOGO.naturalWidth)x.drawImage(LOGO,p,H+Math.round((B-L)/2)+2,L,L);
+  x.textBaseline="middle";x.fillStyle="#F4F1E8";x.font='italic 800 '+Math.round(B*.4)+'px "Barlow Condensed","Arial Narrow",sans-serif';
+  x.fillText("SERATE IRPINIA",tx,H+B*.42);
+  x.fillStyle="#F5B82E";x.font='600 '+Math.round(B*.21)+'px Barlow,system-ui,sans-serif';
+  x.fillText("serateirpinia.it · tutti gli eventi in Irpinia",tx,H+B*.74);
+  return new Promise(r=>c.toBlob(r,"image/jpeg",.9));
+}
 function apri(i){
   const e=EVENTI[i];
-  $("dbody").innerHTML='<button class="xb" type="button" id="cl0" aria-label="Chiudi">✕</button>'+po(e,1)+'<div class="db"><button type="button" class="sv" id="sv" aria-pressed="'+SAV.includes(e.im)+'">'+(SAV.includes(e.im)?"♥ Salvato":"♡ Salva")+'</button><h3 class="dh">'+esc(e.n)+'</h3><p class="r"><b>Quando</b> '+lab(e)+(e.h?'<br>'+esc(e.h):'')+'</p><p class="r"><b>Dove</b> '+esc(e.l)+', '+esc(e.z)+'</p>'+(e.pt||e.p>=0?'<p class="r"><b>Prezzo</b> '+prz(e)+'</p>':'')+'<p>'+esc(e.x||"")+'</p><div class="acts"><a class="btn go" href="https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(e.z+", AV, Italia")+'" target="_blank" rel="noopener">'+IC.nav+'Portami a '+esc(e.z)+'</a><button class="btn alt" type="button" id="shr">'+IC.shr+'<span>Condividi</span></button><button class="btn alt" type="button" id="cal">'+IC.cal+'Calendario</button><a class="btn alt" href="https://www.instagram.com/serateirpinia/" target="_blank" rel="noopener">'+IC.ig+'Instagram</a></div></div>';
+  $("dbody").innerHTML='<button class="xb" type="button" id="cl0" aria-label="Chiudi">✕</button>'+po(e,1)+'<div class="db"><button type="button" class="sv" id="sv" aria-pressed="'+SAV.includes(e.im)+'">'+(SAV.includes(e.im)?"♥ Salvato":"♡ Salva")+'</button><h3 class="dh">'+esc(e.n)+'</h3><p class="r"><b>Quando</b> '+lab(e)+(e.h?'<br>'+esc(e.h):'')+'</p><p class="r"><b>Dove</b> '+esc(e.l)+', '+esc(e.z)+'</p>'+(e.pt||e.p>=0?'<p class="r"><b>Prezzo</b> '+prz(e)+'</p>':'')+'<p>'+esc(e.x||"")+'</p><div class="acts"><a class="btn go" href="https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(e.z+", AV, Italia")+'" target="_blank" rel="noopener">'+IC.nav+'Portami a '+esc(e.z)+'</a><button class="btn alt" type="button" id="shr">'+IC.shr+'<span>Condividi</span></button><button class="btn alt" type="button" id="dl">'+IC.dl+'<span>Scarica</span></button><button class="btn alt" type="button" id="cal">'+IC.cal+'Calendario</button><a class="btn alt" href="https://www.instagram.com/serateirpinia/" target="_blank" rel="noopener">'+IC.ig+'Instagram</a></div></div>';
   $("dlg").showModal();$("dlg").scrollTop=0;traccia(e.im,"v");
   $("dbody").querySelector(".go").addEventListener("click",()=>traccia(e.im,"nav"));
-  $("dbody").querySelector('.acts a[href*="instagram.com"]').addEventListener("click",()=>traccia(e.im,"ig"));const pf=$("dbody").querySelector(".po.full");if(pf)pf.onclick=()=>{$("zimg").src=SRC[e.im];$("zimg").alt="Locandina di "+e.n;$("zoom").showModal();};$("cl0").onclick=()=>$("dlg").close();
+  $("dbody").querySelector('.acts a[href*="instagram.com"]').addEventListener("click",()=>traccia(e.im,"ig"));const pf=$("dbody").querySelector(".po.full");$("cl0").onclick=()=>$("dlg").close();
   $("cal").onclick=()=>{traccia(e.im,"cal");ics(e);};
+  /* locandina con il logo di Serate Irpinia sotto: è quella che si scarica, si condivide e si vede a schermo intero */
+  let FILE=null,ZURL="";$("dlg").dataset.im=e.im;
+  const pronto=conLogo(e).then(b=>{if(!b)throw 0;FILE=new File([b],e.im+"-serateirpinia.jpg",{type:"image/jpeg"});ZURL=URL.createObjectURL(b);
+    if($("dlg").dataset.im===e.im){const pi=$("dbody").querySelector(".po.full img");if(pi)pi.src=ZURL;}return FILE;});
+  pronto.catch(()=>{});
+  if(pf)pf.onclick=()=>{$("zimg").src=ZURL||SRC[e.im];$("zimg").alt="Locandina di "+e.n;$("zoom").showModal();};
+  const puoFile=()=>FILE&&navigator.canShare&&navigator.canShare({files:[FILE]});
+  $("dl").onclick=async()=>{
+    traccia(e.im,"dl");
+    if(!FILE){$("dl").querySelector("span").textContent="Attendi…";try{await pronto;}catch(_){}$("dl").querySelector("span").textContent="Scarica";}
+    if(!FILE){window.open(SRC[e.im],"_blank");return;}
+    const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+    /* nel browser di Instagram/Facebook non si può scaricare: apro la locandina grande, si salva tenendo premuto */
+    if(/Instagram|FBAN|FBAV/.test(ua)){$("zimg").src=ZURL;$("zoom").showModal();return;}
+    if(ios&&puoFile()){navigator.share({files:[FILE]}).catch(()=>{});return;}
+    const a=document.createElement("a");a.href=ZURL;a.download=FILE.name;document.body.appendChild(a);a.click();a.remove();
+  };
   $("sv").onclick=()=>{salva(e.im);const on=SAV.includes(e.im);$("sv").textContent=on?"♥ Salvato":"♡ Salva";$("sv").setAttribute("aria-pressed",String(on));if(on)traccia(e.im,"sv");lista();};
   /* il link condiviso apre il sito con questa locandina già aperta */
   $("shr").onclick=()=>{traccia(e.im,"shr");const d={title:e.n,text:e.n+" · "+lab(e)+", "+e.z+" · Serate Irpinia",url:location.origin+"/?e="+encodeURIComponent(e.im)};
+    if(puoFile()){navigator.share({files:[FILE],text:d.text+"\n👉 "+d.url}).catch(()=>{});return;}
     if(navigator.share)navigator.share(d).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(d.text+" "+d.url).then(()=>{$("shr").querySelector("span").textContent="Link copiato";});};
 }
 /* aperto da un link condiviso (?e=nome): mostra subito la locandina */

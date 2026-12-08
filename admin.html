@@ -223,7 +223,7 @@ function riga(e){
   d.className="ap"+(nas?" nas":"");
   d.innerHTML='<a href="'+esc(img(e))+'" target="_blank" rel="noopener"><img src="'+esc(img(e))+'" alt="" loading="lazy"></a><div class="ed"><b>'+esc(e.n)+'</b><span>'+esc(e.e&&e.e!==e.s?giornoBreve(e.s)+" – "+giornoBreve(e.e):giornoBreve(e.s))+" · "+esc(e.z)+" · "+esc(e.c)+'</span>'
    +(ff?'<span class="tg">📌 Fissata fino al '+esc(giornoBreve(ff))+'</span>':e.top?'<span class="tg">In evidenza (dal sito)</span>':"")+(nas?'<span class="tg n">🙈 Nascosto</span>':"")+(e.kv?'<span class="tg k">Aggiunto da qui</span>':"")
-   +'<span class="mini">👁 '+((c.v||0)+(c.pg||0))+" aperture · 📍 "+(c.nav||0)+" Portami lì · ↗ "+(c.shr||0)+" condivisi · ♥ "+(c.sv||0)+'</span>'
+   +'<span class="mini">👁 '+((c.v||0)+(c.pg||0))+" aperture · 📍 "+(c.nav||0)+" Portami lì · ↗ "+(c.shr||0)+" condivisi · ♥ "+(c.sv||0)+" · ⬇ "+(c.dl||0)+'</span>'
    +'<div class="bb"><button type="button" data-a="cap">📝 Didascalia</button><button type="button" data-a="link">🔗 Link</button>'
    +(ff?'<button type="button" data-a="sfissa">📌 Togli dal fisso</button>':'<button type="button" data-a="fissa">📌 Fissa</button>')
    +(nas?'<button type="button" data-a="mostra">👁 Mostra di nuovo</button>':'<button type="button" data-a="nascondi">🙈 Nascondi</button>')
@@ -298,11 +298,11 @@ async function nomi(app){
 function statistiche(S){
   const righe=Object.entries(S).map(([im,c])=>({im,n:(NOMI[im]&&NOMI[im].n)||im,c})).sort((a,b)=>(b.c.v||0)+(b.c.pg||0)-(a.c.v||0)-(a.c.pg||0));
   if(!righe.length){$("stat").innerHTML='<p class="vuoto">Ancora nessun dato: i numeri arrivano man mano che le persone aprono le locandine.</p>';return;}
-  $("stat").innerHTML='<div class="tw"><table><thead><tr><th>Evento</th><th>Aperture</th><th>Pagina</th><th>Portami lì</th><th>Condivisi</th><th>Calendario</th><th>Instagram</th><th>Salvati ♥</th><th></th></tr></thead><tbody>'+
-   righe.map((r,i)=>'<tr><td>'+esc(r.n)+'</td><td>'+(r.c.v||0)+'</td><td>'+(r.c.pg||0)+'</td><td>'+(r.c.nav||0)+'</td><td>'+(r.c.shr||0)+'</td><td>'+(r.c.cal||0)+'</td><td>'+(r.c.ig||0)+'</td><td>'+(r.c.sv||0)+'</td><td><button type="button" data-k="'+i+'">Copia report</button></td></tr>').join("")+'</tbody><tfoot><tr><td>Totale</td>'+["v","pg","nav","shr","cal","ig","sv"].map(k=>"<td>"+righe.reduce((s,r)=>s+(r.c[k]||0),0)+"</td>").join("")+'<td></td></tr></tfoot></table></div>';
+  $("stat").innerHTML='<div class="tw"><table><thead><tr><th>Evento</th><th>Aperture</th><th>Pagina</th><th>Portami lì</th><th>Condivisi</th><th>Calendario</th><th>Instagram</th><th>Salvati ♥</th><th>Scaricati</th><th></th></tr></thead><tbody>'+
+   righe.map((r,i)=>'<tr><td>'+esc(r.n)+'</td><td>'+(r.c.v||0)+'</td><td>'+(r.c.pg||0)+'</td><td>'+(r.c.nav||0)+'</td><td>'+(r.c.shr||0)+'</td><td>'+(r.c.cal||0)+'</td><td>'+(r.c.ig||0)+'</td><td>'+(r.c.sv||0)+'</td><td>'+(r.c.dl||0)+'</td><td><button type="button" data-k="'+i+'">Copia report</button></td></tr>').join("")+'</tbody><tfoot><tr><td>Totale</td>'+["v","pg","nav","shr","cal","ig","sv","dl"].map(k=>"<td>"+righe.reduce((s,r)=>s+(r.c[k]||0),0)+"</td>").join("")+'<td></td></tr></tfoot></table></div>';
   $("stat").querySelectorAll("[data-k]").forEach(b=>b.onclick=async()=>{
     const r=righe[+b.dataset.k],c=r.c;
-    const t="📊 «"+r.n+"» su Serate Irpinia\n"+((c.v||0)+(c.pg||0))+" persone hanno aperto la locandina\n"+(c.nav||0)+" hanno chiesto le indicazioni per arrivare\n"+(c.shr||0)+" l’hanno condivisa\n"+(c.cal||0)+" l’hanno salvata nel calendario\n"+(c.sv||0)+" l’hanno salvata tra i preferiti\n\nVuoi la locandina fissata in prima posizione o nelle storie Instagram? Scrivici!";
+    const t="📊 «"+r.n+"» su Serate Irpinia\n"+((c.v||0)+(c.pg||0))+" persone hanno aperto la locandina\n"+(c.nav||0)+" hanno chiesto le indicazioni per arrivare\n"+(c.shr||0)+" l’hanno condivisa\n"+(c.cal||0)+" l’hanno salvata nel calendario\n"+(c.sv||0)+" l’hanno salvata tra i preferiti\n"+(c.dl||0)+" hanno scaricato la locandina\n\nVuoi la locandina fissata in prima posizione o nelle storie Instagram? Scrivici!";
     try{await navigator.clipboard.writeText(t);b.textContent="Copiato ✓";}catch(_){prompt("Copia il testo:",t);}
   });
 }
