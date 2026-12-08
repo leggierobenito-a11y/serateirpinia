@@ -33,8 +33,8 @@ export async function onRequest({ request, env }) {
   let a, b, titolo, h1, intro, descr;
   if (quale === "/stasera") {
     a = b = oggi;
-    titolo = "Eventi oggi ad Avellino e in Irpinia: cosa fare stasera | Serate Irpinia";
-    h1 = "Eventi oggi ad Avellino e in Irpinia";
+    titolo = "Stasera ad Avellino e in Irpinia: eventi di oggi | Serate Irpinia";
+    h1 = "Cosa fare stasera ad Avellino e in Irpinia: gli eventi di oggi";
     descr = "Gli eventi di oggi, " + g(oggi) + ", ad Avellino e in provincia: serate, concerti, DJ set, sagre e mercatini.";
   } else {
     const dow = oggi.getUTCDay(); // 0 domenica … 6 sabato
