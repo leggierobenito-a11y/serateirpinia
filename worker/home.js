@@ -1,3 +1,4 @@
+import { ritocchi } from "./admin.js";
 // Quando qualcuno apre la home, aggiunge gli eventi approvati da /admin.html:
 // - nel "Calendario eventi in Irpinia" (testo letto anche da Google), in ordine di data;
 // - nella pagina, così il sito li mostra subito senza un'altra richiesta.
@@ -26,10 +27,11 @@ export async function onRequest({ request, next, env }) {
   let L;
   try { L = JSON.parse(await env.SERATE.get("approvati") || "[]"); } catch { return res; }
   const oggi = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Rome" }).format(new Date());
-  L = L.filter(e => e && e.s && e.n && (e.e || e.s) >= oggi);
+  const R = await ritocchi(env);
+  L = L.filter(e => e && e.s && e.n && (e.e || e.s) >= oggi && !R.nascosti.includes(e.im));
 
   let html = await res.text();
-  const dati = "<script>window.EVENTI_APPROVATI=" + JSON.stringify(L).replace(/</g, "\\u003c") + ";</script>";
+  const dati = "<script>window.EVENTI_APPROVATI=" + JSON.stringify(L).replace(/</g, "\\u003c") + ";window.SI_RIT=" + JSON.stringify(R).replace(/</g, "\\u003c") + ";</script>";
   html = html.replace("<!-- EVENTI_APPROVATI -->", dati);
   if (L.length) {
     const m = html.match(/(<!-- AGENDA:INIZIO[^\n]*\n<p class="lead">[^\n]*\n)([\s\S]*?)(\n<!-- AGENDA:FINE -->)/);

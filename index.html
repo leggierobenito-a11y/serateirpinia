@@ -565,6 +565,8 @@ const EVENTI=[
 {s:"2026-12-26",h:"Dalle 19:00",n:"Discoland meets Kaffeina",l:"Piazza Guglielmo Marconi",z:"Montefalcione",c:"DJ set",p:0,pt:"Ingresso gratuito",im:"discolandkaffeina",x:"Santo Stefano in piazza Guglielmo Marconi a Montefalcione con Discoland e Kaffeina: DJ set di Emanuele Agostiniano e Alfonso De Rienzo dalle 19:00, ingresso libero."},
 ];
 EXTRA.forEach(e=>{if(e&&e.im&&e.s&&e.n){EVENTI.push(e);AR[e.im]=e.ar||.75;}});
+/* ritocchi da /admin.html: eventi nascosti (annullati) e locandine fissate in evidenza fino a una data */
+{const R=window.SI_RIT||{},N=R.nascosti||[],F=R.fissati||{};for(let i=EVENTI.length-1;i>=0;i--)if(N.includes(EVENTI[i].im))EVENTI.splice(i,1);EVENTI.forEach(e=>{if(F[e.im]){e.top=1;e.tf=F[e.im];}});}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
 const oggi=new Date();oggi.setHours(0,0,0,0);

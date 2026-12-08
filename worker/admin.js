@@ -16,6 +16,9 @@ async function autorizzato(request, env) {
   return d === 0;
 }
 const approvati = async env => JSON.parse(await env.SERATE.get("approvati") || "[]");
+// ritocchi: locandine fissate in evidenza fino a una data (anche quelle scritte nel sito) e eventi nascosti (annullati).
+export const ritocchi = async env => { try { const r = JSON.parse(await env.SERATE.get("ritocchi") || "{}"); return { fissati: r.fissati || {}, nascosti: r.nascosti || [] }; } catch { return { fissati: {}, nascosti: [] }; } };
+const imOk = s => /^[\w-]{1,80}$/.test(s);
 
 export async function onRequest({ request, env }) {
   if (!env.SERATE) return j({ errore: "Manca il collegamento KV SERATE su Cloudflare." }, 503);
@@ -40,12 +43,30 @@ export async function onRequest({ request, env }) {
       await Promise.all(r.keys.map(async k => { const v = await env.SERATE.get(k.name); if (v) stat[k.name.slice(3)] = JSON.parse(v); }));
       cursor = r.list_complete ? null : r.cursor;
     } while (cursor);
-    return j({ proposte, approvati: await approvati(env), stat });
+    return j({ proposte, approvati: await approvati(env), stat, ritocchi: await ritocchi(env) });
   }
   if (request.method !== "POST") return j({ errore: "Metodo non permesso." }, 405);
 
   if ((request.headers.get("content-type") || "").includes("multipart/form-data")) return aggiungi(request, env);
   let q; try { q = await request.json(); } catch { return j({ errore: "Richiesta non valida." }, 400); }
+  if (["fissa", "sfissa", "nascondi", "mostra"].includes(q.azione)) {
+    const im = txt(q.im, 80);
+    if (!imOk(im)) return j({ errore: "Evento non valido." }, 400);
+    const r = await ritocchi(env);
+    if (q.azione === "fissa") {
+      const tf = txt(q.tf, 10);
+      if (!dataOk(tf)) return j({ errore: "Scegli fino a che giorno resta fissata." }, 400);
+      r.fissati[im] = tf;
+    }
+    if (q.azione === "sfissa") delete r.fissati[im];
+    if (q.azione === "nascondi" && !r.nascosti.includes(im)) r.nascosti.push(im);
+    if (q.azione === "mostra") r.nascosti = r.nascosti.filter(x => x !== im);
+    const oggi = new Date().toISOString().slice(0, 10);
+    for (const k in r.fissati) if (r.fissati[k] < oggi) delete r.fissati[k];
+    r.nascosti = r.nascosti.slice(-200);
+    await env.SERATE.put("ritocchi", JSON.stringify(r));
+    return j({ ok: true });
+  }
   const id = txt(q.id, 40);
   if (!/^[a-z0-9]{6,40}$/.test(id)) return j({ errore: "Evento non valido." }, 400);
 
@@ -58,9 +79,10 @@ export async function onRequest({ request, env }) {
     await env.SERATE.put("approvati", JSON.stringify(L)); await env.SERATE.delete("img:" + id);
     return j({ ok: true });
   }
-  if (q.azione === "approva") {
-    const orig = JSON.parse(await env.SERATE.get("p:" + id) || "null");
-    if (!orig) return j({ errore: "Proposta non trovata: forse è già stata gestita." }, 404);
+  if (q.azione === "approva" || q.azione === "modifica") {
+    const L0 = await approvati(env);
+    const orig = q.azione === "modifica" ? L0.find(e => e.id === id) : JSON.parse(await env.SERATE.get("p:" + id) || "null");
+    if (!orig) return j({ errore: q.azione === "modifica" ? "Evento non trovato." : "Proposta non trovata: forse è già stata gestita." }, 404);
     const m = q.evento || {};
     const ev = {
       id, s: txt(m.s, 10), e: txt(m.e, 10), h: txt(m.h, 200), n: txt(m.n, 120), l: txt(m.l, 120), z: txt(m.z, 60),
@@ -74,7 +96,7 @@ export async function onRequest({ request, env }) {
     if (ev.e && (!dataOk(ev.e) || ev.e < ev.s)) return j({ errore: "La data di fine non è valida." }, 400);
     for (const k of ["e", "h", "pt", "x"]) if (!ev[k]) delete ev[k];
     if (ev.e === ev.s) delete ev.e;
-    const L = (await approvati(env)).filter(e => e.id !== id);
+    const L = L0.filter(e => e.id !== id);
     const oggi = new Date().toISOString().slice(0, 10);
     const vivi = L.filter(e => (e.e || e.s) >= oggi), vecchi = L.filter(e => (e.e || e.s) < oggi);
     vivi.push(ev);

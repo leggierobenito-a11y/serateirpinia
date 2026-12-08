@@ -42,6 +42,27 @@ th{color:var(--muted);font-weight:600}
 td button{font:600 .8rem system-ui;padding:5px 9px;border-radius:99px;border:1px solid var(--y);background:transparent;color:var(--y);cursor:pointer}
 .tw{overflow-x:auto}
 .vuoto{color:var(--muted);background:var(--card);border-radius:14px;padding:16px}
+.pano{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:18px 0 0}
+.pano div{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:10px 12px}
+.pano b{display:block;font-size:1.6rem;line-height:1.1;color:var(--y)}.pano span{color:var(--muted);font-size:.85rem}
+.gg{display:flex;gap:6px;overflow-x:auto;padding:4px 0 8px}
+.gg button{flex:0 0 auto;min-width:62px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:6px 8px;font:600 .8rem system-ui;cursor:pointer;text-align:center}
+.gg button b{display:block;font-size:1.2rem}.gg .z{border-color:#ff8a7a}.gg .z b{color:#ff8a7a}.gg .p b{color:var(--y)}.gg .ok b{color:#7ad99a}.gg .on{outline:2px solid var(--y)}
+.leg{color:var(--muted);font-size:.82rem;margin:0}
+.ap{align-items:flex-start}.ap .tg{display:inline-block;font-size:.75rem;font-weight:700;border-radius:99px;padding:1px 8px;margin:3px 4px 0 0;background:rgba(245,184,46,.15);color:var(--y)}
+.ap .tg.n{background:rgba(255,138,122,.15);color:#ff8a7a}.ap .tg.k{background:rgba(122,217,154,.15);color:#7ad99a}
+.ap .mini{display:block;font-size:.82rem;margin-top:2px}
+.ap .bb{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.ap .bb button{font:600 .8rem system-ui;padding:6px 10px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;min-height:34px}
+.ap .bb button.r{border-color:#ff8a7a;color:#ff8a7a}
+.ap.nas{opacity:.55}
+.fl{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.fl button{font:600 .85rem system-ui;padding:6px 12px;border-radius:99px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.fl button.on{background:var(--y);border-color:var(--y);color:#0B0F17}
+#cap{min-height:220px;font-size:.9rem}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.links a{font-size:.9rem;padding:8px 14px;min-height:0}
+tfoot td{font-weight:700;color:var(--y)}
+.ap .ed{flex:1;min-width:0}.ap .ed form{margin-top:8px}
 @media (max-width:560px){.card{grid-template-columns:1fr}.card img{max-height:320px;object-fit:contain}}
 </style>
 </head>
@@ -56,6 +77,16 @@ td button{font:600 .8rem system-ui;padding:5px 9px;border-radius:99px;border:1px
   </form>
   <div id="app" hidden>
     <div class="acts"><a class="btn" href="/storia.html" target="_blank" rel="noopener">📱 Crea la storia di oggi</a><button class="btn o" type="button" id="agg">Aggiorna</button><button class="btn o" type="button" id="esci">Esci</button></div>
+    <div class="pano" id="pano"></div>
+    <h2>Prossimi 14 giorni</h2>
+    <p class="leg">Quanti eventi ci sono ogni giorno. <span style="color:#ff8a7a">Rosso</span> = nessuno, <span style="color:var(--y)">giallo</span> = pochi: sono i giorni in cui cercare locandine. Tocca un giorno per vedere i suoi eventi.</p>
+    <div class="gg" id="giorni"></div>
+    <details class="box" id="capbox"><summary>✍️ Didascalie pronte per Instagram</summary>
+      <p class="m">Il testo con tutti gli eventi del giorno, da incollare sotto il post o il reel. Per un solo evento usa il pulsante <b>Didascalia</b> nella lista “Eventi sul sito”.</p>
+      <div class="fl" id="capq"><button type="button" data-q="stasera" class="on">Stasera</button><button type="button" data-q="domani">Domani</button><button type="button" data-q="weekend">Weekend</button></div>
+      <textarea id="cap"></textarea>
+      <div class="acts"><button class="btn" type="button" id="capc">Copia</button></div>
+    </details>
     <details class="box" id="nuovo"><summary>➕ Aggiungi un evento</summary>
       <form id="nf">
         <label>Locandina<input type="file" name="locandina" accept="image/*" required></label>
@@ -78,8 +109,21 @@ td button{font:600 .8rem system-ui;padding:5px 9px;border-radius:99px;border:1px
     </details>
     <h2 id="tp">In attesa</h2>
     <div id="prop"></div>
-    <h2 id="ta">Già pubblicati</h2>
-    <div id="appr"></div>
+    <h2 id="ta">Eventi sul sito</h2>
+    <p class="leg">📌 <b>Fissa</b> mette la locandina in prima posizione fino al giorno che scegli (per chi paga lo sponsor). 🙈 <b>Nascondi</b> la toglie da home, Stasera, Weekend e mappa (per un evento annullato). Le modifiche si vedono entro qualche minuto.</p>
+    <input id="cerca" type="search" placeholder="Cerca per nome, paese, locale…" style="margin:10px 0">
+    <div class="fl" id="filtri"><button type="button" data-f="" class="on">Tutti</button><button type="button" data-f="fix">📌 Fissati</button><button type="button" data-f="nas">🙈 Nascosti</button><button type="button" data-f="kv">Aggiunti da qui</button></div>
+    <div id="tutti"></div>
+    <details class="box"><summary>🔗 Link utili</summary>
+      <div class="links">
+        <a class="btn o" href="https://search.google.com/search-console" target="_blank" rel="noopener">Search Console</a>
+        <a class="btn o" href="https://www.google.com/adsense" target="_blank" rel="noopener">AdSense</a>
+        <a class="btn o" href="https://dash.cloudflare.com" target="_blank" rel="noopener">Cloudflare</a>
+        <a class="btn o" href="https://www.instagram.com/serateirpinia/" target="_blank" rel="noopener">Instagram</a>
+        <a class="btn o" href="https://business.facebook.com/latest/inbox" target="_blank" rel="noopener">Messaggi (Meta Business Suite)</a>
+        <a class="btn o" href="/stasera" target="_blank">/stasera</a><a class="btn o" href="/weekend" target="_blank">/weekend</a><a class="btn o" href="/mappa" target="_blank">/mappa</a><a class="btn o" href="/pubblicizza" target="_blank">/pubblicizza</a>
+      </div>
+    </details>
   </div>
 </div>
 <script>
@@ -100,27 +144,129 @@ function scheda(p){
   const d=document.createElement("div");d.className="card";
   d.innerHTML='<a href="/api/locandina/'+esc(p.id)+'" target="_blank" rel="noopener"><img src="/api/locandina/'+esc(p.id)+'" alt="Locandina"></a><form>'
    +'<p class="ct">Inviato da: <b>'+esc(p.contatto)+'</b><br>il '+esc(new Date(p.creato).toLocaleString("it-IT"))+'</p>'
-   +'<label>Nome<input name="n" value="'+esc(p.n)+'"></label>'
+   +campi(p)
+   +'<div class="acts"><button class="btn" type="submit">Approva e pubblica</button><button class="btn r" type="button" data-r>Rifiuta</button></div><p class="err"></p></form>';
+  const f=d.querySelector("form"),err=f.querySelector(".err");
+  const fai=async(corpo,bott)=>{bott.disabled=true;err.textContent="";try{await api("POST",corpo);await carica();}catch(e){err.textContent=e.message;bott.disabled=false;}};
+  f.onsubmit=e=>{e.preventDefault();fai({azione:"approva",id:p.id,evento:leggi(f)},f.querySelector("[type=submit]"));};
+  f.querySelector("[data-r]").onclick=e=>{if(confirm("Rifiutare e cancellare “"+p.n+"”?"))fai({azione:"rifiuta",id:p.id},e.target);};
+  return d;
+}
+const leggi=f=>{const E=f.elements,ev={};["n","s","e","h","z","c","l","p","pt","x"].forEach(k=>ev[k]=E[k].value.trim());ev.p=ev.p.replace(",",".");ev.top=E.top.checked;return ev;};
+function campi(p){
+  return '<label>Nome<input name="n" value="'+esc(p.n)+'"></label>'
    +'<div class="two"><label>Primo giorno<input type="date" name="s" value="'+esc(p.s)+'"></label><label>Ultimo giorno<input type="date" name="e" value="'+esc(p.e)+'"></label></div>'
    +'<label>Orari<input name="h" value="'+esc(p.h)+'"></label>'
    +'<div class="two"><label>Paese<input name="z" value="'+esc(p.z)+'"></label><label>Categoria<select name="c">'+CAT.map(c=>'<option'+(c===p.c?" selected":"")+'>'+c+'</option>').join("")+'</select></label></div>'
    +'<label>Luogo<input name="l" value="'+esc(p.l)+'"></label>'
    +'<div class="two"><label>Prezzo € <small>(0 = gratis, vuoto = non noto)</small><input name="p" inputmode="decimal" value="'+esc(p.p??"")+'"></label><label>Note prezzo<input name="pt" value="'+esc(p.pt)+'"></label></div>'
    +'<label>Descrizione<textarea name="x">'+esc(p.x)+'</textarea></label>'
-   +'<label class="chk"><input type="checkbox" name="top"> In evidenza (in cima, per gli sponsor)</label>'
-   +'<div class="acts"><button class="btn" type="submit">Approva e pubblica</button><button class="btn r" type="button" data-r>Rifiuta</button></div><p class="err"></p></form>';
-  const f=d.querySelector("form"),err=f.querySelector(".err");
-  const fai=async(corpo,bott)=>{bott.disabled=true;err.textContent="";try{await api("POST",corpo);await carica();}catch(e){err.textContent=e.message;bott.disabled=false;}};
-  f.onsubmit=e=>{e.preventDefault();const E=f.elements,ev={};["n","s","e","h","z","c","l","p","pt","x"].forEach(k=>ev[k]=E[k].value.trim());ev.p=ev.p.replace(",",".");ev.top=E.top.checked;fai({azione:"approva",id:p.id,evento:ev},f.querySelector("[type=submit]"));};
-  f.querySelector("[data-r]").onclick=e=>{if(confirm("Rifiutare e cancellare “"+p.n+"”?"))fai({azione:"rifiuta",id:p.id},e.target);};
+   +'<label class="chk"><input type="checkbox" name="top"'+(p.top?" checked":"")+'> In evidenza (in cima, per gli sponsor)</label>';
+}
+/* ---- date e testi ---- */
+const iso=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d);};
+const OGGI=new Date();OGGI.setHours(0,0,0,0);
+const dopo=n=>{const d=new Date(OGGI);d.setDate(d.getDate()+n);return d;};
+const per=e=>e.r?e.r.map(([a,b])=>[iso(a),iso(b)]):[[iso(e.s),iso(e.e||e.s)]];
+const tocca=(e,a,b)=>per(e).some(([x,y])=>x<=b&&y>=a);
+const dow=OGGI.getDay(),WE=[dow===0||dow===6?OGGI:dopo(5-dow),dow===0?OGGI:dopo((7-dow)%7)];
+const gl=d=>d.toLocaleDateString("it-IT",{weekday:"long",day:"numeric",month:"long"});
+const cap=s=>s?s[0].toUpperCase()+s.slice(1):s;
+const quando=e=>e.e&&e.e!==e.s?"Dal "+gl(iso(e.s))+" al "+gl(iso(e.e)):cap(gl(iso(e.s)));
+const prezzo=e=>e.p>0?e.p+" €"+(e.pt?" · "+e.pt:""):e.p===0?(e.pt||"Ingresso gratuito"):(e.pt||"");
+const tag=s=>"#"+s.normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^A-Za-z0-9]/g,"").toLowerCase();
+const CATTAG={"Sagre":"#sagre #sagreirpinia","Concerti":"#concerti #musicalive","DJ set":"#djset #nightlife","Serate e feste":"#serate #party","Natale e mercatini":"#natale #mercatinidinatale","Tradizioni e cultura":"#tradizioni #cultura"};
+const tags=(zs,cs)=>[...new Set(["#serateirpinia","#irpinia","#avellino",...zs.map(tag),"#eventiirpinia","#cosafarestasera",...cs.flatMap(c=>(CATTAG[c]||"").split(" ")).filter(Boolean)])].slice(0,15).join(" ");
+const img=e=>e.src||"/locandine/"+e.im+".webp";
+const linkEv=e=>location.origin+"/?e="+encodeURIComponent(e.im);
+function didascalia(e){
+  const pr=prezzo(e);
+  return ["✨ "+e.n,"📅 "+quando(e)+(e.h?" · "+e.h:""),"📍 "+e.l+", "+e.z,pr?"🎟 "+pr:"","",e.x||"","","👉 Locandina, orari e navigatore su serateirpinia.it (link in bio)","",tags([e.z],[e.c])]
+    .join("\n").replace(/\n{3,}/g,"\n\n").trim();
+}
+function didascaliaGiorno(q){
+  const[a,b]=q==="stasera"?[OGGI,OGGI]:q==="domani"?[dopo(1),dopo(1)]:WE;
+  const L=vivi().filter(e=>tocca(e,a,b)).sort((x,y)=>(y.top?1:0)-(x.top?1:0)||(x.s<y.s?-1:1));
+  const dt=d=>d.toLocaleDateString("it-IT",{weekday:"short",day:"numeric",month:"long"});
+  const tit=q==="stasera"?"🌙 Cosa fare stasera in Irpinia · "+gl(OGGI):q==="domani"?"📅 Domani in Irpinia · "+gl(dopo(1)):"🎉 Il weekend in Irpinia · "+dt(a)+(+a===+b?"":" – "+dt(b));
+  if(!L.length)return tit+"\n\nAncora nessun evento in calendario: hai una serata da segnalare? Scrivici in DM!";
+  const righe=L.map(e=>"📍 "+e.z+" – "+e.n+(e.h&&e.h.length<=40?" ("+e.h+")":""));
+  return tit+"\n\n"+righe.join("\n")+"\n\nLocandine, orari e navigatore 👉 serateirpinia.it/"+(q==="weekend"?"weekend":"stasera")+" (link in bio)\nHai un evento? Scrivici in DM, pubblicarlo è gratis!\n\n"+tags([...new Set(L.map(e=>e.z))].slice(0,5),[...new Set(L.map(e=>e.c))].slice(0,2));
+}
+const copia=async(t,b)=>{try{await navigator.clipboard.writeText(t);if(b){const v=b.textContent;b.textContent="Copiato ✓";setTimeout(()=>b.textContent=v,1500);}}catch(_){prompt("Copia il testo:",t);}};
+
+/* ---- stato ---- */
+let TUTTI=[],RIT={fissati:{},nascosti:[]},STAT={},FILTRO="",GIORNO=null;
+const nascosto=e=>RIT.nascosti.includes(e.im);
+const fissoFino=e=>RIT.fissati[e.im]&&iso(RIT.fissati[e.im])>=OGGI?RIT.fissati[e.im]:"";
+const vivi=()=>TUTTI.filter(e=>!nascosto(e)).map(e=>fissoFino(e)?Object.assign({},e,{top:1}):e);
+const giornoBreve=s=>iso(s).toLocaleDateString("it-IT",{day:"numeric",month:"short"});
+const leggiData=t=>{t=(t||"").trim();let m=t.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);if(m)return m[1]+"-"+m[2].padStart(2,"0")+"-"+m[3].padStart(2,"0");
+  m=t.match(/^(\d{1,2})[\/.\-](\d{1,2})(?:[\/.\-](\d{2,4}))?$/);if(!m)return"";const y=m[3]?(m[3].length===2?"20"+m[3]:m[3]):String(OGGI.getFullYear());return y+"-"+m[2].padStart(2,"0")+"-"+m[1].padStart(2,"0");};
+
+function panoramica(proposte){
+  const V=vivi(),n=(a,b)=>V.filter(e=>tocca(e,a,b)).length;
+  let ap=0,nav=0;Object.values(STAT).forEach(c=>{ap+=(c.v||0)+(c.pg||0);nav+=c.nav||0;});
+  const fix=V.filter(e=>e.top).length;
+  const C=[[V.length,"eventi sul sito"],[n(OGGI,OGGI),"stasera"],[n(dopo(1),dopo(1)),"domani"],[n(WE[0],WE[1]),"questo weekend"],[proposte,"proposte da approvare"],[fix,"locandine fissate"],[ap,"aperture totali delle locandine"],[nav,"“Portami lì” premuti"]];
+  $("pano").innerHTML=C.map(([v,t])=>"<div><b>"+v+"</b><span>"+t+"</span></div>").join("");
+}
+function giorni(){
+  const V=vivi();let s="";
+  for(let i=0;i<14;i++){const d=dopo(i),k=V.filter(e=>tocca(e,d,d)),c=k.length===0?"z":k.length<3?"p":"ok";
+    s+='<button type="button" data-i="'+i+'" class="'+c+(GIORNO===i?" on":"")+'" title="'+esc(k.map(e=>e.n).join(", "))+'">'+(i===0?"Oggi":d.toLocaleDateString("it-IT",{weekday:"short"}))+"<b>"+k.length+"</b>"+d.getDate()+"/"+(d.getMonth()+1)+"</button>";}
+  $("giorni").innerHTML=s;
+  $("giorni").querySelectorAll("button").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;GIORNO=GIORNO===i?null:i;giorni();lista();if(GIORNO!==null)$("ta").scrollIntoView({behavior:"smooth"});});
+}
+function riga(e){
+  const d=document.createElement("div"),nas=nascosto(e),ff=fissoFino(e),c=STAT[e.im]||{};
+  d.className="ap"+(nas?" nas":"");
+  d.innerHTML='<a href="'+esc(img(e))+'" target="_blank" rel="noopener"><img src="'+esc(img(e))+'" alt="" loading="lazy"></a><div class="ed"><b>'+esc(e.n)+'</b><span>'+esc(e.e&&e.e!==e.s?giornoBreve(e.s)+" – "+giornoBreve(e.e):giornoBreve(e.s))+" · "+esc(e.z)+" · "+esc(e.c)+'</span>'
+   +(ff?'<span class="tg">📌 Fissata fino al '+esc(giornoBreve(ff))+'</span>':e.top?'<span class="tg">In evidenza (dal sito)</span>':"")+(nas?'<span class="tg n">🙈 Nascosto</span>':"")+(e.kv?'<span class="tg k">Aggiunto da qui</span>':"")
+   +'<span class="mini">👁 '+((c.v||0)+(c.pg||0))+" aperture · 📍 "+(c.nav||0)+" Portami lì · ↗ "+(c.shr||0)+" condivisi · ♥ "+(c.sv||0)+'</span>'
+   +'<div class="bb"><button type="button" data-a="cap">📝 Didascalia</button><button type="button" data-a="link">🔗 Link</button>'
+   +(ff?'<button type="button" data-a="sfissa">📌 Togli dal fisso</button>':'<button type="button" data-a="fissa">📌 Fissa</button>')
+   +(nas?'<button type="button" data-a="mostra">👁 Mostra di nuovo</button>':'<button type="button" data-a="nascondi">🙈 Nascondi</button>')
+   +(e.kv?'<button type="button" data-a="mod">✏️ Modifica</button><button type="button" class="r" data-a="togli">🗑 Togli</button>':"")
+   +'</div></div>';
+  const az=async(corpo,b)=>{b.disabled=true;try{await api("POST",corpo);await carica();}catch(x){alert(x.message);b.disabled=false;}};
+  d.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{
+    const a=b.dataset.a;
+    if(a==="cap")copia(didascalia(e),b);
+    else if(a==="link")copia(linkEv(e),b);
+    else if(a==="fissa"){const t=prompt("Fino a che giorno resta fissata in prima posizione? (es. "+(e.e||e.s).split("-").reverse().join("/")+")",(e.e||e.s).split("-").reverse().join("/"));if(t===null)return;const tf=leggiData(t);if(!tf||isNaN(iso(tf))){alert("Data non valida: scrivi per esempio 20/12/2026.");return;}az({azione:"fissa",im:e.im,tf},b);}
+    else if(a==="sfissa")az({azione:"sfissa",im:e.im},b);
+    else if(a==="nascondi"){if(confirm("Nascondere “"+e.n+"” dal sito? Potrai rimetterlo quando vuoi."))az({azione:"nascondi",im:e.im},b);}
+    else if(a==="mostra")az({azione:"mostra",im:e.im},b);
+    else if(a==="togli"){if(confirm("Togliere “"+e.n+"” dal sito? La locandina viene cancellata."))az({azione:"rimuovi",id:e.id},b);}
+    else if(a==="mod"){
+      const box=d.querySelector(".ed");if(box.querySelector("form"))return;
+      const f=document.createElement("form");f.innerHTML=campi(e)+'<div class="acts"><button class="btn" type="submit">Salva le modifiche</button><button class="btn o" type="button" data-x>Annulla</button></div><p class="err"></p>';
+      box.appendChild(f);f.querySelector("[data-x]").onclick=()=>f.remove();
+      f.onsubmit=async ev=>{ev.preventDefault();const bt=f.querySelector("[type=submit]");bt.disabled=true;try{await api("POST",{azione:"modifica",id:e.id,evento:leggi(f)});await carica();}catch(x){f.querySelector(".err").textContent=x.message;bt.disabled=false;}};
+    }
+  });
   return d;
 }
-function pubblicato(e){
-  const d=document.createElement("div");d.className="ap";
-  d.innerHTML='<img src="'+esc(e.src)+'" alt=""><div><b>'+esc(e.n)+'</b><span>'+esc(giorno(e.s))+(e.e?" – "+esc(giorno(e.e)):"")+" · "+esc(e.z)+(e.top?" · in evidenza":"")+'</span></div><button class="btn r" type="button">Togli</button>';
-  d.querySelector("button").onclick=async ev=>{if(!confirm("Togliere “"+e.n+"” dal sito?"))return;ev.target.disabled=true;try{await api("POST",{azione:"rimuovi",id:e.id});await carica();}catch(x){alert(x.message);ev.target.disabled=false;}};
-  return d;
+function lista(){
+  const q=$("cerca").value.trim().toLowerCase();
+  let L=TUTTI.slice();
+  if(FILTRO==="fix")L=L.filter(e=>fissoFino(e)||e.top);
+  if(FILTRO==="nas")L=L.filter(nascosto);
+  if(FILTRO==="kv")L=L.filter(e=>e.kv);
+  if(GIORNO!==null){const d=dopo(GIORNO);L=L.filter(e=>tocca(e,d,d));}
+  if(q)L=L.filter(e=>[e.n,e.z,e.l,e.c].join(" ").toLowerCase().includes(q));
+  L.sort((a,b)=>a.s<b.s?-1:a.s>b.s?1:0);
+  $("ta").textContent="Eventi sul sito ("+L.length+(L.length!==TUTTI.length?" di "+TUTTI.length:"")+")"+(GIORNO!==null?" · "+gl(dopo(GIORNO)):"");
+  $("tutti").innerHTML=L.length?"":'<p class="vuoto">Nessun evento.</p>';
+  L.forEach(e=>$("tutti").appendChild(riga(e)));
 }
+$("cerca").oninput=lista;
+$("filtri").querySelectorAll("button").forEach(b=>b.onclick=()=>{FILTRO=b.dataset.f;$("filtri").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));lista();});
+let CAPQ="stasera";
+const capAgg=()=>$("cap").value=didascaliaGiorno(CAPQ);
+$("capq").querySelectorAll("button").forEach(b=>b.onclick=()=>{CAPQ=b.dataset.q;$("capq").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));capAgg();});
+$("capc").onclick=e=>copia($("cap").value,e.target);
 const COMUNI=["Aiello del Sabato", "Altavilla Irpina", "Andretta", "Aquilonia", "Ariano Irpino", "Atripalda", "Avella", "Avellino", "Bagnoli Irpino", "Baiano", "Bisaccia", "Bonito", "Cairano", "Calabritto", "Calitri", "Candida", "Caposele", "Capriglia Irpina", "Carife", "Casalbore", "Cassano Irpino", "Castel Baronia", "Castelfranci", "Castelvetere sul Calore", "Cervinara", "Cesinali", "Chianche", "Chiusano di San Domenico", "Contrada", "Conza della Campania", "Domicella", "Flumeri", "Fontanarosa", "Forino", "Frigento", "Gesualdo", "Greci", "Grottaminarda", "Grottolella", "Guardia Lombardi", "Lacedonia", "Lapio", "Lauro", "Lioni", "Luogosano", "Manocalzati", "Marzano di Nola", "Melito Irpino", "Mercogliano", "Mirabella Eclano", "Montaguto", "Montecalvo Irpino", "Montefalcione", "Monteforte Irpino", "Montefredane", "Montefusco", "Montella", "Montemarano", "Montemiletto", "Monteverde", "Montoro", "Morra De Sanctis", "Moschiano", "Mugnano del Cardinale", "Nusco", "Ospedaletto d’Alpinolo", "Pago del Vallo di Lauro", "Parolise", "Paternopoli", "Petruro Irpino", "Pietradefusi", "Pietrastornina", "Prata di Principato Ultra", "Pratola Serra", "Quadrelle", "Quindici", "Roccabascerana", "Rocca San Felice", "Rotondi", "Salza Irpina", "San Mango sul Calore", "San Martino Valle Caudina", "San Michele di Serino", "San Nicola Baronia", "San Potito Ultra", "San Sossio Baronia", "Sant’Andrea di Conza", "Sant’Angelo a Scala", "Sant’Angelo all’Esca", "Sant’Angelo dei Lombardi", "Santa Lucia di Serino", "Santa Paolina", "Santo Stefano del Sole", "Savignano Irpino", "Scampitella", "Senerchia", "Serino", "Sirignano", "Solofra", "Sorbo Serpico", "Sperone", "Sturno", "Summonte", "Taurano", "Taurasi", "Teora", "Torella dei Lombardi", "Torre Le Nocelle", "Torrioni", "Trevico", "Tufo", "Vallata", "Vallesaccarda", "Venticano", "Villamaina", "Villanova del Battista", "Volturara Irpina", "Zungoli"];
 $("comuni").innerHTML=COMUNI.map(c=>'<option value="'+esc(c)+'">').join("");
 $("nf").elements.c.innerHTML=CAT.map(c=>"<option>"+c+"</option>").join("");
@@ -145,14 +291,15 @@ $("nf").onsubmit=async e=>{
 };
 let NOMI={};
 async function nomi(app){
-  try{const L=await (await fetch("/eventi.json",{cache:"no-cache"})).json();L.forEach(e=>NOMI[e.im]=e);}catch(_){}
-  app.forEach(e=>NOMI[e.im]=e);
+  let L=[];try{L=await (await fetch("/eventi.json",{cache:"no-cache"})).json();}catch(_){}
+  L.forEach(e=>NOMI[e.im]=e);app.forEach(e=>NOMI[e.im]=e);
+  TUTTI=L.concat(app.map(e=>Object.assign({},e,{kv:1}))).filter(e=>e&&e.s&&e.n&&e.im&&iso(e.e||e.s)>=OGGI);
 }
 function statistiche(S){
   const righe=Object.entries(S).map(([im,c])=>({im,n:(NOMI[im]&&NOMI[im].n)||im,c})).sort((a,b)=>(b.c.v||0)+(b.c.pg||0)-(a.c.v||0)-(a.c.pg||0));
   if(!righe.length){$("stat").innerHTML='<p class="vuoto">Ancora nessun dato: i numeri arrivano man mano che le persone aprono le locandine.</p>';return;}
   $("stat").innerHTML='<div class="tw"><table><thead><tr><th>Evento</th><th>Aperture</th><th>Pagina</th><th>Portami lì</th><th>Condivisi</th><th>Calendario</th><th>Instagram</th><th>Salvati ♥</th><th></th></tr></thead><tbody>'+
-   righe.map((r,i)=>'<tr><td>'+esc(r.n)+'</td><td>'+(r.c.v||0)+'</td><td>'+(r.c.pg||0)+'</td><td>'+(r.c.nav||0)+'</td><td>'+(r.c.shr||0)+'</td><td>'+(r.c.cal||0)+'</td><td>'+(r.c.ig||0)+'</td><td>'+(r.c.sv||0)+'</td><td><button type="button" data-k="'+i+'">Copia report</button></td></tr>').join("")+'</tbody></table></div>';
+   righe.map((r,i)=>'<tr><td>'+esc(r.n)+'</td><td>'+(r.c.v||0)+'</td><td>'+(r.c.pg||0)+'</td><td>'+(r.c.nav||0)+'</td><td>'+(r.c.shr||0)+'</td><td>'+(r.c.cal||0)+'</td><td>'+(r.c.ig||0)+'</td><td>'+(r.c.sv||0)+'</td><td><button type="button" data-k="'+i+'">Copia report</button></td></tr>').join("")+'</tbody><tfoot><tr><td>Totale</td>'+["v","pg","nav","shr","cal","ig","sv"].map(k=>"<td>"+righe.reduce((s,r)=>s+(r.c[k]||0),0)+"</td>").join("")+'<td></td></tr></tfoot></table></div>';
   $("stat").querySelectorAll("[data-k]").forEach(b=>b.onclick=async()=>{
     const r=righe[+b.dataset.k],c=r.c;
     const t="📊 «"+r.n+"» su Serate Irpinia\n"+((c.v||0)+(c.pg||0))+" persone hanno aperto la locandina\n"+(c.nav||0)+" hanno chiesto le indicazioni per arrivare\n"+(c.shr||0)+" l’hanno condivisa\n"+(c.cal||0)+" l’hanno salvata nel calendario\n"+(c.sv||0)+" l’hanno salvata tra i preferiti\n\nVuoi la locandina fissata in prima posizione o nelle storie Instagram? Scrivici!";
@@ -161,12 +308,13 @@ function statistiche(S){
 }
 async function carica(){
   const o=await api("GET");
-  await nomi(o.approvati);statistiche(o.stat||{});
-  $("tp").textContent="In attesa ("+o.proposte.length+")";$("ta").textContent="Già pubblicati ("+o.approvati.length+")";
+  RIT=o.ritocchi||{fissati:{},nascosti:[]};STAT=o.stat||{};
+  await nomi(o.approvati);statistiche(STAT);
+  $("tp").textContent="In attesa ("+o.proposte.length+")";
   $("prop").innerHTML=o.proposte.length?"":'<p class="vuoto">Nessuna proposta in attesa.</p>';
   o.proposte.forEach(p=>$("prop").appendChild(scheda(p)));
-  $("appr").innerHTML=o.approvati.length?"":'<p class="vuoto">Nessun evento pubblicato da qui.</p>';
-  o.approvati.slice().sort((a,b)=>a.s<b.s?-1:1).forEach(e=>$("appr").appendChild(pubblicato(e)));
+  panoramica(o.proposte.length);giorni();lista();capAgg();
+  document.title=(o.proposte.length?"("+o.proposte.length+") ":"")+"Serate Irpinia: pannello";
 }
 async function entra(){
   $("lerr").textContent="";

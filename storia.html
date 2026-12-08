@@ -120,8 +120,9 @@ $("condividi").onclick=async()=>{const f=new File([await blob()],nome(),{type:"i
 document.querySelectorAll("#giorno button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#giorno button").forEach(x=>x.classList.toggle("on",x===b));G=b.dataset.g;lista();});
 (async()=>{
   const get=async u=>{try{const r=await fetch(u,{cache:"no-cache"});return r.ok?await r.json():[];}catch(_){return[];}};
-  const[a,b]=await Promise.all([get("/eventi.json"),get("/api/eventi")]);
-  E=a.concat(Array.isArray(b)?b:[]).filter(e=>e&&e.s&&e.n&&e.im);
+  const[a,b,R]=await Promise.all([get("/eventi.json"),get("/api/eventi"),get("/api/ritocchi")]);
+  const N=(R&&R.nascosti)||[];
+  E=a.concat(Array.isArray(b)?b:[]).filter(e=>e&&e.s&&e.n&&e.im&&!N.includes(e.im));
   lista();
 })();
 </script>

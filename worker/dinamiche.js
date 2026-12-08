@@ -1,3 +1,4 @@
+import { ritocchi } from "./admin.js";
 // /stasera e /weekend: pagine costruite al momento, così sono sempre aggiornate al giorno giusto (ora italiana).
 // Usano eventi.json (gli eventi scritti nel sito) più gli eventi approvati da /admin.html.
 const SITO = "https://serateirpinia.it";
@@ -17,7 +18,13 @@ async function tutti(request, env) {
   let L = [];
   try { L = await (await env.ASSETS.fetch(new URL("/eventi.json", request.url))).json(); } catch {}
   if (env.SERATE) try { L = L.concat(JSON.parse(await env.SERATE.get("approvati") || "[]")); } catch {}
-  return L.filter(e => e && e.s && e.n && e.im);
+  const R = env.SERATE ? await ritocchi(env) : { fissati: {}, nascosti: [] };
+  const oggi = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Rome" }).format(new Date());
+  return L.filter(e => e && e.s && e.n && e.im && !R.nascosti.includes(e.im)).map(e => {
+    const tf = R.fissati[e.im];
+    if (tf) return tf >= oggi ? { ...e, top: 1 } : e;
+    return e.top && e.tf && e.tf < oggi ? { ...e, top: 0 } : e;
+  });
 }
 
 const img = e => e.src || "/locandine/" + e.im + ".webp";

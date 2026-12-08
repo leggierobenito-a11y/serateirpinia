@@ -4,7 +4,7 @@
 import { onRequestPost as proposte } from "./proposte.js";
 import { onRequestGet as eventi } from "./eventi.js";
 import { onRequestGet as locandina } from "./locandina.js";
-import { onRequest as admin } from "./admin.js";
+import { onRequest as admin, ritocchi } from "./admin.js";
 import { onRequest as home } from "./home.js";
 import { onRequest as dinamiche } from "./dinamiche.js";
 import { onRequestPost as stat } from "./stat.js";
@@ -19,6 +19,7 @@ export default {
     if (p === "/api/eventi") return m === "GET" ? eventi(ctx) : nonPermesso();
     if (p.startsWith("/api/locandina/")) return m === "GET" ? locandina({ ...ctx, params: { id: p.slice(15) } }) : nonPermesso();
     if (p === "/api/admin") return admin(ctx);
+    if (p === "/api/ritocchi") return m === "GET" ? new Response(JSON.stringify(env.SERATE ? await ritocchi(env) : {}), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=60" } }) : nonPermesso();
     if (p === "/api/stat") return m === "POST" ? stat(ctx) : nonPermesso();
     if (p === "/stasera" || p === "/weekend" || p === "/stasera/" || p === "/weekend/") return m === "GET" || m === "HEAD" ? dinamiche(ctx) : nonPermesso();
     if (p.startsWith("/api/")) return new Response("Non trovato", { status: 404 });
