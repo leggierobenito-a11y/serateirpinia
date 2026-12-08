@@ -314,7 +314,7 @@ body:has(dialog[open]){overflow:hidden}
 #dlg .acts{position:sticky;bottom:0;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:14px -20px 0;padding:10px 16px calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(rgba(12,17,27,0),rgba(12,17,27,.97) 16%);z-index:3}
 #dlg .acts .btn{display:flex;align-items:center;margin:0;padding:8px 6px;font-size:.88rem;min-height:40px;white-space:nowrap;justify-content:center;text-align:center}
 #dlg .acts .go{grid-column:1/-1}
-#dlg .acts{grid-template-columns:repeat(4,1fr)}
+#dlg .acts{grid-template-columns:repeat(3,1fr)}
 #dlg .acts .btn:not(.go){flex-direction:column;gap:3px;font-size:.76rem;padding:7px 2px;line-height:1.1}
 
 /* locandina a schermo intero */
@@ -341,6 +341,16 @@ body:has(dialog[open]){overflow:hidden}
 .sv[aria-pressed="true"]{background:var(--hot);color:var(--on-hot)}
 .hs{font-style:normal;color:#ff6b8a}
 .qk{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}
+.qk2{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 18px}
+.qk2 a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;text-decoration:none;color:var(--ink);padding:10px 6px;border-radius:16px;border:1.5px solid var(--line);background:var(--card);font:600 .85rem/1.2 var(--body);min-height:64px}
+.qk2 a>span{font-size:1.3rem;line-height:1}
+.qk2 .mapc{grid-column:1/-1;flex-direction:row;justify-content:flex-start;gap:14px;text-align:left;padding:16px 18px;min-height:86px;border:2px solid var(--y);position:relative;overflow:hidden;
+  background:radial-gradient(circle at 88% 30%,rgba(245,184,46,.28),transparent 45%),repeating-linear-gradient(0deg,rgba(255,255,255,.045) 0 1px,transparent 1px 26px),repeating-linear-gradient(90deg,rgba(255,255,255,.045) 0 1px,transparent 1px 26px),#121826;box-shadow:0 0 28px rgba(245,184,46,.18)}
+.qk2 .mapc .mi{font-size:2.4rem}
+.qk2 .mapc b{display:block;font:italic 800 1.6rem/1 var(--head);text-transform:uppercase;color:var(--y)}
+.qk2 .mapc small{display:block;margin-top:4px;font:400 .9rem/1.3 var(--body);color:var(--muted)}
+.qk2 .mapc i{margin-left:auto;font-style:normal;font-size:1.6rem;color:var(--y)}
+@media (hover:hover) and (pointer:fine){.qk2 a:hover{border-color:var(--hot)}}
 .qk a{text-decoration:none;padding:9px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-weight:600;font-size:.92rem}
 @media (hover:hover) and (pointer:fine){.qk a:hover{border-color:var(--hot)}}
 
@@ -383,6 +393,10 @@ body:has(dialog[open]){overflow:hidden}
   <div class="rail" id="rail"></div>
 
   <h1 class="sec" id="esplora">Eventi in Irpinia</h1>
+  <nav class="qk2" aria-label="Altri modi per trovare eventi">
+    <a class="mapc" href="/mappa"><span class="mi" aria-hidden="true">🗺️</span><span><b>Mappa degli eventi</b><small>Guarda cosa c’è nei paesi vicino a te</small></span><i aria-hidden="true">→</i></a>
+    <a href="/stasera"><span aria-hidden="true">🌙</span>Cosa fare stasera</a><a href="/weekend"><span aria-hidden="true">🎉</span>Questo weekend</a><a href="/paesi/"><span aria-hidden="true">📍</span>Eventi per paese</a>
+  </nav>
   <p class="intro">Cosa fare oggi ad Avellino e in provincia: sagre, concerti, feste di piazza, DJ set, mercatini di Natale e tradizioni in tutti i paesi dell’Irpinia. Scegli il giorno, la categoria o la zona e trova la serata giusta.</p>
   <div class="chips" id="wchips" role="group" aria-label="Data"></div>
   <div class="chips" id="chips" role="group" aria-label="Categoria"></div>
@@ -392,7 +406,6 @@ body:has(dialog[open]){overflow:hidden}
   </div>
   <p class="count" id="count" aria-live="polite"></p>
   <div class="grid" id="grid"></div>
-  <nav class="qk" aria-label="Altri modi per trovare eventi"><a href="/stasera">🌙 Cosa fare stasera</a><a href="/weekend">🎉 Questo weekend</a><a href="/mappa">🗺️ Mappa degli eventi</a><a href="/paesi/">📍 Eventi per paese</a></nav>
 
   <h2 class="sec" id="calendario">Calendario eventi in Irpinia</h2>
   <details class="agw">
@@ -694,11 +707,10 @@ async function conLogo(e){
 }
 function apri(i){
   const e=EVENTI[i];
-  $("dbody").innerHTML='<button class="xb" type="button" id="cl0" aria-label="Chiudi">✕</button>'+po(e,1)+'<div class="db"><button type="button" class="sv" id="sv" aria-pressed="'+SAV.includes(e.im)+'">'+(SAV.includes(e.im)?"♥ Salvato":"♡ Salva")+'</button><h3 class="dh">'+esc(e.n)+'</h3><p class="r"><b>Quando</b> '+lab(e)+(e.h?'<br>'+esc(e.h):'')+'</p><p class="r"><b>Dove</b> '+esc(e.l)+', '+esc(e.z)+'</p>'+(e.pt||e.p>=0?'<p class="r"><b>Prezzo</b> '+prz(e)+'</p>':'')+'<p>'+esc(e.x||"")+'</p><div class="acts"><a class="btn go" href="https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(e.z+", AV, Italia")+'" target="_blank" rel="noopener">'+IC.nav+'Portami a '+esc(e.z)+'</a><button class="btn alt" type="button" id="shr">'+IC.shr+'<span>Condividi</span></button><button class="btn alt" type="button" id="dl">'+IC.dl+'<span>Scarica</span></button><button class="btn alt" type="button" id="cal">'+IC.cal+'Calendario</button><a class="btn alt" href="https://www.instagram.com/serateirpinia/" target="_blank" rel="noopener">'+IC.ig+'Instagram</a></div></div>';
+  $("dbody").innerHTML='<button class="xb" type="button" id="cl0" aria-label="Chiudi">✕</button>'+po(e,1)+'<div class="db"><button type="button" class="sv" id="sv" aria-pressed="'+SAV.includes(e.im)+'">'+(SAV.includes(e.im)?"♥ Salvato":"♡ Salva")+'</button><h3 class="dh">'+esc(e.n)+'</h3><p class="r"><b>Quando</b> '+lab(e)+(e.h?'<br>'+esc(e.h):'')+'</p><p class="r"><b>Dove</b> '+esc(e.l)+', '+esc(e.z)+'</p>'+(e.pt||e.p>=0?'<p class="r"><b>Prezzo</b> '+prz(e)+'</p>':'')+'<p>'+esc(e.x||"")+'</p><div class="acts"><a class="btn go" href="https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(e.z+", AV, Italia")+'" target="_blank" rel="noopener">'+IC.nav+'Portami a '+esc(e.z)+'</a><button class="btn alt" type="button" id="shr">'+IC.shr+'<span>Condividi</span></button><button class="btn alt" type="button" id="dl">'+IC.dl+'<span>Scarica</span></button><a class="btn alt" href="https://www.instagram.com/serateirpinia/" target="_blank" rel="noopener">'+IC.ig+'Instagram</a></div></div>';
   $("dlg").showModal();$("dlg").scrollTop=0;traccia(e.im,"v");
   $("dbody").querySelector(".go").addEventListener("click",()=>traccia(e.im,"nav"));
   $("dbody").querySelector('.acts a[href*="instagram.com"]').addEventListener("click",()=>traccia(e.im,"ig"));const pf=$("dbody").querySelector(".po.full");$("cl0").onclick=()=>$("dlg").close();
-  $("cal").onclick=()=>{traccia(e.im,"cal");ics(e);};
   /* locandina con il logo di Serate Irpinia sotto: è quella che si scarica, si condivide e si vede a schermo intero */
   let FILE=null,ZURL="";$("dlg").dataset.im=e.im;
   const pronto=conLogo(e).then(b=>{if(!b)throw 0;FILE=new File([b],e.im+"-serateirpinia.jpg",{type:"image/jpeg"});ZURL=URL.createObjectURL(b);
