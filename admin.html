@@ -111,7 +111,7 @@ tfoot td{font-weight:700;color:var(--y)}
     <h2 id="tp">In attesa</h2>
     <div id="prop"></div>
     <h2 id="ta">Eventi sul sito</h2>
-    <p class="leg">📌 <b>Fissa</b> mette la locandina in prima posizione fino al giorno che scegli (per chi paga lo sponsor). 🙈 <b>Nascondi</b> la toglie da home, Stasera, Weekend e mappa (per un evento annullato). Le modifiche si vedono entro qualche minuto.</p>
+    <p class="leg">📌 <b>Fissa</b> mette la locandina in prima posizione fino al giorno che scegli (per chi paga lo sponsor). 🙈 <b>Nascondi</b> la toglie da home, Stasera, Weekend e mappa (per un evento annullato). ✏️ <b>Modifica</b> cambia nome, date, orari, luogo, prezzo e descrizione di qualsiasi evento. Le modifiche si vedono entro qualche minuto.</p>
     <input id="cerca" type="search" placeholder="Cerca per nome, paese, locale…" style="margin:10px 0">
     <div class="fl" id="filtri"><button type="button" data-f="" class="on">Tutti</button><button type="button" data-f="fix">📌 Fissati</button><button type="button" data-f="nas">🙈 Nascosti</button><button type="button" data-f="kv">Aggiunti da qui</button></div>
     <div id="tutti"></div>
@@ -223,12 +223,14 @@ function riga(e){
   const d=document.createElement("div"),nas=nascosto(e),ff=fissoFino(e),c=STAT[e.im]||{};
   d.className="ap"+(nas?" nas":"");
   d.innerHTML='<a href="'+esc(img(e))+'" target="_blank" rel="noopener"><img src="'+esc(img(e))+'" alt="" loading="lazy"></a><div class="ed"><b>'+esc(e.n)+'</b><span>'+esc(e.e&&e.e!==e.s?giornoBreve(e.s)+" – "+giornoBreve(e.e):giornoBreve(e.s))+" · "+esc(e.z)+" · "+esc(e.c)+'</span>'
-   +(ff?'<span class="tg">📌 Fissata fino al '+esc(giornoBreve(ff))+'</span>':e.top?'<span class="tg">In evidenza (dal sito)</span>':"")+(nas?'<span class="tg n">🙈 Nascosto</span>':"")+(e.kv?'<span class="tg k">Aggiunto da qui</span>':"")
+   +(ff?'<span class="tg">📌 Fissata fino al '+esc(giornoBreve(ff))+'</span>':e.top?'<span class="tg">In evidenza (dal sito)</span>':"")+(nas?'<span class="tg n">🙈 Nascosto</span>':"")+(e.kv?'<span class="tg k">Aggiunto da qui</span>':"")+(e.mod?'<span class="tg k">✏️ Modificato</span>':"")
    +'<span class="mini">👁 '+((c.v||0)+(c.pg||0))+" aperture · 📍 "+(c.nav||0)+" Portami lì · ↗ "+(c.shr||0)+" condivisi · ♥ "+(c.sv||0)+" · ⬇ "+(c.dl||0)+'</span>'
    +'<div class="bb"><a class="sb" href="/storia.html?sp='+encodeURIComponent(e.im)+'" target="_blank" rel="noopener">📱 Storia sponsor</a><button type="button" data-a="cap">📝 Didascalia</button><button type="button" data-a="link">🔗 Link</button>'
    +(ff?'<button type="button" data-a="sfissa">📌 Togli dal fisso</button>':'<button type="button" data-a="fissa">📌 Fissa</button>')
    +(nas?'<button type="button" data-a="mostra">👁 Mostra di nuovo</button>':'<button type="button" data-a="nascondi">🙈 Nascondi</button>')
-   +(e.kv?'<button type="button" data-a="mod">✏️ Modifica</button><button type="button" class="r" data-a="togli">🗑 Togli</button>':"")
+   +'<button type="button" data-a="mod">✏️ Modifica</button>'
+   +(e.mod?'<button type="button" data-a="rip">↩️ Torna all’originale</button>':"")
+   +(e.kv?'<button type="button" class="r" data-a="togli">🗑 Togli</button>':"")
    +'</div></div>';
   const az=async(corpo,b)=>{b.disabled=true;try{await api("POST",corpo);await carica();}catch(x){alert(x.message);b.disabled=false;}};
   d.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{
@@ -239,12 +241,13 @@ function riga(e){
     else if(a==="sfissa")az({azione:"sfissa",im:e.im},b);
     else if(a==="nascondi"){if(confirm("Nascondere “"+e.n+"” dal sito? Potrai rimetterlo quando vuoi."))az({azione:"nascondi",im:e.im},b);}
     else if(a==="mostra")az({azione:"mostra",im:e.im},b);
+    else if(a==="rip"){if(confirm("Annullare le tue modifiche a “"+e.n+"”?"))az({azione:"ripristina",im:e.im},b);}
     else if(a==="togli"){if(confirm("Togliere “"+e.n+"” dal sito? La locandina viene cancellata."))az({azione:"rimuovi",id:e.id},b);}
     else if(a==="mod"){
       const box=d.querySelector(".ed");if(box.querySelector("form"))return;
       const f=document.createElement("form");f.innerHTML=campi(e)+'<div class="acts"><button class="btn" type="submit">Salva le modifiche</button><button class="btn o" type="button" data-x>Annulla</button></div><p class="err"></p>';
-      box.appendChild(f);f.querySelector("[data-x]").onclick=()=>f.remove();
-      f.onsubmit=async ev=>{ev.preventDefault();const bt=f.querySelector("[type=submit]");bt.disabled=true;try{await api("POST",{azione:"modifica",id:e.id,evento:leggi(f)});await carica();}catch(x){f.querySelector(".err").textContent=x.message;bt.disabled=false;}};
+      if(!e.kv){const k=f.querySelector(".chk");if(k)k.remove();}box.appendChild(f);f.querySelector("[data-x]").onclick=()=>f.remove();
+      f.onsubmit=async ev=>{ev.preventDefault();const bt=f.querySelector("[type=submit]");bt.disabled=true;try{await api("POST",e.kv?{azione:"modifica",id:e.id,evento:leggi(f)}:{azione:"modsito",im:e.im,evento:leggi(f)});await carica();}catch(x){f.querySelector(".err").textContent=x.message;bt.disabled=false;}};
     }
   });
   return d;
@@ -294,7 +297,8 @@ let NOMI={};
 async function nomi(app){
   let L=[];try{L=await (await fetch("/eventi.json",{cache:"no-cache"})).json();}catch(_){}
   L.forEach(e=>NOMI[e.im]=e);app.forEach(e=>NOMI[e.im]=e);
-  TUTTI=L.concat(app.map(e=>Object.assign({},e,{kv:1}))).filter(e=>e&&e.s&&e.n&&e.im&&iso(e.e||e.s)>=OGGI);
+  const ritocca=(e,M)=>{const m=M&&M[e.im];if(!m)return e;const o=Object.assign({},e,{mod:1});if(m.s&&(m.s!==e.s||(m.e||null)!==(e.e||null)))delete o.r;for(const k in m)if(m[k]===null)delete o[k];else o[k]=m[k];return o;};
+  TUTTI=L.map(e=>ritocca(e,RIT.modifiche)).concat(app.map(e=>Object.assign({},e,{kv:1}))).filter(e=>e&&e.s&&e.n&&e.im&&iso(e.e||e.s)>=OGGI);
 }
 function statistiche(S){
   const righe=Object.entries(S).map(([im,c])=>({im,n:(NOMI[im]&&NOMI[im].n)||im,c})).sort((a,b)=>(b.c.v||0)+(b.c.pg||0)-(a.c.v||0)-(a.c.pg||0));
@@ -309,7 +313,7 @@ function statistiche(S){
 }
 async function carica(){
   const o=await api("GET");
-  RIT=o.ritocchi||{fissati:{},nascosti:[]};STAT=o.stat||{};
+  RIT=Object.assign({fissati:{},nascosti:[],modifiche:{}},o.ritocchi||{});STAT=o.stat||{};
   await nomi(o.approvati);statistiche(STAT);
   $("tp").textContent="In attesa ("+o.proposte.length+")";
   $("prop").innerHTML=o.proposte.length?"":'<p class="vuoto">Nessuna proposta in attesa.</p>';

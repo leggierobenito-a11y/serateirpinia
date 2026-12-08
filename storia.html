@@ -43,11 +43,13 @@ canvas{width:100%;height:auto;border-radius:18px;border:1px solid var(--line);di
     <div id="spbox" hidden>
       <p class="m">Una sola locandina grande al centro, per chi paga la sponsorizzazione. Scegli l’evento qui sotto, oppure carica una locandina che non è sul sito.</p>
       <label class="fld">Scritta in alto<input id="sptit" value="DA NON PERDERE" maxlength="22"></label>
+      <label class="fld">Nome dell’evento<input id="spn" maxlength="80"></label>
+      <label class="fld">Quando<input id="spq" maxlength="60" placeholder="Es. Sabato 19 dicembre · dalle 22:00"></label>
+      <label class="fld">Dove<input id="spz" maxlength="60" placeholder="Es. Avellino"></label>
+      <label class="fld">Scritta nel pulsante giallo<input id="spb" maxlength="40" value="Info e navigatore su serateirpinia.it"></label>
+      <p class="m">Puoi cambiare tutte le scritte: quando scegli un evento si riempiono da sole.</p>
       <details class="fld"><summary>📤 Carica una locandina che non è sul sito</summary>
         <label class="fld">Locandina<input type="file" id="spfile" accept="image/*"></label>
-        <label class="fld">Nome dell’evento<input id="spn" maxlength="80"></label>
-        <label class="fld">Quando<input id="spq" maxlength="60" placeholder="Es. Sabato 19 dicembre · dalle 22:00"></label>
-        <label class="fld">Dove<input id="spz" maxlength="60" placeholder="Es. Avellino"></label>
       </details>
     </div>
     <div class="lst" id="lst"></div>
@@ -75,11 +77,13 @@ function periodo(){
 }
 let SP="",SPIMG=null;
 const quandoE=e=>{const f=d=>d.getDate()+" "+MM[d.getMonth()];if(e.e&&e.e!==e.s)return"Dal "+f(iso(e.s))+" al "+f(iso(e.e));const d=iso(e.s);return GG[d.getDay()][0].toUpperCase()+GG[d.getDay()].slice(1)+" "+f(d);};
+function riempi(){const e=E.find(x=>x.im===SP);if(!e)return;$("spn").value=e.n;$("spq").value=quandoE(e)+(e.h&&e.h.length<=24?" · "+e.h:"");$("spz").value=e.z;}
 function listaSp(){
   const L=E.filter(e=>iso(e.e||e.s)>=oggi).sort((x,y)=>(y.top?1:0)-(x.top?1:0)||(x.s<y.s?-1:1));
   if(!SP&&!SPIMG&&L.length)SP=L[0].im;
+  riempi();
   $("lst").innerHTML=L.map(e=>'<label class="'+(SP===e.im&&!SPIMG?"on":"")+'"><input type="radio" name="sp" value="'+esc(e.im)+'"'+(SP===e.im&&!SPIMG?" checked":"")+'><img src="'+esc(src(e))+'" alt=""><span>'+(e.top?"📌 ":"")+esc(e.n)+'<small>'+esc(quandoE(e))+" · "+esc(e.z)+'</small></span></label>').join("");
-  $("lst").querySelectorAll("input").forEach(i=>i.onchange=()=>{SP=i.value;SPIMG=null;$("spfile").value="";$("lst").querySelectorAll("label").forEach(l=>l.classList.toggle("on",l.contains(i)));disegna();});
+  $("lst").querySelectorAll("input").forEach(i=>i.onchange=()=>{SP=i.value;SPIMG=null;$("spfile").value="";riempi();$("lst").querySelectorAll("label").forEach(l=>l.classList.toggle("on",l.contains(i)));disegna();});
   disegna();
 }
 function lista(){
@@ -111,7 +115,7 @@ async function disegna(){
   const my=++gen;const cv=$("cv"),c=cv.getContext("2d");const W=1080,H=1920;
   const[, ,T1,T2,DT]=periodo();
   const es=SEL.map(im=>E.find(e=>e.im===im)).filter(Boolean);
-  const imgs=await Promise.all(es.map(e=>carica(src(e))));const logo=await carica("/icon-512.png");
+  const imgs=await Promise.all(es.map(e=>carica(src(e))));const logo=await carica("/logo.webp");
   await FONT;if(my!==gen)return;
   // sfondo
   c.fillStyle="#0B0F17";c.fillRect(0,0,W,H);
@@ -148,9 +152,9 @@ async function disegna(){
 async function disegnaSp(){
   const my=++gen;const c=$("cv").getContext("2d");const W=1080,H=1920;
   let e=E.find(x=>x.im===SP)||{};let im;
-  if(SPIMG){im=SPIMG;e={n:$("spn").value.trim(),q:$("spq").value.trim(),z:$("spz").value.trim()};}
-  else im=e.im?await carica(src(e)):null;
-  const logo=await carica("/icon-512.png");await FONT;if(my!==gen)return;
+  im=SPIMG||(e.im?await carica(src(e)):null);
+  e={n:$("spn").value.trim(),q:$("spq").value.trim(),z:$("spz").value.trim()};
+  const logo=await carica("/logo.webp");await FONT;if(my!==gen)return;
   c.fillStyle="#0B0F17";c.fillRect(0,0,W,H);
   // sfondo: la locandina stessa, sfocata e scurita
   if(im){const t=document.createElement("canvas");t.width=27;t.height=48;const tc=t.getContext("2d");const kb=Math.max(27/im.width,48/im.height);
@@ -162,21 +166,21 @@ async function disegnaSp(){
   testo(c,"Eventi · Sagre · Concerti",226,204,700,"500 34px Barlow","#9AA0B0");
   testo(c,($("sptit").value.trim()||"DA NON PERDERE").toUpperCase(),W/2,375,W-120,"italic 800 120px 'Barlow Condensed'","#F5B82E","center");
   // locandina al centro
-  const top=425,bot=1405,maxW=900;
+  const top=420,bot=1385,maxW=900;
   if(im){const k=Math.min(maxW/im.width,(bot-top)/im.height),w=im.width*k,h=im.height*k,x=(W-w)/2,y=top+((bot-top)-h)/2;
     c.save();c.shadowColor="rgba(245,184,46,.45)";c.shadowBlur=60;rr(c,x,y,w,h,26);c.fillStyle="#000";c.fill();c.restore();
     c.save();rr(c,x,y,w,h,26);c.clip();c.drawImage(im,x,y,w,h);c.restore();
     c.strokeStyle="#F5B82E";c.lineWidth=7;rr(c,x,y,w,h,26);c.stroke();}
   else testo(c,"Scegli un evento o carica una locandina",W/2,940,900,"700 44px Barlow","#9AA0B0","center");
   // testo sotto
-  const sp=e.n?testo2(c,e.n,1520,W-120,66,"#F4F1E8"):0;
+  const sp=e.n?testo2(c,e.n,1525,W-120,66,"#F4F1E8"):0;
   const riga=[e.q||(e.s?quandoE(e):""),e.z?"📍 "+e.z:""].filter(Boolean).join("  ·  ");
-  if(riga)testo(c,riga,W/2,1592+sp*.6,W-120,"700 40px Barlow","#F5B82E","center");
+  if(riga)testo(c,riga,W/2,1602+sp*.75,W-120,"700 40px Barlow","#F5B82E","center");
   rr(c,70,1690,W-140,150,75);c.fillStyle="#F5B82E";c.fill();
-  testo(c,"Info e navigatore su serateirpinia.it",W/2,1762,W-200,"italic 800 58px 'Barlow Condensed'","#0B0F17","center");
+  testo(c,$("spb").value.trim()||"Info e navigatore su serateirpinia.it",W/2,1762,W-200,"italic 800 58px 'Barlow Condensed'","#0B0F17","center");
   testo(c,"link in bio ↑",W/2,1814,W-200,"700 34px Barlow","#0B0F17","center");
 }
-["sptit","spn","spq","spz"].forEach(id=>$(id).oninput=()=>disegna());
+["sptit","spn","spq","spz","spb"].forEach(id=>$(id).oninput=()=>disegna());
 $("spfile").onchange=async ev=>{const f=ev.target.files[0];if(!f)return;const u=URL.createObjectURL(f);SPIMG=await carica(u);SP="";$("lst").querySelectorAll("label").forEach(l=>{l.classList.remove("on");l.querySelector("input").checked=false;});disegna();};
 const blob=()=>new Promise(r=>$("cv").toBlob(r,"image/png"));
 const nome=()=>"serate-irpinia-"+(G==="sponsor"?"sponsor-"+(SP||"locandina"):G)+"-"+oggi.toISOString().slice(0,10)+".png";
@@ -188,7 +192,8 @@ document.querySelectorAll("#giorno button").forEach(b=>b.onclick=()=>{document.q
   const get=async u=>{try{const r=await fetch(u,{cache:"no-cache"});return r.ok?await r.json():[];}catch(_){return[];}};
   const[a,b,R]=await Promise.all([get("/eventi.json"),get("/api/eventi"),get("/api/ritocchi")]);
   const N=(R&&R.nascosti)||[];
-  E=a.concat(Array.isArray(b)?b:[]).filter(e=>e&&e.s&&e.n&&e.im&&!N.includes(e.im));
+  const ritocca=(e,M)=>{const m=M&&M[e.im];if(!m)return e;const o=Object.assign({},e,{mod:1});if(m.s&&(m.s!==e.s||(m.e||null)!==(e.e||null)))delete o.r;for(const k in m)if(m[k]===null)delete o[k];else o[k]=m[k];return o;};
+  E=a.concat(Array.isArray(b)?b:[]).map(e=>ritocca(e,R&&R.modifiche)).filter(e=>e&&e.s&&e.n&&e.im&&!N.includes(e.im));
   const q=new URLSearchParams(location.search).get("sp");
   if(q!==null){SP=q;G="sponsor";document.querySelectorAll("#giorno button").forEach(x=>x.classList.toggle("on",x.dataset.g==="sponsor"));}
   lista();

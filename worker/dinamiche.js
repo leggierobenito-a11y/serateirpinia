@@ -20,7 +20,8 @@ async function tutti(request, env) {
   if (env.SERATE) try { L = L.concat(JSON.parse(await env.SERATE.get("approvati") || "[]")); } catch {}
   const R = env.SERATE ? await ritocchi(env) : { fissati: {}, nascosti: [] };
   const oggi = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Rome" }).format(new Date());
-  return L.filter(e => e && e.s && e.n && e.im && !R.nascosti.includes(e.im)).map(e => {
+  const ritocca=(e,M)=>{const m=M&&M[e.im];if(!m)return e;const o=Object.assign({},e,{mod:1});if(m.s&&(m.s!==e.s||(m.e||null)!==(e.e||null)))delete o.r;for(const k in m)if(m[k]===null)delete o[k];else o[k]=m[k];return o;};
+  return L.filter(e => e && e.s && e.n && e.im && !R.nascosti.includes(e.im)).map(e => ritocca(e, R.modifiche)).map(e => {
     const tf = R.fissati[e.im];
     if (tf) return tf >= oggi ? { ...e, top: 1 } : e;
     return e.top && e.tf && e.tf < oggi ? { ...e, top: 0 } : e;

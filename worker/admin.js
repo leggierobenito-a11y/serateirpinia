@@ -17,7 +17,7 @@ async function autorizzato(request, env) {
 }
 const approvati = async env => JSON.parse(await env.SERATE.get("approvati") || "[]");
 // ritocchi: locandine fissate in evidenza fino a una data (anche quelle scritte nel sito) e eventi nascosti (annullati).
-export const ritocchi = async env => { try { const r = JSON.parse(await env.SERATE.get("ritocchi") || "{}"); return { fissati: r.fissati || {}, nascosti: r.nascosti || [] }; } catch { return { fissati: {}, nascosti: [] }; } };
+export const ritocchi = async env => { try { const r = JSON.parse(await env.SERATE.get("ritocchi") || "{}"); return { fissati: r.fissati || {}, nascosti: r.nascosti || [], modifiche: r.modifiche || {} }; } catch { return { fissati: {}, nascosti: [], modifiche: {} }; } };
 const imOk = s => /^[\w-]{1,80}$/.test(s);
 
 export async function onRequest({ request, env }) {
@@ -49,7 +49,7 @@ export async function onRequest({ request, env }) {
 
   if ((request.headers.get("content-type") || "").includes("multipart/form-data")) return aggiungi(request, env);
   let q; try { q = await request.json(); } catch { return j({ errore: "Richiesta non valida." }, 400); }
-  if (["fissa", "sfissa", "nascondi", "mostra"].includes(q.azione)) {
+  if (["fissa", "sfissa", "nascondi", "mostra", "modsito", "ripristina"].includes(q.azione)) {
     const im = txt(q.im, 80);
     if (!imOk(im)) return j({ errore: "Evento non valido." }, 400);
     const r = await ritocchi(env);
@@ -59,6 +59,22 @@ export async function onRequest({ request, env }) {
       r.fissati[im] = tf;
     }
     if (q.azione === "sfissa") delete r.fissati[im];
+    // modifica di un evento scritto nel sito: si salvano solo i campi nuovi (null = campo tolto)
+    if (q.azione === "modsito") {
+      const m = q.evento || {}, mod = {
+        n: txt(m.n, 120), s: txt(m.s, 10), e: txt(m.e, 10), h: txt(m.h, 200), l: txt(m.l, 120), z: txt(m.z, 60),
+        c: CAT.includes(m.c) ? m.c : "Serate e feste", pt: txt(m.pt, 200), x: txt(m.x, 1200),
+      };
+      const p = txt(m.p, 8);
+      mod.p = p !== "" && /^\d{1,5}(\.\d{1,2})?$/.test(p) ? Number(p) : null;
+      if (!mod.n || !mod.l || !mod.z || !dataOk(mod.s)) return j({ errore: "Servono almeno titolo, data, luogo e paese." }, 400);
+      if (mod.e && (!dataOk(mod.e) || mod.e < mod.s)) return j({ errore: "La data di fine non è valida." }, 400);
+      if (mod.e === mod.s) mod.e = "";
+      for (const k of ["e", "h", "pt", "x"]) if (!mod[k]) mod[k] = null;
+      r.modifiche[im] = mod;
+      const k = Object.keys(r.modifiche); for (const x of k.slice(0, Math.max(0, k.length - 300))) delete r.modifiche[x];
+    }
+    if (q.azione === "ripristina") delete r.modifiche[im];
     if (q.azione === "nascondi" && !r.nascosti.includes(im)) r.nascosti.push(im);
     if (q.azione === "mostra") r.nascosti = r.nascosti.filter(x => x !== im);
     const oggi = new Date().toISOString().slice(0, 10);
