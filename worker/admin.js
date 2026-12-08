@@ -33,10 +33,18 @@ export async function onRequest({ request, env }) {
       cursor = r.list_complete ? null : r.cursor;
     } while (cursor);
     proposte.sort((a, b) => a.creato < b.creato ? -1 : 1);
-    return j({ proposte, approvati: await approvati(env) });
+    const stat = {};
+    cursor = undefined;
+    do {
+      const r = await env.SERATE.list({ prefix: "st:", cursor });
+      await Promise.all(r.keys.map(async k => { const v = await env.SERATE.get(k.name); if (v) stat[k.name.slice(3)] = JSON.parse(v); }));
+      cursor = r.list_complete ? null : r.cursor;
+    } while (cursor);
+    return j({ proposte, approvati: await approvati(env), stat });
   }
   if (request.method !== "POST") return j({ errore: "Metodo non permesso." }, 405);
 
+  if ((request.headers.get("content-type") || "").includes("multipart/form-data")) return aggiungi(request, env);
   let q; try { q = await request.json(); } catch { return j({ errore: "Richiesta non valida." }, 400); }
   const id = txt(q.id, 40);
   if (!/^[a-z0-9]{6,40}$/.test(id)) return j({ errore: "Evento non valido." }, 400);
@@ -76,4 +84,39 @@ export async function onRequest({ request, env }) {
     return j({ ok: true });
   }
   return j({ errore: "Azione sconosciuta." }, 400);
+}
+
+// Aggiungi un evento direttamente da /admin.html (con la locandina), senza passare dalle proposte.
+const tipoImg = b => b[0] === 0xff && b[1] === 0xd8 ? "image/jpeg"
+  : b[0] === 0x89 && b[1] === 0x50 ? "image/png"
+  : b[0] === 0x52 && b[1] === 0x49 && b[8] === 0x57 && b[9] === 0x45 ? "image/webp" : "";
+async function aggiungi(request, env) {
+  let f; try { f = await request.formData(); } catch { return j({ errore: "Richiesta non valida." }, 400); }
+  const id = Date.now().toString(36) + crypto.getRandomValues(new Uint32Array(2)).join("").slice(0, 10);
+  const ev = {
+    id, s: txt(f.get("s"), 10), e: txt(f.get("e"), 10), h: txt(f.get("h"), 200), n: txt(f.get("n"), 120), l: txt(f.get("l"), 120), z: txt(f.get("z"), 60),
+    c: CAT.includes(f.get("c")) ? f.get("c") : "Serate e feste", pt: txt(f.get("pt"), 200), x: txt(f.get("x"), 1200),
+    im: "u" + id, src: "/api/locandina/" + id,
+  };
+  const p = txt(f.get("p"), 8).replace(",", ".");
+  if (p !== "" && /^\d{1,5}(\.\d{1,2})?$/.test(p)) ev.p = Number(p);
+  if (f.get("top")) ev.top = 1;
+  if (!ev.n || !ev.l || !ev.z || !dataOk(ev.s)) return j({ errore: "Servono almeno titolo, data, luogo e paese." }, 400);
+  if (ev.e && (!dataOk(ev.e) || ev.e < ev.s)) return j({ errore: "La data di fine non è valida." }, 400);
+  for (const k of ["e", "h", "pt", "x"]) if (!ev[k]) delete ev[k];
+  if (ev.e === ev.s) delete ev.e;
+  const img = f.get("locandina");
+  if (!img || typeof img === "string") return j({ errore: "Manca la locandina." }, 400);
+  const buf = new Uint8Array(await img.arrayBuffer());
+  if (buf.length > 4 * 1024 * 1024) return j({ errore: "La locandina è troppo pesante." }, 400);
+  const tipo = tipoImg(buf);
+  if (!tipo) return j({ errore: "La locandina deve essere un'immagine JPG, PNG o WebP." }, 400);
+  const ar = Number(f.get("ar"));
+  ev.ar = ar > 0.2 && ar < 3 ? Math.round(ar * 10000) / 10000 : 0.75;
+  await env.SERATE.put("img:" + id, buf, { metadata: { tipo } });
+  const oggi = new Date().toISOString().slice(0, 10);
+  const L = (await approvati(env)).filter(e => (e.e || e.s) >= oggi);
+  L.push(ev);
+  await env.SERATE.put("approvati", JSON.stringify(L));
+  return j({ ok: true });
 }

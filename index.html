@@ -599,6 +599,10 @@ COMUNI.sort((a,b)=>a.localeCompare(b,"it")).forEach(z=>{
 });
 $("q").oninput=e=>{S.q=e.target.value;lista();};
 $("z").onchange=e=>{S.z=e.target.value;vt(lista);};
+/* statistiche: un solo invio per visita, quando la pagina viene chiusa o nascosta */
+const STQ=[];const st=(im,a)=>{if(im&&!STQ.some(x=>x[0]===im&&x[1]===a))STQ.push([im,a]);};
+const stInvia=()=>{if(!STQ.length)return;const b=JSON.stringify(STQ.splice(0));if(navigator.sendBeacon)navigator.sendBeacon("/api/stat",b);else fetch("/api/stat",{method:"POST",body:b,keepalive:true}).catch(()=>{});};
+addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")stInvia();});addEventListener("pagehide",stInvia);
 const IC={
  nav:'<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M21.7 2.3a1 1 0 0 0-1.1-.2l-18 8a1 1 0 0 0 .1 1.9l7.4 2 2 7.4a1 1 0 0 0 1.9.1l8-18a1 1 0 0 0-.3-1.2z"/></svg>',
  shr:'<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>',
@@ -612,10 +616,12 @@ document.addEventListener("click",ev=>{
 function apri(i){
   const e=EVENTI[i];
   $("dbody").innerHTML='<button class="xb" type="button" id="cl0" aria-label="Chiudi">✕</button>'+po(e,1)+'<div class="db"><h3 class="dh">'+esc(e.n)+'</h3><p class="r"><b>Quando</b> '+lab(e)+(e.h?'<br>'+esc(e.h):'')+'</p><p class="r"><b>Dove</b> '+esc(e.l)+', '+esc(e.z)+'</p>'+(e.pt||e.p>=0?'<p class="r"><b>Prezzo</b> '+prz(e)+'</p>':'')+'<p>'+esc(e.x||"")+'</p><div class="acts"><a class="btn go" href="https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(e.z+", AV, Italia")+'" target="_blank" rel="noopener">'+IC.nav+'Portami a '+esc(e.z)+'</a><button class="btn alt" type="button" id="shr">'+IC.shr+'<span>Condividi</span></button><button class="btn alt" type="button" id="cal">'+IC.cal+'Calendario</button><a class="btn alt" href="https://www.instagram.com/serateirpinia/" target="_blank" rel="noopener">'+IC.ig+'Instagram</a></div></div>';
-  $("dlg").showModal();$("dlg").scrollTop=0;const pf=$("dbody").querySelector(".po.full");if(pf)pf.onclick=()=>{$("zimg").src=SRC[e.im];$("zimg").alt="Locandina di "+e.n;$("zoom").showModal();};$("cl0").onclick=()=>$("dlg").close();
-  $("cal").onclick=()=>ics(e);
+  $("dlg").showModal();$("dlg").scrollTop=0;st(e.im,"v");
+  $("dbody").querySelector(".go").addEventListener("click",()=>st(e.im,"nav"));
+  $("dbody").querySelector('.acts a[href*="instagram.com"]').addEventListener("click",()=>st(e.im,"ig"));const pf=$("dbody").querySelector(".po.full");if(pf)pf.onclick=()=>{$("zimg").src=SRC[e.im];$("zimg").alt="Locandina di "+e.n;$("zoom").showModal();};$("cl0").onclick=()=>$("dlg").close();
+  $("cal").onclick=()=>{st(e.im,"cal");ics(e);};
   /* il link condiviso apre il sito con questa locandina già aperta */
-  $("shr").onclick=()=>{const d={title:e.n,text:e.n+" · "+lab(e)+", "+e.z+" · Serate Irpinia",url:location.origin+"/?e="+encodeURIComponent(e.im)};
+  $("shr").onclick=()=>{st(e.im,"shr");const d={title:e.n,text:e.n+" · "+lab(e)+", "+e.z+" · Serate Irpinia",url:location.origin+"/?e="+encodeURIComponent(e.im)};
     if(navigator.share)navigator.share(d).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(d.text+" "+d.url).then(()=>{$("shr").querySelector("span").textContent="Link copiato";});};
 }
 /* aperto da un link condiviso (?e=nome): mostra subito la locandina */

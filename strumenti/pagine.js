@@ -47,11 +47,11 @@ module.exports = function genera({ EVENTI, AR, oggiS, quando, prezzo }) {
 
   const paesi = [...new Set(L.map(e => e.z))].sort((a, b) => a.localeCompare(b, "it"));
   const cats = Object.keys(CAT).filter(c => L.some(e => e.c === c));
-  const nav = '<nav class="nv" aria-label="Sezioni"><a href="/eventi/">Tutti gli eventi</a><a href="/paesi/">Paesi</a>' +
+  const nav = '<nav class="nv" aria-label="Sezioni"><a href="/stasera">Stasera</a><a href="/weekend">Weekend</a><a href="/eventi/">Tutti gli eventi</a><a href="/paesi/">Paesi</a><a href="/mappa">Mappa</a>' +
     cats.map(c => '<a href="' + urlC(c) + '">' + esc(c) + "</a>").join("") + "</nav>";
 
-  const urls = [["/", "daily"], ["/eventi/", "daily"], ["/paesi/", "daily"]];
-    for (const s of ["chi-siamo", "come-pubblicare", "contatti", "privacy"]) urls.push(["/" + s, "monthly"]);
+  const urls = [["/", "daily"], ["/stasera", "daily"], ["/weekend", "daily"], ["/eventi/", "daily"], ["/paesi/", "daily"], ["/mappa", "daily"]];
+    for (const s of ["chi-siamo", "come-pubblicare", "pubblicizza", "contatti", "privacy"]) urls.push(["/" + s, "monthly"]);
 
   /* ---------- pagine dei singoli eventi ---------- */
   for (const e of L) {
@@ -80,7 +80,10 @@ module.exports = function genera({ EVENTI, AR, oggiS, quando, prezzo }) {
       '<p><a class="btn alt" href="' + urlP(e.z) + '">Tutti gli eventi a ' + esc(e.z) + '</a> <a class="btn alt" href="' + urlC(e.c) + '">' + esc(e.c) + " in Irpinia</a></p></div></div>" +
       (stessoPaese.length ? "<h2>Altri eventi a " + esc(e.z) + "</h2>" + lista(stessoPaese) : "") +
       (stessaCat.length ? "<h2>Altri eventi: " + esc(e.c.toLowerCase()) + "</h2>" + lista(stessaCat) : "");
-    scrivi(urlE(e), pagina({ titolo: e.n + " – " + e.z + " | Serate Irpinia", descr, url: urlE(e), corpo, ld, img: "/locandine/" + e.im + ".webp", nav }));
+    const stat = '<script>(function(){var q=[["' + e.im + '","pg"]];function s(){if(q.length){navigator.sendBeacon&&navigator.sendBeacon("/api/stat",JSON.stringify(q.splice(0)));}}' +
+      'document.addEventListener("click",function(v){var a=v.target.closest("a");if(a&&a.href.indexOf("google.com/maps")>-1)q.push(["' + e.im + '","nav"]);});' +
+      'addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden")s();});addEventListener("pagehide",s);})();</script>';
+    scrivi(urlE(e), pagina({ titolo: e.n + " – " + e.z + " | Serate Irpinia", descr, url: urlE(e), corpo: corpo + stat, ld, img: "/locandine/" + e.im + ".webp", nav }));
     urls.push([urlE(e), "weekly"]);
   }
 
@@ -209,7 +212,7 @@ ${corpo}
 </main>
 <footer class="wrap">
 ${nav || ""}
-<nav class="nv" aria-label="Informazioni"><a href="/chi-siamo">Chi siamo</a><a href="/come-pubblicare">Come pubblicare un evento</a><a href="/contatti">Contatti</a><a href="/privacy">Privacy e cookie</a></nav>
+<nav class="nv" aria-label="Informazioni"><a href="/chi-siamo">Chi siamo</a><a href="/come-pubblicare">Come pubblicare un evento</a><a href="/pubblicizza">Pubblicizza il tuo evento</a><a href="/contatti">Contatti</a><a href="/privacy">Privacy e cookie</a></nav>
 <p>© Serate Irpinia · Tutti gli eventi, le sagre, i concerti e le serate in provincia di Avellino. Orari e prezzi possono cambiare: conferma sempre con l’organizzatore.</p>
 </footer>
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8eddb8d7ff1e4193a5c62293e74c5583"}'></script>

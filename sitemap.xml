@@ -1,10 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://serateirpinia.it/</loc><lastmod>2026-12-08</lastmod><changefreq>daily</changefreq></url>
+  <url><loc>https://serateirpinia.it/stasera</loc><lastmod>2026-12-08</lastmod><changefreq>daily</changefreq></url>
+  <url><loc>https://serateirpinia.it/weekend</loc><lastmod>2026-12-08</lastmod><changefreq>daily</changefreq></url>
   <url><loc>https://serateirpinia.it/eventi/</loc><lastmod>2026-12-08</lastmod><changefreq>daily</changefreq></url>
   <url><loc>https://serateirpinia.it/paesi/</loc><lastmod>2026-12-08</lastmod><changefreq>daily</changefreq></url>
+  <url><loc>https://serateirpinia.it/mappa</loc><lastmod>2026-12-08</lastmod><changefreq>daily</changefreq></url>
   <url><loc>https://serateirpinia.it/chi-siamo</loc><changefreq>monthly</changefreq></url>
   <url><loc>https://serateirpinia.it/come-pubblicare</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://serateirpinia.it/pubblicizza</loc><changefreq>monthly</changefreq></url>
   <url><loc>https://serateirpinia.it/contatti</loc><changefreq>monthly</changefreq></url>
   <url><loc>https://serateirpinia.it/privacy</loc><changefreq>monthly</changefreq></url>
   <url><loc>https://serateirpinia.it/eventi/torrenocelle</loc><lastmod>2026-12-08</lastmod><changefreq>weekly</changefreq></url>

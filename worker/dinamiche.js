@@ -1,0 +1,106 @@
+// /stasera e /weekend: pagine costruite al momento, così sono sempre aggiornate al giorno giusto (ora italiana).
+// Usano eventi.json (gli eventi scritti nel sito) più gli eventi approvati da /admin.html.
+const SITO = "https://serateirpinia.it";
+const GG = ["domenica", "lunedì", "martedì", "mercoledì", "giovedì", "venerdì", "sabato"];
+const MM = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"];
+const CAT = ["Sagre", "Concerti", "DJ set", "Serate e feste", "Natale e mercatini", "Tradizioni e cultura"];
+const esc = s => String(s ?? "").replace(/[&<>"]/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[m]));
+const slug = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[’']/g, "-").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const iso = s => { const [y, m, d] = s.split("-").map(Number); return new Date(Date.UTC(y, m - 1, d)); };
+const fmt = d => d.toISOString().slice(0, 10);
+const g = d => GG[d.getUTCDay()] + " " + d.getUTCDate() + " " + MM[d.getUTCMonth()];
+const piu = (d, n) => new Date(d.getTime() + n * 864e5);
+const periodi = e => e.r ? e.r.map(([a, b]) => [iso(a), iso(b)]) : [[iso(e.s), iso(e.e || e.s)]];
+const tocca = (e, a, b) => periodi(e).some(([x, y]) => x <= b && y >= a);
+
+async function tutti(request, env) {
+  let L = [];
+  try { L = await (await env.ASSETS.fetch(new URL("/eventi.json", request.url))).json(); } catch {}
+  if (env.SERATE) try { L = L.concat(JSON.parse(await env.SERATE.get("approvati") || "[]")); } catch {}
+  return L.filter(e => e && e.s && e.n && e.im);
+}
+
+const img = e => e.src || "/locandine/" + e.im + ".webp";
+const link = e => e.src ? "/?e=" + encodeURIComponent(e.im) : "/eventi/" + e.im;
+const quando = e => e.e && e.e !== e.s ? "Dal " + g(iso(e.s)) + " al " + g(iso(e.e)) : g(iso(e.s));
+const card = e => '<a class="ev" href="' + link(e) + '"><img src="' + esc(img(e)) + '" alt="" loading="lazy" decoding="async" style="aspect-ratio:' + (e.ar || .75) + '">' +
+  "<span><b>" + esc(e.n) + "</b><small>" + esc(quando(e)) + (e.h ? " · " + esc(e.h.length > 60 ? e.h.slice(0, 58) + "…" : e.h) : "") + "</small><small>" + esc(e.z) + " · " + esc(e.c) + "</small></span></a>";
+
+export async function onRequest({ request, env }) {
+  const url = new URL(request.url), quale = url.pathname.replace(/\/$/, "");
+  const oggi = iso(new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Rome" }).format(new Date()));
+  const L = (await tutti(request, env)).sort((a, b) => a.s < b.s ? -1 : a.s > b.s ? 1 : 0);
+  let a, b, titolo, h1, intro, descr;
+  if (quale === "/stasera") {
+    a = b = oggi;
+    titolo = "Cosa fare stasera in Irpinia e ad Avellino | Serate Irpinia";
+    h1 = "Cosa fare stasera in Irpinia";
+    descr = "Gli eventi di oggi, " + g(oggi) + ", ad Avellino e in provincia: serate, concerti, DJ set, sagre e mercatini.";
+  } else {
+    const dow = oggi.getUTCDay(); // 0 domenica … 6 sabato
+    a = dow === 0 ? piu(oggi, -2) : dow === 6 ? piu(oggi, -1) : piu(oggi, 5 - dow);
+    if (a < oggi) a = oggi;
+    b = dow === 0 ? oggi : piu(oggi, (7 - dow) % 7);
+    titolo = "Cosa fare questo weekend in Irpinia | Serate Irpinia";
+    h1 = "Cosa fare questo weekend in Irpinia";
+    descr = "Gli eventi del weekend (" + g(a) + (fmt(a) === fmt(b) ? "" : " – " + g(b)) + ") ad Avellino e in provincia: serate, concerti, DJ set, sagre e mercatini.";
+  }
+  const es = L.filter(e => tocca(e, a, b));
+  const top = es.filter(e => e.top), resto = es.filter(e => !e.top);
+  const lista = top.concat(resto);
+  const paesi = [...new Set(lista.map(e => e.z))];
+  intro = lista.length
+    ? (quale === "/stasera" ? "Oggi, " + g(oggi) + ", ci sono " : "Questo weekend, " + g(a) + (fmt(a) === fmt(b) ? "" : " – " + g(b)) + ", ci sono ") +
+      lista.length + (lista.length === 1 ? " evento" : " eventi") + " in Irpinia, in " + paesi.length + (paesi.length === 1 ? " paese" : " paesi") + ": " +
+      paesi.slice(0, 8).join(", ") + (paesi.length > 8 ? " e altri" : "") + ". Tocca un evento per vedere locandina, orari e luogo, e farti portare lì col navigatore."
+    : "Per " + (quale === "/stasera" ? "stasera" : "questo weekend") + " non abbiamo ancora eventi in calendario. Qui sotto trovi i prossimi appuntamenti in Irpinia.";
+  const prossimi = lista.length ? [] : L.filter(e => iso(e.e || e.s) >= oggi).slice(0, 12);
+  const altro = quale === "/stasera" ? '<a class="btn alt" href="/weekend">Questo weekend</a>' : '<a class="btn alt" href="/stasera">Stasera</a>';
+  const corpo = '<p class="crumb"><a href="/">Serate Irpinia</a></p><h1>' + h1 + '</h1><p class="lead">' + esc(intro) + "</p>" +
+    '<div class="evs">' + (lista.length ? lista : prossimi).map(card).join("") + "</div>" +
+    '<p><a class="btn" href="/">Tutte le locandine</a> ' + altro + ' <a class="btn alt" href="/mappa">Mappa degli eventi</a></p>' +
+    "<h2>Eventi per paese</h2><p class=\"tags\">" + [...new Set(L.map(e => e.z))].sort((x, y) => x.localeCompare(y, "it")).map(z => '<a href="/paesi/' + slug(z) + '">' + esc(z) + "</a>").join("") + "</p>";
+  const html = pagina({ titolo, descr, url: quale, corpo, img: lista[0] ? img(lista[0]) : "" });
+  return new Response(html, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=300" } });
+}
+
+function pagina({ titolo, descr, url, corpo, img }) {
+  const og = img ? (img.startsWith("http") ? img : SITO + img) : SITO + "/og.jpg";
+  const nav = '<nav class="nv" aria-label="Sezioni"><a href="/stasera">Stasera</a><a href="/weekend">Weekend</a><a href="/eventi/">Tutti gli eventi</a><a href="/paesi/">Paesi</a><a href="/mappa">Mappa</a>' +
+    CAT.map(c => '<a href="/categorie/' + slug(c) + '">' + esc(c) + "</a>").join("") + "</nav>";
+  return `<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(titolo)}</title>
+<meta name="description" content="${esc(descr)}">
+<link rel="canonical" href="${SITO + url}">
+<meta name="theme-color" content="#0B0F17">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Serate Irpinia">
+<meta property="og:locale" content="it_IT">
+<meta property="og:title" content="${esc(titolo)}">
+<meta property="og:description" content="${esc(descr)}">
+<meta property="og:url" content="${SITO + url}">
+<meta property="og:image" content="${esc(og)}">
+<link rel="icon" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8376123176336019" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="/pagine.css">
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="logo" href="/"><img src="/icon-192.png" alt="" width="36" height="36"><span>Serate Irpinia</span></a><a class="btn sm" href="/come-pubblicare">Pubblica<span class="lg"> un evento</span></a></div></header>
+<main class="wrap">
+${corpo}
+</main>
+<footer class="wrap">
+${nav}
+<nav class="nv" aria-label="Informazioni"><a href="/chi-siamo">Chi siamo</a><a href="/come-pubblicare">Come pubblicare un evento</a><a href="/pubblicizza">Pubblicizza il tuo evento</a><a href="/contatti">Contatti</a><a href="/privacy">Privacy e cookie</a></nav>
+<p>© Serate Irpinia · Tutti gli eventi, le sagre, i concerti e le serate in provincia di Avellino. Orari e prezzi possono cambiare: conferma sempre con l’organizzatore.</p>
+</footer>
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8eddb8d7ff1e4193a5c62293e74c5583"}'></script>
+</body>
+</html>
+`;
+}
