@@ -27,6 +27,14 @@ dialog.si[open]{animation:si-su .35s cubic-bezier(.2,.8,.2,1)}
 .si .acts .b:nth-child(2){animation-delay:.18s}.si .acts .b:nth-child(3){animation-delay:.25s}.si .acts .b:nth-child(4){animation-delay:.32s}
 @keyframes si-sali{from{opacity:0;translate:0 14px}}
 @keyframes si-onda{0%,60%{background-position:160% 0}90%,100%{background-position:-60% 0}}
+.si .tgs{position:absolute;left:10px;top:10px;display:flex;flex-wrap:wrap;gap:6px;z-index:2}
+.si .tg{font:600 .72rem/1 "Barlow",sans-serif;padding:4px 9px;border-radius:99px;background:rgba(0,0,0,.5);color:#fff}
+.si .tg.y{background:#F5B82E;color:#0B0F17;box-shadow:0 0 10px rgba(245,184,46,.6)}
+.si .sv{float:right;margin:2px 0 8px 10px;font:700 .9rem "Barlow",sans-serif;padding:7px 13px;border-radius:999px;border:1.5px solid #F5B82E;background:transparent;color:#F5B82E;cursor:pointer;min-height:38px}
+.si .sv[aria-pressed="true"]{background:#F5B82E;color:#0B0F17}
+.si h3.dh{font:italic 800 1.9rem/1 "Barlow Condensed","Arial Narrow",sans-serif;margin:0 0 10px}
+.si .r b{min-width:68px}
+@media (max-width:640px){dialog.si{margin:auto 0 0 0;width:100%;max-width:100%;max-height:94vh;max-height:94svh;border-radius:22px 22px 0 0}}
 .si .pag{display:block;text-align:center;margin:10px 0 4px;font-size:.88rem;color:var(--muted)}
 dialog.siz{margin:0;padding:0;width:100vw;max-width:100vw;height:100vh;height:100dvh;max-height:none;border:0;background:#000}
 dialog.siz::backdrop{background:#000}
@@ -61,6 +69,7 @@ dialog.siz .xb{position:fixed;top:14px;right:14px;margin:0}
 .si .spn2{margin:12px 0 0;padding:12px 14px;border:1px dashed rgba(245,184,46,.5);border-radius:12px;font-size:.86rem;color:var(--muted)}.si .spn2 b{color:var(--ink)}
 @media (prefers-reduced-motion:reduce){dialog.si *,dialog.si{animation:none!important}}
 `;
+if(!document.querySelector('link[href*="Barlow+Condensed"]')){const f=document.createElement("link");f.rel="stylesheet";f.href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;1,800&family=Barlow:wght@400;600;700&display=swap";document.head.appendChild(f);}
 const st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
@@ -82,7 +91,16 @@ const MM=["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agos
 const iso=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d);};
 const gg=d=>d.toLocaleDateString("it-IT",{weekday:"long",day:"numeric",month:"long"});
 const quando=e=>e.e&&e.e!==e.s?"Dal "+iso(e.s).getDate()+" "+MM[iso(e.s).getMonth()]+" al "+iso(e.e).getDate()+" "+MM[iso(e.e).getMonth()]:gg(iso(e.s)).replace(/^./,c=>c.toUpperCase());
-const prz=e=>e.p>0?e.p+" €"+(e.pt?" · "+esc(e.pt):""):e.p===0?esc(e.pt||"Ingresso gratuito"):esc(e.pt||"");
+const oggi=new Date();oggi.setHours(0,0,0,0);
+const fmt=d=>d.toLocaleDateString("it-IT",{day:"numeric",month:"short"}).replace(".","");
+const fmt2=(a,b)=>a-b===0?fmt(a):a.getMonth()===b.getMonth()?a.getDate()+"–"+fmt(b):fmt(a)+" – "+fmt(b);
+const ranges=e=>(e.r||[[e.s,e.e||e.s]]).map(r=>[iso(r[0]),iso(r[1])]);
+const lab=e=>ranges(e).map(r=>fmt2(r[0],r[1])).join(" e ");
+const inCorso=e=>ranges(e).some(r=>oggi>=r[0]&&oggi<=r[1]);
+const tags=e=>'<span class="tgs">'+(e.org?'<span class="tg y">Organizza '+esc(e.org)+'</span>':e.top?'<span class="tg y">In evidenza</span>':'')+(inCorso(e)?'<span class="tg y">In corso</span>':'')+(e.c?'<span class="tg">'+esc(e.c)+'</span>':'')+'</span>';
+let SAV=[];try{SAV=JSON.parse(localStorage.getItem("si_salvati")||"[]");}catch(_){}
+const salva=im=>{SAV=SAV.includes(im)?SAV.filter(x=>x!==im):SAV.concat(im);try{localStorage.setItem("si_salvati",JSON.stringify(SAV));}catch(_){}};
+const prz=e=>esc(e.pt||(e.p===0?"Ingresso gratuito":e.p>0?"Da "+e.p+" €":"Info in DM"));
 const SRC=e=>e.src||"/locandine/"+e.im+".webp",MIN=e=>e.src||"/locandine/min/"+e.im+".webp";
 const img1=u=>new Promise((ok,ko)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=ko;i.src=u;});
 const LOGO=new Image();
@@ -110,21 +128,22 @@ async function apri(im){
   const E=await carica(),e=E[im];if(!e)return false;
   dialoghi();tr(e.im,"v");
   const url=location.origin+"/?e="+encodeURIComponent(e.im);
-  $("si-b").innerHTML='<button class="xb" type="button" aria-label="Chiudi">✕</button><div class="po"><img src="'+esc(MIN(e))+'" alt="Locandina di '+esc(e.n)+'" style="aspect-ratio:'+(e.ar||.75)+'"><div class="band"><img src="/logo.webp" alt=""><span><b>SERATE IRPINIA</b><small>serateirpinia.it · tutti gli eventi in Irpinia</small></span></div></div>'
-   +'<div class="db"><h3 class="dh">'+esc(e.n)+'</h3><p class="r"><b>Quando</b> '+esc(quando(e))+(e.h?'<br>'+esc(e.h):'')+'</p><p class="r"><b>Dove</b> '+esc(e.l)+', '+esc(e.z)+'</p>'+(e.pt||e.p>=0?'<p class="r"><b>Prezzo</b> '+prz(e)+'</p>':'')+'<p>'+esc(e.x||"")+'</p>'
+  $("si-b").innerHTML='<button class="xb" type="button" aria-label="Chiudi">✕</button><div class="po"><img src="'+esc(MIN(e))+'" alt="Locandina di '+esc(e.n)+'" style="aspect-ratio:'+(e.ar||.75)+'">'+tags(e)+'<div class="band"><img src="/logo.webp" alt=""><span><b>SERATE IRPINIA</b><small>serateirpinia.it · tutti gli eventi in Irpinia</small></span></div></div>'
+   +'<div class="db"><button type="button" class="sv" aria-pressed="'+SAV.includes(e.im)+'">'+(SAV.includes(e.im)?"♥ Salvato":"♡ Salva")+'</button><h3 class="dh">'+esc(e.n)+'</h3><p class="r"><b>Quando</b> '+esc(lab(e))+(e.h?'<br>'+esc(e.h):'')+'</p><p class="r"><b>Dove</b> '+esc(e.l)+', '+esc(e.z)+'</p>'+(e.pt||e.p>=0?'<p class="r"><b>Prezzo</b> '+prz(e)+'</p>':'')+'<p>'+esc(e.x||"")+'</p>'
    +(e.src||location.pathname.startsWith("/mappa")?'':'<a class="pag" href="/eventi/'+esc(e.im)+'">Apri la pagina dell’evento</a>')
    +'<div class="acts"><a class="b go" href="https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(e.z+", AV, Italia")+'" target="_blank" rel="noopener">'+IC.nav+'Portami a '+esc(e.z)+'</a><button class="b" type="button" data-a="shr">'+IC.shr+'<span>Condividi</span></button><button class="b" type="button" data-a="dl">'+IC.dl+'<span>Scarica</span></button><a class="b" href="https://www.instagram.com/serateirpinia/" target="_blank" rel="noopener">'+IC.ig+'Instagram</a></div></div>';
   const B=$("si-b"),pi=B.querySelector(".po>img");
   if(MIN(e)!==SRC(e)){const g=new Image();g.onload=()=>{pi.src=g.src;};g.onerror=()=>{};g.src=SRC(e);}
   pi.onerror=()=>{pi.onerror=null;pi.src=SRC(e);};
   B.querySelector(".xb").onclick=()=>D.close();
+  {const sv=B.querySelector(".sv");sv.onclick=()=>{salva(e.im);const on=SAV.includes(e.im);sv.textContent=on?"♥ Salvato":"♡ Salva";sv.setAttribute("aria-pressed",String(on));if(on)tr(e.im,"sv");};}
   B.querySelector(".go").addEventListener("click",()=>tr(e.im,"nav"));
   B.querySelector('a[href*="instagram.com"]').addEventListener("click",()=>tr(e.im,"ig"));
   let FILE=null,ZURL="";
   const pronto=conLogo(e).then(b=>{if(!b)throw 0;FILE=new File([b],e.im+"-serateirpinia.jpg",{type:"image/jpeg"});ZURL=URL.createObjectURL(b);return FILE;});pronto.catch(()=>{});
   B.querySelector(".po").onclick=()=>{Z.querySelector("img").src=ZURL||SRC(e);Z.showModal();};
   const puo=()=>FILE&&navigator.canShare&&navigator.canShare({files:[FILE]});
-  B.querySelector('[data-a="shr"]').onclick=ev=>{tr(e.im,"shr");const t=e.n+" · "+quando(e)+", "+e.z+" · Serate Irpinia";
+  B.querySelector('[data-a="shr"]').onclick=ev=>{tr(e.im,"shr");const t=e.n+" · "+lab(e)+", "+e.z+" · Serate Irpinia";
     if(puo()){navigator.share({files:[FILE],text:t+"\n👉 "+url}).catch(()=>{});return;}
     if(navigator.share)navigator.share({title:e.n,text:t,url}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(t+" "+url).then(()=>{ev.currentTarget.querySelector("span").textContent="Link copiato";});};
   const bd=B.querySelector('[data-a="dl"]');
