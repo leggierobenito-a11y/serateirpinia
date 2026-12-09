@@ -21,6 +21,16 @@ Non cambiare `im`. Non toccare un evento se le fonti si contraddicono: segnalalo
 
 Poi apri `dati/ricerca.json`, elenco `sospesi`, (eventi lasciati fuori per dati incerti): ricontrolla ognuno; se ora la data è confermata e c'è la locandina ufficiale, aggiungilo e toglilo dall'elenco; se la data è passata, toglilo. Quando scarti un evento per dati in contrasto, aggiungilo a `sospesi` con `n`, `z`, `fonte`, `motivo`, `dal`.
 
+### Descrizioni degli eventi approvati dal pannello
+Gli eventi inviati dagli organizzatori e approvati dal pannello non stanno in `index.html`: si leggono da `https://serateirpinia.it/api/eventi`.
+- Per ogni evento lì dentro (non ancora passato) che ha la descrizione `x` vuota, oppure che finisce con la frase «Tutti i dettagli sono sulla locandina.» (testo di base messo dal pannello), e che non ha ancora una voce in `dati/descrizioni.json`:
+  1. scarica la locandina da `https://serateirpinia.it/api/locandina/<id>` e leggila;
+  2. scrivi la descrizione come per gli altri eventi del sito: cosa è, chi lo organizza, il programma con gli orari (uno per riga con •), prezzi e info utili scritte sulla locandina; niente numeri di telefono inventati;
+  3. aggiungila in `dati/descrizioni.json` così: `"<id>": {"n": "<nome>", "z": "<paese>", "x": "<descrizione>"}`.
+- Il sito la mostra da solo al posto del testo di base. Se l'evento ha già una descrizione scritta da una persona, non toccarla.
+- Togli da `dati/descrizioni.json` le voci di eventi che non sono più in `/api/eventi`.
+- Nel resoconto mettile tra gli «aggiornati» con `cosa: "aggiunta la descrizione"`.
+
 ## 3. Ricerca
 Fai più ricerche web, modalità "extended" per quelle generali e "standard" per le verifiche. Copri:
 - eventi della settimana e dei prossimi 30 giorni in provincia di Avellino: sagre, concerti, feste di piazza, DJ set, teatro, presepi viventi, mercatini, tradizioni;

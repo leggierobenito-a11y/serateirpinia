@@ -1,3 +1,4 @@
+import { leggiApprovati } from "./approvati.js";
 import { ritocchi } from "./admin.js";
 // Quando qualcuno apre la home, aggiunge gli eventi approvati da /admin.html:
 // - nel "Calendario eventi in Irpinia" (testo letto anche da Google), in ordine di data;
@@ -25,7 +26,7 @@ export async function onRequest({ request, next, env }) {
   if (request.method !== "GET" || !env.SERATE || !(url.pathname === "/" || url.pathname === "/index.html")) return res;
   if (!(res.headers.get("content-type") || "").includes("text/html") || res.status !== 200) return res;
   let L;
-  try { L = JSON.parse(await env.SERATE.get("approvati") || "[]"); } catch { return res; }
+  try { L = await leggiApprovati(env, request.url); } catch { return res; }
   const oggi = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Rome" }).format(new Date());
   const R = await ritocchi(env);
   L = L.filter(e => e && e.s && e.n && (e.e || e.s) >= oggi && !R.nascosti.includes(e.im));

@@ -1,3 +1,4 @@
+import { leggiApprovati } from "./approvati.js";
 import { ritocchi } from "./admin.js";
 // /stasera e /weekend: pagine costruite al momento, così sono sempre aggiornate al giorno giusto (ora italiana).
 // Usano eventi.json (gli eventi scritti nel sito) più gli eventi approvati da /admin.html.
@@ -17,7 +18,7 @@ const tocca = (e, a, b) => periodi(e).some(([x, y]) => x <= b && y >= a);
 async function tutti(request, env) {
   let L = [];
   try { L = await (await env.ASSETS.fetch(new URL("/eventi.json", request.url))).json(); } catch {}
-  if (env.SERATE) try { L = L.concat(JSON.parse(await env.SERATE.get("approvati") || "[]")); } catch {}
+  if (env.SERATE) try { L = L.concat(await leggiApprovati(env, request.url)); } catch {}
   const R = env.SERATE ? await ritocchi(env) : { fissati: {}, nascosti: [] };
   const oggi = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Rome" }).format(new Date());
   const ritocca=(e,M)=>{const m=M&&M[e.im];if(!m)return e;const o=Object.assign({},e,{mod:1});if(m.s&&(m.s!==e.s||(m.e||null)!==(e.e||null)))delete o.r;for(const k in m)if(m[k]===null)delete o[k];else o[k]=m[k];return o;};

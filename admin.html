@@ -264,7 +264,18 @@ const api=async(metodo,corpo,q)=>{
   return o;
 };
 const giorno=s=>s?new Date(s+"T12:00:00").toLocaleDateString("it-IT",{weekday:"short",day:"numeric",month:"short",year:"numeric"}):"";
+/* descrizione di base quando l'organizzatore non l'ha scritta (la ricerca del mattino poi la sostituisce leggendo la locandina) */
+const AUTO="Tutti i dettagli sono sulla locandina.";
+function descrBase(p){
+  const gg=s=>s?cap(iso(s).toLocaleDateString("it-IT",{weekday:"long",day:"numeric",month:"long"})):"";
+  const dm=s=>iso(s).toLocaleDateString("it-IT",{day:"numeric",month:"long"});
+  const q=p.e&&p.e!==p.s?"Dal "+dm(p.s)+" al "+dm(p.e):gg(p.s);
+  const h=p.h?p.h[0].toLowerCase()+p.h.slice(1):"";
+  const pr=p.p===0||p.p==="0"?(p.pt||"Ingresso gratuito"):p.p?"Ingresso "+String(p.p).replace(".",",")+" €"+(p.pt?" ("+p.pt+")":""):(p.pt||"");
+  return [(p.n||"")+(p.z?" a "+p.z:"")+(p.l?", "+p.l:"")+".",[q,h].filter(Boolean).join(", ")+".",pr?pr+".":"",AUTO].filter(x=>x&&x!==".").join(" ").replace(/\.\./g,".");
+}
 function scheda(p){
+  if(!String(p.x||"").trim())p=Object.assign({},p,{x:descrBase(p)});
   const d=document.createElement("div");d.className="card";
   d.innerHTML='<a href="/api/locandina/'+esc(p.id)+'" target="_blank" rel="noopener"><img src="/api/locandina/'+esc(p.id)+'" alt="Locandina"></a><form>'
    +'<p class="ct">Inviato da: <b>'+esc(p.contatto)+'</b><br>il '+esc(new Date(p.creato).toLocaleString("it-IT"))+'</p>'
