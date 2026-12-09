@@ -7,16 +7,18 @@
 <meta name="theme-color" content="#0B0F17">
 <title>Serate Irpinia: pannello</title>
 <style>
-:root{--bg:#0B0F17;--ink:#F4F1E8;--muted:#9AA0B0;--card:#161B26;--line:#2A3040;--y:#F5B82E;color-scheme:dark}
+:root{--bg:#0B0F17;--ink:#F4F1E8;--muted:#9AA0B0;--card:#161B26;--card2:#1C2230;--line:#2A3040;--y:#F5B82E;--g:#7ad99a;--r:#ff8a7a;color-scheme:dark}
 *{box-sizing:border-box}
+html{font-size:16px}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
-.w{max-width:760px;margin:0 auto;padding:20px 16px 60px}
+.w{max-width:1280px;margin:0 auto;padding:0 16px 60px}
+.st{max-width:860px;margin:0 auto}
 h1{font-size:1.5rem;margin:0 0 4px}
-h2{font-size:1.15rem;margin:30px 0 10px}
+h2{font-size:1.15rem;margin:26px 0 10px}
 p.m{color:var(--muted);margin:0 0 14px}
-.btn{display:inline-block;font:600 .95rem system-ui,sans-serif;padding:10px 16px;border-radius:99px;border:1.5px solid var(--y);background:var(--y);color:#0B0F17;cursor:pointer;min-height:44px}
+.btn{display:inline-flex;align-items:center;gap:6px;font:600 .95rem system-ui,sans-serif;padding:10px 16px;border-radius:99px;border:1.5px solid var(--y);background:var(--y);color:#0B0F17;cursor:pointer;min-height:44px;text-decoration:none}
 .btn.o{background:transparent;color:var(--ink);border-color:var(--line)}
-.btn.r{background:transparent;color:#ff8a7a;border-color:#ff8a7a}
+.btn.r{background:transparent;color:var(--r);border-color:var(--r)}
 .btn:disabled{opacity:.5}
 input,select,textarea{display:block;width:100%;margin-top:4px;font:inherit;color:var(--ink);background:rgba(255,255,255,.05);border:1.5px solid rgba(255,255,255,.14);border-radius:10px;padding:8px 12px;min-height:42px}
 select option{color:#111}
@@ -28,12 +30,10 @@ label{display:block;margin:0 0 10px;font-size:.88rem;font-weight:600}
 .chk{display:flex;gap:8px;align-items:center;font-weight:400}.chk input{width:20px;min-height:20px;margin:0}
 .ct{background:rgba(245,184,46,.1);border-radius:10px;padding:8px 10px;margin:0 0 10px;font-size:.9rem}
 .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
-.ap{display:flex;gap:12px;align-items:center;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:10px;margin:0 0 10px}
+.ap{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:10px;margin:0 0 10px}
 .ap img{width:56px;border-radius:8px}.ap div{flex:1;min-width:0}.ap b{display:block}.ap span{color:var(--muted);font-size:.88rem}
-.err{color:#ff8a7a}
-.box{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;margin:18px 0 0}
-.box summary{cursor:pointer;font-weight:700;font-size:1.05rem;padding:4px 0}
-.box form{margin-top:12px}
+.err{color:var(--r)}
+.box{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;margin:0 0 16px}
 #nprev{max-width:180px;border-radius:10px;margin:0 0 10px;display:block}
 table{width:100%;border-collapse:collapse;font-size:.88rem}
 th,td{text-align:right;padding:7px 6px;border-bottom:1px solid var(--line)}
@@ -41,59 +41,161 @@ th:first-child,td:first-child{text-align:left}
 th{color:var(--muted);font-weight:600}
 td button{font:600 .8rem system-ui;padding:5px 9px;border-radius:99px;border:1px solid var(--y);background:transparent;color:var(--y);cursor:pointer}
 .tw{overflow-x:auto}
-.vuoto{color:var(--muted);background:var(--card);border-radius:14px;padding:16px}
-.pano{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:18px 0 0}
-.pano div{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:10px 12px}
-.pano b{display:block;font-size:1.6rem;line-height:1.1;color:var(--y)}.pano span{color:var(--muted);font-size:.85rem}
+.vuoto{color:var(--muted);background:var(--card);border-radius:14px;padding:16px;margin:0}
 .gg{display:flex;gap:6px;overflow-x:auto;padding:4px 0 8px}
-.gg button{flex:0 0 auto;min-width:62px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:6px 8px;font:600 .8rem system-ui;cursor:pointer;text-align:center}
-.gg button b{display:block;font-size:1.2rem}.gg .z{border-color:#ff8a7a}.gg .z b{color:#ff8a7a}.gg .p b{color:var(--y)}.gg .ok b{color:#7ad99a}.gg .on{outline:2px solid var(--y)}
-.rr{border-top:1px solid var(--line);padding:10px 0}.rr h3{margin:0 0 6px;font-size:1rem}.rr ul{margin:4px 0 8px;padding-left:18px}.rr li{margin:3px 0;font-size:.9rem}.rr a{color:var(--y)}.rr .t{font-weight:700;font-size:.85rem;margin-top:6px}
+.gg button{flex:1 0 58px;border-radius:12px;border:1.5px solid var(--line);background:var(--card2);color:var(--ink);padding:6px 4px;font:600 .8rem system-ui;cursor:pointer;text-align:center}
+.gg button b{display:block;font-size:1.25rem}.gg .z{border-color:var(--r)}.gg .z b{color:var(--r)}.gg .p b{color:var(--y)}.gg .ok b{color:var(--g)}.gg .on{outline:2px solid var(--y)}
+.rr{border-top:1px solid var(--line);padding:10px 0}.rr:first-child{border-top:0}.rr h3{margin:0 0 6px;font-size:1rem}.rr ul{margin:4px 0 8px;padding-left:18px}.rr li{margin:3px 0;font-size:.9rem}.rr a{color:var(--y)}.rr .t{font-weight:700;font-size:.85rem;margin-top:6px}
 .leg{color:var(--muted);font-size:.82rem;margin:0}
-.ap{align-items:flex-start}.ap .tg{display:inline-block;font-size:.75rem;font-weight:700;border-radius:99px;padding:1px 8px;margin:3px 4px 0 0;background:rgba(245,184,46,.15);color:var(--y)}
-.ap .tg.n{background:rgba(255,138,122,.15);color:#ff8a7a}.ap .tg.k{background:rgba(122,217,154,.15);color:#7ad99a}
+.ap .tg{display:inline-block;font-size:.75rem;font-weight:700;border-radius:99px;padding:1px 8px;margin:3px 4px 0 0;background:rgba(245,184,46,.15);color:var(--y)}
+.ap .tg.n{background:rgba(255,138,122,.15);color:var(--r)}.ap .tg.k{background:rgba(122,217,154,.15);color:var(--g)}
 .ap .mini{display:block;font-size:.82rem;margin-top:2px}
 .ap .bb{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .ap .bb button{font:600 .8rem system-ui;padding:6px 10px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;min-height:34px}
 .ap .bb a.sb{font:600 .8rem system-ui;padding:6px 10px;border-radius:99px;border:1px solid var(--y);color:var(--y);text-decoration:none;display:inline-flex;align-items:center;min-height:34px}
-.ap .bb button.r{border-color:#ff8a7a;color:#ff8a7a}
+.ap .bb button.r{border-color:var(--r);color:var(--r)}
 .ap.nas{opacity:.55}
 .fl{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
 .fl button{font:600 .85rem system-ui;padding:6px 12px;border-radius:99px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
 .fl button.on{background:var(--y);border-color:var(--y);color:#0B0F17}
-#cap{min-height:220px;font-size:.9rem}
-.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.links a{font-size:.9rem;padding:8px 14px;min-height:0}
+#cap{min-height:260px;font-size:.9rem}
+.links{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin-top:10px}.links a{justify-content:center}
 tfoot td{font-weight:700;color:var(--y)}
 .ap .ed{flex:1;min-width:0}.ap .ed form{margin-top:8px}
-@media (max-width:560px){.card{grid-template-columns:1fr}.card img{max-height:320px;object-fit:contain}}
+/* barra in alto e schede */
+.top{position:sticky;top:0;z-index:20;background:rgba(11,15,23,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin:0 -16px 18px;padding:10px 16px 0}
+.tb{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tb h1{font-size:1.15rem;margin:0;flex:1;white-space:nowrap}.tb h1 span{color:var(--y)}
+.live{display:inline-flex;align-items:center;gap:7px;font-size:.82rem;color:var(--muted);white-space:nowrap}
+.live i{width:9px;height:9px;border-radius:50%;background:var(--g);box-shadow:0 0 0 0 rgba(122,217,154,.6);animation:bip 2s infinite}
+.live.off i{background:var(--r);animation:none}
+@keyframes bip{0%{box-shadow:0 0 0 0 rgba(122,217,154,.6)}70%{box-shadow:0 0 0 8px rgba(122,217,154,0)}100%{box-shadow:0 0 0 0 rgba(122,217,154,0)}}
+#ora{font:700 1rem system-ui;font-variant-numeric:tabular-nums;display:none}
+.ib{font:600 .85rem system-ui;padding:7px 12px;border-radius:99px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;min-height:38px;white-space:nowrap}
+.ib:hover{border-color:var(--y)}
+nav.tabs{display:flex;gap:2px;overflow-x:auto;margin-top:8px;scrollbar-width:none}nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{flex:0 0 auto;font:600 .9rem system-ui;padding:10px 14px;border:0;border-bottom:3px solid transparent;background:none;color:var(--muted);cursor:pointer;white-space:nowrap}
+nav.tabs button.on{color:var(--ink);border-bottom-color:var(--y)}
+nav.tabs .bd{display:inline-block;min-width:20px;padding:0 6px;margin-left:5px;border-radius:99px;background:var(--r);color:#0B0F17;font-size:.75rem;line-height:20px;text-align:center}
+nav.tabs .bd:empty{display:none}
+section.tab{display:none}section.tab.on{display:block}
+/* home */
+.home{display:grid;gap:16px;grid-template-columns:1fr;grid-template-areas:"fare" "kpi" "sera" "gg" "top" "feed" "ric"}
+.home>div{min-width:0}
+.pn{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:14px 16px}
+.pn h3{margin:0 0 10px;font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);display:flex;align-items:center;gap:8px}
+.pn h3 a,.pn h3 button{margin-left:auto;text-transform:none;letter-spacing:0;font:600 .82rem system-ui;color:var(--y);background:none;border:0;cursor:pointer;text-decoration:none;padding:0}
+#fare{display:grid;gap:8px}
+.todo{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;background:var(--card2);border:1.5px solid var(--line);cursor:pointer;text-align:left;color:var(--ink);font:inherit;width:100%}
+.todo .e{font-size:1.4rem;line-height:1}.todo b{display:block}.todo span{color:var(--muted);font-size:.85rem}
+.todo.r{border-color:rgba(255,138,122,.6)}.todo.y{border-color:rgba(245,184,46,.55)}.todo.k{border-color:rgba(122,217,154,.45)}
+.kpi{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.kpi div{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;position:relative;overflow:hidden}
+.kpi b{display:block;font-size:2rem;line-height:1.05;color:var(--y);font-variant-numeric:tabular-nums}
+.kpi span{color:var(--muted);font-size:.85rem}
+.kpi em{position:absolute;top:10px;right:12px;font-style:normal;font-weight:700;font-size:.8rem;color:var(--g)}
+.kpi div.flash{animation:fl 1.6s}
+@keyframes fl{0%{border-color:var(--g);background:rgba(122,217,154,.18)}100%{border-color:var(--line);background:var(--card)}}
+.sera{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px}
+.sera a{display:block;color:var(--ink);text-decoration:none;font-size:.78rem;line-height:1.25}
+.sera img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:10px;display:block;margin-bottom:4px;background:var(--card2)}
+.sera small{color:var(--muted)}
+.tops{display:grid;gap:9px}
+.tops .rg{display:grid;grid-template-columns:38px 1fr auto;gap:10px;align-items:center}
+.tops img{width:38px;height:48px;object-fit:cover;border-radius:6px}
+.tops .nm{font-size:.88rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tops .bar{height:7px;border-radius:9px;background:var(--card2);margin-top:5px;overflow:hidden}.tops .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--y),#ffd77a);border-radius:9px;transition:width .8s}
+.tops .v{font:700 1.05rem system-ui;color:var(--y);font-variant-numeric:tabular-nums}
+#feed{list-style:none;margin:0;padding:0;max-height:360px;overflow-y:auto}
+#feed li{display:flex;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:.88rem}#feed li:first-child{border-top:0}
+#feed time{color:var(--muted);font-variant-numeric:tabular-nums;flex:0 0 auto}
+#feed li.nw{animation:fl 2s}
+#ricH .rr{padding:4px 0}
+.stbtn{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+/* PC orizzontale: tre colonne */
+@media (min-width:1100px) and (orientation:landscape){
+  .home{grid-template-columns:1.05fr 1.25fr 1fr;grid-template-areas:"fare kpi feed" "fare kpi feed" "sera gg feed" "sera top ric";align-items:start}
+  .kpi{grid-template-columns:repeat(2,1fr)}
+}
+/* PC verticale o tablet: due colonne */
+@media (min-width:760px) and (orientation:portrait),(min-width:760px) and (max-width:1099px){
+  .home{grid-template-columns:1fr 1fr;grid-template-areas:"fare kpi" "gg gg" "sera top" "feed ric"}
+}
+/* schermo intero */
+body.fs .w{max-width:none;padding:0 2vw 30px}
+body.fs #ora{display:inline}
+body.fs .top{margin:0 -2vw 18px;padding:10px 2vw 0}
+@media (orientation:landscape){body.fs{font-size:clamp(16px,.95vw,26px)}}
+@media (orientation:portrait){body.fs{font-size:clamp(16px,1.6vw,28px)}}
+body.fs .kpi b{font-size:2.4em}
+body.fs #feed{max-height:none}
+@media (min-width:1100px) and (orientation:landscape){body.fs .kpi{grid-template-columns:repeat(2,1fr)}}
+@media (orientation:portrait){body.fs .home{grid-template-columns:1fr 1fr;grid-template-areas:"fare kpi" "gg gg" "sera top" "feed ric"}body.fs .kpi{grid-template-columns:repeat(2,1fr)}}
+.login{max-width:420px;margin:12vh auto 0}
+@media (max-width:560px){.card{grid-template-columns:1fr}.card img{max-height:320px;object-fit:contain}.tb{flex-wrap:nowrap;gap:8px}.tb h1{font-size:1rem}.tb h1 .px{display:none}#fsb{display:none}.live{font-size:.75rem}.ib{padding:6px 10px;min-height:34px}.sera{display:flex;overflow-x:auto;gap:10px;scroll-snap-type:x mandatory}.sera a{flex:0 0 96px;scroll-snap-align:start}.kpi b{font-size:1.7rem}}
 </style>
 </head>
 <body>
 <div class="w">
-  <h1>Pannello di Serate Irpinia</h1>
-  <p class="m">Aggiungi eventi, guarda le statistiche delle locandine e approva gli eventi inviati con “Pubblica un evento”. Quello che pubblichi da qui compare sul sito entro un minuto.</p>
-  <form id="login">
+  <form id="login" class="login">
+    <h1>Pannello di <span style="color:var(--y)">Serate Irpinia</span></h1>
+    <p class="m">Aggiungi eventi, guarda le statistiche e approva gli eventi inviati dal sito.</p>
     <label>Password<input type="password" id="pw" autocomplete="current-password" required></label>
     <button class="btn" type="submit">Entra</button>
     <p class="err" id="lerr"></p>
   </form>
   <div id="app" hidden>
-    <div class="acts"><a class="btn" href="/storia.html" target="_blank" rel="noopener">📱 Crea la storia di oggi</a><a class="btn o" href="/storia.html?sp=" target="_blank" rel="noopener">⭐ Storia sponsor</a><button class="btn o" type="button" id="agg">Aggiorna</button><button class="btn o" type="button" id="esci">Esci</button></div>
-    <div class="pano" id="pano"></div>
-    <h2>Prossimi 14 giorni</h2>
-    <p class="leg">Quanti eventi ci sono ogni giorno. <span style="color:#ff8a7a">Rosso</span> = nessuno, <span style="color:var(--y)">giallo</span> = pochi: sono i giorni in cui cercare locandine. Tocca un giorno per vedere i suoi eventi.</p>
-    <div class="gg" id="giorni"></div>
-    <details class="box" id="ricbox"><summary>🤖 Ricerca del mattino <span id="ricn" class="leg"></span></summary>
-      <p class="m">Ogni mattina alle 7:37 la ricerca automatica controlla il portale della Provincia e i giornali locali: aggiunge gli eventi nuovi con la locandina ufficiale, aggiorna quelli cambiati e toglie quelli annullati. Qui trovi cosa ha fatto, giorno per giorno.</p>
-      <div id="ric"></div>
-    </details>
-    <details class="box" id="capbox"><summary>✍️ Didascalie pronte per Instagram</summary>
-      <p class="m">Il testo con tutti gli eventi del giorno, da incollare sotto il post o il reel. Per un solo evento usa il pulsante <b>Didascalia</b> nella lista “Eventi sul sito”.</p>
-      <div class="fl" id="capq"><button type="button" data-q="stasera" class="on">Stasera</button><button type="button" data-q="domani">Domani</button><button type="button" data-q="weekend">Weekend</button></div>
-      <textarea id="cap"></textarea>
-      <div class="acts"><button class="btn" type="button" id="capc">Copia</button></div>
-    </details>
-    <details class="box" id="nuovo"><summary>➕ Aggiungi un evento</summary>
+    <header class="top">
+      <div class="tb">
+        <h1>Serate <span>Irpinia</span><span class="px"> · Pannello</span></h1>
+        <span id="ora"></span>
+        <span class="live" id="live" title="I numeri si aggiornano da soli ogni minuto"><i></i><span id="livet">Live</span></span>
+        <button class="ib" type="button" id="fsb" title="Schermo intero (tasto F)">⛶ <span class="tx">Schermo intero</span></button>
+        <button class="ib" type="button" id="esci">Esci</button>
+      </div>
+      <nav class="tabs" id="tabs">
+        <button type="button" data-t="home" class="on">🏠 Home</button>
+        <button type="button" data-t="prop">📥 Proposte<span class="bd" id="bdp"></span></button>
+        <button type="button" data-t="eventi">📅 Eventi</button>
+        <button type="button" data-t="nuovo">➕ Aggiungi</button>
+        <button type="button" data-t="stat">📊 Statistiche</button>
+        <button type="button" data-t="social">📱 Social</button>
+        <button type="button" data-t="ric">🤖 Ricerca<span class="bd" id="bdr" style="background:var(--g)"></span></button>
+        <button type="button" data-t="link">🔗 Link</button>
+      </nav>
+    </header>
+
+    <section class="tab on" data-t="home">
+      <div class="home">
+        <div class="pn" style="grid-area:fare"><h3>✅ Da fare oggi</h3><div id="fare"></div></div>
+        <div style="grid-area:kpi"><div class="kpi" id="pano"></div></div>
+        <div class="pn" style="grid-area:sera"><h3>🌙 Stasera <span id="seran"></span><button type="button" data-vai="eventi" data-g="0">Vedi tutti</button></h3><div class="sera" id="sera"></div></div>
+        <div class="pn" style="grid-area:gg"><h3>📆 Prossimi 14 giorni</h3><div class="gg" id="giorni"></div>
+          <p class="leg"><span style="color:var(--r)">Rosso</span> = nessun evento, <span style="color:var(--y)">giallo</span> = pochi: sono i giorni in cui cercare locandine. Tocca un giorno per vedere i suoi eventi.</p></div>
+        <div class="pn" style="grid-area:top"><h3>🔥 Locandine più viste<button type="button" data-vai="stat">Tutte</button></h3><div class="tops" id="tops"></div></div>
+        <div class="pn" style="grid-area:feed"><h3>⚡ In diretta<span class="leg" style="margin-left:auto;text-transform:none;letter-spacing:0">cosa fanno le persone sul sito</span></h3><ul id="feed"></ul></div>
+        <div class="pn" style="grid-area:ric"><h3>🤖 Ricerca del mattino<button type="button" data-vai="ric">Dettagli</button></h3><div id="ricH"></div></div>
+      </div>
+    </section>
+
+    <section class="tab st" data-t="prop">
+      <h2 id="tp" style="margin-top:0">In attesa</h2>
+      <p class="m">Gli eventi inviati dagli organizzatori con “Pubblica un evento”. Controlla i dati, correggili se serve e premi <b>Approva e pubblica</b>.</p>
+      <div id="prop"></div>
+    </section>
+
+    <section class="tab st" data-t="eventi">
+      <h2 id="ta" style="margin-top:0">Eventi sul sito</h2>
+      <p class="leg">📌 <b>Fissa</b> mette la locandina in prima posizione fino al giorno che scegli (per chi paga lo sponsor). 🙈 <b>Nascondi</b> la toglie da home, Stasera, Weekend e mappa (per un evento annullato). ✏️ <b>Modifica</b> cambia nome, date, orari, luogo, prezzo e descrizione di qualsiasi evento. Le modifiche si vedono entro qualche minuto.</p>
+      <div class="gg" id="giorni2" style="margin-top:10px"></div>
+      <input id="cerca" type="search" placeholder="Cerca per nome, paese, locale…" style="margin:10px 0">
+      <div class="fl" id="filtri"><button type="button" data-f="" class="on">Tutti</button><button type="button" data-f="fix">📌 Fissati</button><button type="button" data-f="nas">🙈 Nascosti</button><button type="button" data-f="kv">Aggiunti da qui</button></div>
+      <div id="tutti"></div>
+    </section>
+
+    <section class="tab st" data-t="nuovo" id="nuovo">
+      <h2 style="margin-top:0">➕ Aggiungi un evento</h2>
+      <div class="box">
       <form id="nf">
         <label>Locandina<input type="file" name="locandina" accept="image/*" required></label>
         <img id="nprev" alt="" hidden>
@@ -108,28 +210,44 @@ tfoot td{font-weight:700;color:var(--y)}
         <div class="acts"><button class="btn" type="submit">Pubblica sul sito</button></div><p class="err" id="nerr"></p>
       </form>
       <datalist id="comuni"></datalist>
-    </details>
-    <details class="box" id="stbox"><summary>📊 Statistiche delle locandine</summary>
-      <p class="m">Per ogni locandina: quante visite l’hanno aperta, quante hanno aperto la sua pagina, e quante hanno premuto Portami lì, Condividi, Calendario e Instagram. Ogni visita conta una volta. Tocca <b>Copia report</b> per mandare i numeri a un locale.</p>
+      </div>
+    </section>
+
+    <section class="tab" data-t="stat" id="stbox">
+      <h2 style="margin-top:0">📊 Statistiche delle locandine</h2>
+      <p class="m">Per ogni locandina: quante visite l’hanno aperta, quante hanno aperto la sua pagina, e quante hanno premuto Portami lì, Condividi, Calendario e Instagram. Ogni visita conta una volta. I numeri si aggiornano da soli. Tocca <b>Copia report</b> per mandare i numeri a un locale.</p>
       <div id="stat"></div>
-    </details>
-    <h2 id="tp">In attesa</h2>
-    <div id="prop"></div>
-    <h2 id="ta">Eventi sul sito</h2>
-    <p class="leg">📌 <b>Fissa</b> mette la locandina in prima posizione fino al giorno che scegli (per chi paga lo sponsor). 🙈 <b>Nascondi</b> la toglie da home, Stasera, Weekend e mappa (per un evento annullato). ✏️ <b>Modifica</b> cambia nome, date, orari, luogo, prezzo e descrizione di qualsiasi evento. Le modifiche si vedono entro qualche minuto.</p>
-    <input id="cerca" type="search" placeholder="Cerca per nome, paese, locale…" style="margin:10px 0">
-    <div class="fl" id="filtri"><button type="button" data-f="" class="on">Tutti</button><button type="button" data-f="fix">📌 Fissati</button><button type="button" data-f="nas">🙈 Nascosti</button><button type="button" data-f="kv">Aggiunti da qui</button></div>
-    <div id="tutti"></div>
-    <details class="box"><summary>🔗 Link utili</summary>
+    </section>
+
+    <section class="tab st" data-t="social" id="capbox">
+      <h2 style="margin-top:0">📱 Social</h2>
+      <div class="stbtn"><a class="btn" href="/storia.html" target="_blank" rel="noopener">📱 Crea la storia di oggi</a><a class="btn o" href="/storia.html?sp=" target="_blank" rel="noopener">⭐ Storia sponsor</a></div>
+      <div class="box">
+        <h3 style="margin:0 0 6px">✍️ Didascalie pronte per Instagram</h3>
+        <p class="m">Il testo con tutti gli eventi del giorno, da incollare sotto il post o il reel. Per un solo evento usa il pulsante <b>Didascalia</b> nella scheda Eventi.</p>
+        <div class="fl" id="capq"><button type="button" data-q="stasera" class="on">Stasera</button><button type="button" data-q="domani">Domani</button><button type="button" data-q="weekend">Weekend</button></div>
+        <textarea id="cap"></textarea>
+        <div class="acts"><button class="btn" type="button" id="capc">Copia</button></div>
+      </div>
+    </section>
+
+    <section class="tab st" data-t="ric" id="ricbox">
+      <h2 style="margin-top:0">🤖 Ricerca del mattino <span id="ricn" class="leg"></span></h2>
+      <p class="m">Ogni mattina alle 7:37 la ricerca automatica controlla il portale della Provincia e i giornali locali: aggiunge gli eventi nuovi con la locandina ufficiale, aggiorna quelli cambiati e toglie quelli annullati. Qui trovi cosa ha fatto, giorno per giorno.</p>
+      <div class="box" id="ric"></div>
+    </section>
+
+    <section class="tab st" data-t="link">
+      <h2 style="margin-top:0">🔗 Link utili</h2>
       <div class="links">
         <a class="btn o" href="https://search.google.com/search-console" target="_blank" rel="noopener">Search Console</a>
         <a class="btn o" href="https://www.google.com/adsense" target="_blank" rel="noopener">AdSense</a>
         <a class="btn o" href="https://dash.cloudflare.com" target="_blank" rel="noopener">Cloudflare</a>
         <a class="btn o" href="https://www.instagram.com/serateirpinia/" target="_blank" rel="noopener">Instagram</a>
         <a class="btn o" href="https://business.facebook.com/latest/inbox" target="_blank" rel="noopener">Messaggi (Meta Business Suite)</a>
-        <a class="btn o" href="/stasera" target="_blank">/stasera</a><a class="btn o" href="/weekend" target="_blank">/weekend</a><a class="btn o" href="/mappa" target="_blank">/mappa</a><a class="btn o" href="/pubblicizza" target="_blank">/pubblicizza</a>
+        <a class="btn o" href="/" target="_blank">Il sito</a><a class="btn o" href="/stasera" target="_blank">/stasera</a><a class="btn o" href="/weekend" target="_blank">/weekend</a><a class="btn o" href="/mappa" target="_blank">/mappa</a><a class="btn o" href="/pubblicizza" target="_blank">/pubblicizza</a>
       </div>
-    </details>
+    </section>
   </div>
 </div>
 <script>
@@ -137,9 +255,9 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 const CAT=["Sagre","Concerti","DJ set","Serate e feste","Natale e mercatini","Tradizioni e cultura"];
 let PW=localStorage.getItem("si_admin")||"";
-const api=async(metodo,corpo)=>{
+const api=async(metodo,corpo,q)=>{
   const fd=corpo instanceof FormData;
-  const r=await fetch("/api/admin",{method:metodo,headers:Object.assign({authorization:"Bearer "+PW},corpo&&!fd?{"content-type":"application/json"}:{}),body:fd?corpo:corpo?JSON.stringify(corpo):undefined});
+  const r=await fetch("/api/admin"+(q||""),{method:metodo,headers:Object.assign({authorization:"Bearer "+PW},corpo&&!fd?{"content-type":"application/json"}:{}),body:fd?corpo:corpo?JSON.stringify(corpo):undefined});
   const o=await r.json().catch(()=>({errore:"Risposta non valida dal server ("+r.status+")."}));
   if(r.status===401){localStorage.removeItem("si_admin");}
   if(!r.ok)throw Object.assign(new Error(o.errore||"Errore "+r.status),{status:r.status});
@@ -210,26 +328,131 @@ const giornoBreve=s=>iso(s).toLocaleDateString("it-IT",{day:"numeric",month:"sho
 const leggiData=t=>{t=(t||"").trim();let m=t.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);if(m)return m[1]+"-"+m[2].padStart(2,"0")+"-"+m[3].padStart(2,"0");
   m=t.match(/^(\d{1,2})[\/.\-](\d{1,2})(?:[\/.\-](\d{2,4}))?$/);if(!m)return"";const y=m[3]?(m[3].length===2?"20"+m[3]:m[3]):String(OGGI.getFullYear());return y+"-"+m[2].padStart(2,"0")+"-"+m[1].padStart(2,"0");};
 
+let NPROP=0,RIC=null;
+const SOMMA=S=>{const t={ap:0,nav:0,shr:0,sv:0,dl:0,cal:0,ig:0};Object.values(S).forEach(c=>{t.ap+=(c.v||0)+(c.pg||0);t.nav+=c.nav||0;t.shr+=c.shr||0;t.sv+=c.sv||0;t.dl+=c.dl||0;t.cal+=c.cal||0;t.ig+=c.ig||0;});return t;};
+let BASE=null; // totali all'apertura del pannello, per il "+N"
 function panoramica(proposte){
-  const V=vivi(),n=(a,b)=>V.filter(e=>tocca(e,a,b)).length;
-  let ap=0,nav=0;Object.values(STAT).forEach(c=>{ap+=(c.v||0)+(c.pg||0);nav+=c.nav||0;});
-  const fix=V.filter(e=>e.top).length;
-  const C=[[V.length,"eventi sul sito"],[n(OGGI,OGGI),"stasera"],[n(dopo(1),dopo(1)),"domani"],[n(WE[0],WE[1]),"questo weekend"],[proposte,"proposte da approvare"],[fix,"locandine fissate"],[ap,"aperture totali delle locandine"],[nav,"“Portami lì” premuti"]];
-  $("pano").innerHTML=C.map(([v,t])=>"<div><b>"+v+"</b><span>"+t+"</span></div>").join("");
+  if(proposte!=null)NPROP=proposte;
+  const V=vivi(),n=(a,b)=>V.filter(e=>tocca(e,a,b)).length,T=SOMMA(STAT);if(!BASE)BASE=T;
+  const C=[["ap",T.ap,"aperture delle locandine"],["nav",T.nav,"“Portami lì” premuti"],["shr",T.shr,"condivisioni"],["sv",T.sv,"salvati tra i preferiti ♥"],["",V.length,"eventi sul sito"],["",n(OGGI,OGGI),"eventi stasera"],["",n(WE[0],WE[1]),"eventi questo weekend"],["p",NPROP,"proposte da approvare"]];
+  const box=$("pano"),old=box.children.length===C.length;
+  C.forEach(([k,v,t],i)=>{
+    const d=T[k]!=null&&BASE[k]!=null?T[k]-BASE[k]:0;
+    const html="<b>"+v.toLocaleString("it-IT")+"</b><span>"+t+"</span>"+(d>0?"<em>+"+d+" ora</em>":"");
+    if(old){const el=box.children[i];if(el.dataset.v!==String(v)){el.innerHTML=html;el.dataset.v=v;el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash");}}
+    else{const el=document.createElement("div");el.innerHTML=html;el.dataset.v=v;if(k==="p"){el.style.cursor="pointer";el.onclick=()=>vai("prop");}box.appendChild(el);}
+  });
+  $("bdp").textContent=NPROP||"";
+  document.title=(NPROP?"("+NPROP+") ":"")+"Serate Irpinia: pannello";
 }
+function fare(){
+  const V=vivi(),L=[],add=(c,e,t,sub,fn)=>L.push({c,e,t,sub,fn});
+  if(NPROP)add("r","📥",NPROP===1?"1 proposta da approvare":NPROP+" proposte da approvare","Eventi inviati dagli organizzatori",()=>vai("prop"));
+  const vuoti=[];for(let i=0;i<7;i++){const d=dopo(i);if(!V.some(e=>tocca(e,d,d)))vuoti.push(i===0?"oggi":d.toLocaleDateString("it-IT",{weekday:"short",day:"numeric"}));}
+  if(vuoti.length)add("y","🔍","Giorni senza eventi: "+vuoti.join(", "),"Cerca o aggiungi una locandina per quei giorni",()=>vai("nuovo"));
+  Object.entries(RIT.fissati||{}).forEach(([im,tf])=>{const g=Math.round((iso(tf)-OGGI)/864e5);if(g>=0&&g<=2){const e=NOMI[im];add("y","📌","Il fisso di “"+(e?e.n:im)+"” scade "+(g===0?"oggi":g===1?"domani":"dopodomani"),"Se lo sponsor rinnova, premi Fissa nella scheda Eventi",()=>{$("cerca").value=e?e.n:"";GIORNO=null;giorni();lista();vai("eventi");});}});
+  if(RIC&&RIC.sospesi&&RIC.sospesi.length)add("y","⏳",RIC.sospesi.length===1?"1 evento in sospeso":RIC.sospesi.length+" eventi in sospeso",RIC.sospesi.map(x=>x.n).join(", "),()=>vai("ric"));
+  const ult=RIC&&RIC.rapporti&&RIC.rapporti[0],oggiS=new Date().toLocaleDateString("sv-SE");
+  if(ult&&ult.data===oggiS){const a=(ult.aggiunti||[]).length,u=(ult.aggiornati||[]).length,t=(ult.tolti||[]).length;add("k","🤖",a+u+t?"La ricerca di stamattina: "+a+" nuovi, "+u+" aggiornati"+(t?", "+t+" tolti":""):"La ricerca di stamattina non ha trovato novità","Tocca per vedere i dettagli",()=>vai("ric"));}
+  else if(new Date().getHours()>=9)add("y","🤖","Nessun rapporto della ricerca di stamattina","Controlla la notifica nell’app Claude",()=>vai("ric"));
+  const st=V.filter(e=>tocca(e,OGGI,OGGI)).length;
+  add("k","📱","Pubblica la storia di stasera ("+st+(st===1?" evento":" eventi")+")","Apre la storia pronta da scaricare",()=>window.open("/storia.html","_blank"));
+  $("fare").innerHTML="";
+  L.forEach(x=>{const b=document.createElement("button");b.type="button";b.className="todo "+x.c;b.innerHTML='<span class="e">'+x.e+'</span><div><b>'+esc(x.t)+'</b><span>'+esc(x.sub)+'</span></div>';b.onclick=x.fn;$("fare").appendChild(b);});
+}
+const mini=e=>e.src||"/locandine/min/"+e.im+".webp";
+const fallback=el=>{el.onerror=null;el.src=el.dataset.f;};
+function stasera(){
+  const L=vivi().filter(e=>tocca(e,OGGI,OGGI)).sort((a,b)=>(b.top?1:0)-(a.top?1:0));
+  $("seran").textContent="("+L.length+")";
+  $("sera").innerHTML=L.length?L.map(e=>'<a href="'+esc(linkEv(e))+'" target="_blank" rel="noopener"><img src="'+esc(mini(e))+'" data-f="'+esc(img(e))+'" onerror="fallback(this)" alt="" loading="lazy">'+esc(e.n)+'<br><small>'+esc(e.z)+'</small></a>').join(""):'<p class="leg">Nessun evento stasera.</p>';
+}
+function tops(){
+  const R=Object.entries(STAT).filter(([im])=>NOMI[im]).map(([im,c])=>({e:NOMI[im],v:(c.v||0)+(c.pg||0)})).sort((a,b)=>b.v-a.v).slice(0,6);
+  if(!R.length){$("tops").innerHTML='<p class="leg">Ancora nessun dato.</p>';return;}
+  const mx=R[0].v||1;
+  $("tops").innerHTML=R.map(r=>'<div class="rg"><img src="'+esc(mini(r.e))+'" data-f="'+esc(img(r.e))+'" onerror="fallback(this)" alt=""><div><div class="nm">'+esc(r.e.n)+'</div><div class="bar"><i style="width:'+Math.max(4,r.v/mx*100)+'%"></i></div></div><span class="v">'+r.v+'</span></div>').join("");
+}
+/* ---- diretta: ogni minuto, senza premere niente ---- */
+const AZN={v:["👁","aperta"],pg:["📄","pagina aperta"],nav:["📍","Portami lì"],shr:["↗️","condivisa"],cal:["🗓","messa in calendario"],ig:["📸","Instagram aperto"],sv:["♥","salvata"],dl:["⬇️","scaricata"]};
+let FEED=[];try{FEED=JSON.parse(localStorage.getItem("si_feed")||"[]");}catch(_){}
+const hhmm=t=>new Date(t).toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"});
+function feedRender(nuovi){
+  $("feed").innerHTML=FEED.length?FEED.map((x,i)=>'<li'+(i<nuovi?' class="nw"':"")+'><time>'+esc(hhmm(x.t))+'</time><span>'+esc(x.s)+'</span></li>').join(""):'<li><span class="leg">Qui compare in tempo reale chi apre le locandine, preme Portami lì, condivide o salva. Lascia il pannello aperto.</span></li>';
+}
+function feedDiff(prima,dopoS,via){
+  const items=[];
+  for(const im in dopoS){const a=prima[im]||{},b=dopoS[im],n=(NOMI[im]&&NOMI[im].n)||im;
+    for(const k in AZN){const d=(b[k]||0)-(a[k]||0);if(d>0)items.push({t:Date.now(),s:AZN[k][0]+" "+n+" · "+AZN[k][1]+(d>1?" ×"+d:"")});}}
+  if(!items.length)return 0;
+  if(via){const T1=SOMMA(prima),T2=SOMMA(dopoS);items.length=0;items.push({t:Date.now(),s:"🌙 Mentre eri via: +"+(T2.ap-T1.ap)+" aperture, +"+(T2.nav-T1.nav)+" Portami lì, +"+(T2.shr-T1.shr)+" condivisioni, +"+(T2.sv-T1.sv)+" salvati"});}
+  FEED=items.concat(FEED).slice(0,60);localStorage.setItem("si_feed",JSON.stringify(FEED));return items.length;
+}
+function aggiornaMini(){document.querySelectorAll("#tutti .mini[data-im]").forEach(m=>{const c=STAT[m.dataset.im]||{};m.textContent="👁 "+((c.v||0)+(c.pg||0))+" aperture · 📍 "+(c.nav||0)+" Portami lì · ↗ "+(c.shr||0)+" condivisi · ♥ "+(c.sv||0)+" · ⬇ "+(c.dl||0);});}
+let ULT=0,NPOLL=0,POLLING=false,ULTCARICA=0;
+const occupato=()=>{const a=document.activeElement;return (a&&a.closest&&a.closest("form"))||document.querySelector("#tutti .ed form");};
+async function vivo(){
+  if(POLLING||document.hidden||$("app").hidden)return;POLLING=true;
+  try{
+    const conP=NPOLL++%5===0,o=await api("GET",null,"?vivo=1"+(conP?"&p=1":""));
+    const S=o.stat||{},n=feedDiff(STAT,S);STAT=S;
+    if(n)feedRender(n);
+    if(o.proposte!=null)NPROP=o.proposte;
+    panoramica();tops();aggiornaMini();
+    if($("stbox").classList.contains("on"))statistiche(STAT);
+    localStorage.setItem("si_snap",JSON.stringify(STAT));
+    if(!occupato()&&(Date.now()-ULTCARICA>15*60e3||(o.proposte!=null&&$("prop").children.length!==o.proposte&&!(o.proposte===0&&$("prop").querySelector(".vuoto")))))await carica();
+    ULT=Date.now();$("live").classList.remove("off");
+  }catch(e){ULT=Date.now();$("live").classList.add("off");$("livet").textContent=e.status===401?"Password cambiata: rientra":"Non connesso, riprovo…";}
+  POLLING=false;
+}
+setInterval(()=>{
+  if(!ULT||$("app").hidden)return;const s=Math.round((Date.now()-ULT)/1000);
+  if(!$("live").classList.contains("off"))$("livet").textContent="Live · aggiornato "+(s<5?"ora":s<60?s+" s fa":Math.floor(s/60)+" min fa");
+  if(s>=60)vivo();
+  if(document.body.classList.contains("fs"))$("ora").textContent=new Date().toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"});
+},1000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&ULT&&Date.now()-ULT>15e3)vivo();});
+/* ---- schede ---- */
+function vai(t){
+  document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));
+  document.querySelectorAll("section.tab").forEach(x=>x.classList.toggle("on",x.dataset.t===t));
+  localStorage.setItem("si_tab",t);if(t==="stat")statistiche(STAT);
+  window.scrollTo({top:0});
+}
+$("tabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{if(b.dataset.t==="eventi"&&GIORNO!==null){GIORNO=null;giorni();lista();}vai(b.dataset.t);});
+document.querySelectorAll("[data-vai]").forEach(b=>b.onclick=()=>{if(b.dataset.g!=null){GIORNO=+b.dataset.g;giorni();lista();}vai(b.dataset.vai);});
+/* ---- schermo intero (orizzontale e verticale) ---- */
+let WL=null;
+const FSOK=!!(document.fullscreenEnabled||document.webkitFullscreenEnabled);
+const fsOn=()=>FSOK?!!(document.fullscreenElement||document.webkitFullscreenElement):document.body.classList.contains("fs");
+function fsToggle(){
+  const el=document.documentElement;
+  if(FSOK){if(fsOn())(document.exitFullscreen||document.webkitExitFullscreen).call(document);else{vai("home");(el.requestFullscreen||el.webkitRequestFullscreen).call(el);}}
+  else{document.body.classList.toggle("fs");fsCambio();}
+}
+async function fsCambio(){
+  const on=fsOn();document.body.classList.toggle("fs",on);
+  $("fsb").innerHTML=on?'✕ <span class="tx">Esci da schermo intero</span>':'⛶ <span class="tx">Schermo intero</span>';
+  $("ora").textContent=new Date().toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"});
+  try{if(on&&"wakeLock" in navigator)WL=await navigator.wakeLock.request("screen");else if(!on&&WL){WL.release();WL=null;}}catch(_){}
+}
+$("fsb").onclick=fsToggle;
+document.addEventListener("fullscreenchange",fsCambio);document.addEventListener("webkitfullscreenchange",fsCambio);
+document.addEventListener("keydown",e=>{if((e.key==="f"||e.key==="F")&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!$("app").hidden&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))fsToggle();});
 function giorni(){
   const V=vivi();let s="";
   for(let i=0;i<14;i++){const d=dopo(i),k=V.filter(e=>tocca(e,d,d)),c=k.length===0?"z":k.length<3?"p":"ok";
     s+='<button type="button" data-i="'+i+'" class="'+c+(GIORNO===i?" on":"")+'" title="'+esc(k.map(e=>e.n).join(", "))+'">'+(i===0?"Oggi":d.toLocaleDateString("it-IT",{weekday:"short"}))+"<b>"+k.length+"</b>"+d.getDate()+"/"+(d.getMonth()+1)+"</button>";}
-  $("giorni").innerHTML=s;
-  $("giorni").querySelectorAll("button").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;GIORNO=GIORNO===i?null:i;giorni();lista();if(GIORNO!==null)$("ta").scrollIntoView({behavior:"smooth"});});
+  ["giorni","giorni2"].forEach(id=>{$(id).innerHTML=s;
+    $(id).querySelectorAll("button").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;GIORNO=id==="giorni"||GIORNO!==i?i:null;giorni();lista();vai("eventi");});});
 }
 function riga(e){
   const d=document.createElement("div"),nas=nascosto(e),ff=fissoFino(e),c=STAT[e.im]||{};
   d.className="ap"+(nas?" nas":"");
   d.innerHTML='<a href="'+esc(img(e))+'" target="_blank" rel="noopener"><img src="'+esc(img(e))+'" alt="" loading="lazy"></a><div class="ed"><b>'+esc(e.n)+'</b><span>'+esc(e.e&&e.e!==e.s?giornoBreve(e.s)+" – "+giornoBreve(e.e):giornoBreve(e.s))+" · "+esc(e.z)+" · "+esc(e.c)+'</span>'
    +(ff?'<span class="tg">📌 Fissata fino al '+esc(giornoBreve(ff))+'</span>':e.top?'<span class="tg">In evidenza (dal sito)</span>':"")+(nas?'<span class="tg n">🙈 Nascosto</span>':"")+(e.kv?'<span class="tg k">Aggiunto da qui</span>':"")+(e.mod?'<span class="tg k">✏️ Modificato</span>':"")
-   +'<span class="mini">👁 '+((c.v||0)+(c.pg||0))+" aperture · 📍 "+(c.nav||0)+" Portami lì · ↗ "+(c.shr||0)+" condivisi · ♥ "+(c.sv||0)+" · ⬇ "+(c.dl||0)+'</span>'
+   +'<span class="mini" data-im="'+esc(e.im)+'">👁 '+((c.v||0)+(c.pg||0))+" aperture · 📍 "+(c.nav||0)+" Portami lì · ↗ "+(c.shr||0)+" condivisi · ♥ "+(c.sv||0)+" · ⬇ "+(c.dl||0)+'</span>'
    +'<div class="bb"><a class="sb" href="/storia.html?sp='+encodeURIComponent(e.im)+'" target="_blank" rel="noopener">📱 Storia sponsor</a><button type="button" data-a="cap">📝 Didascalia</button><button type="button" data-a="link">🔗 Link</button>'
    +(ff?'<button type="button" data-a="sfissa">📌 Togli dal fisso</button>':'<button type="button" data-a="fissa">📌 Fissa</button>')
    +(nas?'<button type="button" data-a="mostra">👁 Mostra di nuovo</button>':'<button type="button" data-a="nascondi">🙈 Nascondi</button>')
@@ -294,7 +517,7 @@ $("nf").onsubmit=async e=>{
   const d=new FormData();["n","s","e","h","z","c","l","p","pt","x"].forEach(k=>d.append(k,E[k].value.trim()));if(E.top.checked)d.append("top","1");
   d.append("ar",String(NIMG.ar));d.append("locandina",NIMG.b,"locandina."+(NIMG.b.type==="image/webp"?"webp":"jpg"));
   bt.disabled=true;bt.textContent="Pubblico…";
-  try{await api("POST",d);f.reset();NIMG=null;$("nprev").hidden=true;$("nuovo").open=false;await carica();alert("Pubblicato! Lo vedi sul sito entro un minuto.");}
+  try{await api("POST",d);f.reset();NIMG=null;$("nprev").hidden=true;await carica();vai("eventi");alert("Pubblicato! Lo vedi sul sito entro un minuto.");}
   catch(x){$("nerr").textContent=x.message;}
   bt.disabled=false;bt.textContent="Pubblica sul sito";
 };
@@ -317,13 +540,15 @@ function statistiche(S){
   });
 }
 function ricerca(R){
-  const box=$("ric");if(!R||!R.rapporti){box.innerHTML='<p class="vuoto">Ancora nessun rapporto: il primo arriva domani mattina.</p>';return;}
+  const box=$("ric");RIC=R||null;if(!R||!R.rapporti){$("ricH").innerHTML='<p class="leg">Il primo rapporto arriva domani mattina.</p>';box.innerHTML='<p class="vuoto">Ancora nessun rapporto: il primo arriva domani mattina.</p>';return;}
   const f=u=>u?' · <a href="'+esc(u)+'" target="_blank" rel="noopener">fonte</a>':"";
   const gg=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d).toLocaleDateString("it-IT",{weekday:"long",day:"numeric",month:"long"});};
   const lista=(tit,L,fn)=>L&&L.length?'<div class="t">'+tit+' ('+L.length+')</div><ul>'+L.map(fn).join("")+'</ul>':"";
   const ult=R.rapporti[0];
   $("ricn").textContent=ult?"· ultima: "+gg(ult.data)+" · "+(ult.aggiunti||[]).length+" nuovi, "+(ult.aggiornati||[]).length+" aggiornati":"";
-  if(ult&&ult.data===new Date().toLocaleDateString("sv-SE")&&((ult.aggiunti||[]).length||(ult.aggiornati||[]).length||(ult.tolti||[]).length))$("ricbox").open=true;
+  const nov=ult&&ult.data===new Date().toLocaleDateString("sv-SE")?(ult.aggiunti||[]).length+(ult.aggiornati||[]).length+(ult.tolti||[]).length:0;
+  $("bdr").textContent=nov||"";
+  $("ricH").innerHTML=ult?'<div class="rr"><b>'+esc(cap(gg(ult.data)))+(ult.ora?" · "+esc(ult.ora):"")+'</b><p class="leg">'+["✅ "+(ult.aggiunti||[]).length+" aggiunti","✏️ "+(ult.aggiornati||[]).length+" aggiornati","🗑️ "+(ult.tolti||[]).length+" tolti","⏭️ "+(ult.scartati||[]).length+" non aggiunti"].join(" · ")+'</p>'+((ult.aggiunti||[]).length?'<ul>'+ult.aggiunti.slice(0,5).map(x=>'<li><b>'+esc(x.n)+'</b> · '+esc(x.z)+'</li>').join("")+((ult.aggiunti.length>5)?'<li class="leg">e altri '+(ult.aggiunti.length-5)+'…</li>':"")+'</ul>':"")+'</div>'+(R.sospesi&&R.sospesi.length?'<p class="leg">⏳ In sospeso: '+R.sospesi.map(x=>esc(x.n)).join(", ")+'</p>':""):'<p class="leg">Il primo rapporto arriva domani mattina.</p>';
   box.innerHTML=(R.sospesi&&R.sospesi.length?'<div class="rr"><h3>⏳ In sospeso</h3><ul>'+R.sospesi.map(x=>'<li><b>'+esc(x.n)+'</b> · '+esc(x.z)+' — '+esc(x.motivo)+f(x.fonte)+'</li>').join("")+'</ul></div>':"")+
    R.rapporti.slice(0,10).map(r=>{const v=!(r.aggiunti||[]).length&&!(r.aggiornati||[]).length&&!(r.tolti||[]).length;
     return '<div class="rr"><h3>'+esc(gg(r.data))+'</h3>'+(r.nota?'<p class="leg">'+esc(r.nota)+'</p>':"")+(v?'<p class="leg">Nessuna novità.</p>':"")+
@@ -336,20 +561,21 @@ async function carica(){
   const o=await api("GET");
   RIT=Object.assign({fissati:{},nascosti:[],modifiche:{}},o.ritocchi||{});STAT=o.stat||{};
   await nomi(o.approvati);statistiche(STAT);ricerca(o.ricerca);
-  $("tp").textContent="In attesa ("+o.proposte.length+")";
+  $("tp").textContent="In attesa ("+o.proposte.length+")";ULTCARICA=Date.now();
   $("prop").innerHTML=o.proposte.length?"":'<p class="vuoto">Nessuna proposta in attesa.</p>';
   o.proposte.forEach(p=>$("prop").appendChild(scheda(p)));
-  panoramica(o.proposte.length);giorni();lista();capAgg();
-  document.title=(o.proposte.length?"("+o.proposte.length+") ":"")+"Serate Irpinia: pannello";
+  panoramica(o.proposte.length);giorni();lista();capAgg();fare();stasera();tops();
 }
 async function entra(){
   $("lerr").textContent="";
-  try{await carica();localStorage.setItem("si_admin",PW);$("login").hidden=true;$("app").hidden=false;}
+  try{await carica();localStorage.setItem("si_admin",PW);$("login").hidden=true;$("app").hidden=false;
+    try{const prima=JSON.parse(localStorage.getItem("si_snap")||"null");if(prima)feedDiff(prima,STAT,"prima");}catch(_){}
+    localStorage.setItem("si_snap",JSON.stringify(STAT));feedRender(0);ULT=Date.now();
+    const t=localStorage.getItem("si_tab");if(t&&document.querySelector('section.tab[data-t="'+t+'"]'))vai(t);}
   catch(e){$("lerr").textContent=e.message;$("login").hidden=false;$("app").hidden=true;}
 }
 $("login").onsubmit=e=>{e.preventDefault();PW=$("pw").value;entra();};
-$("agg").onclick=()=>carica().catch(e=>alert(e.message));
-$("esci").onclick=()=>{localStorage.removeItem("si_admin");PW="";$("pw").value="";$("app").hidden=true;$("login").hidden=false;};
+$("esci").onclick=()=>{if(fsOn())fsToggle();localStorage.removeItem("si_admin");PW="";$("pw").value="";$("app").hidden=true;$("login").hidden=false;};
 if(PW)entra();
 </script>
 </body>

@@ -21,7 +21,7 @@ export async function onRequestPost({ request, env }) {
     const c = JSON.parse(await env.SERATE.get(k) || "{}");
     for (const a in per[im]) c[a] = (c[a] || 0) + 1;
     c.u = new Date().toISOString().slice(0, 10);
-    await env.SERATE.put(k, JSON.stringify(c), { expirationTtl: 60 * 60 * 24 * 400 });
+    await env.SERATE.put(k, JSON.stringify(c), { expirationTtl: 60 * 60 * 24 * 400, metadata: c }); // i numeri anche nei metadati: il pannello li legge tutti con una sola lettura
   }));
   return ok;
 }
