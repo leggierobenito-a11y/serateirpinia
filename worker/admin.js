@@ -43,7 +43,10 @@ export async function onRequest({ request, env }) {
       await Promise.all(r.keys.map(async k => { const v = await env.SERATE.get(k.name); if (v) stat[k.name.slice(3)] = JSON.parse(v); }));
       cursor = r.list_complete ? null : r.cursor;
     } while (cursor);
-    return j({ proposte, approvati: await approvati(env), stat, ritocchi: await ritocchi(env) });
+    // resoconti della ricerca automatica del mattino (file dati/ricerca.json, non pubblico)
+    let ricerca = null;
+    try { const r = await env.ASSETS.fetch(new Request(new URL("/dati/ricerca.json", request.url))); if (r.ok) ricerca = await r.json(); } catch {}
+    return j({ proposte, approvati: await approvati(env), stat, ritocchi: await ritocchi(env), ricerca });
   }
   if (request.method !== "POST") return j({ errore: "Metodo non permesso." }, 405);
 

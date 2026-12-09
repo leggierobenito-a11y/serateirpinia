@@ -19,7 +19,7 @@ Se una fonte affidabile (organizzatore, Comune, Pro Loco, portale della Provinci
 - **annullato**: togli la riga dall'elenco `EVENTI`, la voce in `AR` e i file `locandine/<im>.webp` e `locandine/min/<im>.webp`.
 Non cambiare `im`. Non toccare un evento se le fonti si contraddicono: segnalalo nel resoconto.
 
-Poi apri `strumenti/sospesi.json` (eventi lasciati fuori per dati incerti): ricontrolla ognuno; se ora la data è confermata e c'è la locandina ufficiale, aggiungilo e toglilo dal file; se la data è passata, toglilo dal file. Quando scarti un evento per dati in contrasto, aggiungilo a questo file con il motivo.
+Poi apri `dati/ricerca.json`, elenco `sospesi`, (eventi lasciati fuori per dati incerti): ricontrolla ognuno; se ora la data è confermata e c'è la locandina ufficiale, aggiungilo e toglilo dall'elenco; se la data è passata, toglilo. Quando scarti un evento per dati in contrasto, aggiungilo a `sospesi` con `n`, `z`, `fonte`, `motivo`, `dal`.
 
 ## 3. Ricerca
 Fai più ricerche web, modalità "extended" per quelle generali e "standard" per le verifiche. Copri:
@@ -55,7 +55,11 @@ Massimo 12 eventi per mattina, i più rilevanti.
 - `node strumenti/aggiorna-agenda.js <oggi>` (rigenera agenda e pagine, toglie eventi passati).
 - Controlla che `index.html` non abbia errori: `node -e` non basta; apri la pagina con Playwright (`python3 -m http.server`) e verifica che non ci siano errori in console e che gli eventi nuovi compaiano.
 - Commit su main con messaggio "Ricerca automatica: N eventi nuovi, M aggiornati" e push su `main` (Cloudflare pubblica da main). In caso di rifiuto: `git pull --no-edit origin main` e ripeti il push.
-- Se non c'è niente di nuovo né di cambiato, non fare commit.
+- Il commit si fa sempre, perché il rapporto del giorno va salvato in `dati/ricerca.json`.
 
 ## 8. Resoconto
+Scrivi il resoconto anche in `dati/ricerca.json` (si vede nel pannello admin, sezione "Ricerca del mattino"), PRIMA del commit:
+- aggiungi in cima all'elenco `rapporti` un oggetto `{"data":"<oggi>","aggiunti":[{n,z,s,im,fonte}],"aggiornati":[{n,z,im,cosa,fonte}],"tolti":[{n,z,motivo,fonte}],"scartati":[{n,z,motivo,fonte}]}`;
+- tieni solo gli ultimi 30 rapporti;
+- scrivi il rapporto anche nei giorni senza novità (elenchi vuoti) e in quel caso fai comunque il commit, con messaggio "Ricerca automatica: nessuna novità".
 Alla fine scrivi un breve riassunto in italiano: eventi aggiunti (titolo, paese, data, fonte), eventi aggiornati (cosa è cambiato e la fonte), eventi tolti perché annullati, ed eventi trovati ma scartati con il motivo.

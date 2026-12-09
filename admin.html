@@ -48,6 +48,7 @@ td button{font:600 .8rem system-ui;padding:5px 9px;border-radius:99px;border:1px
 .gg{display:flex;gap:6px;overflow-x:auto;padding:4px 0 8px}
 .gg button{flex:0 0 auto;min-width:62px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:6px 8px;font:600 .8rem system-ui;cursor:pointer;text-align:center}
 .gg button b{display:block;font-size:1.2rem}.gg .z{border-color:#ff8a7a}.gg .z b{color:#ff8a7a}.gg .p b{color:var(--y)}.gg .ok b{color:#7ad99a}.gg .on{outline:2px solid var(--y)}
+.rr{border-top:1px solid var(--line);padding:10px 0}.rr h3{margin:0 0 6px;font-size:1rem}.rr ul{margin:4px 0 8px;padding-left:18px}.rr li{margin:3px 0;font-size:.9rem}.rr a{color:var(--y)}.rr .t{font-weight:700;font-size:.85rem;margin-top:6px}
 .leg{color:var(--muted);font-size:.82rem;margin:0}
 .ap{align-items:flex-start}.ap .tg{display:inline-block;font-size:.75rem;font-weight:700;border-radius:99px;padding:1px 8px;margin:3px 4px 0 0;background:rgba(245,184,46,.15);color:var(--y)}
 .ap .tg.n{background:rgba(255,138,122,.15);color:#ff8a7a}.ap .tg.k{background:rgba(122,217,154,.15);color:#7ad99a}
@@ -82,6 +83,10 @@ tfoot td{font-weight:700;color:var(--y)}
     <h2>Prossimi 14 giorni</h2>
     <p class="leg">Quanti eventi ci sono ogni giorno. <span style="color:#ff8a7a">Rosso</span> = nessuno, <span style="color:var(--y)">giallo</span> = pochi: sono i giorni in cui cercare locandine. Tocca un giorno per vedere i suoi eventi.</p>
     <div class="gg" id="giorni"></div>
+    <details class="box" id="ricbox"><summary>🤖 Ricerca del mattino <span id="ricn" class="leg"></span></summary>
+      <p class="m">Ogni mattina alle 7:37 la ricerca automatica controlla il portale della Provincia e i giornali locali: aggiunge gli eventi nuovi con la locandina ufficiale, aggiorna quelli cambiati e toglie quelli annullati. Qui trovi cosa ha fatto, giorno per giorno.</p>
+      <div id="ric"></div>
+    </details>
     <details class="box" id="capbox"><summary>✍️ Didascalie pronte per Instagram</summary>
       <p class="m">Il testo con tutti gli eventi del giorno, da incollare sotto il post o il reel. Per un solo evento usa il pulsante <b>Didascalia</b> nella lista “Eventi sul sito”.</p>
       <div class="fl" id="capq"><button type="button" data-q="stasera" class="on">Stasera</button><button type="button" data-q="domani">Domani</button><button type="button" data-q="weekend">Weekend</button></div>
@@ -311,10 +316,26 @@ function statistiche(S){
     try{await navigator.clipboard.writeText(t);b.textContent="Copiato ✓";}catch(_){prompt("Copia il testo:",t);}
   });
 }
+function ricerca(R){
+  const box=$("ric");if(!R||!R.rapporti){box.innerHTML='<p class="vuoto">Ancora nessun rapporto: il primo arriva domani mattina.</p>';return;}
+  const f=u=>u?' · <a href="'+esc(u)+'" target="_blank" rel="noopener">fonte</a>':"";
+  const gg=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d).toLocaleDateString("it-IT",{weekday:"long",day:"numeric",month:"long"});};
+  const lista=(tit,L,fn)=>L&&L.length?'<div class="t">'+tit+' ('+L.length+')</div><ul>'+L.map(fn).join("")+'</ul>':"";
+  const ult=R.rapporti[0];
+  $("ricn").textContent=ult?"· ultima: "+gg(ult.data)+" · "+(ult.aggiunti||[]).length+" nuovi, "+(ult.aggiornati||[]).length+" aggiornati":"";
+  if(ult&&ult.data===new Date().toLocaleDateString("sv-SE")&&((ult.aggiunti||[]).length||(ult.aggiornati||[]).length||(ult.tolti||[]).length))$("ricbox").open=true;
+  box.innerHTML=(R.sospesi&&R.sospesi.length?'<div class="rr"><h3>⏳ In sospeso</h3><ul>'+R.sospesi.map(x=>'<li><b>'+esc(x.n)+'</b> · '+esc(x.z)+' — '+esc(x.motivo)+f(x.fonte)+'</li>').join("")+'</ul></div>':"")+
+   R.rapporti.slice(0,10).map(r=>{const v=!(r.aggiunti||[]).length&&!(r.aggiornati||[]).length&&!(r.tolti||[]).length;
+    return '<div class="rr"><h3>'+esc(gg(r.data))+'</h3>'+(r.nota?'<p class="leg">'+esc(r.nota)+'</p>':"")+(v?'<p class="leg">Nessuna novità.</p>':"")+
+    lista("✅ Aggiunti",r.aggiunti,x=>'<li><b>'+esc(x.n)+'</b> · '+esc(x.z)+(x.s?' · '+esc(gg(x.s)):"")+f(x.fonte)+'</li>')+
+    lista("✏️ Aggiornati",r.aggiornati,x=>'<li><b>'+esc(x.n)+'</b> · '+esc(x.z||"")+' — '+esc(x.cosa||"")+f(x.fonte)+'</li>')+
+    lista("🗑️ Tolti (annullati)",r.tolti,x=>'<li><b>'+esc(x.n)+'</b> · '+esc(x.z||"")+' — '+esc(x.motivo||"")+f(x.fonte)+'</li>')+
+    lista("⏭️ Non aggiunti",r.scartati,x=>'<li><b>'+esc(x.n)+'</b> · '+esc(x.z||"")+' — '+esc(x.motivo||"")+f(x.fonte)+'</li>')+'</div>';}).join("");
+}
 async function carica(){
   const o=await api("GET");
   RIT=Object.assign({fissati:{},nascosti:[],modifiche:{}},o.ritocchi||{});STAT=o.stat||{};
-  await nomi(o.approvati);statistiche(STAT);
+  await nomi(o.approvati);statistiche(STAT);ricerca(o.ricerca);
   $("tp").textContent="In attesa ("+o.proposte.length+")";
   $("prop").innerHTML=o.proposte.length?"":'<p class="vuoto">Nessuna proposta in attesa.</p>';
   o.proposte.forEach(p=>$("prop").appendChild(scheda(p)));

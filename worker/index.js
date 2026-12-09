@@ -22,7 +22,7 @@ export default {
     if (p === "/api/ritocchi") return m === "GET" ? new Response(JSON.stringify(env.SERATE ? await ritocchi(env) : {}), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=60" } }) : nonPermesso();
     if (p === "/api/stat") return m === "POST" ? stat(ctx) : nonPermesso();
     if (p === "/stasera" || p === "/weekend" || p === "/stasera/" || p === "/weekend/") return m === "GET" || m === "HEAD" ? dinamiche(ctx) : nonPermesso();
-    if (p.startsWith("/api/")) return new Response("Non trovato", { status: 404 });
+    if (p.startsWith("/api/") || p.startsWith("/dati/")) return new Response("Non trovato", { status: 404 });
     return home({ ...ctx, next: () => env.ASSETS.fetch(request) });
   },
 };

@@ -1,0 +1,98 @@
+{
+ "rapporti": [
+  {
+   "data": "2026-12-09",
+   "nota": "Prima ricerca, fatta a mano con Claude.",
+   "aggiunti": [
+    {
+     "n": "That’s Napoli in concerto al Santuario",
+     "z": "Altavilla Irpina",
+     "s": "2026-12-16",
+     "im": "thatsnapolialtavilla",
+     "fonte": "https://www.avellinotoday.it/eventi/concerto-thats-napoli-altavilla.html"
+    },
+    {
+     "n": "Natale a Summonte",
+     "z": "Summonte",
+     "s": "2026-12-05",
+     "im": "natalesummonte",
+     "fonte": "https://www.avellinotoday.it/eventi/natale-summonte-eventi-programma-dicembre-gennaio.html"
+    },
+    {
+     "n": "Vivi Natale a Santo Stefano 2026",
+     "z": "Santo Stefano del Sole",
+     "s": "2026-12-05",
+     "im": "vivinatalesantostefano",
+     "fonte": "https://www.irpinianews.it/santo-stefano-del-sole-svelato-il-cartellone-vivi-natale-2026-il-3-gennaio-arrivano-re-magi-su-cammelli-veri/"
+    },
+    {
+     "n": "Il Canto di Natale della Compagnia Mister-Oh!",
+     "z": "San Martino Valle Caudina",
+     "s": "2026-12-11",
+     "im": "cantonatalesanmartino",
+     "fonte": "https://sistemairpinia.provincia.avellino.it/it/eventi/san-martino-valle-caudina-scena-il-canto-di-natale"
+    },
+    {
+     "n": "Marinetti e Napoli: affascinante pigiatura di cuori",
+     "z": "Cesinali",
+     "s": "2026-12-11",
+     "im": "marinettiteatroeuropa",
+     "fonte": "https://sistemairpinia.provincia.avellino.it/it/eventi/un-weekend-di-grande-teatro-al-teatro-deuropa"
+    },
+    {
+     "n": "Otello… ma non troppo",
+     "z": "Cesinali",
+     "s": "2026-12-12",
+     "im": "otelloteatroeuropa",
+     "fonte": "https://sistemairpinia.provincia.avellino.it/it/eventi/un-weekend-di-grande-teatro-al-teatro-deuropa"
+    },
+    {
+     "n": "Festa di Santa Lucia",
+     "z": "Sorbo Serpico",
+     "s": "2026-12-13",
+     "im": "santaluciasorbo",
+     "fonte": "https://sistemairpinia.provincia.avellino.it/it/eventi/sorbo-serpico-si-prepara-celebrare-santa-lucia"
+    },
+    {
+     "n": "Xmas Chiusano",
+     "z": "Chiusano di San Domenico",
+     "s": "2026-12-07",
+     "im": "xmaschiusano",
+     "fonte": "https://sistemairpinia.provincia.avellino.it/it/eventi/xmas-chiusano-2027-vacanze-di-natale-chiusano"
+    },
+    {
+     "n": "Le Botteghe di Natale",
+     "z": "Montella",
+     "s": "2026-12-06",
+     "im": "botteghemontella",
+     "fonte": "https://sistemairpinia.provincia.avellino.it/it/eventi/montella-ecco-la-rassegna-le-botteghe-di-natale"
+    }
+   ],
+   "aggiornati": [],
+   "tolti": [],
+   "scartati": [
+    {
+     "n": "Eventi del Natale di Avellino (Sarah Jane Morris, Rockin’1000, Jimmy Sax, presepe vivente in piazza Duomo, Villaggio in viale Italia…)",
+     "z": "Avellino",
+     "motivo": "Manca la locandina ufficiale.",
+     "fonte": "https://www.avellinotoday.it/eventi/natale-avellino-programma-2026.html"
+    },
+    {
+     "n": "Natale al MuBi",
+     "z": "Avellino",
+     "motivo": "C’è solo un banner orizzontale, non la locandina.",
+     "fonte": "https://www.avellinotoday.it/eventi/natale-al-mubi-museo-irpino-biblioteca-provinciale-capone.html"
+    }
+   ]
+  }
+ ],
+ "sospesi": [
+  {
+   "n": "Falò dell’Immacolata",
+   "z": "Pietradefusi",
+   "fonte": "https://sistemairpinia.provincia.avellino.it/it/eventi/il-falo-dellimmacolata-pietradefusi",
+   "motivo": "La locandina dice 8 dicembre, il portale dice domenica 13 dicembre 2026 (forse rinviato). Aggiungere solo quando una fonte conferma la data definitiva.",
+   "dal": "2026-12-09"
+  }
+ ]
+}
