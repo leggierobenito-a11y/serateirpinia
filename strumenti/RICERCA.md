@@ -11,7 +11,8 @@ Istruzioni per la sessione automatica che ogni mattina cerca in rete gli eventi 
 Fai più ricerche web, modalità "extended" per quelle generali e "standard" per le verifiche. Copri:
 - eventi della settimana e dei prossimi 30 giorni in provincia di Avellino: sagre, concerti, feste di piazza, DJ set, teatro, presepi viventi, mercatini, tradizioni;
 - i paesi principali: Avellino, Ariano Irpino, Atripalda, Montella, Mercogliano, Solofra, Lioni, Grottaminarda, Sant'Angelo dei Lombardi, Nusco, Bagnoli Irpino, Calitri, Montoro, Cervinara, Monteforte Irpino;
-- fonti buone: avellinotoday.it, ottopagine.it, irpinianews.it, orticalab.it, ilmattino.it (Avellino), siti dei Comuni e delle Pro Loco, sagr.it, eventiesagre.it.
+- fonte principale: il portale eventi della Provincia https://sistemairpinia.provincia.avellino.it/it/eventi (pagine 0-3, ogni evento ha la locandina ufficiale nella Foto Gallery, file in /sites/default/files/AAAA-MM/, scegli la locandina e non la foto di copertina);
+- altre fonti buone: avellinotoday.it, ottopagine.it, irpinianews.it, orticalab.it, ilmattino.it (Avellino), siti dei Comuni e delle Pro Loco, sagr.it, eventiesagre.it.
 
 ## 3. Cosa aggiungere
 Solo eventi:
