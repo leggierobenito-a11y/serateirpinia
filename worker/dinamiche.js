@@ -81,7 +81,7 @@ function pagina({ titolo, descr, url, corpo, img }) {
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>${esc(titolo)}</title>
 <meta name="description" content="${esc(descr)}">
 <link rel="canonical" href="${SITO + url}">
@@ -97,6 +97,7 @@ function pagina({ titolo, descr, url, corpo, img }) {
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8376123176336019" crossorigin="anonymous"></script>
 <link rel="stylesheet" href="/pagine.css?v=5">
+<script defer src="/zoom.js?v=1"></script>
 </head>
 <body>
 <header class="top"><div class="wrap"><a class="logo" href="/"><img src="/icon-192.png" alt="" width="36" height="36"><span>Serate Irpinia</span></a><a class="btn sm" href="/#pubblica" data-pubblica>Pubblica</a></div></header>
