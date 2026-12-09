@@ -23,13 +23,14 @@ Solo eventi:
 Massimo 12 eventi per mattina, i più rilevanti.
 
 ## 4. Locandina
-- Se la fonte ha la locandina ufficiale dell'evento (immagine del manifesto, non una foto qualsiasi): scaricala, ritaglia bordi e loghi di altri siti e salvala in `locandine/<im>.webp` (PIL, quality 85).
-- Altrimenti generala: scrivi un JSON come in `strumenti/locandina.js` e lancia `node strumenti/locandina.js file.json` (rapporto 0.75).
+- SOLO locandine ufficiali: il manifesto dell'evento pubblicato dall'organizzatore, dal Comune o dalla Pro Loco (anche ripreso da un giornale). Mai foto generiche, mai locandine create da noi.
+- Se non trovi la locandina ufficiale, l'evento NON si aggiunge: segnalalo nel resoconto finale.
+- Scaricala, ritaglia bordi, scritte e loghi di altri siti e salvala in `locandine/<im>.webp` (PIL, quality 85).
 - Poi `python3 strumenti/miniature.py`.
 - `im` = nome breve, solo lettere minuscole e numeri, unico (controlla che non esista già in `locandine/`).
 
 ## 5. Inserimento in index.html
-- Aggiungi in `const AR={` la voce `"<im>": <larghezza/altezza con 4 decimali>,` (0.75 per quelle generate).
+- Aggiungi in `const AR={` la voce `"<im>": <larghezza/altezza con 4 decimali>,` .
 - Aggiungi le righe nella lista `EVENTI`, dopo l'ultima riga di evento, nello stesso formato:
   `{s:"AAAA-MM-GG",e:"AAAA-MM-GG"(solo se dura più giorni),h:"Ore 21:00",n:"Titolo",l:"Luogo",z:"Comune",c:"Categoria",p:0(solo se gratis certo),pt:"testo prezzo"(se noto),im:"nome",x:"Descrizione di 1-3 frasi in italiano, con giorno della settimana, luogo e cosa succede."},`
 - Categorie ammesse: "Sagre", "Concerti", "DJ set", "Serate e feste", "Natale e mercatini", "Tradizioni e cultura".
