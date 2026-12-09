@@ -67,3 +67,10 @@ body::after{content:"";position:fixed;z-index:-1;pointer-events:none;width:120vm
 @keyframes faro{0%{transform:translate(10vw,10vh)}50%{transform:translate(90vw,45vh)}100%{transform:translate(30vw,95vh)}}
 @media (prefers-reduced-motion:reduce){body::after{animation:none}}
 #mappa:has(.leaflet-popup) .leaflet-control-zoom{opacity:0;pointer-events:none}
+
+/* mappa: pulsante schermo intero */
+#mappa .mfsb{width:40px;height:40px;display:grid;place-items:center;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:#161B26;color:#F5B82E;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.45);padding:0}
+#mappa .mfsb:active{transform:scale(.94)}
+#mappa.mfs{position:fixed!important;inset:0;z-index:1000;width:100vw;height:100vh;height:100dvh;margin:0;border-radius:0;border:0}
+#mappa.mfs .leaflet-top{top:env(safe-area-inset-top,0px)}
+html.mfs-on,html.mfs-on body{overflow:hidden}

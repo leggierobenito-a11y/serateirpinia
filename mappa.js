@@ -49,13 +49,44 @@
   document.querySelectorAll(".mf [data-q]").forEach(b => b.onclick = () => {
     document.querySelectorAll(".mf [data-q]").forEach(x => x.classList.toggle("on", x === b)); disegna(b.dataset.q);
   });
-  document.getElementById("vicino").onclick = () => {
-    if (!navigator.geolocation) return;
+  /* posizione: la chiede appena si apre la mappa (il telefono mostra la richiesta di autorizzazione) */
+  let qui = null;
+  const posizione = manuale => {
+    if (!navigator.geolocation) { if (manuale) alert("Il tuo browser non permette di trovare la posizione."); return; }
     navigator.geolocation.getCurrentPosition(p => {
       const c = [p.coords.latitude, p.coords.longitude];
-      window.L.circleMarker(c, { radius: 8, color: "#fff", fillColor: "#3b82f6", fillOpacity: 1, weight: 3 }).addTo(map).bindTooltip("Sei qui");
-      map.setView(c, 11);
-    }, () => alert("Non riesco a trovare la tua posizione."), { enableHighAccuracy: false, timeout: 8000 });
+      if (qui) qui.setLatLng(c); else qui = window.L.circleMarker(c, { radius: 8, color: "#fff", fillColor: "#3b82f6", fillOpacity: 1, weight: 3 }).addTo(map).bindTooltip("Sei qui");
+      map.setView(c, 10);
+    }, err => { if (manuale) alert(err && err.code === 1 ? "Non hai dato il permesso per la posizione. Puoi attivarlo dalle impostazioni del browser." : "Non riesco a trovare la tua posizione."); }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 });
   };
+  document.getElementById("vicino").onclick = () => posizione(true);
+  /* schermo intero: pulsante in alto a destra sulla mappa */
+  const box = document.getElementById("mappa");
+  const FS = window.L.Control.extend({ options: { position: "topright" }, onAdd() {
+    const b = window.L.DomUtil.create("button", "mfsb");
+    b.type = "button"; b.title = "Mappa a schermo intero"; b.setAttribute("aria-label", "Mappa a schermo intero");
+    b.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
+    window.L.DomEvent.disableClickPropagation(b);
+    b.onclick = () => grande(!box.classList.contains("mfs"));
+    this.b = b; return b; } });
+  const ctl = new FS(); ctl.addTo(map);
+  const vero = () => document.fullscreenElement || document.webkitFullscreenElement;
+  function grande(on) {
+    /* a schermo intero la mappa va direttamente nella pagina, sopra a tutto (niente intestazione sopra) */
+    if (on && !grande.posto) { grande.posto = document.createComment("mappa"); box.before(grande.posto); document.body.appendChild(box); }
+    else if (!on && grande.posto) { grande.posto.replaceWith(box); grande.posto = null; }
+    box.classList.toggle("mfs", on); document.documentElement.classList.toggle("mfs-on", on);
+    ctl.b.innerHTML = ctl.b.innerHTML.replace(/<path d="[^"]*"/, '<path d="' + (on ? "M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" : "M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5") + '"');
+    ctl.b.title = on ? "Esci dallo schermo intero" : "Mappa a schermo intero";
+    try {
+      if (on && !vero() && (box.requestFullscreen || box.webkitRequestFullscreen) && !/iPhone|iPod/.test(navigator.userAgent)) Promise.resolve((box.requestFullscreen || box.webkitRequestFullscreen).call(box)).catch(() => {});
+      if (!on && vero()) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+    } catch (_) {}
+    setTimeout(() => { map.invalidateSize(); alt(); }, 80);
+  }
+  const fuori = () => { if (!vero() && box.classList.contains("mfs") && grande.reale) grande(false); grande.reale = !!vero(); };
+  document.addEventListener("fullscreenchange", fuori); document.addEventListener("webkitfullscreenchange", fuori);
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && box.classList.contains("mfs") && !document.querySelector("dialog[open]")) grande(false); });
   disegna("tutti");
+  posizione(false);
 })();
