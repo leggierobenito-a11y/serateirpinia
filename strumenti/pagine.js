@@ -183,7 +183,7 @@ module.exports = function genera({ EVENTI, AR, oggiS, quando, prezzo }) {
   scrivi("/mappa", pagina({
     titolo: "Mappa degli eventi in Irpinia e provincia di Avellino | Serate Irpinia", url: "/mappa", nav,
     descr: "Tutti gli eventi della provincia di Avellino su una mappa: scopri sagre, concerti, serate e mercatini vicino a te.",
-    testa: '<link rel="stylesheet" href="/vendor/leaflet/leaflet.css"><script defer src="/vendor/leaflet/leaflet.js"></script><script defer src="/mappa.js?v=3"></script>',
+    testa: '<link rel="stylesheet" href="/vendor/leaflet/leaflet.css"><script defer src="/vendor/leaflet/leaflet.js"></script><script defer src="/mappa.js?v=4"></script>',
     corpo: "<h1>Mappa degli eventi</h1>" +
       '<p class="lead">Tutti gli eventi in Irpinia sulla mappa, paese per paese. Tocca un cerchio per vedere cosa c’è e farti portare lì. Più è grande il cerchio, più eventi ci sono.</p>' +
       '<div class="mf" role="group" aria-label="Quando"><button type="button" class="on" data-q="tutti">Tutti</button><button type="button" data-q="oggi">Stasera</button><button type="button" data-q="weekend">Weekend</button><button type="button" id="vicino">📍 Vicino a me</button></div>' +
@@ -228,7 +228,7 @@ function pagina({ titolo, descr, url, corpo, ld, img, nav, testa }) {
 <link rel="icon" href="/icon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 ${ld ? '<script type="application/ld+json">' + JSON.stringify(ld).replace(/</g, "\\u003c") + "</script>\n" : ""}<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8376123176336019" crossorigin="anonymous"></script>
-<link rel="stylesheet" href="/pagine.css?v=3">
+<link rel="stylesheet" href="/pagine.css?v=5">
 ${testa || ""}</head>
 <body>
 <header class="top"><div class="wrap"><a class="logo" href="/"><img src="/icon-192.png" alt="" width="36" height="36"><span>Serate Irpinia</span></a><a class="btn sm" href="/#pubblica" data-pubblica>Pubblica</a></div></header>

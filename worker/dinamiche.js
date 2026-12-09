@@ -96,7 +96,7 @@ function pagina({ titolo, descr, url, corpo, img }) {
 <link rel="icon" href="/icon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8376123176336019" crossorigin="anonymous"></script>
-<link rel="stylesheet" href="/pagine.css?v=3">
+<link rel="stylesheet" href="/pagine.css?v=5">
 </head>
 <body>
 <header class="top"><div class="wrap"><a class="logo" href="/"><img src="/icon-192.png" alt="" width="36" height="36"><span>Serate Irpinia</span></a><a class="btn sm" href="/#pubblica" data-pubblica>Pubblica</a></div></header>

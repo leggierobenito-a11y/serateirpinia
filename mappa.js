@@ -19,6 +19,15 @@
   const map = window.L.map("mappa", { scrollWheelZoom: false }).setView([40.95, 15.05], 9);
   window.L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 18, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(map);
   const strato = window.L.layerGroup().addTo(map);
+  /* elenco lungo: scorre dentro il riquadro, alto quanto la mappa permette, senza trascinare la mappa */
+  const alt = () => document.getElementById("mappa").style.setProperty("--lh", Math.max(150, map.getSize().y - 190) + "px");
+  alt(); map.on("resize", alt);
+  map.on("popupopen", ev => {
+    const el = ev.popup.getElement(), l = el && el.querySelector(".lst");
+    if (!l) return;
+    window.L.DomEvent.disableScrollPropagation(el);
+    l.scrollTop = 0;
+  });
   function disegna(q) {
     strato.clearLayers();
     const sel = L.filter(e => q === "oggi" ? tocca(e, oggi, oggi) : q === "weekend" ? tocca(e, W[0], W[1]) : true);
@@ -28,10 +37,10 @@
     Object.entries(per).forEach(([z, es]) => {
       const n = es.length, r = 22 + Math.min(n, 8) * 2;
       const ic = window.L.divIcon({ className: "", html: '<div class="nb" style="width:' + r + "px;height:" + r + 'px">' + n + "</div>", iconSize: [r, r], iconAnchor: [r / 2, r / 2] });
-      const html = '<div class="pp"><b>' + esc(z) + " · " + n + (n === 1 ? " evento" : " eventi") + "</b>" +
-        es.map(e => '<a class="e" href="/?e=' + encodeURIComponent(e.im) + '"><img src="' + esc(e.src || "/locandine/min/" + e.im + ".webp") + '" alt=""><span>' + esc(e.n) + "<small>" + esc(quando(e)) + "</small></span></a>").join("") +
+      const html = '<div class="pp"><b>' + esc(z) + " · " + n + (n === 1 ? " evento" : " eventi") + "</b><div class=\"lst\">" +
+        es.map(e => '<a class="e" href="/?e=' + encodeURIComponent(e.im) + '"><img src="' + esc(e.src || "/locandine/min/" + e.im + ".webp") + '" alt=""><span>' + esc(e.n) + "<small>" + esc(quando(e)) + "</small></span></a>").join("") + "</div>" +
         '<a class="go" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(z + ", AV, Italia") + '">Portami a ' + esc(z) + "</a></div>";
-      window.L.marker(C[z], { icon: ic, title: z }).bindPopup(html, { maxWidth: 280 }).addTo(strato);
+      window.L.marker(C[z], { icon: ic, title: z }).bindPopup(html, { maxWidth: 280, autoPanPaddingTopLeft: [10, 10], autoPanPaddingBottomRight: [10, 10] }).addTo(strato);
       pt.push(C[z]);
     });
     document.getElementById("mnota").textContent = sel.length ? sel.length + (sel.length === 1 ? " evento" : " eventi") + " in " + pt.length + (pt.length === 1 ? " paese" : " paesi") + "." : "Nessun evento per questo periodo.";

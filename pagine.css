@@ -50,7 +50,9 @@ footer p{color:var(--muted)}
 .mf button.on{background:var(--hot);color:#0B0F17;border-color:var(--hot)}
 #mappa .leaflet-popup-content-wrapper,#mappa .leaflet-popup-tip{background:#161B26;color:var(--ink)}
 #mappa .leaflet-popup-content{margin:12px 14px;min-width:220px}
-.pp b{display:block;font-size:1rem;margin-bottom:6px}
+.pp b{display:block;font-size:1rem;margin-bottom:6px;padding-right:18px}
+.pp .lst{max-height:var(--lh,260px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;margin:0 -6px;padding:0 6px 14px;scrollbar-width:thin;scrollbar-color:rgba(245,184,46,.6) transparent;mask-image:linear-gradient(#000 calc(100% - 18px),transparent);-webkit-mask-image:linear-gradient(#000 calc(100% - 18px),transparent)}
+.pp .lst::-webkit-scrollbar{width:4px}.pp .lst::-webkit-scrollbar-thumb{background:rgba(245,184,46,.6);border-radius:4px}
 .pp a.e{display:flex;gap:8px;align-items:center;text-decoration:none;color:var(--ink);padding:6px 0;border-top:1px solid var(--line)}
 .pp a.e img{width:40px;border-radius:5px;flex:none}
 .pp a.e small{display:block;color:var(--muted)}
@@ -64,3 +66,4 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 body::after{content:"";position:fixed;z-index:-1;pointer-events:none;width:120vmax;height:120vmax;left:-60vmax;top:-60vmax;background:radial-gradient(circle,rgba(245,184,46,.16),transparent 55%);animation:faro 18s ease-in-out infinite alternate;will-change:transform}
 @keyframes faro{0%{transform:translate(10vw,10vh)}50%{transform:translate(90vw,45vh)}100%{transform:translate(30vw,95vh)}}
 @media (prefers-reduced-motion:reduce){body::after{animation:none}}
+#mappa:has(.leaflet-popup) .leaflet-control-zoom{opacity:0;pointer-events:none}
