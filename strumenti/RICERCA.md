@@ -60,6 +60,7 @@ Massimo 12 eventi per mattina, i più rilevanti.
 ## 8. Resoconto
 Scrivi il resoconto anche in `dati/ricerca.json` (si vede nel pannello admin, sezione "Ricerca del mattino"), PRIMA del commit:
 - aggiungi in cima all'elenco `rapporti` un oggetto `{"data":"<oggi>","aggiunti":[{n,z,s,im,fonte}],"aggiornati":[{n,z,im,cosa,fonte}],"tolti":[{n,z,motivo,fonte}],"scartati":[{n,z,motivo,fonte}]}`;
+- se la ricerca è stata avviata a mano dal pannello admin, aggiungi anche `"ora":"HH:MM"` (ora italiana); se oggi c'è già un rapporto, aggiungine comunque uno nuovo in cima;
 - tieni solo gli ultimi 30 rapporti;
 - scrivi il rapporto anche nei giorni senza novità (elenchi vuoti) e in quel caso fai comunque il commit, con messaggio "Ricerca automatica: nessuna novità".
 Alla fine scrivi un breve riassunto in italiano: eventi aggiunti (titolo, paese, data, fonte), eventi aggiornati (cosa è cambiato e la fonte), eventi tolti perché annullati, ed eventi trovati ma scartati con il motivo.

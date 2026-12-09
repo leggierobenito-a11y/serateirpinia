@@ -78,13 +78,14 @@ tfoot td{font-weight:700;color:var(--y)}
     <p class="err" id="lerr"></p>
   </form>
   <div id="app" hidden>
-    <div class="acts"><a class="btn" href="/storia.html" target="_blank" rel="noopener">📱 Crea la storia di oggi</a><a class="btn o" href="/storia.html?sp=" target="_blank" rel="noopener">⭐ Storia sponsor</a><button class="btn o" type="button" id="agg">Aggiorna</button><button class="btn o" type="button" id="esci">Esci</button></div>
+    <div class="acts"><a class="btn" href="/storia.html" target="_blank" rel="noopener">📱 Crea la storia di oggi</a><a class="btn o" href="/storia.html?sp=" target="_blank" rel="noopener">⭐ Storia sponsor</a><button class="btn o" type="button" id="cerca0">🔎 Cerca nuovi eventi</button><button class="btn o" type="button" id="agg">Aggiorna</button><button class="btn o" type="button" id="esci">Esci</button></div>
     <div class="pano" id="pano"></div>
     <h2>Prossimi 14 giorni</h2>
     <p class="leg">Quanti eventi ci sono ogni giorno. <span style="color:#ff8a7a">Rosso</span> = nessuno, <span style="color:var(--y)">giallo</span> = pochi: sono i giorni in cui cercare locandine. Tocca un giorno per vedere i suoi eventi.</p>
     <div class="gg" id="giorni"></div>
     <details class="box" id="ricbox"><summary>🤖 Ricerca del mattino <span id="ricn" class="leg"></span></summary>
       <p class="m">Ogni mattina alle 7:37 la ricerca automatica controlla il portale della Provincia e i giornali locali: aggiunge gli eventi nuovi con la locandina ufficiale, aggiorna quelli cambiati e toglie quelli annullati. Qui trovi cosa ha fatto, giorno per giorno.</p>
+      <div class="acts"><button class="btn" type="button" id="cerca1">🔎 Cerca nuovi eventi ora</button></div><p class="leg" id="cmsg"></p>
       <div id="ric"></div>
     </details>
     <details class="box" id="capbox"><summary>✍️ Didascalie pronte per Instagram</summary>
@@ -326,7 +327,7 @@ function ricerca(R){
   if(ult&&ult.data===new Date().toLocaleDateString("sv-SE")&&((ult.aggiunti||[]).length||(ult.aggiornati||[]).length||(ult.tolti||[]).length))$("ricbox").open=true;
   box.innerHTML=(R.sospesi&&R.sospesi.length?'<div class="rr"><h3>⏳ In sospeso</h3><ul>'+R.sospesi.map(x=>'<li><b>'+esc(x.n)+'</b> · '+esc(x.z)+' — '+esc(x.motivo)+f(x.fonte)+'</li>').join("")+'</ul></div>':"")+
    R.rapporti.slice(0,10).map(r=>{const v=!(r.aggiunti||[]).length&&!(r.aggiornati||[]).length&&!(r.tolti||[]).length;
-    return '<div class="rr"><h3>'+esc(gg(r.data))+'</h3>'+(r.nota?'<p class="leg">'+esc(r.nota)+'</p>':"")+(v?'<p class="leg">Nessuna novità.</p>':"")+
+    return '<div class="rr"><h3>'+esc(gg(r.data))+(r.ora?' · ore '+esc(r.ora):'')+'</h3>'+(r.nota?'<p class="leg">'+esc(r.nota)+'</p>':"")+(v?'<p class="leg">Nessuna novità.</p>':"")+
     lista("✅ Aggiunti",r.aggiunti,x=>'<li><b>'+esc(x.n)+'</b> · '+esc(x.z)+(x.s?' · '+esc(gg(x.s)):"")+f(x.fonte)+'</li>')+
     lista("✏️ Aggiornati",r.aggiornati,x=>'<li><b>'+esc(x.n)+'</b> · '+esc(x.z||"")+' — '+esc(x.cosa||"")+f(x.fonte)+'</li>')+
     lista("🗑️ Tolti (annullati)",r.tolti,x=>'<li><b>'+esc(x.n)+'</b> · '+esc(x.z||"")+' — '+esc(x.motivo||"")+f(x.fonte)+'</li>')+
@@ -349,6 +350,14 @@ async function entra(){
 }
 $("login").onsubmit=e=>{e.preventDefault();PW=$("pw").value;entra();};
 $("agg").onclick=()=>carica().catch(e=>alert(e.message));
+/* avvia subito la ricerca automatica; il rapporto arriva qui sotto e come notifica dopo 10-20 minuti */
+async function cercaOra(){
+  const bs=[$("cerca0"),$("cerca1")];bs.forEach(b=>b.disabled=true);$("ricbox").open=true;$("cmsg").textContent="Avvio la ricerca…";
+  try{await api("POST",{azione:"cerca"});$("cmsg").textContent="✅ Ricerca partita! Tra 10-20 minuti ti arriva la notifica e trovi il rapporto qui (premi Aggiorna).";}
+  catch(x){$("cmsg").textContent="⚠️ "+x.message;}
+  bs.forEach(b=>b.disabled=false);
+}
+$("cerca0").onclick=cercaOra;$("cerca1").onclick=cercaOra;
 $("esci").onclick=()=>{localStorage.removeItem("si_admin");PW="";$("pw").value="";$("app").hidden=true;$("login").hidden=false;};
 if(PW)entra();
 </script>

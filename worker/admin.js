@@ -52,6 +52,24 @@ export async function onRequest({ request, env }) {
 
   if ((request.headers.get("content-type") || "").includes("multipart/form-data")) return aggiungi(request, env);
   let q; try { q = await request.json(); } catch { return j({ errore: "Richiesta non valida." }, 400); }
+  // pulsante "Cerca nuovi eventi ora": avvia subito la ricerca automatica (routine di Claude Code)
+  if (q.azione === "cerca") {
+    if (!env.ROUTINE_TOKEN) return j({ errore: "Manca il codice ROUTINE_TOKEN su Cloudflare: segui le istruzioni per attivare il pulsante." }, 503);
+    const ultima = Number(await env.SERATE.get("ricerca:ultima") || 0), ora = Date.now();
+    if (ora - ultima < 15 * 60 * 1000) return j({ errore: "Una ricerca è già partita da meno di 15 minuti: aspetta il rapporto." }, 429);
+    const id = env.ROUTINE_ID || "trig_01NqsChRVT7vqcM5dycnJUCx";
+    let r;
+    try {
+      r = await fetch("https://api.anthropic.com/v1/claude_code/routines/" + encodeURIComponent(id) + "/fire", {
+        method: "POST",
+        headers: { authorization: "Bearer " + env.ROUTINE_TOKEN, "anthropic-version": "2023-06-01", "content-type": "application/json" },
+        body: JSON.stringify({ text: "Ricerca avviata a mano dal pannello admin. Se oggi c'è già un rapporto in dati/ricerca.json, aggiungine uno nuovo in cima con anche il campo \"ora\" (HH:MM, ora italiana)." }),
+      });
+    } catch { return j({ errore: "Non riesco a contattare Claude: riprova tra poco." }, 502); }
+    if (!r.ok) return j({ errore: r.status === 401 || r.status === 403 ? "Il codice ROUTINE_TOKEN non è valido: generane uno nuovo." : "La ricerca non è partita (errore " + r.status + "): riprova tra poco." }, 502);
+    await env.SERATE.put("ricerca:ultima", String(ora), { expirationTtl: 3600 });
+    return j({ ok: true });
+  }
   if (["fissa", "sfissa", "nascondi", "mostra", "modsito", "ripristina"].includes(q.azione)) {
     const im = txt(q.im, 80);
     if (!imOk(im)) return j({ errore: "Evento non valido." }, 400);
