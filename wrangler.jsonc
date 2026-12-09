@@ -11,6 +11,5 @@
     // la home e le API passano dal Worker; tutti gli altri file vengono serviti direttamente
     "run_worker_first": ["/", "/index.html", "/api/*", "/stasera", "/weekend", "/stasera/", "/weekend/", "/dati/*"]
   }
-  ,"vars": { "ROUTINE_ID": "trig_01NqsChRVT7vqcM5dycnJUCx" }
   ,"kv_namespaces": [{ "binding": "SERATE", "id": "0dfd3a7b2b9640d19c55563e4dd97340" }]
 }
