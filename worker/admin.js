@@ -120,6 +120,11 @@ export async function onRequest({ request, env }) {
   const id = txt(q.id, 40);
   if (!/^[a-z0-9]{6,40}$/.test(id)) return j({ errore: "Evento non valido." }, 400);
 
+  if (q.azione === "annulla") { // ripensamento dopo «Scarta»: l'evento torna da controllare
+    const D = await decisi(env);
+    if (D[id] === "no") { delete D[id]; await env.SERATE.put("decisi", JSON.stringify(D)); }
+    return j({ ok: true });
+  }
   if (q.azione === "scarta" || q.azione === "accetta") {
     const c = (await tuttiCandidati(env, request.url)).find(x => x.im === id);
     if (!c) return j({ errore: "Evento non trovato: forse è già passato." }, 404);

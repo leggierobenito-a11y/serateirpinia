@@ -2,7 +2,13 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="/admin.webmanifest">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SI Pannello">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0B0F17">
 <title>Serate Irpinia: pannello</title>
@@ -133,6 +139,53 @@ body.fs #feed{max-height:none}
 @media (orientation:portrait){body.fs .home{grid-template-columns:1fr 1fr;grid-template-areas:"fare kpi" "gg gg" "sera top" "feed ric"}body.fs .kpi{grid-template-columns:repeat(2,1fr)}}
 .login{max-width:420px;margin:12vh auto 0}
 @media (max-width:560px){.card{grid-template-columns:1fr}.card img{max-height:320px;object-fit:contain}.tb{flex-wrap:nowrap;gap:8px}.tb h1{font-size:1rem}.tb h1 .px{display:none}#fsb{display:none}.live{font-size:.75rem}.ib{padding:6px 10px;min-height:34px}.sera{display:flex;overflow-x:auto;gap:10px;scroll-snap-type:x mandatory}.sera a{flex:0 0 96px;scroll-snap-align:start}.kpi b{font-size:1.7rem}}
+/* revisione veloce (proposte e ricerca) */
+.rv .pz{cursor:zoom-in}
+.rv .sum{display:flex;flex-direction:column;gap:3px;margin:2px 0 10px}
+.rv .sum .tt{font-size:1.12rem;line-height:1.25}
+.rv .sum span{color:var(--muted);font-size:.92rem}
+.rv .sum .cat{align-self:flex-start;color:var(--y);border:1px solid rgba(245,184,46,.45);border-radius:99px;padding:1px 9px;font-size:.78rem;margin-top:4px}
+.rv .sum .xx{margin:6px 0 0;font-size:.9rem;color:#cfd3dc;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line}
+.rv .sum .xx.tutto{-webkit-line-clamp:unset}
+.rv .big{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:8px}
+.rv .big .btn{justify-content:center;padding:10px 6px;min-width:0;white-space:nowrap}
+.rv,.rv .sum,.rv .sum *{min-width:0;overflow-wrap:anywhere}
+.btn.ok{background:var(--g);border-color:var(--g);color:#0B0F17}
+.rv form{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
+.rv.via{opacity:0;transform:translateX(30px);transition:.25s}
+/* visore locandina */
+#lb{border:0;padding:0;background:transparent;max-width:100vw;max-height:100dvh;width:100vw;height:100dvh;margin:0}
+#lb::backdrop{background:rgba(0,0,0,.92)}
+#lb img{width:100%;height:100%;object-fit:contain;display:block}
+#lb button{position:fixed;top:calc(12px + env(safe-area-inset-top));right:14px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:1.3rem}
+/* avviso con Annulla */
+#toast{position:fixed;left:50%;width:max-content;max-width:calc(100% - 32px);bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#232a39;border:1px solid var(--line);color:var(--ink);border-radius:14px;padding:10px 12px 10px 16px;display:flex;gap:14px;align-items:center;z-index:60;transition:.2s;max-width:92vw;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+#toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+#toast button{background:none;border:0;color:var(--y);font:700 .95rem system-ui;padding:6px 4px}
+/* barra in basso (iPhone) */
+.bnav,.sheet{display:none}
+#app[hidden]~.bnav{display:none!important}
+@media (max-width:700px){
+  .top{padding-top:calc(8px + env(safe-area-inset-top))}
+  nav.tabs{display:none}
+  #esci{display:none}
+  .w{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+  .bnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(15,19,28,.96);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+  .bnav button{position:relative;background:none;border:0;color:var(--muted);font:600 .68rem system-ui;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 0;min-height:48px;-webkit-tap-highlight-color:transparent}
+  .bnav button b{font-size:1.35rem;line-height:1.2;filter:grayscale(1) opacity(.7)}
+  .bnav button.on{color:var(--ink)}.bnav button.on b{filter:none}
+  .bnav .bd{position:absolute;top:0;left:calc(50% + 6px);min-width:18px;padding:0 5px;border-radius:99px;background:var(--r);color:#0B0F17;font:700 .7rem/18px system-ui;font-style:normal}
+  .bnav .bd:empty{display:none}
+  #toast{bottom:calc(84px + env(safe-area-inset-bottom))}
+  .sheet{position:fixed;inset:0;z-index:55;background:rgba(0,0,0,.5);align-items:flex-end}
+  .sheet.on{display:flex}
+  .sheet>div{width:100%;background:var(--card);border-radius:20px 20px 0 0;padding:10px 14px calc(16px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+  .sheet .gr{width:40px;height:5px;border-radius:9px;background:var(--line);margin:4px auto 12px}
+  .sheet button{display:flex;align-items:center;gap:12px;width:100%;background:var(--card2);border:1px solid var(--line);color:var(--ink);font:600 1rem system-ui;padding:14px 16px;border-radius:14px;margin:0 0 8px;text-align:left}
+  .sheet button.r{color:var(--r)}
+  .rv{padding:12px}
+  .rv .pz{max-height:58vh;object-fit:contain;background:#000}
+}
 </style>
 </head>
 <body>
@@ -254,6 +307,23 @@ body.fs #feed{max-height:none}
     </section>
   </div>
 </div>
+<nav class="bnav" id="bnav" aria-label="Sezioni">
+  <button type="button" data-t="home" class="on"><b>🏠</b>Home</button>
+  <button type="button" data-t="prop"><b>📥</b>Proposte<i class="bd" id="bbdp"></i></button>
+  <button type="button" data-t="eventi"><b>📅</b>Eventi</button>
+  <button type="button" data-t="nuovo"><b>➕</b>Aggiungi</button>
+  <button type="button" data-t="altro"><b>☰</b>Altro<i class="bd" id="bbdr" style="background:var(--g)"></i></button>
+</nav>
+<div class="sheet" id="sheet"><div>
+  <div class="gr"></div>
+  <button type="button" data-t="stat">📊 Statistiche</button>
+  <button type="button" data-t="social">📱 Social e storie</button>
+  <button type="button" data-t="ric">🤖 Ricerca del mattino</button>
+  <button type="button" data-t="link">🔗 Link utili</button>
+  <button type="button" class="r" id="esci2">Esci dal pannello</button>
+</div></div>
+<dialog id="lb"><img alt="Locandina"><button type="button" aria-label="Chiudi">✕</button></dialog>
+<div id="toast" role="status"><span id="toastt"></span><button type="button" id="toastu">Annulla</button></div>
 <script>
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
@@ -278,32 +348,46 @@ function descrBase(p){
   const pr=p.p===0||p.p==="0"?(p.pt||"Ingresso gratuito"):p.p?"Ingresso "+String(p.p).replace(".",",")+" €"+(p.pt?" ("+p.pt+")":""):(p.pt||"");
   return [(p.n||"")+(p.z?" a "+p.z:"")+(p.l?", "+p.l:"")+".",[q,h].filter(Boolean).join(", ")+".",pr?pr+".":"",AUTO].filter(x=>x&&x!==".").join(" ").replace(/\.\./g,".");
 }
+/* scheda di revisione veloce: riassunto + Accetta / Modifica / Scarta; il modulo completo si apre con Modifica */
+const quandoS=p=>giorno(p.s)+(p.e&&p.e!==p.s?" → "+giorno(p.e):"");
+function rev(p,o){
+  const d=document.createElement("div");d.className="card rv";
+  d.innerHTML='<img class="pz" src="'+esc(o.src)+'" alt="Locandina" loading="lazy"><div>'
+   +'<p class="ct">'+o.info+'</p>'
+   +'<div class="sum"><b class="tt">'+esc(p.n||"(senza nome)")+'</b><span>📅 '+esc(quandoS(p))+(p.h?' · '+esc(p.h):'')+'</span><span>📍 '+esc([p.l,p.z].filter(Boolean).join(", "))+'</span>'
+   +(p.pt||p.p===0?'<span>🎟️ '+esc(p.p===0&&!p.pt?"Gratis":p.pt)+'</span>':'')
+   +'<span class="cat">'+esc(p.c||"")+'</span>'+(p.x?'<p class="xx">'+esc(p.x)+'</p>':'')+'</div>'
+   +'<div class="acts big"><button class="btn ok" type="button" data-a>✓ '+o.si+'</button><button class="btn o" type="button" data-m>✏️ Modifica</button><button class="btn r" type="button" data-r>✕ '+o.no+'</button></div>'
+   +'<form hidden>'+campi(p)+'<div class="acts"><button class="btn ok" type="submit">✓ Salva e pubblica</button></div></form><p class="err"></p></div>';
+  const f=d.querySelector("form"),err=d.querySelector(".err");
+  d.querySelector(".pz").onclick=()=>apriLB(o.src);
+  const xx=d.querySelector(".xx");if(xx)xx.onclick=()=>xx.classList.toggle("tutto");
+  const via=()=>{d.classList.add("via");setTimeout(()=>d.remove(),250);};
+  const fai=async(corpo,dopo)=>{d.querySelectorAll("button").forEach(x=>x.disabled=true);err.textContent="";
+    try{await api("POST",corpo);via();dopo&&dopo();}catch(e){err.textContent=e.message;d.querySelectorAll("button").forEach(x=>x.disabled=false);}};
+  const si=()=>fai(o.corpoSi(leggi(f)),()=>{toast("Pubblicato ✓");setTimeout(carica,300);});
+  d.querySelector("[data-a]").onclick=si;
+  f.onsubmit=e=>{e.preventDefault();si();};
+  d.querySelector("[data-m]").onclick=()=>{f.hidden=!f.hidden;};
+  d.querySelector("[data-r]").onclick=()=>{if(o.conferma&&!confirm(o.conferma))return;fai(o.corpoNo,o.dopoNo);};
+  d._accetta=()=>api("POST",o.corpoSi(leggi(f)));
+  return d;
+}
 function scheda(p){
   if(!String(p.x||"").trim())p=Object.assign({},p,{x:descrBase(p)});
-  const d=document.createElement("div");d.className="card";
-  d.innerHTML='<a href="/api/locandina/'+esc(p.id)+'" target="_blank" rel="noopener"><img src="/api/locandina/'+esc(p.id)+'" alt="Locandina"></a><form>'
-   +'<p class="ct">Inviato da: <b>'+esc(p.contatto)+'</b><br>il '+esc(new Date(p.creato).toLocaleString("it-IT"))+'</p>'
-   +campi(p)
-   +'<div class="acts"><button class="btn" type="submit">Approva e pubblica</button><button class="btn r" type="button" data-r>Rifiuta</button></div><p class="err"></p></form>';
-  const f=d.querySelector("form"),err=f.querySelector(".err");
-  const fai=async(corpo,bott)=>{bott.disabled=true;err.textContent="";try{await api("POST",corpo);await carica();}catch(e){err.textContent=e.message;bott.disabled=false;}};
-  f.onsubmit=e=>{e.preventDefault();fai({azione:"approva",id:p.id,evento:leggi(f)},f.querySelector("[type=submit]"));};
-  f.querySelector("[data-r]").onclick=e=>{if(confirm("Rifiutare e cancellare “"+p.n+"”?"))fai({azione:"rifiuta",id:p.id},e.target);};
-  return d;
+  return rev(p,{src:"/api/locandina/"+encodeURIComponent(p.id),si:"Approva",no:"Rifiuta",
+    info:'📥 Inviato da <b>'+esc(p.contatto)+'</b> · '+esc(new Date(p.creato).toLocaleString("it-IT",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})),
+    corpoSi:ev=>({azione:"approva",id:p.id,evento:ev}),corpoNo:{azione:"rifiuta",id:p.id},conferma:"Rifiutare e cancellare “"+p.n+"”?",
+    dopoNo:()=>{NPROP=Math.max(0,NPROP-1);panoramica();fare();toast("Proposta rifiutata");}});
 }
 function schedaC(p){
-  const d=document.createElement("div");d.className="card";const src="/locandine/"+encodeURIComponent(p.im)+".webp";
-  d.innerHTML='<a href="'+src+'" target="_blank" rel="noopener"><img src="'+src+'" alt="Locandina" loading="lazy"></a><form>'
-   +'<p class="ct">🤖 Trovato dalla ricerca'+(p.fonte?' · <a href="'+esc(p.fonte)+'" target="_blank" rel="noopener">vedi la fonte</a>':'')+'</p>'
-   +campi(p)
-   +'<div class="acts"><button class="btn" type="submit">Accetta e pubblica</button><button class="btn r" type="button" data-r>Scarta</button></div><p class="err"></p></form>';
-  const f=d.querySelector("form"),err=f.querySelector(".err");
-  const fai=async(corpo,bott)=>{bott.disabled=true;err.textContent="";try{await api("POST",corpo);d.remove();NCAND=Math.max(0,NCAND-1);if(corpo.azione==="accetta")await carica();else{candVuoti();panoramica();fare();}}catch(e){err.textContent=e.message;bott.disabled=false;}};
-  f.onsubmit=e=>{e.preventDefault();fai({azione:"accetta",id:p.im,evento:leggi(f)},f.querySelector("[type=submit]"));};
-  f.querySelector("[data-r]").onclick=e=>fai({azione:"scarta",id:p.im},e.target);
-  d._accetta=()=>api("POST",{azione:"accetta",id:p.im,evento:leggi(f)});
-  return d;
+  return rev(p,{src:"/locandine/"+encodeURIComponent(p.im)+".webp",si:"Accetta",no:"Scarta",
+    info:'🤖 Trovato dalla ricerca'+(p.fonte?' · <a href="'+esc(p.fonte)+'" target="_blank" rel="noopener">vedi la fonte</a>':''),
+    corpoSi:ev=>({azione:"accetta",id:p.im,evento:ev}),corpoNo:{azione:"scarta",id:p.im},
+    dopoNo:()=>{NCAND=Math.max(0,NCAND-1);candVuoti();panoramica();fare();toast("Scartato: “"+p.n+"”",async()=>{await api("POST",{azione:"annulla",id:p.im});await carica();});}});
 }
+function apriLB(src){const L=$("lb");L.querySelector("img").src=src;L.showModal();}
+let TT=0;function toast(t,undo){$("toastt").textContent=t;$("toastu").hidden=!undo;$("toastu").onclick=async()=>{$("toast").classList.remove("on");try{await undo();}catch(e){alert(e.message);}};$("toast").classList.add("on");clearTimeout(TT);TT=setTimeout(()=>$("toast").classList.remove("on"),undo?6000:2500);}
 function candVuoti(){$("tcand").textContent="🤖 Trovati dalla ricerca del mattino ("+NCAND+")";if(!$("cand").children.length)$("cand").innerHTML='<p class="vuoto">Nessun evento da controllare.</p>';$("accTutti").style.display=NCAND>1?"":"none";}
 const leggi=f=>{const E=f.elements,ev={};["n","s","e","h","z","c","l","p","pt","x"].forEach(k=>ev[k]=E[k].value.trim());ev.p=ev.p.replace(",",".");ev.top=E.top.checked;return ev;};
 function campi(p){
@@ -371,7 +455,7 @@ function panoramica(proposte){
     if(old){const el=box.children[i];if(el.dataset.v!==String(v)){el.innerHTML=html;el.dataset.v=v;el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash");}}
     else{const el=document.createElement("div");el.innerHTML=html;el.dataset.v=v;if(k==="p"){el.style.cursor="pointer";el.onclick=()=>vai("prop");}box.appendChild(el);}
   });
-  $("bdp").textContent=(NPROP+NCAND)||"";
+  $("bdp").textContent=(NPROP+NCAND)||"";$("bbdp").textContent=(NPROP+NCAND)||"";
   document.title=(NPROP?"("+NPROP+") ":"")+"Serate Irpinia: pannello";
 }
 function fare(){
@@ -446,7 +530,10 @@ setInterval(()=>{
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&ULT&&Date.now()-ULT>15e3)vivo();});
 /* ---- schede ---- */
 function vai(t){
+  if(t==="altro"){$("sheet").classList.add("on");return;}
+  $("sheet").classList.remove("on");
   document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));
+  const prin=["home","prop","eventi","nuovo"].includes(t)?t:"altro";document.querySelectorAll("#bnav button").forEach(b=>b.classList.toggle("on",b.dataset.t===prin));
   document.querySelectorAll("section.tab").forEach(x=>x.classList.toggle("on",x.dataset.t===t));
   localStorage.setItem("si_tab",t);if(t==="stat")statistiche(STAT);
   window.scrollTo({top:0});
@@ -578,7 +665,7 @@ function ricerca(R){
   const ult=R.rapporti[0];
   $("ricn").textContent=ult?"· ultima: "+gg(ult.data)+" · "+(ult.aggiunti||[]).length+" nuovi, "+(ult.aggiornati||[]).length+" aggiornati":"";
   const nov=ult&&ult.data===new Date().toLocaleDateString("sv-SE")?(ult.aggiunti||[]).length+(ult.aggiornati||[]).length+(ult.tolti||[]).length:0;
-  $("bdr").textContent=nov||"";
+  $("bdr").textContent=nov||"";$("bbdr").textContent=nov||"";
   $("ricH").innerHTML=ult?'<div class="rr"><b>'+esc(cap(gg(ult.data)))+(ult.ora?" · "+esc(ult.ora):"")+'</b><p class="leg">'+["✅ "+(ult.aggiunti||[]).length+" aggiunti","✏️ "+(ult.aggiornati||[]).length+" aggiornati","🗑️ "+(ult.tolti||[]).length+" tolti","⏭️ "+(ult.scartati||[]).length+" non aggiunti"].join(" · ")+'</p>'+((ult.aggiunti||[]).length?'<ul>'+ult.aggiunti.slice(0,5).map(x=>'<li><b>'+esc(x.n)+'</b> · '+esc(x.z)+'</li>').join("")+((ult.aggiunti.length>5)?'<li class="leg">e altri '+(ult.aggiunti.length-5)+'…</li>':"")+'</ul>':"")+'</div>'+(R.sospesi&&R.sospesi.length?'<p class="leg">⏳ In sospeso: '+R.sospesi.map(x=>esc(x.n)).join(", ")+'</p>':""):'<p class="leg">Il primo rapporto arriva domani mattina.</p>';
   box.innerHTML=(R.sospesi&&R.sospesi.length?'<div class="rr"><h3>⏳ In sospeso</h3><ul>'+R.sospesi.map(x=>'<li><b>'+esc(x.n)+'</b> · '+esc(x.z)+' — '+esc(x.motivo)+f(x.fonte)+'</li>').join("")+'</ul></div>':"")+
    R.rapporti.slice(0,10).map(r=>{const v=!(r.proposti||[]).length&&!(r.aggiunti||[]).length&&!(r.aggiornati||[]).length&&!(r.tolti||[]).length;
@@ -607,6 +694,10 @@ async function entra(){
   catch(e){$("lerr").textContent=e.message;$("login").hidden=false;$("app").hidden=true;}
 }
 $("accTutti").onclick=async()=>{if(!confirm("Pubblicare tutti i "+NCAND+" eventi trovati dalla ricerca?"))return;const b=$("accTutti");b.disabled=true;for(const d of [...$("cand").children])if(d._accetta)try{await d._accetta();}catch(_){}b.disabled=false;await carica();};
+document.querySelectorAll("#bnav button,#sheet button[data-t]").forEach(b=>b.onclick=()=>vai(b.dataset.t));
+$("sheet").onclick=e=>{if(e.target===$("sheet"))$("sheet").classList.remove("on");};
+$("esci2").onclick=()=>{$("sheet").classList.remove("on");$("esci").click();};
+$("lb").onclick=()=>$("lb").close();
 $("login").onsubmit=e=>{e.preventDefault();PW=$("pw").value;entra();};
 $("esci").onclick=()=>{if(fsOn())fsToggle();localStorage.removeItem("si_admin");PW="";$("pw").value="";$("app").hidden=true;$("login").hidden=false;};
 if(PW)entra();
