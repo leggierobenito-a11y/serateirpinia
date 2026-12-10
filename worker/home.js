@@ -16,8 +16,8 @@ function articolo(e, anno) {
   const prezzo = e.p > 0 ? "Prezzo: " + e.p + " €." + (e.pt ? " " + e.pt : "") : e.p === 0 ? (e.pt || "Ingresso gratuito") : (e.pt || "");
   const extra = [e.h, prezzo].filter(Boolean).join(" · ");
   return '<article class="ag"><h3>' + esc(e.n) + '</h3><p class="agm"><time datetime="' + esc(e.s) + '">' + esc(quando) + "</time> · " +
-    esc(e.z) + ", " + esc(e.l) + " · " + esc(e.c) + "</p>" + (extra ? '<p class="agm">' + esc(extra) + "</p>" : "") +
-    (e.x ? "<p>" + esc(e.x) + "</p>" : "") + "</article>";
+    esc(e.z) + (e.l && e.l !== e.z ? ", " + esc(e.l) : "") + " · " + esc(e.c) + "</p>" + (extra ? '<p class="agm">' + esc(extra) + "</p>" : "") +
+    (e.x ? "<p>" + esc(e.x).replace(/\s*\n+\s*/g, "<br>") + "</p>" : "") + "</article>";
 }
 
 export async function onRequest({ request, next, env }) {
@@ -38,7 +38,7 @@ export async function onRequest({ request, next, env }) {
     const m = html.match(/(<!-- AGENDA:INIZIO[^\n]*\n<p class="lead">[^\n]*\n)([\s\S]*?)(\n<!-- AGENDA:FINE -->)/);
     if (m) {
       const anno = iso(oggi).getUTCFullYear();
-      const righe = m[2].split("\n").filter(Boolean).map(r => [(r.match(/datetime="([^"]+)"/) || [])[1] || "", r]);
+      const righe = m[2].split(/(?<=<\/article>)\s*/).map(r => r.trim()).filter(Boolean).map(r => [(r.match(/datetime="([^"]+)"/) || [])[1] || "", r]);
       L.forEach(e => righe.push([e.s, articolo(e, anno)]));
       righe.sort((a, b) => a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0);
       html = html.replace(m[0], m[1] + righe.map(r => r[1]).join("\n") + m[3])

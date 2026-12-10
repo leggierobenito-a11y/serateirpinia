@@ -50,8 +50,8 @@ const L = EVENTI.map((e, i) => [e, i]).filter(([e]) => iso(fine(e)) >= oggi)
 const art = e => {
   const extra = [e.h, prezzo(e)].filter(Boolean).join(" · ");
   return '<article class="ag"><h3><a href="/eventi/' + e.im + '">' + esc(e.n) + '</a></h3><p class="agm"><time datetime="' + e.s + '">' + esc(quando(e)) + "</time> · " +
-    esc(e.z) + ", " + esc(e.l) + " · " + esc(e.c) + "</p>" + (extra ? '<p class="agm">' + esc(extra) + "</p>" : "") +
-    (e.x ? "<p>" + esc(e.x) + "</p>" : "") + "</article>";
+    esc(e.z) + (e.l && e.l !== e.z ? ", " + esc(e.l) : "") + " · " + esc(e.c) + "</p>" + (extra ? '<p class="agm">' + esc(extra).replace(/\s*\n+\s*/g, " ") + "</p>" : "") +
+    (e.x ? "<p>" + esc(e.x).replace(/\s*\n+\s*/g, "<br>") + "</p>" : "") + "</article>";
 };
 const d = iso(oggiS);
 const blocco = "<!-- AGENDA:INIZIO (generata in automatico, non modificare a mano) -->\n" +
