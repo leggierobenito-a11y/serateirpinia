@@ -2,6 +2,148 @@
  "rapporti": [
   {
    "data": "2026-12-10",
+   "nota": "Ricerca del mattino",
+   "aggiunti": [
+    {
+     "n": "Christmas Titoff",
+     "z": "Bagnoli Irpino",
+     "s": "2026-12-11",
+     "im": "christmastitoff",
+     "fonte": "https://lamiacampania.it/eventi/?event_slug=cena-spettacolo-WUUqqJ4Ko"
+    },
+    {
+     "n": "Xmas Party al Never Back",
+     "z": "Lioni",
+     "s": "2026-12-12",
+     "im": "xmasneverback",
+     "fonte": "https://lamiacampania.it/eventi/?event_slug=xmas-party-Ov8PqQgwJ"
+    },
+    {
+     "n": "Sestetto Campana in concerto",
+     "z": "Avellino",
+     "s": "2026-12-12",
+     "im": "sestettocampana",
+     "fonte": "https://lamiacampania.it/eventi/?event_slug=concerto-del-sestetto-campano-MbUv7HAW6"
+    },
+    {
+     "n": "Balorda: la cena show karaoke al Reset",
+     "z": "Ariano Irpino",
+     "s": "2026-12-12",
+     "im": "balordareset",
+     "fonte": "https://lamiacampania.it/eventi/?event_slug=balorda-la-cena-show-karaoke-bUMwpdkcu"
+    },
+    {
+     "n": "I Cicci di Santa Lucia",
+     "z": "Atripalda",
+     "s": "2026-12-13",
+     "im": "ciccisantalucia",
+     "fonte": "https://lamiacampania.it/eventi/?event_slug=distribuzione-dei-cicci-di-santa-lucia-6sMndRGdy"
+    },
+    {
+     "n": "Welcome to Santa Claus Village",
+     "z": "San Michele di Serino",
+     "s": "2026-12-13",
+     "im": "santaclausvillage",
+     "fonte": "https://lamiacampania.it/eventi/?event_slug=santa-claus-village-NwKiwIF00"
+    },
+    {
+     "n": "Sogno a Palazzo Filangieri",
+     "z": "Lapio",
+     "s": "2026-12-13",
+     "im": "sognopalazzofilangieri",
+     "fonte": "https://lamiacampania.it/eventi/?event_slug=sogno-a-palazzo-filangieri-9SEEXthMN"
+    },
+    {
+     "n": "Concerto di Natale del Liceo Musicale C. Gesualdo",
+     "z": "Gesualdo",
+     "s": "2026-12-19",
+     "im": "concertonatalegesualdo",
+     "fonte": "https://lamiacampania.it/eventi/?event_slug=concerto-di-natale-del-liceo-musicale-c-gesualdo-SV9D8CWq2"
+    },
+    {
+     "n": "Una canzone per Natale",
+     "z": "Aiello del Sabato",
+     "s": "2026-12-20",
+     "im": "canzonenataleaiello",
+     "fonte": "https://lamiacampania.it/eventi/?event_slug=una-canzone-per-natale-iRSMQvajb"
+    },
+    {
+     "n": "Tradizioni natalizie e grandi vocalità",
+     "z": "Santo Stefano del Sole",
+     "s": "2026-12-20",
+     "im": "terradimezzostefano",
+     "fonte": "https://lamiacampania.it/eventi/?event_slug=tradizioni-natalizie-e-grandi-vocalita-IK84VV1tz"
+    },
+    {
+     "n": "Reset Christmas con Fabrizio Corona",
+     "z": "Ariano Irpino",
+     "s": "2026-12-25",
+     "im": "coronareset",
+     "fonte": "https://lamiacampania.it/eventi/?event_slug=notte-di-natale-al-reset-con-fabrizio-corona-e-arianna-triassi-PyXj0iSbZ"
+    },
+    {
+     "n": "Gran Gala, cenone di Capodanno al Roy",
+     "z": "Rotondi",
+     "s": "2026-12-31",
+     "im": "grangalaroy",
+     "fonte": "https://lamiacampania.it/eventi/?event_slug=gran-gala-di-capodanno-89nVxiGow"
+    }
+   ],
+   "aggiornati": [],
+   "tolti": [],
+   "scartati": [
+    {
+     "n": "Il Falò dell’Immacolata",
+     "z": "Pietradefusi",
+     "motivo": "Ancora in sospeso: nessuna fonte conferma il rinvio al 13 dicembre",
+     "fonte": "https://sistemairpinia.provincia.avellino.it/it/eventi/il-falo-dellimmacolata-pietradefusi"
+    },
+    {
+     "n": "One Night Latina – Gold Party",
+     "z": "Monteforte Irpino",
+     "motivo": "La locandina disponibile è tagliata in alto (data e locale non leggibili per intero)",
+     "fonte": "https://lamiacampania.it/eventi"
+    },
+    {
+     "n": "If This Isn’t Love",
+     "z": "Mercogliano",
+     "motivo": "C’è solo una foto del DJ, non la locandina",
+     "fonte": "https://lamiacampania.it/eventi"
+    },
+    {
+     "n": "12 Rullini – Live di Loom e Nodi",
+     "z": "Avellino",
+     "motivo": "Immagine poco chiara: manca il luogo sulla locandina",
+     "fonte": "https://lamiacampania.it/eventi"
+    },
+    {
+     "n": "Capodanno a Je so’ Pazz",
+     "z": "Mercogliano",
+     "motivo": "C’è solo una foto, non la locandina",
+     "fonte": "https://lamiacampania.it/eventi"
+    },
+    {
+     "n": "Lu cunto de la dodicesima notte",
+     "z": "Montecalvo Irpino",
+     "motivo": "C’è solo il cartellone della rassegna Ammuina, non la locandina della serata",
+     "fonte": "https://lamiacampania.it/eventi"
+    },
+    {
+     "n": "Accensione dell’albero di Natale",
+     "z": "Casalbore",
+     "motivo": "Solo una foto dell’albero; ed è stasera",
+     "fonte": "https://lamiacampania.it/eventi"
+    },
+    {
+     "n": "Altri eventi (cene, tombolate, pranzi di Capodanno, sport, mostre, incontri)",
+     "z": "vari",
+     "motivo": "Non sono serate per il pubblico o hanno solo foto; i restanti si valutano nelle prossime mattine (massimo 12 al giorno)",
+     "fonte": "https://lamiacampania.it/eventi"
+    }
+   ]
+  },
+  {
+   "data": "2026-12-10",
    "nota": "Ricerca di prova avviata a mano",
    "aggiunti": [
     {
