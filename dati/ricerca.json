@@ -2,8 +2,61 @@
  "rapporti": [
   {
    "data": "2026-12-10",
-   "nota": "Ricerca del mattino",
-   "aggiunti": [
+   "nota": "Ricerca del mattino · Dal 10 dicembre gli eventi trovati dalla ricerca aspettano la tua approvazione in Proposte.",
+   "aggiunti": [],
+   "aggiornati": [],
+   "tolti": [],
+   "scartati": [
+    {
+     "n": "Il Falò dell’Immacolata",
+     "z": "Pietradefusi",
+     "motivo": "Ancora in sospeso: nessuna fonte conferma il rinvio al 13 dicembre",
+     "fonte": "https://sistemairpinia.provincia.avellino.it/it/eventi/il-falo-dellimmacolata-pietradefusi"
+    },
+    {
+     "n": "One Night Latina – Gold Party",
+     "z": "Monteforte Irpino",
+     "motivo": "La locandina disponibile è tagliata in alto (data e locale non leggibili per intero)",
+     "fonte": "https://lamiacampania.it/eventi"
+    },
+    {
+     "n": "If This Isn’t Love",
+     "z": "Mercogliano",
+     "motivo": "C’è solo una foto del DJ, non la locandina",
+     "fonte": "https://lamiacampania.it/eventi"
+    },
+    {
+     "n": "12 Rullini – Live di Loom e Nodi",
+     "z": "Avellino",
+     "motivo": "Immagine poco chiara: manca il luogo sulla locandina",
+     "fonte": "https://lamiacampania.it/eventi"
+    },
+    {
+     "n": "Capodanno a Je so’ Pazz",
+     "z": "Mercogliano",
+     "motivo": "C’è solo una foto, non la locandina",
+     "fonte": "https://lamiacampania.it/eventi"
+    },
+    {
+     "n": "Lu cunto de la dodicesima notte",
+     "z": "Montecalvo Irpino",
+     "motivo": "C’è solo il cartellone della rassegna Ammuina, non la locandina della serata",
+     "fonte": "https://lamiacampania.it/eventi"
+    },
+    {
+     "n": "Accensione dell’albero di Natale",
+     "z": "Casalbore",
+     "motivo": "Solo una foto dell’albero; ed è stasera",
+     "fonte": "https://lamiacampania.it/eventi"
+    },
+    {
+     "n": "Altri eventi (cene, tombolate, pranzi di Capodanno, sport, mostre, incontri)",
+     "z": "vari",
+     "motivo": "Non sono serate per il pubblico o hanno solo foto; i restanti si valutano nelle prossime mattine (massimo 12 al giorno)",
+     "fonte": "https://lamiacampania.it/eventi"
+    }
+   ],
+   "proposti": [
     {
      "n": "Christmas Titoff",
      "z": "Bagnoli Irpino",
@@ -88,64 +141,47 @@
      "im": "grangalaroy",
      "fonte": "https://lamiacampania.it/eventi/?event_slug=gran-gala-di-capodanno-89nVxiGow"
     }
-   ],
+   ]
+  },
+  {
+   "data": "2026-12-10",
+   "nota": "Ricerca di prova avviata a mano",
+   "aggiunti": [],
    "aggiornati": [],
    "tolti": [],
    "scartati": [
     {
      "n": "Il Falò dell’Immacolata",
      "z": "Pietradefusi",
-     "motivo": "Ancora in sospeso: nessuna fonte conferma il rinvio al 13 dicembre",
+     "motivo": "Resta in sospeso: la locandina e la data del portale dicono 8 dicembre, solo il testo dice 13; nessuna fonte conferma il rinvio",
      "fonte": "https://sistemairpinia.provincia.avellino.it/it/eventi/il-falo-dellimmacolata-pietradefusi"
     },
     {
-     "n": "One Night Latina – Gold Party",
-     "z": "Monteforte Irpino",
-     "motivo": "La locandina disponibile è tagliata in alto (data e locale non leggibili per intero)",
+     "n": "Presepe vivente di Bisaccia",
+     "z": "Bisaccia",
+     "motivo": "È Montenero di Bisaccia, in Molise: fuori provincia",
      "fonte": "https://lamiacampania.it/eventi"
     },
     {
-     "n": "If This Isn’t Love",
-     "z": "Mercogliano",
-     "motivo": "C’è solo una foto del DJ, non la locandina",
-     "fonte": "https://lamiacampania.it/eventi"
-    },
-    {
-     "n": "12 Rullini – Live di Loom e Nodi",
-     "z": "Avellino",
-     "motivo": "Immagine poco chiara: manca il luogo sulla locandina",
-     "fonte": "https://lamiacampania.it/eventi"
-    },
-    {
-     "n": "Capodanno a Je so’ Pazz",
-     "z": "Mercogliano",
-     "motivo": "C’è solo una foto, non la locandina",
-     "fonte": "https://lamiacampania.it/eventi"
-    },
-    {
-     "n": "Lu cunto de la dodicesima notte",
-     "z": "Montecalvo Irpino",
-     "motivo": "C’è solo il cartellone della rassegna Ammuina, non la locandina della serata",
-     "fonte": "https://lamiacampania.it/eventi"
-    },
-    {
-     "n": "Accensione dell’albero di Natale",
-     "z": "Casalbore",
-     "motivo": "Solo una foto dell’albero; ed è stasera",
-     "fonte": "https://lamiacampania.it/eventi"
-    },
-    {
-     "n": "Altri eventi (cene, tombolate, pranzi di Capodanno, sport, mostre, incontri)",
+     "n": "Carifolio, Anteprima Taurasi, Capodanno al Castello, Irpinia Segreta Tour",
      "z": "vari",
-     "motivo": "Non sono serate per il pubblico o hanno solo foto; i restanti si valutano nelle prossime mattine (massimo 12 al giorno)",
+     "motivo": "Manca la locandina ufficiale (solo foto)",
+     "fonte": "https://lamiacampania.it/eventi"
+    },
+    {
+     "n": "Dodici Dodici Night",
+     "z": "",
+     "motivo": "Luogo non chiaro",
+     "fonte": "https://lamiacampania.it/eventi"
+    },
+    {
+     "n": "Altri eventi di lamiacampania.it",
+     "z": "vari",
+     "motivo": "Rimandati alle prossime mattine (massimo 12 al giorno)",
      "fonte": "https://lamiacampania.it/eventi"
     }
-   ]
-  },
-  {
-   "data": "2026-12-10",
-   "nota": "Ricerca di prova avviata a mano",
-   "aggiunti": [
+   ],
+   "proposti": [
     {
      "n": "Cimarosa Xmas: i concerti di Natale del Conservatorio",
      "z": "Avellino",
@@ -223,46 +259,29 @@
      "im": "presepeserino",
      "fonte": "https://lamiacampania.it/eventi/?event_slug=raccontando-il-presepevivente-AkKmRdinu"
     }
-   ],
-   "aggiornati": [],
-   "tolti": [],
-   "scartati": [
-    {
-     "n": "Il Falò dell’Immacolata",
-     "z": "Pietradefusi",
-     "motivo": "Resta in sospeso: la locandina e la data del portale dicono 8 dicembre, solo il testo dice 13; nessuna fonte conferma il rinvio",
-     "fonte": "https://sistemairpinia.provincia.avellino.it/it/eventi/il-falo-dellimmacolata-pietradefusi"
-    },
-    {
-     "n": "Presepe vivente di Bisaccia",
-     "z": "Bisaccia",
-     "motivo": "È Montenero di Bisaccia, in Molise: fuori provincia",
-     "fonte": "https://lamiacampania.it/eventi"
-    },
-    {
-     "n": "Carifolio, Anteprima Taurasi, Capodanno al Castello, Irpinia Segreta Tour",
-     "z": "vari",
-     "motivo": "Manca la locandina ufficiale (solo foto)",
-     "fonte": "https://lamiacampania.it/eventi"
-    },
-    {
-     "n": "Dodici Dodici Night",
-     "z": "",
-     "motivo": "Luogo non chiaro",
-     "fonte": "https://lamiacampania.it/eventi"
-    },
-    {
-     "n": "Altri eventi di lamiacampania.it",
-     "z": "vari",
-     "motivo": "Rimandati alle prossime mattine (massimo 12 al giorno)",
-     "fonte": "https://lamiacampania.it/eventi"
-    }
    ]
   },
   {
    "data": "2026-12-09",
    "nota": "Prima ricerca, fatta a mano con Claude.",
-   "aggiunti": [
+   "aggiunti": [],
+   "aggiornati": [],
+   "tolti": [],
+   "scartati": [
+    {
+     "n": "Eventi del Natale di Avellino (Sarah Jane Morris, Rockin’1000, Jimmy Sax, presepe vivente in piazza Duomo, Villaggio in viale Italia…)",
+     "z": "Avellino",
+     "motivo": "Manca la locandina ufficiale.",
+     "fonte": "https://www.avellinotoday.it/eventi/natale-avellino-programma-2026.html"
+    },
+    {
+     "n": "Natale al MuBi",
+     "z": "Avellino",
+     "motivo": "C’è solo un banner orizzontale, non la locandina.",
+     "fonte": "https://www.avellinotoday.it/eventi/natale-al-mubi-museo-irpino-biblioteca-provinciale-capone.html"
+    }
+   ],
+   "proposti": [
     {
      "n": "That’s Napoli in concerto al Santuario",
      "z": "Altavilla Irpina",
@@ -325,22 +344,6 @@
      "s": "2026-12-06",
      "im": "botteghemontella",
      "fonte": "https://sistemairpinia.provincia.avellino.it/it/eventi/montella-ecco-la-rassegna-le-botteghe-di-natale"
-    }
-   ],
-   "aggiornati": [],
-   "tolti": [],
-   "scartati": [
-    {
-     "n": "Eventi del Natale di Avellino (Sarah Jane Morris, Rockin’1000, Jimmy Sax, presepe vivente in piazza Duomo, Villaggio in viale Italia…)",
-     "z": "Avellino",
-     "motivo": "Manca la locandina ufficiale.",
-     "fonte": "https://www.avellinotoday.it/eventi/natale-avellino-programma-2026.html"
-    },
-    {
-     "n": "Natale al MuBi",
-     "z": "Avellino",
-     "motivo": "C’è solo un banner orizzontale, non la locandina.",
-     "fonte": "https://www.avellinotoday.it/eventi/natale-al-mubi-museo-irpino-biblioteca-provinciale-capone.html"
     }
    ]
   }

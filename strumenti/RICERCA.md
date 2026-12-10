@@ -2,12 +2,14 @@
 
 Istruzioni per la sessione automatica che ogni mattina cerca in rete gli eventi nuovi in Irpinia, li aggiunge al sito e aggiorna quelli già pubblicati quando cambiano.
 
+**Regola fissa: gli eventi NUOVI non vanno mai pubblicati direttamente.** Si mettono in attesa in `dati/candidati.json` e la proprietaria li accetta o li scarta dal pannello admin (Proposte → «Trovati dalla ricerca del mattino»). Non aggiungerli a `index.html`. Proponi solo serate ed eventi dal vivo per il pubblico: niente film/cinema, corsi, convegni, presentazioni di libri, mostre senza serata, sport, riunioni, open day, visite guidate.
+
 **Regola fissa: SOLO eventi di Avellino e provincia.** Il luogo dell'evento deve essere uno dei 118 comuni di `comuni.json` (frazioni comprese, segnate col loro Comune). Eventi a Benevento, Napoli (es. Nola), Salerno, Molise, Puglia o Basilicata non si aggiungono mai, anche se li organizza una Pro Loco irpina: vanno nel rapporto tra i «non aggiunti» con motivo «fuori provincia».
 
 ## 1. Preparazione
 - `git pull -q origin main` (l'Action notturna fa commit su main).
 - Oggi = data di oggi (`date +%F`, ora italiana).
-- Elenca gli eventi già presenti: righe `{s:"...",...,im:"..."}` dentro `const EVENTI` in `index.html` (nome `n`, paese `z`, data `s`/`e`).
+- Elenca gli eventi già presenti: righe `{s:"...",...,im:"..."}` dentro `const EVENTI` in `index.html` (nome `n`, paese `z`, data `s`/`e`), più quelli accettati dal pannello in `https://serateirpinia.it/api/eventi` e quelli in attesa in `dati/candidati.json`. Per gli eventi accettati dal pannello (stanno su Cloudflare, non nel repository) non puoi cambiare niente: se sono rinviati o annullati scrivilo nel rapporto tra gli «aggiornati» con la fonte, così la proprietaria li corregge dal pannello.
 
 ## 2. Aggiornamenti degli eventi già pubblicati (prima della ricerca)
 Ogni mattina controlla gli eventi futuri già sul sito:
@@ -58,22 +60,22 @@ Massimo 12 eventi per mattina, i più rilevanti.
 - Poi `python3 strumenti/miniature.py`.
 - `im` = nome breve, solo lettere minuscole e numeri, unico (controlla che non esista già in `locandine/`).
 
-## 6. Inserimento in index.html
-- Aggiungi in `const AR={` la voce `"<im>": <larghezza/altezza con 4 decimali>,` .
-- Aggiungi le righe nella lista `EVENTI`, dopo l'ultima riga di evento, nello stesso formato:
-  `{s:"AAAA-MM-GG",e:"AAAA-MM-GG"(solo se dura più giorni),h:"Ore 21:00",n:"Titolo",l:"Luogo",z:"Comune",c:"Categoria",p:0(solo se gratis certo),pt:"testo prezzo"(se noto),im:"nome",fonte:"URL della pagina da cui l'hai preso",x:"Descrizione di 1-3 frasi in italiano, con giorno della settimana, luogo e cosa succede."},`
-- Categorie ammesse: "Sagre", "Concerti", "DJ set", "Serate e feste", "Natale e mercatini", "Tradizioni e cultura".
-- Usa l'apostrofo tipografico ’ nei testi. Niente numeri di telefono privati (vanno bene quelli scritti sulla locandina ufficiale).
+## 6. Messa in attesa (dati/candidati.json)
+- La locandina va comunque in `locandine/<im>.webp` (+ `python3 strumenti/miniature.py`). `im`: solo lettere minuscole e numeri, da 6 a 40 caratteri, unico (controlla `locandine/` e `dati/candidati.json`).
+- Aggiungi in fondo all'elenco `candidati` di `dati/candidati.json` un oggetto JSON con gli stessi campi degli eventi del sito: `{"s":"AAAA-MM-GG","e":"AAAA-MM-GG"(se più giorni),"h":"Ore 21:00","n":"Titolo","l":"Luogo","z":"Comune","c":"Categoria","p":0(solo se gratis certo),"pt":"prezzo","im":"nome","fonte":"URL","ar":larghezza/altezza con 4 decimali,"x":"Descrizione"}` (in JSON gli a capo nella descrizione sono `\n`).
+- Non riproporre un evento già presente in `dati/candidati.json` (anche se già accettato o scartato: le decisioni stanno nel pannello) né uno già sul sito. Togli dal file i candidati con data finita da più di 30 giorni.
+- Categorie ammesse: "Sagre", "Concerti", "DJ set", "Serate e feste", "Natale e mercatini", "Tradizioni e cultura". Apostrofo tipografico ’ nei testi.
+- Gli eventi già pubblicati (in `index.html`) si aggiornano invece direttamente come al punto 2.
 
 ## 7. Pubblicazione
 - `node strumenti/aggiorna-agenda.js <oggi>` (rigenera agenda e pagine, toglie eventi passati).
 - Controlla che `index.html` non abbia errori: `node -e` non basta; apri la pagina con Playwright (`python3 -m http.server`) e verifica che non ci siano errori in console e che gli eventi nuovi compaiano.
-- Commit su main con messaggio "Ricerca automatica: N eventi nuovi, M aggiornati" e push su `main` (Cloudflare pubblica da main). In caso di rifiuto: `git pull --no-edit origin main` e ripeti il push.
+- Commit su main con messaggio "Ricerca automatica: N eventi da approvare, M aggiornati" e push su `main` (Cloudflare pubblica da main). In caso di rifiuto: `git pull --no-edit origin main` e ripeti il push.
 - Il commit si fa sempre, perché il rapporto del giorno va salvato in `dati/ricerca.json`.
 
 ## 8. Resoconto
 Scrivi il resoconto anche in `dati/ricerca.json` (si vede nel pannello admin, sezione "Ricerca del mattino"), PRIMA del commit:
-- aggiungi in cima all'elenco `rapporti` un oggetto `{"data":"<oggi>","aggiunti":[{n,z,s,im,fonte}],"aggiornati":[{n,z,im,cosa,fonte}],"tolti":[{n,z,motivo,fonte}],"scartati":[{n,z,motivo,fonte}]}`;
+- aggiungi in cima all'elenco `rapporti` un oggetto `{"data":"<oggi>","proposti":[{n,z,s,im,fonte}],"aggiornati":[{n,z,im,cosa,fonte}],"tolti":[{n,z,motivo,fonte}],"scartati":[{n,z,motivo,fonte}]}`;
 - tieni solo gli ultimi 30 rapporti;
 - scrivi il rapporto anche nei giorni senza novità (elenchi vuoti) e in quel caso fai comunque il commit, con messaggio "Ricerca automatica: nessuna novità".
-Alla fine scrivi un breve riassunto in italiano: eventi aggiunti (titolo, paese, data, fonte), eventi aggiornati (cosa è cambiato e la fonte), eventi tolti perché annullati, ed eventi trovati ma scartati con il motivo.
+Alla fine scrivi un breve riassunto in italiano: eventi messi in attesa di approvazione nel pannello (titolo, paese, data, fonte), eventi aggiornati (cosa è cambiato e la fonte), eventi tolti perché annullati, ed eventi trovati ma scartati con il motivo.

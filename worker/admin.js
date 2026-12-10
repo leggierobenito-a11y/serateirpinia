@@ -20,6 +20,17 @@ const approvati = async env => JSON.parse(await env.SERATE.get("approvati") || "
 // ritocchi: locandine fissate in evidenza fino a una data (anche quelle scritte nel sito) e eventi nascosti (annullati).
 export const ritocchi = async env => { try { const r = JSON.parse(await env.SERATE.get("ritocchi") || "{}"); return { fissati: r.fissati || {}, nascosti: r.nascosti || [], modifiche: r.modifiche || {} }; } catch { return { fissati: {}, nascosti: [], modifiche: {} }; } };
 const imOk = s => /^[\w-]{1,80}$/.test(s);
+// Eventi trovati dalla ricerca del mattino (file dati/candidati.json, non pubblico): restano in attesa finché
+// non li accetti o scarti dal pannello. Le decisioni stanno in KV ("decisi": {im: "ok" | "no"}).
+const decisi = async env => { try { return JSON.parse(await env.SERATE.get("decisi") || "{}"); } catch { return {}; } };
+async function tuttiCandidati(env, url) {
+  try { const r = await env.ASSETS.fetch(new Request(new URL("/dati/candidati.json", url))); if (r.ok) return (await r.json()).candidati || []; } catch {}
+  return [];
+}
+async function candidati(env, url) {
+  const D = await decisi(env), oggi = new Date().toISOString().slice(0, 10);
+  return (await tuttiCandidati(env, url)).filter(c => c && c.im && !D[c.im] && (c.e || c.s) >= oggi);
+}
 
 export async function onRequest({ request, env }) {
   if (!env.SERATE) return j({ errore: "Manca il collegamento KV SERATE su Cloudflare." }, 503);
@@ -45,7 +56,8 @@ export async function onRequest({ request, env }) {
       } while (cursor);
       let np = null;
       if (new URL(request.url).searchParams.has("p")) { np = 0; let c2; do { const r = await env.SERATE.list({ prefix: "p:", cursor: c2 }); np += r.keys.length; c2 = r.list_complete ? null : r.cursor; } while (c2); }
-      return j({ stat, proposte: np, ora: Date.now() });
+      const nc = np == null ? null : (await candidati(env, request.url)).length;
+      return j({ stat, proposte: np, candidati: nc, ora: Date.now() });
     }
     const proposte = [];
     let cursor;
@@ -65,7 +77,7 @@ export async function onRequest({ request, env }) {
     // resoconti della ricerca automatica del mattino (file dati/ricerca.json, non pubblico)
     let ricerca = null;
     try { const r = await env.ASSETS.fetch(new Request(new URL("/dati/ricerca.json", request.url))); if (r.ok) ricerca = await r.json(); } catch {}
-    return j({ proposte, approvati: await leggiApprovati(env, request.url), stat, ritocchi: await ritocchi(env), ricerca });
+    return j({ proposte, approvati: await leggiApprovati(env, request.url), stat, ritocchi: await ritocchi(env), ricerca, candidati: await candidati(env, request.url) });
   }
   if (request.method !== "POST") return j({ errore: "Metodo non permesso." }, 405);
 
@@ -108,6 +120,34 @@ export async function onRequest({ request, env }) {
   const id = txt(q.id, 40);
   if (!/^[a-z0-9]{6,40}$/.test(id)) return j({ errore: "Evento non valido." }, 400);
 
+  if (q.azione === "scarta" || q.azione === "accetta") {
+    const c = (await tuttiCandidati(env, request.url)).find(x => x.im === id);
+    if (!c) return j({ errore: "Evento non trovato: forse è già passato." }, 404);
+    const D = await decisi(env);
+    if (q.azione === "accetta") {
+      const m = q.evento || {};
+      const ev = {
+        id, s: txt(m.s, 10), e: txt(m.e, 10), h: txt(m.h, 200), n: txt(m.n, 120), l: txt(m.l, 120), z: txt(m.z, 60),
+        c: CAT.includes(m.c) ? m.c : "Serate e feste", pt: txt(m.pt, 200), x: txt(m.x, 1500),
+        im: id, src: "/locandine/" + id + ".webp", ar: c.ar || 0.75, fonte: txt(c.fonte, 400),
+      };
+      const p = txt(m.p, 8);
+      if (p !== "" && /^\d{1,5}(\.\d{1,2})?$/.test(p)) ev.p = Number(p);
+      if (m.top) ev.top = 1;
+      if (!ev.n || !ev.l || !ev.z || !dataOk(ev.s)) return j({ errore: "Servono almeno titolo, data, luogo e paese." }, 400);
+      if (ev.e && (!dataOk(ev.e) || ev.e < ev.s)) return j({ errore: "La data di fine non è valida." }, 400);
+      for (const k of ["e", "h", "pt", "x", "fonte"]) if (!ev[k]) delete ev[k];
+      if (ev.e === ev.s) delete ev.e;
+      const oggi = new Date().toISOString().slice(0, 10);
+      const L = (await approvati(env)).filter(e => e.id !== id && (e.e || e.s) >= oggi);
+      L.push(ev);
+      await env.SERATE.put("approvati", JSON.stringify(L));
+    }
+    D[id] = q.azione === "accetta" ? "ok" : "no";
+    const k = Object.keys(D); for (const x of k.slice(0, Math.max(0, k.length - 1000))) delete D[x];
+    await env.SERATE.put("decisi", JSON.stringify(D));
+    return j({ ok: true });
+  }
   if (q.azione === "rifiuta") {
     await env.SERATE.delete("p:" + id); await env.SERATE.delete("img:" + id);
     return j({ ok: true });

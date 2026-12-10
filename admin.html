@@ -182,6 +182,10 @@ body.fs #feed{max-height:none}
       <h2 id="tp" style="margin-top:0">In attesa</h2>
       <p class="m">Gli eventi inviati dagli organizzatori con “Pubblica un evento”. Controlla i dati, correggili se serve e premi <b>Approva e pubblica</b>.</p>
       <div id="prop"></div>
+      <h2 id="tcand">🤖 Trovati dalla ricerca del mattino</h2>
+      <p class="m">Eventi trovati in rete dalla ricerca del mattino, con la locandina ufficiale. <b>Non sono sul sito</b> finché non premi <b>Accetta e pubblica</b>. Se non è un evento adatto a Serate Irpinia (un film, un corso, un evento fuori provincia…) premi <b>Scarta</b>: non verrà più proposto.</p>
+      <div class="fl" style="margin:8px 0"><button type="button" class="btn" id="accTutti" style="display:none">Accetta tutti</button></div>
+      <div id="cand"></div>
     </section>
 
     <section class="tab st" data-t="eventi">
@@ -287,6 +291,20 @@ function scheda(p){
   f.querySelector("[data-r]").onclick=e=>{if(confirm("Rifiutare e cancellare “"+p.n+"”?"))fai({azione:"rifiuta",id:p.id},e.target);};
   return d;
 }
+function schedaC(p){
+  const d=document.createElement("div");d.className="card";const src="/locandine/"+encodeURIComponent(p.im)+".webp";
+  d.innerHTML='<a href="'+src+'" target="_blank" rel="noopener"><img src="'+src+'" alt="Locandina" loading="lazy"></a><form>'
+   +'<p class="ct">🤖 Trovato dalla ricerca'+(p.fonte?' · <a href="'+esc(p.fonte)+'" target="_blank" rel="noopener">vedi la fonte</a>':'')+'</p>'
+   +campi(p)
+   +'<div class="acts"><button class="btn" type="submit">Accetta e pubblica</button><button class="btn r" type="button" data-r>Scarta</button></div><p class="err"></p></form>';
+  const f=d.querySelector("form"),err=f.querySelector(".err");
+  const fai=async(corpo,bott)=>{bott.disabled=true;err.textContent="";try{await api("POST",corpo);d.remove();NCAND=Math.max(0,NCAND-1);if(corpo.azione==="accetta")await carica();else{candVuoti();panoramica();fare();}}catch(e){err.textContent=e.message;bott.disabled=false;}};
+  f.onsubmit=e=>{e.preventDefault();fai({azione:"accetta",id:p.im,evento:leggi(f)},f.querySelector("[type=submit]"));};
+  f.querySelector("[data-r]").onclick=e=>fai({azione:"scarta",id:p.im},e.target);
+  d._accetta=()=>api("POST",{azione:"accetta",id:p.im,evento:leggi(f)});
+  return d;
+}
+function candVuoti(){$("tcand").textContent="🤖 Trovati dalla ricerca del mattino ("+NCAND+")";if(!$("cand").children.length)$("cand").innerHTML='<p class="vuoto">Nessun evento da controllare.</p>';$("accTutti").style.display=NCAND>1?"":"none";}
 const leggi=f=>{const E=f.elements,ev={};["n","s","e","h","z","c","l","p","pt","x"].forEach(k=>ev[k]=E[k].value.trim());ev.p=ev.p.replace(",",".");ev.top=E.top.checked;return ev;};
 function campi(p){
   return '<label>Nome<input name="n" value="'+esc(p.n)+'"></label>'
@@ -339,7 +357,7 @@ const giornoBreve=s=>iso(s).toLocaleDateString("it-IT",{day:"numeric",month:"sho
 const leggiData=t=>{t=(t||"").trim();let m=t.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);if(m)return m[1]+"-"+m[2].padStart(2,"0")+"-"+m[3].padStart(2,"0");
   m=t.match(/^(\d{1,2})[\/.\-](\d{1,2})(?:[\/.\-](\d{2,4}))?$/);if(!m)return"";const y=m[3]?(m[3].length===2?"20"+m[3]:m[3]):String(OGGI.getFullYear());return y+"-"+m[2].padStart(2,"0")+"-"+m[1].padStart(2,"0");};
 
-let NPROP=0,RIC=null;
+let NPROP=0,RIC=null,NCAND=0;
 const SOMMA=S=>{const t={ap:0,nav:0,shr:0,sv:0,dl:0,cal:0,ig:0};Object.values(S).forEach(c=>{t.ap+=(c.v||0)+(c.pg||0);t.nav+=c.nav||0;t.shr+=c.shr||0;t.sv+=c.sv||0;t.dl+=c.dl||0;t.cal+=c.cal||0;t.ig+=c.ig||0;});return t;};
 let BASE=null; // totali all'apertura del pannello, per il "+N"
 function panoramica(proposte){
@@ -353,18 +371,19 @@ function panoramica(proposte){
     if(old){const el=box.children[i];if(el.dataset.v!==String(v)){el.innerHTML=html;el.dataset.v=v;el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash");}}
     else{const el=document.createElement("div");el.innerHTML=html;el.dataset.v=v;if(k==="p"){el.style.cursor="pointer";el.onclick=()=>vai("prop");}box.appendChild(el);}
   });
-  $("bdp").textContent=NPROP||"";
+  $("bdp").textContent=(NPROP+NCAND)||"";
   document.title=(NPROP?"("+NPROP+") ":"")+"Serate Irpinia: pannello";
 }
 function fare(){
   const V=vivi(),L=[],add=(c,e,t,sub,fn)=>L.push({c,e,t,sub,fn});
   if(NPROP)add("r","📥",NPROP===1?"1 proposta da approvare":NPROP+" proposte da approvare","Eventi inviati dagli organizzatori",()=>vai("prop"));
+  if(NCAND)add("r","🤖",NCAND===1?"1 evento trovato dalla ricerca da controllare":NCAND+" eventi trovati dalla ricerca da controllare","Accetta quelli giusti, scarta gli altri",()=>{vai("prop");$("tcand").scrollIntoView({behavior:"smooth"});});
   const vuoti=[];for(let i=0;i<7;i++){const d=dopo(i);if(!V.some(e=>tocca(e,d,d)))vuoti.push(i===0?"oggi":d.toLocaleDateString("it-IT",{weekday:"short",day:"numeric"}));}
   if(vuoti.length)add("y","🔍","Giorni senza eventi: "+vuoti.join(", "),"Cerca o aggiungi una locandina per quei giorni",()=>vai("nuovo"));
   Object.entries(RIT.fissati||{}).forEach(([im,tf])=>{const g=Math.round((iso(tf)-OGGI)/864e5);if(g>=0&&g<=2){const e=NOMI[im];add("y","📌","Il fisso di “"+(e?e.n:im)+"” scade "+(g===0?"oggi":g===1?"domani":"dopodomani"),"Se lo sponsor rinnova, premi Fissa nella scheda Eventi",()=>{$("cerca").value=e?e.n:"";GIORNO=null;giorni();lista();vai("eventi");});}});
   if(RIC&&RIC.sospesi&&RIC.sospesi.length)add("y","⏳",RIC.sospesi.length===1?"1 evento in sospeso":RIC.sospesi.length+" eventi in sospeso",RIC.sospesi.map(x=>x.n).join(", "),()=>vai("ric"));
   const ult=RIC&&RIC.rapporti&&RIC.rapporti[0],oggiS=new Date().toLocaleDateString("sv-SE");
-  if(ult&&ult.data===oggiS){const a=(ult.aggiunti||[]).length,u=(ult.aggiornati||[]).length,t=(ult.tolti||[]).length;add("k","🤖",a+u+t?"La ricerca di stamattina: "+a+" nuovi, "+u+" aggiornati"+(t?", "+t+" tolti":""):"La ricerca di stamattina non ha trovato novità","Tocca per vedere i dettagli",()=>vai("ric"));}
+  if(ult&&ult.data===oggiS){const a=(ult.aggiunti||[]).length+(ult.proposti||[]).length,u=(ult.aggiornati||[]).length,t=(ult.tolti||[]).length;add("k","🤖",a+u+t?"La ricerca di stamattina: "+a+" nuovi, "+u+" aggiornati"+(t?", "+t+" tolti":""):"La ricerca di stamattina non ha trovato novità","Tocca per vedere i dettagli",()=>vai("ric"));}
   else if(new Date().getHours()>=9)add("y","🤖","Nessun rapporto della ricerca di stamattina","Controlla la notifica nell’app Claude",()=>vai("ric"));
   const st=V.filter(e=>tocca(e,OGGI,OGGI)).length;
   add("k","📱","Pubblica la storia di stasera ("+st+(st===1?" evento":" eventi")+")","Apre la storia pronta da scaricare",()=>window.open("/storia.html","_blank"));
@@ -409,6 +428,7 @@ async function vivo(){
     const S=o.stat||{},n=feedDiff(STAT,S);STAT=S;
     if(n)feedRender(n);
     if(o.proposte!=null)NPROP=o.proposte;
+    if(o.candidati!=null&&o.candidati!==NCAND&&!occupato()){await carica();}
     panoramica();tops();aggiornaMini();
     if($("stbox").classList.contains("on"))statistiche(STAT);
     localStorage.setItem("si_snap",JSON.stringify(STAT));
@@ -561,9 +581,9 @@ function ricerca(R){
   $("bdr").textContent=nov||"";
   $("ricH").innerHTML=ult?'<div class="rr"><b>'+esc(cap(gg(ult.data)))+(ult.ora?" · "+esc(ult.ora):"")+'</b><p class="leg">'+["✅ "+(ult.aggiunti||[]).length+" aggiunti","✏️ "+(ult.aggiornati||[]).length+" aggiornati","🗑️ "+(ult.tolti||[]).length+" tolti","⏭️ "+(ult.scartati||[]).length+" non aggiunti"].join(" · ")+'</p>'+((ult.aggiunti||[]).length?'<ul>'+ult.aggiunti.slice(0,5).map(x=>'<li><b>'+esc(x.n)+'</b> · '+esc(x.z)+'</li>').join("")+((ult.aggiunti.length>5)?'<li class="leg">e altri '+(ult.aggiunti.length-5)+'…</li>':"")+'</ul>':"")+'</div>'+(R.sospesi&&R.sospesi.length?'<p class="leg">⏳ In sospeso: '+R.sospesi.map(x=>esc(x.n)).join(", ")+'</p>':""):'<p class="leg">Il primo rapporto arriva domani mattina.</p>';
   box.innerHTML=(R.sospesi&&R.sospesi.length?'<div class="rr"><h3>⏳ In sospeso</h3><ul>'+R.sospesi.map(x=>'<li><b>'+esc(x.n)+'</b> · '+esc(x.z)+' — '+esc(x.motivo)+f(x.fonte)+'</li>').join("")+'</ul></div>':"")+
-   R.rapporti.slice(0,10).map(r=>{const v=!(r.aggiunti||[]).length&&!(r.aggiornati||[]).length&&!(r.tolti||[]).length;
+   R.rapporti.slice(0,10).map(r=>{const v=!(r.proposti||[]).length&&!(r.aggiunti||[]).length&&!(r.aggiornati||[]).length&&!(r.tolti||[]).length;
     return '<div class="rr"><h3>'+esc(gg(r.data))+'</h3>'+(r.nota?'<p class="leg">'+esc(r.nota)+'</p>':"")+(v?'<p class="leg">Nessuna novità.</p>':"")+
-    lista("✅ Aggiunti",r.aggiunti,x=>'<li><b>'+esc(x.n)+'</b> · '+esc(x.z)+(x.s?' · '+esc(gg(x.s)):"")+f(x.fonte)+'</li>')+
+    lista("📥 Da approvare (vedi Proposte)",r.proposti,x=>'<li><b>'+esc(x.n)+'</b> · '+esc(x.z)+(x.s?' · '+esc(gg(x.s)):"")+f(x.fonte)+'</li>')+lista("✅ Aggiunti",r.aggiunti,x=>'<li><b>'+esc(x.n)+'</b> · '+esc(x.z)+(x.s?' · '+esc(gg(x.s)):"")+f(x.fonte)+'</li>')+
     lista("✏️ Aggiornati",r.aggiornati,x=>'<li><b>'+esc(x.n)+'</b> · '+esc(x.z||"")+' — '+esc(x.cosa||"")+f(x.fonte)+'</li>')+
     lista("🗑️ Tolti (annullati)",r.tolti,x=>'<li><b>'+esc(x.n)+'</b> · '+esc(x.z||"")+' — '+esc(x.motivo||"")+f(x.fonte)+'</li>')+
     lista("⏭️ Non aggiunti",r.scartati,x=>'<li><b>'+esc(x.n)+'</b> · '+esc(x.z||"")+' — '+esc(x.motivo||"")+f(x.fonte)+'</li>')+'</div>';}).join("");
@@ -575,6 +595,7 @@ async function carica(){
   $("tp").textContent="In attesa ("+o.proposte.length+")";ULTCARICA=Date.now();
   $("prop").innerHTML=o.proposte.length?"":'<p class="vuoto">Nessuna proposta in attesa.</p>';
   o.proposte.forEach(p=>$("prop").appendChild(scheda(p)));
+  const C=(o.candidati||[]).slice().sort((a,b)=>a.s<b.s?-1:1);NCAND=C.length;$("cand").innerHTML="";C.forEach(p=>$("cand").appendChild(schedaC(p)));candVuoti();
   panoramica(o.proposte.length);giorni();lista();capAgg();fare();stasera();tops();
 }
 async function entra(){
@@ -585,6 +606,7 @@ async function entra(){
     const t=localStorage.getItem("si_tab");if(t&&document.querySelector('section.tab[data-t="'+t+'"]'))vai(t);}
   catch(e){$("lerr").textContent=e.message;$("login").hidden=false;$("app").hidden=true;}
 }
+$("accTutti").onclick=async()=>{if(!confirm("Pubblicare tutti i "+NCAND+" eventi trovati dalla ricerca?"))return;const b=$("accTutti");b.disabled=true;for(const d of [...$("cand").children])if(d._accetta)try{await d._accetta();}catch(_){}b.disabled=false;await carica();};
 $("login").onsubmit=e=>{e.preventDefault();PW=$("pw").value;entra();};
 $("esci").onclick=()=>{if(fsOn())fsToggle();localStorage.removeItem("si_admin");PW="";$("pw").value="";$("app").hidden=true;$("login").hidden=false;};
 if(PW)entra();
