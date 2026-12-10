@@ -1,6 +1,123 @@
 {
  "rapporti": [
   {
+   "data": "2026-12-10",
+   "nota": "Ricerca di prova avviata a mano",
+   "aggiunti": [
+    {
+     "n": "Cimarosa Xmas: i concerti di Natale del Conservatorio",
+     "z": "Avellino",
+     "s": "2026-12-11",
+     "im": "cimarosaxmas",
+     "fonte": "https://lamiacampania.it/eventi/?event_slug=christmas-carol-1eqjAntIK"
+    },
+    {
+     "n": "JammJà Band al Chocolat 2.0",
+     "z": "Prata di Principato Ultra",
+     "s": "2026-12-11",
+     "im": "jammjaprata",
+     "fonte": "https://lamiacampania.it/eventi/?event_slug=concerto-jammja-band-lA7V7SBXq"
+    },
+    {
+     "n": "Natale a Roccabascerana",
+     "z": "Roccabascerana",
+     "s": "2026-12-12",
+     "im": "nataleroccabascerana",
+     "fonte": "https://lamiacampania.it/eventi/?event_slug=natale-a-roccabascerana-9aOyo2fRw"
+    },
+    {
+     "n": "Natale t’incanta alla Torre Aragonese",
+     "z": "Pietradefusi",
+     "s": "2026-12-13",
+     "im": "nataleincantapietradefusi",
+     "fonte": "https://lamiacampania.it/eventi/?event_slug=natale-tincanta-G6eaEKZP1"
+    },
+    {
+     "n": "Natale nel borgo: Saperi e Sapori di Natale",
+     "z": "Torrioni",
+     "s": "2026-12-13",
+     "im": "natalenelborgotorrioni",
+     "fonte": "https://lamiacampania.it/eventi/?event_slug=natale-nel-borgo-sapori-e-saperi-di-natale-u70BrgoMQ"
+    },
+    {
+     "n": "Questi fantasmi",
+     "z": "Solofra",
+     "s": "2026-12-17",
+     "im": "questifantasmisolofra",
+     "fonte": "https://lamiacampania.it/eventi/?event_slug=questi-fantasmi-gO47Czfji"
+    },
+    {
+     "n": "Umani per scelta: il mondo di Faber contro i muri del pregiudizio",
+     "z": "Cesinali",
+     "s": "2026-12-18",
+     "im": "umaniperscelta",
+     "fonte": "https://lamiacampania.it/eventi/?event_slug=umani-per-scelta-il-mondo-di-faber-contro-i-muri-del-pregiudizio-jfsBJI769"
+    },
+    {
+     "n": "Presepe Vivente di Mirabella Eclano",
+     "z": "Mirabella Eclano",
+     "s": "2026-12-19",
+     "im": "presepemirabella",
+     "fonte": "https://lamiacampania.it/eventi/?event_slug=presepe-vivente-di-mirabella-eclano-5438or9X8"
+    },
+    {
+     "n": "Presepe Vivente “Quanno nascette Ninno…”",
+     "z": "Lauro",
+     "s": "2026-12-19",
+     "im": "presepelauro",
+     "fonte": "https://www.irpinianews.it/lauro-torna-la-magia-del-presepe-vivente-il-19-e-20-dicembre-lattesissima-xi-edizione-di-quanno-nascette-ninno/"
+    },
+    {
+     "n": "La Maraviglia: vivere attraverso una fiaba",
+     "z": "Montemiletto",
+     "s": "2026-12-19",
+     "im": "maravigliamontaperto",
+     "fonte": "https://lamiacampania.it/eventi/?event_slug=maraviglia-LSwK6w1EP"
+    },
+    {
+     "n": "Raccontando il presepe… vivente",
+     "z": "Serino",
+     "s": "2026-12-27",
+     "im": "presepeserino",
+     "fonte": "https://lamiacampania.it/eventi/?event_slug=raccontando-il-presepevivente-AkKmRdinu"
+    }
+   ],
+   "aggiornati": [],
+   "tolti": [],
+   "scartati": [
+    {
+     "n": "Il Falò dell’Immacolata",
+     "z": "Pietradefusi",
+     "motivo": "Resta in sospeso: la locandina e la data del portale dicono 8 dicembre, solo il testo dice 13; nessuna fonte conferma il rinvio",
+     "fonte": "https://sistemairpinia.provincia.avellino.it/it/eventi/il-falo-dellimmacolata-pietradefusi"
+    },
+    {
+     "n": "Presepe vivente di Bisaccia",
+     "z": "Bisaccia",
+     "motivo": "È Montenero di Bisaccia, in Molise: fuori provincia",
+     "fonte": "https://lamiacampania.it/eventi"
+    },
+    {
+     "n": "Carifolio, Anteprima Taurasi, Capodanno al Castello, Irpinia Segreta Tour",
+     "z": "vari",
+     "motivo": "Manca la locandina ufficiale (solo foto)",
+     "fonte": "https://lamiacampania.it/eventi"
+    },
+    {
+     "n": "Dodici Dodici Night",
+     "z": "",
+     "motivo": "Luogo non chiaro",
+     "fonte": "https://lamiacampania.it/eventi"
+    },
+    {
+     "n": "Altri eventi di lamiacampania.it",
+     "z": "vari",
+     "motivo": "Rimandati alle prossime mattine (massimo 12 al giorno)",
+     "fonte": "https://lamiacampania.it/eventi"
+    }
+   ]
+  },
+  {
    "data": "2026-12-09",
    "nota": "Prima ricerca, fatta a mano con Claude.",
    "aggiunti": [
@@ -91,7 +208,7 @@
    "n": "Falò dell’Immacolata",
    "z": "Pietradefusi",
    "fonte": "https://sistemairpinia.provincia.avellino.it/it/eventi/il-falo-dellimmacolata-pietradefusi",
-   "motivo": "La locandina dice 8 dicembre, il portale dice domenica 13 dicembre 2026 (forse rinviato). Aggiungere solo quando una fonte conferma la data definitiva.",
+   "motivo": "Data incerta: locandina e portale dicono 8 dicembre, il testo del portale dice 13. Si aggiunge appena una fonte conferma il rinvio.",
    "dal": "2026-12-09"
   }
  ]
