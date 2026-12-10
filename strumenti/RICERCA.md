@@ -2,6 +2,8 @@
 
 Istruzioni per la sessione automatica che ogni mattina cerca in rete gli eventi nuovi in Irpinia, li aggiunge al sito e aggiorna quelli già pubblicati quando cambiano.
 
+**Regola fissa: SOLO eventi di Avellino e provincia.** Il luogo dell'evento deve essere uno dei 118 comuni di `comuni.json` (frazioni comprese, segnate col loro Comune). Eventi a Benevento, Napoli (es. Nola), Salerno, Molise, Puglia o Basilicata non si aggiungono mai, anche se li organizza una Pro Loco irpina: vanno nel rapporto tra i «non aggiunti» con motivo «fuori provincia».
+
 ## 1. Preparazione
 - `git pull -q origin main` (l'Action notturna fa commit su main).
 - Oggi = data di oggi (`date +%F`, ora italiana).
