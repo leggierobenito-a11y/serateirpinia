@@ -150,6 +150,12 @@ h2.sec,h1.sec{font:700 2rem/1.1 var(--head);margin:34px 0 10px}
 .bar input,.bar select{font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:10px 14px}
 .bar input{flex:1 1 220px}
 .bar select{flex:1 1 140px}
+.dsel{position:relative;flex:0 1 210px;display:flex;align-items:center;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;cursor:pointer;min-height:46px}
+.dsel span{pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dsel.on{border-color:var(--y,#F5B82E);color:var(--y,#F5B82E)}
+.dsel input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0;padding:0;margin:0}
+.dsel button{position:relative;z-index:2;margin-left:auto;background:none;border:0;color:inherit;font:inherit;padding:0 0 0 10px;cursor:pointer}
+@media (max-width:640px){.bar input[type=search]{flex:1 1 100%}.dsel,.bar select{flex:1 1 calc(50% - 5px);min-width:0;width:calc(50% - 5px)}}
 .count{margin:14px 0 10px;color:var(--muted);font-size:.92rem}
 .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(165px,1fr))}
 .empty{grid-column:1/-1;padding:28px 16px;text-align:center;color:var(--muted);border:1.5px dashed var(--line);border-radius:16px;margin:0}
@@ -476,6 +482,7 @@ html[class*=" sf"] body,html[class^="sf"] body{background:var(--bg)}
   <div class="chips" id="chips" role="group" aria-label="Categoria"></div>
   <div class="bar">
     <input type="search" id="q" placeholder="Cerca eventi, paesi o date (es. 20 dicembre)" aria-label="Cerca eventi">
+    <label class="dsel" id="dsel"><span id="dl">📅 Seleziona data</span><input type="date" id="d" aria-label="Seleziona data"><button type="button" id="dx" aria-label="Togli la data" hidden>✕</button></label>
     <select id="z" aria-label="Zona"><option value="">Tutte le zone</option></select>
   </div>
   <p class="count" id="count" aria-live="polite"></p>
@@ -736,8 +743,8 @@ vivi.forEach(e=>{SRC[e.im]=e.src||"/locandine/"+encodeURIComponent(e.im)+".webp"
     if(e.p>=0)o.offers={"@type":"Offer",price:String(e.p),priceCurrency:"EUR",availability:"https://schema.org/InStock",url:B+"/",validFrom:e.s};
     return o;});
   const s=document.createElement("script");s.type="application/ld+json";s.textContent=JSON.stringify(L);document.head.appendChild(s);})();
-const CATEGORIE=["Sagre","Concerti","DJ set","Serate e feste","Natale e mercatini","Tradizioni e cultura"];
-const S={q:"",c:"",w:"",z:""};
+const CATEGORIE=["DJ set","Sagre","Concerti","Serate e feste","Natale e mercatini","Tradizioni e cultura"];
+const S={q:"",c:"",w:"",z:"",d:""};
 /* eventi salvati con il cuore: restano nel telefono */
 let SAV=[];try{SAV=JSON.parse(localStorage.getItem("si_salvati")||"[]");}catch(_){}
 const salva=im=>{SAV=SAV.includes(im)?SAV.filter(x=>x!==im):SAV.concat(im);try{localStorage.setItem("si_salvati",JSON.stringify(SAV));}catch(_){}};
@@ -763,6 +770,7 @@ function lista(){
   const q=S.q.trim().toLowerCase(),qd=q?dataQ(q):null;
   const r=vivi.filter(e=>(!S.c||e.c===S.c)&&(!S.z||e.z===S.z)
     &&(!S.w||(S.w==="gratis"?e.p===0:S.w==="salvati"?SAV.includes(e.im):S.w==="oggi"?days(e,oggi,oggi,()=>true):S.w==="weekend"?days(e,oggi,fine,x=>[0,5,6].includes(x.getDay())):days(e,oggi,fine,()=>true)))
+    &&(!S.d||days(e,iso(S.d),iso(S.d),()=>true))
     &&(!q||(qd?days(e,qd[0],qd[1],()=>true):(e.n+" "+e.l+" "+e.z+" "+e.c+" "+lab(e)).toLowerCase().includes(q))))
     .sort((a,b)=>(b.top?1:0)-(a.top?1:0)||st(a)-st(b));
   $("count").textContent=r.length+(r.length===1?" evento trovato":" eventi trovati");
@@ -795,6 +803,10 @@ COMUNI.sort((a,b)=>a.localeCompare(b,"it")).forEach(z=>{
 });
 $("q").oninput=e=>{S.q=e.target.value;lista();};
 $("z").onchange=e=>{S.z=e.target.value;filtra();};
+{const d=$("d"),dl=$("dl"),dx=$("dx"),bx=$("dsel");const t=new Date(oggi);d.min=t.getFullYear()+"-"+("0"+(t.getMonth()+1)).slice(-2)+"-"+("0"+t.getDate()).slice(-2);
+ const mostra=()=>{S.d=d.value;bx.classList.toggle("on",!!S.d);dx.hidden=!S.d;dl.textContent=S.d?"📅 "+iso(S.d).toLocaleDateString("it-IT",{weekday:"short",day:"numeric",month:"short"}).replace(".",""):"📅 Seleziona data";filtra();};
+ d.onchange=mostra;d.oninput=mostra;dx.onclick=ev=>{ev.preventDefault();ev.stopPropagation();d.value="";mostra();};
+ bx.onclick=ev=>{if(ev.target!==dx&&d.showPicker)try{d.showPicker();}catch(_){}};}
 /* filtri: il pulsante scelto si accende senza ricostruire la fila (che resta dov'è),
    le locandine escono piano e rientrano una dopo l'altra */
 function premi(box,b){box.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
