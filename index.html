@@ -131,6 +131,12 @@ h2.sec,h1.sec{font:700 2rem/1.1 var(--head);margin:34px 0 10px}
 .ag p{margin:0 0 6px;color:var(--ink)}
 .ag .agm{color:var(--muted);font-size:.92rem}
 .ag p:last-child{margin-bottom:0}
+/* descrizioni lunghe: 4 righe, poi «Leggi tutto» */
+.ag p.lt{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.ag p.lt.on{display:block;-webkit-line-clamp:unset}
+.ag .ltb{display:inline-flex;align-items:center;gap:6px;margin-top:2px;padding:6px 0;background:none;border:0;color:var(--hot);font:600 .92rem/1.2 var(--body);cursor:pointer}
+.ag .ltb::after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+.ag .ltb[aria-expanded="true"]::after{transform:translateY(1px) rotate(-135deg)}
 .chi{margin-top:56px;padding-top:34px;border-top:1.5px solid var(--line)}
 .chi p{max-width:70ch;color:var(--muted)}
 @media (min-width:860px){.agenda{grid-template-columns:1fr 1fr}}
@@ -273,7 +279,7 @@ h2.sec::before,h1.sec::before{content:"";display:inline-block;width:10px;height:
 .pl i{display:block;height:100%;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--y);box-shadow:0 0 12px var(--y)}
 .big{-webkit-text-stroke:2px rgba(255,255,255,.34)}
 /* SCHEDA EVENTO: locandina intera, senza tagli e senza vuoti */
-dialog{width:min(560px,calc(100% - 20px));max-height:92vh;max-height:var(--h92,92svh);background:rgba(12,17,27,.97);border:1px solid rgba(245,184,46,.5);box-shadow:0 0 44px rgba(245,184,46,.2)}
+dialog{width:min(560px,calc(100% - 20px));max-height:92vh;max-height:var(--h92,92svh);background:#0C111B;border:1px solid rgba(245,184,46,.5);box-shadow:0 0 44px rgba(245,184,46,.2)}
 .po.full{aspect-ratio:auto;background:none}
 .po.full img{display:block;width:100%;height:auto;max-height:none;object-fit:fill;background:none}
 .xb{position:sticky;top:10px;display:block;margin:10px 10px -50px auto;width:40px;height:40px;z-index:6;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(8,12,20,.7);color:#fff;font-size:18px;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
@@ -326,7 +332,8 @@ body:has(dialog[open]){overflow:hidden}
 #dlg .po.full .band b{font:italic 800 1.15rem/1 var(--head);color:var(--ink);letter-spacing:.01em}
 #dlg .po.full .band small{font:600 .72rem/1.3 var(--body);color:var(--y)}
 #dlg .db{padding-bottom:0}
-#dlg .acts{position:sticky;bottom:0;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:14px -20px 0;padding:10px 16px calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(rgba(12,17,27,0),rgba(12,17,27,.97) 16%);z-index:3}
+#dlg .acts{position:sticky;bottom:0;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:14px -20px 0;padding:10px 16px calc(12px + env(safe-area-inset-bottom,0px));background:#0C111B;z-index:3}
+#dlg .acts::before{content:"";position:absolute;left:0;right:0;top:-22px;height:22px;background:linear-gradient(rgba(12,17,27,0),#0C111B);pointer-events:none}
 #dlg .acts .btn{display:flex;align-items:center;margin:0;padding:8px 6px;font-size:.88rem;min-height:40px;white-space:nowrap;justify-content:center;text-align:center}
 #dlg .acts .go{grid-column:1/-1}
 #dlg .acts{grid-template-columns:repeat(3,1fr)}
@@ -444,7 +451,7 @@ html[class*=" sf"] body,html[class^="sf"] body{background:var(--bg)}
 <div class="bar-p" aria-hidden="true"></div>
 <div class="wrap">
   <header>
-    <a class="logo" href="#" aria-label="Serate Irpinia, tutte le locandine"><svg class="badge" aria-hidden="true"><use href="#lg"/></svg><span class="lt">Serate Irpinia<small>Tutte le locandine</small></span></a>
+    <a class="logo" href="#"><svg class="badge" aria-hidden="true"><use href="#lg"/></svg><span class="lt">Serate Irpinia<small>Tutte le locandine</small></span></a>
     <div class="hacts">
       <button class="btn app" type="button" id="appbtn" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg><span class="lg-only">Scarica l’app</span><span class="sm-only">App</span></button>
       <a class="btn" id="pubbtn" href="https://ig.me/m/serateirpinia" target="_blank" rel="noopener">Pubblica</a>
@@ -719,7 +726,14 @@ const fmt=d=>d.toLocaleDateString("it-IT",{day:"numeric",month:"short"}).replace
 const dal=d=>([1,8,11].includes(d.getDate())?"dall’":"dal ");
 const fmt2=(a,b)=>a-b===0?fmt(a):dal(a)+(a.getMonth()===b.getMonth()?a.getDate():fmt(a))+" al "+fmt(b);
 const ranges=e=>(e.r||[[e.s,e.e||e.s]]).map(r=>[iso(r[0]),iso(r[1])]);
-const lab=e=>{const s=ranges(e).map(r=>fmt2(r[0],r[1])).join(", ");return s.charAt(0).toUpperCase()+s.slice(1);};
+const fmtG=d=>d.toLocaleDateString("it-IT",{weekday:"short",day:"numeric",month:"short"}).replace(/\./g,"");
+const lab=e=>{const R=ranges(e);const s=R.length===1&&R[0][0]-R[0][1]===0?fmtG(R[0][0]):R.map(r=>fmt2(r[0],r[1])).join(", ");return s.charAt(0).toUpperCase()+s.slice(1);};
+/* orario sulla scheda: il primo orario scritto in "h" (solo per gli eventi di un giorno) */
+const ora=e=>{if(e.h&&en(e)-st(e)===0&&!e.r){const m=String(e.h).match(/\b([01]?\d|2[0-3])[:.]([0-5]\d)\b/);if(m)return("0"+m[1]).slice(-2)+":"+m[2];}return"";};
+/* prossimo giorno in cui l'evento si tiene (da oggi) e durata: per mettere in cima le serate più vicine */
+const prox=e=>{if(e._p!==undefined)return e._p;for(let x=new Date(Math.max(st(e),oggi));x<=en(e);x.setDate(x.getDate()+1))if(ranges(e).some(r=>x>=r[0]&&x<=r[1]))return e._p=+x;return e._p=+en(e);};
+const durata=e=>en(e)-st(e);
+const oraN=e=>{const o=ora(e);return o?+o.replace(":",""):9999;};
 const rel=e=>{const n=Math.round((st(e)-oggi)/864e5);return n===1?" · domani":n>1&&n<=14?" · tra "+n+" giorni":"";};
 const ymd=d=>d.getFullYear()+("0"+(d.getMonth()+1)).slice(-2)+("0"+d.getDate()).slice(-2);
 const ics=e=>{const b=new Date(en(e));b.setDate(b.getDate()+1);const q=s=>String(s).replace(/([\\;,])/g,"\\$1");
@@ -729,12 +743,13 @@ const days=(e,a,b,f)=>{for(let x=new Date(Math.max(st(e),a));x<=Math.min(en(e),b
 const prz=e=>e.pt||(e.p===0?"Ingresso gratuito":e.p>0?"Da "+e.p+" €":"Info in DM");
 const tags=e=>'<span class="tgs">'+(e.org?'<span class="tg y">Organizza '+esc(e.org)+'</span>':e.top?'<span class="tg y">In evidenza</span>':'')+(days(e,oggi,oggi,()=>true)?'<span class="tg y">In corso</span>':'')+'<span class="tg">'+esc(e.c)+'</span></span>';
 const po=(e,big)=>'<div class="po'+(big?' full':'')+'"'+(big?'':' style="aspect-ratio:'+AR[e.im]+'"')+'><img src="'+MIN[e.im]+'" alt="Locandina di '+esc(e.n)+'"'+(big?' style="aspect-ratio:'+AR[e.im]+'" onerror="mancaMin(this)"':' loading="lazy" decoding="async" onerror="mancaMin(this)"')+'>'+tags(e)+(big?'<div class="band"><img src="/logo.webp" alt=""><span><b>SERATE IRPINIA</b><small>serateirpinia.it · tutti gli eventi in Irpinia</small></span></div>':'')+'</div>';
-const card=e=>'<button class="card" type="button" data-i="'+EVENTI.indexOf(e)+'">'+po(e)+'<div class="in"><b>'+(SAV.includes(e.im)?'<i class="hs" aria-label="Salvato">♥</i> ':'')+esc(e.n)+'</b><span class="dt">'+lab(e)+rel(e)+'</span><span>'+esc(e.z)+'</span></div></button>';
+const card=e=>'<button class="card" type="button" data-i="'+EVENTI.indexOf(e)+'">'+po(e)+'<div class="in"><b>'+(SAV.includes(e.im)?'<i class="hs" aria-label="Salvato">♥</i> ':'')+esc(e.n)+'</b><span class="dt">'+lab(e)+(ora(e)?" · ore "+ora(e):"")+rel(e)+'</span><span>'+esc(e.z)+'</span></div></button>';
 const vivi=EVENTI.filter(e=>en(e)>=oggi);
 const SRC={},MIN={};
 /* miniatura mancante (locandina appena aggiunta): usa quella grande */
-window.mancaMin=i=>{if(i.src.includes("/locandine/min/")){i.onerror=null;i.src=i.src.replace("/locandine/min/","/locandine/");}};
-vivi.forEach(e=>{SRC[e.im]=e.src||"/locandine/"+encodeURIComponent(e.im)+".webp";MIN[e.im]=e.src||"/locandine/min/"+encodeURIComponent(e.im)+".webp";});
+window.mancaMin=i=>{if(i.src.includes("/locandine/min/")){i.onerror=null;i.src=i.src.replace("/locandine/min/","/locandine/");}else if(i.src.includes("?min=1")){i.onerror=null;i.src=i.src.replace("?min=1","");}};
+const miniDi=e=>{const s=e.src;if(!s)return"/locandine/min/"+encodeURIComponent(e.im)+".webp";const m=s.match(/^\/locandine\/([a-z0-9]+)\.webp$/);if(m)return"/locandine/min/"+m[1]+".webp";return e.mini&&s.startsWith("/api/locandina/")?s+"?min=1":s;};
+vivi.forEach(e=>{SRC[e.im]=e.src||"/locandine/"+encodeURIComponent(e.im)+".webp";MIN[e.im]=miniDi(e);});
 /* dati strutturati per Google: un Event per ogni evento ancora da fare */
 (()=>{const B=location.origin,d=x=>x.getFullYear()+"-"+("0"+(x.getMonth()+1)).slice(-2)+"-"+("0"+x.getDate()).slice(-2);
   const L=vivi.map(e=>{const o={"@context":"https://schema.org","@type":"Event",name:e.n,startDate:e.s,endDate:d(en(e)),eventStatus:"https://schema.org/EventScheduled",eventAttendanceMode:"https://schema.org/OfflineEventAttendanceMode",
@@ -772,7 +787,7 @@ function lista(){
     &&(!S.w||(S.w==="gratis"?e.p===0:S.w==="salvati"?SAV.includes(e.im):S.w==="oggi"?days(e,oggi,oggi,()=>true):S.w==="weekend"?days(e,oggi,fine,x=>[0,5,6].includes(x.getDay())):days(e,oggi,fine,()=>true)))
     &&(!S.d||days(e,iso(S.d),iso(S.d),()=>true))
     &&(!q||(qd?days(e,qd[0],qd[1],()=>true):(e.n+" "+e.l+" "+e.z+" "+e.c+" "+lab(e)).toLowerCase().includes(q))))
-    .sort((a,b)=>(b.top?1:0)-(a.top?1:0)||st(a)-st(b));
+    .sort((a,b)=>(b.top?1:0)-(a.top?1:0)||prox(a)-prox(b)||durata(a)-durata(b)||oraN(a)-oraN(b)||st(a)-st(b));
   $("count").textContent=r.length+(r.length===1?" evento trovato":" eventi trovati");
   const nc=innerWidth<640?2:innerWidth<980?3:4;window._nc=nc;
   if(!r.length){$("grid").className="grid";$("grid").innerHTML='<p class="empty">Nessun evento con questi filtri. Cambia giorno, zona o categoria, oppure segui @serateirpinia per gli aggiornamenti.</p>';}
@@ -914,19 +929,28 @@ addEventListener("resize",()=>{const n=innerWidth<640?2:innerWidth<980?3:4;if(n!
   const big=stick.querySelector(".big"),flo=stick.querySelector(".floor i"),bgs=[...stick.querySelectorAll(".bgc")];
   /* solo gli eventi dei prossimi 10 giorni (oggi compreso), in ordine di prossima data */
   const f10=new Date(oggi);f10.setDate(f10.getDate()+9);
-  const prox=e=>{for(let x=new Date(Math.max(st(e),oggi));x<=en(e);x.setDate(x.getDate()+1))if(ranges(e).some(r=>x>=r[0]&&x<=r[1]))return +x;return +en(e);};
-  const byDate=(a,b)=>prox(a)-prox(b);
+  const byDate=(a,b)=>prox(a)-prox(b)||durata(a)-durata(b)||oraN(a)-oraN(b);
   const vic=vivi.filter(e=>days(e,oggi,f10,()=>true));
   const pin=vic.filter(e=>e.top).sort(byDate);
   let L=vic.filter(e=>!e.top).sort(byDate),tag="prossimi 10 giorni";
   if(L.length+pin.length<3){L=L.concat(vivi.filter(e=>!e.top&&!L.includes(e)).sort(byDate)).slice(0,Math.max(0,3-pin.length));tag="in evidenza";}
   L=pin.concat(L);const N=L.length;
   if(N<3){show.style.display="none";mq.style.display="none";return;}
-  cf.innerHTML=L.map((e,i)=>'<button class="cv" type="button" data-k="'+i+'" aria-label="'+esc(e.n)+'"><img src="'+MIN[e.im]+'" alt="" decoding="async" draggable="false" onerror="mancaMin(this)"></button>').join("");
+  cf.innerHTML=L.map((e,i)=>'<button class="cv" type="button" data-k="'+i+'" aria-label="'+esc(e.n)+'"><img data-src="'+MIN[e.im]+'" alt="" decoding="async" draggable="false" onerror="mancaMin(this)"'+(i===0?' fetchpriority="high"':'')+'></button>').join("");
   dots.innerHTML=L.map(()=>"<i></i>").join("");
   const fl=[...cf.children],dt=[...dots.children];
   let pos=0,tgt=0,act=-1,raf=0,down=false,stepA=150,cc=0,lastUser=0,vis=true;
   const mod=(a,n)=>((a%n)+n)%n;
+  /* carica solo le locandine vicine a quella in primo piano (le altre quando ci si avvicina) */
+  const carica=c=>{for(let d=-2;d<=3;d++){const im=fl[mod(c+d,N)].firstChild;if(im.dataset.src){im.src=im.dataset.src;im.removeAttribute("data-src");}}};
+  /* colore dello sfondo preso dalla locandina in primo piano, calcolato una volta sola e senza bloccare la pagina */
+  const cv=document.createElement("canvas");cv.width=cv.height=12;let cx=null;
+  const colore=i=>{const e=L[i];if(e.col)return;const im=fl[i].firstChild;
+    const fai=()=>{const t=()=>{if(e.col)return;try{cx=cx||cv.getContext("2d",{willReadFrequently:true});cx.drawImage(im,0,0,12,12);const d=cx.getImageData(0,0,12,12).data;let r=0,g=0,b=0,n=0;
+      for(let k=0;k<d.length;k+=4){if(Math.max(d[k],d[k+1],d[k+2])>40){r+=d[k];g+=d[k+1];b+=d[k+2];n++;}}
+      if(n){e.col="rgb("+Math.round(r/n*.75)+","+Math.round(g/n*.75)+","+Math.round(b/n*.75)+")";if(i===act)setCol(e.col);}}catch(_){}};
+      (window.requestIdleCallback||setTimeout)(t,{timeout:600});};
+    im.complete&&im.naturalWidth?fai():im.addEventListener("load",fai,{once:true});};
   const setCol=c=>{cc^=1;bgs[cc].style.background="radial-gradient(115% 80% at 50% 58%,"+c+",#0B0F17 74%)";bgs[cc].style.opacity=1;bgs[cc^1].style.opacity=0;};
   const size=()=>{
     const cw=cf.clientWidth,ch=cf.clientHeight;size.w=cw;const H=ch*.94,Wm=cw*.62;
@@ -952,7 +976,7 @@ addEventListener("resize",()=>{const n=innerWidth<640?2:innerWidth<980?3:4;if(n!
       $("sn").textContent=e.n;$("sd").textContent=lab(e)+", "+e.z;
       $("sb").setAttribute("data-i",EVENTI.indexOf(e));
       dt.forEach((d,i)=>d.classList.toggle("on",i===a));
-      setCol(e.col||"#2a1a3a");}
+      carica(a);setCol(e.col||"#2a1a3a");colore(a);}
   };
   const frame=()=>{raf=0;const k=ridotto?1:(down?.4:.16);pos+=(tgt-pos)*k;if(Math.abs(tgt-pos)<.002)pos=tgt;paint();if(pos!==tgt)raf=requestAnimationFrame(frame);};
   const kick=()=>{if(!raf)raf=requestAnimationFrame(frame);};
@@ -978,12 +1002,16 @@ addEventListener("resize",()=>{const n=innerWidth<640?2:innerWidth<980?3:4;if(n!
   if("IntersectionObserver" in window)new IntersectionObserver(es=>{vis=es[0].isIntersecting;},{threshold:.3}).observe(show);
   if(!ridotto)setInterval(()=>{if(vis&&!document.hidden&&!down&&Date.now()-lastUser>7000)go(Math.round(tgt)+1);},4200);
   size();
-  const cv=document.createElement("canvas");cv.width=cv.height=12;const cx=cv.getContext("2d",{willReadFrequently:true});
-  fl.forEach((f,i)=>{const im=f.firstChild;const go2=()=>{try{cx.drawImage(im,0,0,12,12);const d=cx.getImageData(0,0,12,12).data;let r=0,g=0,b=0,n=0;
-    for(let k=0;k<d.length;k+=4){if(Math.max(d[k],d[k+1],d[k+2])>40){r+=d[k];g+=d[k+1];b+=d[k+2];n++;}}
-    if(n){L[i].col="rgb("+Math.round(r/n*.75)+","+Math.round(g/n*.75)+","+Math.round(b/n*.75)+")";if(i===act)setCol(L[i].col);}}catch(_){}};
-    im.complete?go2():im.addEventListener("load",go2);});
 })();
+/* elenco completo: le descrizioni lunghe si accorciano a 4 righe con «Leggi tutto» */
+(()=>{const w=document.querySelector(".agw");if(!w)return;let fatto=false;
+  const accorcia=()=>{if(fatto||!w.open)return;fatto=true;
+    w.querySelectorAll(".ag > p:not(.agm)").forEach(p=>{p.classList.add("lt");
+      if(p.scrollHeight<=p.clientHeight+4){p.classList.remove("lt");return;}
+      const b=document.createElement("button");b.type="button";b.className="ltb";b.textContent="Leggi tutto";b.setAttribute("aria-expanded","false");
+      b.onclick=()=>{const on=p.classList.toggle("on");b.textContent=on?"Mostra meno":"Leggi tutto";b.setAttribute("aria-expanded",String(on));};
+      p.after(b);});};
+  w.addEventListener("toggle",accorcia);accorcia();})();
 /* numeri che salgono */
 (()=>{const els=[...document.querySelectorAll(".stat b")],f=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,".");
   const run=el=>{const to=+el.dataset.n;if(ridotto){el.textContent=f(to);return;}const t0=performance.now();
@@ -1021,7 +1049,8 @@ f.elements.locandina.onchange=async e=>{
     const c=document.createElement("canvas");c.width=w;c.height=h;c.getContext("2d").drawImage(im,0,0,w,h);URL.revokeObjectURL(u);
     let b=await new Promise(r=>c.toBlob(r,"image/webp",.85));
     if(!b||b.type!=="image/webp")b=await new Promise(r=>c.toBlob(r,"image/jpeg",.85));
-    img={b,ar:w/h};prev.src=URL.createObjectURL(b);prev.style.display="block";
+    const mk=async c=>{const k=Math.min(1,520/c.width),m=document.createElement("canvas");m.width=Math.round(c.width*k);m.height=Math.round(c.height*k);m.getContext("2d").drawImage(c,0,0,m.width,m.height);let x=await new Promise(r=>m.toBlob(r,"image/webp",.72));if(!x||x.type!=="image/webp")x=await new Promise(r=>m.toBlob(r,"image/jpeg",.75));return x;};
+    img={b,ar:w/h,m:await mk(c).catch(()=>null)};prev.src=URL.createObjectURL(b);prev.style.display="block";
   }catch(_){msg.className="msg err";msg.textContent="Non riesco a leggere questa immagine. Prova con una foto JPG o PNG.";}
 };
 f.onsubmit=async ev=>{
@@ -1034,6 +1063,7 @@ f.onsubmit=async ev=>{
   ["n","s","e","h","z","c","l","x","contatto","sito"].forEach(k=>d.append(k,E[k].value));
   if(E.gratis.checked)d.append("p","0");else{d.append("p",E.p.value.replace(",",".").replace(/[^\d.]/g,""));d.append("pt",E.pt.value);}
   d.append("ar",String(img.ar));d.append("locandina",img.b,"locandina."+(img.b.type==="image/webp"?"webp":"jpg"));
+  if(img.m)d.append("mini",img.m,"mini."+(img.m.type==="image/webp"?"webp":"jpg"));
   send.disabled=true;send.textContent="Invio in corso…";
   try{
     const r=await fetch("/api/proposte",{method:"POST",body:d});

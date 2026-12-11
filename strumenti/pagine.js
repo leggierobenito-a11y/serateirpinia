@@ -183,7 +183,7 @@ module.exports = function genera({ EVENTI, AR, oggiS, quando, prezzo }) {
   scrivi("/mappa", pagina({
     titolo: "Mappa degli eventi in Irpinia e provincia di Avellino | Serate Irpinia", url: "/mappa", nav,
     descr: "Tutti gli eventi della provincia di Avellino su una mappa: scopri sagre, concerti, serate e mercatini vicino a te.",
-    testa: '<link rel="stylesheet" href="/vendor/leaflet/leaflet.css"><script defer src="/vendor/leaflet/leaflet.js"></script><script defer src="/mappa.js?v=5"></script>',
+    testa: '<link rel="stylesheet" href="/vendor/leaflet/leaflet.css"><script defer src="/vendor/leaflet/leaflet.js"></script><script defer src="/mappa.js?v=6"></script>',
     corpo: "<h1>Mappa degli eventi</h1>" +
       '<p class="lead">Tutti gli eventi in Irpinia sulla mappa, paese per paese. Tocca un cerchio per vedere cosa c’è e farti portare lì. Più è grande il cerchio, più eventi ci sono.</p>' +
       '<div class="mf" role="group" aria-label="Quando"><button type="button" class="on" data-q="tutti">Tutti</button><button type="button" data-q="oggi">Stasera</button><button type="button" data-q="weekend">Weekend</button><button type="button" id="vicino">📍 Vicino a me</button></div>' +
@@ -228,7 +228,7 @@ function pagina({ titolo, descr, url, corpo, ld, img, nav, testa }) {
 <link rel="icon" href="/icon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 ${ld ? '<script type="application/ld+json">' + JSON.stringify(ld).replace(/</g, "\\u003c") + "</script>\n" : ""}<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8376123176336019" crossorigin="anonymous"></script>
-<link rel="stylesheet" href="/pagine.css?v=6">
+<link rel="stylesheet" href="/pagine.css?v=7">
 ${testa || ""}<script defer src="/zoom.js?v=1"></script>
 </head>
 <body>
@@ -241,7 +241,7 @@ ${nav || ""}
 <nav class="nv" aria-label="Informazioni"><a href="/chi-siamo">Chi siamo</a><a href="/come-pubblicare">Come pubblicare un evento</a><a href="/pubblicizza">Pubblicizza il tuo evento</a><a href="/contatti">Contatti</a><a href="/privacy">Privacy e cookie</a></nav>
 <p>© Serate Irpinia · Tutti gli eventi, le sagre, i concerti e le serate in provincia di Avellino. Orari e prezzi possono cambiare: conferma sempre con l’organizzatore.</p>
 </footer>
-<script defer src="/scheda.js?v=5"></script>
+<script defer src="/scheda.js?v=6"></script>
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8eddb8d7ff1e4193a5c62293e74c5583"}'></script>
 </body>
 </html>

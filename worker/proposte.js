@@ -42,9 +42,15 @@ export async function onRequestPost({ request, env }) {
   const ar = Number(f.get("ar"));
   ev.ar = ar > 0.2 && ar < 3 ? Math.round(ar * 10000) / 10000 : 0.75;
 
+  // miniatura fatta dal telefono (facoltativa): rende le pagine più leggere
+  let mb = null;
+  const mi = f.get("mini");
+  if (mi && typeof mi !== "string") { const x = new Uint8Array(await mi.arrayBuffer()), t = tipoImg(x); if (t && x.length <= 400 * 1024) mb = { x, t }; }
+
   const id = Date.now().toString(36) + crypto.getRandomValues(new Uint32Array(2)).join("").slice(0, 10);
   ev.id = id; ev.creato = new Date().toISOString();
   await env.SERATE.put("img:" + id, buf, { metadata: { tipo } });
+  if (mb) { await env.SERATE.put("imgmin:" + id, mb.x, { metadata: { tipo: mb.t } }); ev.mini = 1; }
   await env.SERATE.put("p:" + id, JSON.stringify(ev));
   return j({ ok: true });
 }

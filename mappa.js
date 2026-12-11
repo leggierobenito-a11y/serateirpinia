@@ -1,5 +1,6 @@
 /* Mappa degli eventi: eventi del sito (eventi.json) + eventi approvati (/api/eventi), raggruppati per paese. */
 (async function () {
+  const mini = e => { const s = e.src; if (!s) return "/locandine/min/" + e.im + ".webp"; const m = s.match(/^\/locandine\/([a-z0-9]+)\.webp$/); if (m) return "/locandine/min/" + m[1] + ".webp"; return e.mini && s.startsWith("/api/locandina/") ? s + "?min=1" : s; };
   const esc = s => String(s ?? "").replace(/[&<>"]/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[m]));
   const get = async u => { try { const r = await fetch(u, { cache: "no-cache" }); return r.ok ? await r.json() : []; } catch (_) { return []; } };
   const [E1, E2, C, R] = await Promise.all([get("/eventi.json"), get("/api/eventi"), get("/comuni.json"), get("/api/ritocchi")]);
@@ -36,9 +37,10 @@
     const pt = [];
     Object.entries(per).forEach(([z, es]) => {
       const n = es.length, r = 22 + Math.min(n, 8) * 2;
-      const ic = window.L.divIcon({ className: "", html: '<div class="nb" style="width:' + r + "px;height:" + r + 'px">' + n + "</div>", iconSize: [r, r], iconAnchor: [r / 2, r / 2] });
+      const R = Math.max(44, r); // area da toccare di almeno 44 px, anche se il pallino è più piccolo
+      const ic = window.L.divIcon({ className: "", html: '<div class="nbw" style="width:' + R + "px;height:" + R + 'px"><div class="nb" style="width:' + r + "px;height:" + r + 'px">' + n + "</div></div>", iconSize: [R, R], iconAnchor: [R / 2, R / 2] });
       const html = '<div class="pp"><b>' + esc(z) + " · " + n + (n === 1 ? " evento" : " eventi") + "</b><div class=\"lst\">" +
-        es.map(e => '<a class="e" href="/?e=' + encodeURIComponent(e.im) + '"><img src="' + esc(e.src || "/locandine/min/" + e.im + ".webp") + '" alt=""><span>' + esc(e.n) + "<small>" + esc(quando(e)) + "</small></span></a>").join("") + "</div>" +
+        es.map(e => '<a class="e" href="/?e=' + encodeURIComponent(e.im) + '"><img src="' + esc(mini(e)) + '" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=\'' + esc(e.src || "/locandine/" + e.im + ".webp") + '\'"><span>' + esc(e.n) + "<small>" + esc(quando(e)) + "</small></span></a>").join("") + "</div>" +
         '<a class="go" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(z + ", AV, Italia") + '">Portami a ' + esc(z) + "</a></div>";
       window.L.marker(C[z], { icon: ic, title: z }).bindPopup(html, { maxWidth: 280, autoPanPaddingTopLeft: [10, 10], autoPanPaddingBottomRight: [10, 10] }).addTo(strato);
       pt.push(C[z]);

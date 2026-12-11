@@ -58,6 +58,9 @@ footer p{color:var(--muted)}
 .pp a.e small{display:block;color:var(--muted)}
 .pp .go{display:block;text-align:center;margin-top:8px;background:var(--hot);color:#0B0F17;font-weight:700;border-radius:999px;padding:8px;text-decoration:none}
 #mappa a.leaflet-popup-close-button{color:#fff}
+.nbw{display:flex;align-items:center;justify-content:center}
+.leaflet-container .leaflet-control-attribution{background:rgba(11,15,23,.82);color:#C9CFDB}
+.leaflet-container .leaflet-control-attribution a{color:#F5B82E}
 .nb{background:var(--hot);color:#0B0F17;border:2px solid #0B0F17;border-radius:50%;display:flex;align-items:center;justify-content:center;font:800 14px/1 system-ui;box-shadow:0 0 0 4px rgba(245,184,46,.25)}
 
 /* sfondo come la home: griglia sottile con un faro di luce che la attraversa */

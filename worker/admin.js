@@ -154,12 +154,12 @@ export async function onRequest({ request, env }) {
     return j({ ok: true });
   }
   if (q.azione === "rifiuta") {
-    await env.SERATE.delete("p:" + id); await env.SERATE.delete("img:" + id);
+    await env.SERATE.delete("p:" + id); await env.SERATE.delete("img:" + id); await env.SERATE.delete("imgmin:" + id);
     return j({ ok: true });
   }
   if (q.azione === "rimuovi") {
     const L = (await approvati(env)).filter(e => e.id !== id);
-    await env.SERATE.put("approvati", JSON.stringify(L)); await env.SERATE.delete("img:" + id);
+    await env.SERATE.put("approvati", JSON.stringify(L)); await env.SERATE.delete("img:" + id); await env.SERATE.delete("imgmin:" + id);
     return j({ ok: true });
   }
   if (q.azione === "approva" || q.azione === "modifica") {
@@ -175,6 +175,7 @@ export async function onRequest({ request, env }) {
     const p = txt(m.p, 8);
     if (p !== "" && /^\d{1,5}(\.\d{1,2})?$/.test(p)) ev.p = Number(p);
     if (m.top) ev.top = 1;
+    if (orig.mini) ev.mini = 1;
     if (!ev.n || !ev.l || !ev.z || !dataOk(ev.s)) return j({ errore: "Servono almeno titolo, data, luogo e paese." }, 400);
     if (ev.e && (!dataOk(ev.e) || ev.e < ev.s)) return j({ errore: "La data di fine non è valida." }, 400);
     for (const k of ["e", "h", "pt", "x"]) if (!ev[k]) delete ev[k];
@@ -185,7 +186,7 @@ export async function onRequest({ request, env }) {
     vivi.push(ev);
     await env.SERATE.put("approvati", JSON.stringify(vivi));
     await env.SERATE.delete("p:" + id);
-    for (const v of vecchi) await env.SERATE.delete("img:" + v.id);
+    for (const v of vecchi) { await env.SERATE.delete("img:" + v.id); await env.SERATE.delete("imgmin:" + v.id); }
     return j({ ok: true });
   }
   return j({ errore: "Azione sconosciuta." }, 400);
@@ -195,8 +196,24 @@ export async function onRequest({ request, env }) {
 const tipoImg = b => b[0] === 0xff && b[1] === 0xd8 ? "image/jpeg"
   : b[0] === 0x89 && b[1] === 0x50 ? "image/png"
   : b[0] === 0x52 && b[1] === 0x49 && b[8] === 0x57 && b[9] === 0x45 ? "image/webp" : "";
+// Miniatura (520 px) fatta dal pannello per gli eventi aggiunti prima che esistessero le miniature.
+async function salvaMini(f, env) {
+  const id = txt(f.get("id"), 40);
+  if (!/^[a-z0-9]{6,40}$/.test(id)) return j({ errore: "Evento non valido." }, 400);
+  const L = await approvati(env), ev = L.find(e => e.id === id);
+  if (!ev || ev.src !== "/api/locandina/" + id) return j({ errore: "Evento non trovato." }, 404);
+  const mi = f.get("mini");
+  if (!mi || typeof mi === "string") return j({ errore: "Manca la miniatura." }, 400);
+  const x = new Uint8Array(await mi.arrayBuffer()), t = tipoImg(x);
+  if (!t || x.length > 400 * 1024) return j({ errore: "Miniatura non valida." }, 400);
+  await env.SERATE.put("imgmin:" + id, x, { metadata: { tipo: t } });
+  ev.mini = 1;
+  await env.SERATE.put("approvati", JSON.stringify(L));
+  return j({ ok: true });
+}
 async function aggiungi(request, env) {
   let f; try { f = await request.formData(); } catch { return j({ errore: "Richiesta non valida." }, 400); }
+  if (txt(f.get("azione"), 10) === "mini") return salvaMini(f, env);
   const id = Date.now().toString(36) + crypto.getRandomValues(new Uint32Array(2)).join("").slice(0, 10);
   const ev = {
     id, s: txt(f.get("s"), 10), e: txt(f.get("e"), 10), h: txt(f.get("h"), 200), n: txt(f.get("n"), 120), l: txt(f.get("l"), 120), z: txt(f.get("z"), 60),
@@ -219,6 +236,8 @@ async function aggiungi(request, env) {
   const ar = Number(f.get("ar"));
   ev.ar = ar > 0.2 && ar < 3 ? Math.round(ar * 10000) / 10000 : 0.75;
   await env.SERATE.put("img:" + id, buf, { metadata: { tipo } });
+  const mi = f.get("mini");
+  if (mi && typeof mi !== "string") { const x = new Uint8Array(await mi.arrayBuffer()), t = tipoImg(x); if (t && x.length <= 400 * 1024) { await env.SERATE.put("imgmin:" + id, x, { metadata: { tipo: t } }); ev.mini = 1; } }
   const oggi = new Date().toISOString().slice(0, 10);
   const L = (await approvati(env)).filter(e => (e.e || e.s) >= oggi);
   L.push(ev);
