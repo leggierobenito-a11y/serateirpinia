@@ -228,7 +228,7 @@ function pagina({ titolo, descr, url, corpo, ld, img, nav, testa }) {
 <link rel="icon" href="/icon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 ${ld ? '<script type="application/ld+json">' + JSON.stringify(ld).replace(/</g, "\\u003c") + "</script>\n" : ""}<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8376123176336019" crossorigin="anonymous"></script>
-<link rel="stylesheet" href="/pagine.css?v=7">
+<link rel="stylesheet" href="/pagine.css?v=8">
 ${testa || ""}<script defer src="/zoom.js?v=1"></script>
 </head>
 <body>
