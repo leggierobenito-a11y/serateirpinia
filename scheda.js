@@ -93,9 +93,10 @@ const gg=d=>d.toLocaleDateString("it-IT",{weekday:"long",day:"numeric",month:"lo
 const quando=e=>e.e&&e.e!==e.s?"Dal "+iso(e.s).getDate()+" "+MM[iso(e.s).getMonth()]+" al "+iso(e.e).getDate()+" "+MM[iso(e.e).getMonth()]:gg(iso(e.s)).replace(/^./,c=>c.toUpperCase());
 const oggi=new Date();oggi.setHours(0,0,0,0);
 const fmt=d=>d.toLocaleDateString("it-IT",{day:"numeric",month:"short"}).replace(".","");
-const fmt2=(a,b)=>a-b===0?fmt(a):a.getMonth()===b.getMonth()?a.getDate()+"–"+fmt(b):fmt(a)+" – "+fmt(b);
+const dal=d=>([1,8,11].includes(d.getDate())?"dall’":"dal ");
+const fmt2=(a,b)=>a-b===0?fmt(a):dal(a)+(a.getMonth()===b.getMonth()?a.getDate():fmt(a))+" al "+fmt(b);
 const ranges=e=>(e.r||[[e.s,e.e||e.s]]).map(r=>[iso(r[0]),iso(r[1])]);
-const lab=e=>ranges(e).map(r=>fmt2(r[0],r[1])).join(" e ");
+const lab=e=>{const s=ranges(e).map(r=>fmt2(r[0],r[1])).join(", ");return s.charAt(0).toUpperCase()+s.slice(1);};
 const inCorso=e=>ranges(e).some(r=>oggi>=r[0]&&oggi<=r[1]);
 const tags=e=>'<span class="tgs">'+(e.org?'<span class="tg y">Organizza '+esc(e.org)+'</span>':e.top?'<span class="tg y">In evidenza</span>':'')+(inCorso(e)?'<span class="tg y">In corso</span>':'')+(e.c?'<span class="tg">'+esc(e.c)+'</span>':'')+'</span>';
 let SAV=[];try{SAV=JSON.parse(localStorage.getItem("si_salvati")||"[]");}catch(_){}
