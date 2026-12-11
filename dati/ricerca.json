@@ -1,6 +1,160 @@
 {
  "rapporti": [
   {
+   "data": "2026-12-11",
+   "proposti": [
+    {
+     "n": "Chi bussa a mezzanotte?",
+     "z": "Summonte",
+     "s": "2026-12-11",
+     "im": "chibussasummonte",
+     "fonte": "https://sistemairpinia.provincia.avellino.it/it/eventi/scena-summonte-chi-bussa-mezzanotte"
+    },
+    {
+     "n": "Note magiche nella notte di Natale",
+     "z": "Baiano",
+     "s": "2026-12-13",
+     "im": "notemagichebaiano",
+     "fonte": "https://sistemairpinia.provincia.avellino.it/it/eventi/baiano-la-magia-del-natale-incanta-i-piu-piccoli-con-note-magiche-nella-notte-di-natale"
+    },
+    {
+     "n": "Tre pecore viziose",
+     "z": "Cervinara",
+     "s": "2026-12-13",
+     "im": "trepecorecervinara",
+     "fonte": "https://sistemairpinia.provincia.avellino.it/it/eventi/cervinara-caudium-theatrum-portera-scena-tre-pecore-viziose"
+    },
+    {
+     "n": "’E che culore tiene o’ core",
+     "z": "Avella",
+     "s": "2026-12-13",
+     "im": "checulorecoreavella",
+     "fonte": "https://sistemairpinia.provincia.avellino.it/it/eventi/avella-al-teatro-biancardi-arriva-e-che-culore-tiene-o-core"
+    },
+    {
+     "n": "Three of the Pop al Tappo Brillo",
+     "z": "Avellino",
+     "s": "2026-12-11",
+     "im": "threepoptappo",
+     "fonte": "https://lamiacampania.it/eventi/?event_slug=cena-con-musica-live-dei-three-of-the-pop-DlfkEshYd"
+    },
+    {
+     "n": "Natale Volturarese 2026",
+     "z": "Volturara Irpina",
+     "s": "2026-12-05",
+     "im": "natalevolturarese",
+     "fonte": "https://lamiacampania.it/eventi/?event_slug=natale-volturarese-2026-fRiy76PC2"
+    },
+    {
+     "n": "Sena Giovanni in concerto",
+     "z": "Pratola Serra",
+     "s": "2026-12-12",
+     "im": "senagiovannipratola",
+     "fonte": "https://lamiacampania.it/eventi/?event_slug=concerto-di-sena-giovanni-MnmfUFG75"
+    },
+    {
+     "n": "Il Natale in Piazza",
+     "z": "Cervinara",
+     "s": "2026-12-13",
+     "im": "nataleinpiazzacervinara",
+     "fonte": "https://lamiacampania.it/eventi/?event_slug=il-natale-in-piazza-hKWhepLnJ"
+    },
+    {
+     "n": "Concerto di Natale a Luogosano",
+     "z": "Luogosano",
+     "s": "2026-12-23",
+     "im": "concertonataleluogosano",
+     "fonte": "https://lamiacampania.it/eventi/?event_slug=concerto-di-natale-SA4w2uhWm"
+    },
+    {
+     "n": "L’Aperitivo della Vigilia al Monumental",
+     "z": "Venticano",
+     "s": "2026-12-24",
+     "im": "aperitivovigiliaventicano",
+     "fonte": "https://lamiacampania.it/eventi/?event_slug=laperitivo-della-vigilia-H5MCaeHmO"
+    },
+    {
+     "n": "Peppe Iodice: Ho visto Maradona!",
+     "z": "Lacedonia",
+     "s": "2026-12-26",
+     "im": "iodicemaradonalacedonia",
+     "fonte": "https://lamiacampania.it/eventi/?event_slug=ho-visto-maradona-xtYAIgeGI"
+    },
+    {
+     "n": "Lo Pastiero Gigante",
+     "z": "Sant’Angelo all’Esca",
+     "s": "2026-12-27",
+     "im": "pastierogigante",
+     "fonte": "https://lamiacampania.it/eventi/?event_slug=lo-pastiero-gigante-snBW7lUYK"
+    }
+   ],
+   "aggiornati": [],
+   "tolti": [],
+   "scartati": [
+    {
+     "n": "Live DJ Set Tekno all’Avionica",
+     "z": "Avellino",
+     "motivo": "immagine piccola e poco leggibile, non una locandina completa",
+     "fonte": "https://lamiacampania.it/eventi"
+    },
+    {
+     "n": "Enzo Costa canta Battisti",
+     "z": "Pratola Serra",
+     "motivo": "sulla locandina manca il locale",
+     "fonte": "https://lamiacampania.it/eventi"
+    },
+    {
+     "n": "Natale al Centro Storico",
+     "z": "Avellino",
+     "motivo": "è una visita guidata, non una serata",
+     "fonte": "https://lamiacampania.it/eventi"
+    },
+    {
+     "n": "Grinchmato",
+     "z": "Lapio",
+     "motivo": "fa parte di Sogno a Palazzo Filangieri, già proposto",
+     "fonte": "https://lamiacampania.it/eventi"
+    },
+    {
+     "n": "L’Angolo del Natale",
+     "z": "Lacedonia",
+     "motivo": "è un invito alle associazioni, non un evento",
+     "fonte": "https://lamiacampania.it/eventi"
+    },
+    {
+     "n": "Tombola Scostumata",
+     "z": "Cesinali",
+     "motivo": "cena con tombolata",
+     "fonte": "https://lamiacampania.it/eventi"
+    },
+    {
+     "n": "Da Vid al 35MM e Candidamente Natale",
+     "z": "Mercogliano, Candida",
+     "motivo": "già sul sito",
+     "fonte": "https://lamiacampania.it/eventi"
+    },
+    {
+     "n": "C’era una Volta (8 gennaio) e Incontri ArTeatro",
+     "z": "Solofra",
+     "motivo": "lontani o solo cartellone della stagione: si valutano nei prossimi giorni",
+     "fonte": "https://lamiacampania.it/eventi"
+    },
+    {
+     "n": "Boomer – Un papà sul sofà",
+     "z": "Aquilonia",
+     "motivo": "era il 10 dicembre, già passato",
+     "fonte": "https://sistemairpinia.provincia.avellino.it/it/eventi/aquilonia-risate-e-vita-familiare-con-boomer-un-papa-sul-sofa"
+    },
+    {
+     "n": "Presepi viventi di San Pietro di Montoro, Venticano, Grottaminarda e Bagnoli Irpino",
+     "z": "vari",
+     "motivo": "manca la locandina ufficiale",
+     "fonte": "https://www.eventiincampania.it/avellino/tutta-campania-av/presepi-viventi-in-campania-2026"
+    }
+   ],
+   "nota": "brokeless.it: nessun evento nuovo. Nessun evento rinviato o annullato trovato. Falò di Pietradefusi ancora in sospeso."
+  },
+  {
    "data": "2026-12-10",
    "nota": "Ricerca del mattino · Dal 10 dicembre gli eventi trovati dalla ricerca aspettano la tua approvazione in Proposte.",
    "aggiunti": [],
