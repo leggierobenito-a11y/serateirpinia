@@ -191,7 +191,7 @@ section.tab{display:none}section.tab.on{display:block}
 .vc .n{font:800 1.7rem system-ui;color:var(--y);font-variant-numeric:tabular-nums;line-height:1.1}
 .vc .t{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700}
 .vc small{display:block;color:var(--muted);font-size:.76rem;margin-top:3px;line-height:1.35}
-.vc .su{color:var(--g)}.vc .giu{color:#ff8a7a}
+.vc .su,.vop .su{color:var(--g)}.vc .giu,.vop .giu{color:#ff8a7a}
 .vc.flash .n{animation:fl 1.5s}
 .visb{display:flex;align-items:flex-end;gap:3px;height:90px;margin-top:14px;padding-bottom:18px;position:relative}
 .visb i{flex:1;min-width:3px;background:linear-gradient(180deg,var(--y),#c98d12);border-radius:4px 4px 1px 1px;position:relative;cursor:pointer}
@@ -209,6 +209,18 @@ section.tab{display:none}section.tab.on{display:block}
 .vob i:hover::after,.vob i:focus::after{content:attr(data-t);position:absolute;bottom:calc(100% + 4px);left:50%;transform:translateX(-50%);white-space:nowrap;background:#000;color:#fff;font:600 .72rem system-ui;padding:3px 6px;border-radius:6px;z-index:3}
 .vob .hx{position:absolute;bottom:0;font-size:.66rem;color:var(--muted);transform:translateX(-50%)}
 .vop{font-size:.84rem;margin:6px 0 0;color:var(--muted)}.vop b{color:var(--ink)}
+.vsb{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;height:150px;margin-top:14px}
+.vsb .c{position:relative;display:flex;flex-direction:column;cursor:pointer;border-radius:8px;outline:none;-webkit-tap-highlight-color:transparent}
+.vsb .c:focus-visible{box-shadow:inset 0 0 0 2px var(--y)}
+.vsb .p{flex:1;display:flex;align-items:flex-end;justify-content:center;border-bottom:1px solid var(--line)}
+.vsb .b{position:relative;width:min(24px,62%);min-height:2px;background:linear-gradient(180deg,var(--y),#c98d12);border-radius:4px 4px 0 0}
+.vsb .c.og .b{background:var(--g)}.vsb .c.fu .b{background:rgba(255,255,255,.08)}
+.vsb .v{position:absolute;bottom:calc(100% + 3px);left:50%;transform:translateX(-50%);font:700 .72rem system-ui;color:var(--ink);white-space:nowrap}
+.vsb .d{text-align:center;font-size:.7rem;color:var(--muted);padding-top:5px;line-height:1.1}
+.vsb .c.og .d{color:var(--ink);font-weight:700}
+.vsb .c:hover::after,.vsb .c:focus::after{content:attr(data-t);position:absolute;top:0;left:50%;transform:translateX(-50%);white-space:nowrap;background:#000;color:#fff;font:600 .72rem system-ui;padding:3px 6px;border-radius:6px;z-index:3;pointer-events:none}
+.vsb .c.l:hover::after,.vsb .c.l:focus::after{left:0;transform:none}
+.vsb .c.r:hover::after,.vsb .c.r:focus::after{left:auto;right:0;transform:none}
 .drie{margin-top:10px;font-size:.85rem}.drie summary{cursor:pointer;color:var(--y);font-weight:600}
 .drie .rgr{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));margin-top:10px}
 .drie h4{margin:0 0 4px;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
@@ -336,6 +348,8 @@ body.fs #feed{max-height:62vh}
         <div class="pn" data-p="vis" style="grid-area:vis"><h3>📈 Visite al sito<span class="topsn" id="visdal"></span></h3><div class="visg" id="visg"><p class="leg">I numeri arrivano appena il pannello si collega in diretta.</p></div><div class="visb" id="visb" aria-label="Visite degli ultimi 30 giorni"></div>
           <div class="vore"><div class="voh"><b>🕒 Visite per ora</b><span class="vot" id="vot"><button type="button" data-o="oggi" class="on">Oggi</button><button type="button" data-o="ieri">Ieri</button><button type="button" data-o="media">Media 30 giorni</button></span></div>
           <div class="vob" id="vob" aria-label="Visite per ora del giorno"></div><p class="vop" id="vop"></p></div>
+          <div class="vore"><div class="voh"><b>📅 Visite per giorno della settimana</b><span class="vot" id="vst"><button type="button" data-s="corrente" class="on">Questa settimana</button><button type="button" data-s="scorsa">Settimana scorsa</button><button type="button" data-s="media">Media</button></span></div>
+          <div class="vsb" id="vsb" role="group" aria-label="Visite per giorno della settimana"></div><p class="vop" id="vsp"></p></div>
           <p class="leg" id="visl"></p></div>
         <div class="pn" data-p="sera" style="grid-area:sera"><h3>🌙 Stasera <span id="seran"></span><button type="button" data-vai="eventi" data-g="0">Vedi tutti</button></h3><div class="sera" id="sera"></div></div>
         <div class="pn" data-p="gg" style="grid-area:gg"><h3>📆 Prossimi 14 giorni</h3><div class="gg" id="giorni"></div>
@@ -1018,7 +1032,7 @@ function visRender(P){
   const C=[["oggi","Oggi",P.oggi,var_(P.oggi.visite,P.ieri.visite)+(P.ieri.visite?" rispetto a ieri":"")],["ieri","Ieri",P.ieri,""],["sett","Ultimi 7 giorni",P.sett,""],["mese","Mese di "+mn,P.mese,P.mesePrima&&P.mesePrima.visite?"mese scorso: "+f(P.mesePrima.visite):""],["trenta","Ultimi 30 giorni",P.trenta,P.nuovi30?f(P.nuovi30)+" persone nuove":""],["tot","Dal primo giorno",P.tot,""]];
   $("visg").innerHTML=C.map(([k,t,x,extra])=>{const cambiato=VISPRIMA&&VISPRIMA[k]&&VISPRIMA[k].visite!==x.visite;
     return '<div class="vc'+(cambiato?" flash":"")+'"><div class="t">'+t+'</div><div class="n">'+f(x.visite)+'</div><small>visite · <b>'+f(x.persone)+'</b> persone<br>'+f(x.pagine)+' pagine viste'+(extra?'<br>'+extra:'')+'</small></div>';}).join("");
-  VISPRIMA=P;oreRender(P.ore);
+  VISPRIMA=P;oreRender(P.ore);settRender(P.settimana,P.tot&&P.tot.dal);
   if(P.tot&&P.tot.dal)$("visdal").textContent="dal "+new Date(P.tot.dal+"T12:00").toLocaleDateString("it-IT",{day:"numeric",month:"short",year:"numeric"});
   // ultimi 30 giorni
   const G={};(P.giorni||[]).forEach(d=>G[d.g]=d);const L=[];for(let i=29;i>=0;i--){const d=new Date(Date.now()-i*864e5).toLocaleDateString("sv-SE",{timeZone:"Europe/Rome"});L.push(G[d]||{g:d,visite:0,persone:0,pagine:0});}
@@ -1044,6 +1058,41 @@ function oreRender(O){
   $("vop").innerHTML='Ora di punta: <b>'+top.map(x=>x[1]+":00–"+(x[1]+1)+":00 ("+fmt(x[0])+")").join("</b>, <b>")+'</b><br>Fascia con più visite: <b>'+fm[0]+'</b>, '+Math.round(fm[1]/tot*100)+'% delle visite'+(VORE==="media"?" (media degli ultimi 30 giorni)":"");
 }
 document.addEventListener("click",e=>{const b=e.target.closest("#vot [data-o]");if(!b)return;VORE=b.dataset.o;$("vot").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));oreRender();});
+/* ===== Visite per giorno della settimana ===== */
+var VSET="corrente",VSETP=null,VSETDAL=null;
+function settRender(S,dal){
+  if(S)VSETP=S;if(dal)VSETDAL=dal;S=VSETP;if(!S)return;
+  const GN=["lunedì","martedì","mercoledì","giovedì","venerdì","sabato","domenica"],GB=["Lun","Mar","Mer","Gio","Ven","Sab","Dom"];
+  const num=v=>String(Math.round(v*10)/10).replace(".",","),dmy=g=>new Date(g+"T12:00").toLocaleDateString("it-IT",{day:"numeric",month:"short"});
+  const media=VSET==="media";
+  const D=GB.map((b,i)=>{
+    if(media){const m=S.media[i];return {v:m.visite==null?0:m.visite,nd:m.visite==null,tt:GN[i]+": "+(m.visite==null?"ancora nessun dato":num(m.visite)+" visite in media ("+m.giorni+" "+(m.giorni===1?"giorno":"giorni")+")")};}
+    const x=(VSET==="corrente"?S.corrente:S.scorsa)[i],fu=VSET==="corrente"&&i>S.oggi,nd=!fu&&VSETDAL&&x.g<VSETDAL;
+    return {v:x.visite,fu,nd,og:VSET==="corrente"&&i===S.oggi,tt:new Date(x.g+"T12:00").toLocaleDateString("it-IT",{weekday:"short",day:"numeric",month:"short"})+": "+(fu?"deve ancora arrivare":nd?"conteggio non ancora attivo":x.visite+" visite, "+x.persone+" persone")};
+  });
+  const mx=Math.max(0,...D.map(d=>d.v)),iMax=mx>0?D.findIndex(d=>d.v===mx):-1;
+  $("vsb").innerHTML=D.map((d,i)=>'<div class="c'+(d.og?" og":"")+(d.fu||d.nd?" fu":"")+(i<2?" l":i>4?" r":"")+'" tabindex="0" data-t="'+d.tt+'" aria-label="'+d.tt+'"><div class="p"><div class="b" style="height:'+(d.fu||d.nd||!mx?2:Math.max(2,d.v/mx*84))+'%">'+(i===iMax?'<span class="v">'+(media?num(d.v):d.v)+'</span>':'')+'</div></div><div class="d">'+GB[i]+'</div></div>').join("");
+  const V=D.map(d=>d.fu||d.nd?0:d.v),tot=V.reduce((a,b)=>a+b,0),fine=V[4]+V[5]+V[6];
+  const migliore=iMax>=0?'Giorno con più visite'+(media?", in media":"")+': <b>'+GN[iMax]+'</b> ('+(media?num(mx):mx)+')':"";
+  const wk=tot?'Venerdì, sabato e domenica: <b>'+Math.round(fine/tot*100)+'%</b> delle visite':"";
+  const lunCorr=S.corrente[0].g,lunScorsa=S.scorsa[0].g,domScorsa=S.scorsa[6].g;
+  let h="";
+  if(VSET==="corrente"){
+    const prima=S.scorsa.slice(0,S.oggi+1).reduce((a,x)=>a+x.visite,0);
+    let conf="";if(prima){const d=Math.round((tot-prima)/prima*100),gg=S.oggi?"da lunedì a "+GN[S.oggi]:"solo lunedì";conf='<br><span class="'+(d>=0?"su":"giu")+'">'+(d>0?"▲ "+d+"% in più":d<0?"▼ "+(-d)+"% in meno":"= uguale")+'</span> della settimana scorsa ('+prima+' visite, '+gg+')';}
+    else if(VSETDAL&&VSETDAL>=lunCorr)conf='<br>Il confronto con la settimana scorsa arriva dalla prossima settimana (il conteggio è partito il '+dmy(VSETDAL)+').';
+    h='Finora questa settimana: <b>'+tot+' visite</b>'+conf+(migliore?'<br>'+migliore:'');
+  }else if(VSET==="scorsa"){
+    if(!tot)h=VSETDAL&&VSETDAL>domScorsa?"La settimana scorsa il conteggio non era ancora attivo: è partito il "+dmy(VSETDAL)+".":"Nessuna visita la settimana scorsa.";
+    else h='Dal '+dmy(lunScorsa)+' al '+dmy(domScorsa)+': <b>'+tot+' visite</b><br>'+migliore+'<br>'+wk;
+  }else{
+    const giorni=S.media.reduce((a,m)=>a+m.giorni,0);
+    if(!giorni)h="La media si calcola sui giorni interi: sarà pronta da domani e diventa più precisa settimana dopo settimana.";
+    else h=(migliore||"Ancora nessuna visita nei giorni interi.")+(wk?'<br>'+wk:'')+'<br>Calcolata su '+giorni+' '+(giorni===1?"giorno intero":"giorni interi")+(VSETDAL?', dal '+dmy(VSETDAL):'')+'.';
+  }
+  $("vsp").innerHTML=h;
+}
+document.addEventListener("click",e=>{const b=e.target.closest("#vst [data-s]");if(!b)return;VSET=b.dataset.s;$("vst").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));settRender();});
 /* ===== Collegamento in diretta (WebSocket): ogni azione arriva nell'istante in cui succede ===== */
 var WSOK=false,WS=null,WSRIT=1500,WSPING=0,SSERVER={},PEND=[];const SEEN=new Set();
 const AK={locandina:"v",portami:"nav",condividi:"shr",calendario:"cal",instagram:"ig",salva:"sv",scarica:"dl"};

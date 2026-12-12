@@ -6,6 +6,22 @@ import { DurableObject } from "cloudflare:workers";
 const GIORNI = 45;
 const oraRoma = t => +new Date(t).toLocaleString("en-GB", { timeZone: "Europe/Rome", hour: "2-digit", hourCycle: "h23" });
 const giornoRoma = t => new Date(t).toLocaleDateString("sv-SE", { timeZone: "Europe/Rome" });
+
+// visite per giorno della settimana, a partire dai conteggi per giorno (R = righe di "giorni" in ordine di data)
+const piuGiorni = (g, n) => new Date(Date.parse(g + "T12:00:00Z") + n * 864e5).toISOString().slice(0, 10);
+const gSett = g => (new Date(g + "T12:00:00Z").getUTCDay() + 6) % 7; // 0 = lunedì … 6 = domenica
+export function settimanaDa(R, oggi) {
+  const M = {}; for (const r of R) M[r.g] = r;
+  const riga = g => { const r = M[g]; return { g, visite: r ? +r.visite : 0, persone: r ? +r.persone : 0, pagine: r ? +r.pagine : 0 }; };
+  const lun = piuGiorni(oggi, -gSett(oggi));
+  const corrente = [0, 1, 2, 3, 4, 5, 6].map(i => riga(piuGiorni(lun, i)));
+  const scorsa = [0, 1, 2, 3, 4, 5, 6].map(i => riga(piuGiorni(lun, i - 7)));
+  // media: solo giorni interi (fino a ieri), da quando il conteggio è attivo; i giorni senza visite contano come 0
+  const dal = R.length ? R[0].g : null, somma = Array(7).fill(0), n = Array(7).fill(0);
+  if (dal) for (let g = dal, k = 0; g < oggi && k < 5000; g = piuGiorni(g, 1), k++) { const i = gSett(g); n[i]++; if (M[g]) somma[i] += +M[g].visite; }
+  const media = somma.map((x, i) => ({ visite: n[i] ? Math.round(x / n[i] * 10) / 10 : null, giorni: n[i], tot: x }));
+  return { oggi: gSett(oggi), corrente, scorsa, media };
+}
 const T = s => String(s ?? "").replace(/[\u0000-\u001f]/g, " ").trim();
 
 export class Diario extends DurableObject {
@@ -102,6 +118,7 @@ export class Diario extends DurableObject {
     return {
       oggi: P(oggi, oggi), ieri: P(ieri, ieri), sett: P(g7, oggi), mese: P(mese, oggi), mesePrima: P(mp, mpf), trenta: P(g30, oggi), tot, nuovi30: nuovi,
       giorni: this.sql.exec("SELECT g, visite, persone, pagine FROM giorni WHERE g >= ? ORDER BY g", g30).toArray(),
+      settimana: settimanaDa(this.sql.exec("SELECT g, visite, persone, pagine FROM giorni ORDER BY g").toArray(), oggi),
       ore: {
         oggi: this.sql.exec("SELECT h, visite, pagine FROM ore WHERE g = ? ORDER BY h", oggi).toArray(),
         ieri: this.sql.exec("SELECT h, visite, pagine FROM ore WHERE g = ? ORDER BY h", ieri).toArray(),
