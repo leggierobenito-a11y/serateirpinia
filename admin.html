@@ -386,7 +386,7 @@ function rev(p,o){
    +(p.pt||p.p===0?'<span>🎟️ '+esc(p.p===0&&!p.pt?"Gratis":p.pt)+'</span>':'')
    +'<span class="cat">'+esc(p.c||"")+'</span>'+(p.x?'<p class="xx">'+esc(p.x)+'</p>':'')+'</div></div>'
    +'<div class="acts big"><button class="btn ok" type="button" data-a>✓ '+o.si+'</button><button class="btn o" type="button" data-m>✏️ Modifica</button><button class="btn r" type="button" data-r>✕ '+o.no+'</button></div>'
-   +'<form hidden>'+campi(p)+'<div class="acts"><button class="btn ok" type="submit">✓ Salva e pubblica</button></div></form><p class="err"></p>';
+   +'<form hidden>'+campi(p)+'<div class="acts"><button class="btn ok" type="submit">✓ Salva le modifiche e pubblica</button></div></form><p class="err"></p>';
   const f=d.querySelector("form"),err=d.querySelector(".err");
   d.querySelector(".pz").onclick=()=>apriLB(o.src);
   const xx=d.querySelector(".xx");if(xx)xx.onclick=()=>xx.classList.toggle("tutto");
