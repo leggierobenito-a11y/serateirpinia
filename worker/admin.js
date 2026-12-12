@@ -17,8 +17,10 @@ async function autorizzato(request, env) {
   return d === 0;
 }
 const approvati = async env => JSON.parse(await env.SERATE.get("approvati") || "[]");
-// ritocchi: locandine fissate in evidenza fino a una data (anche quelle scritte nel sito) e eventi nascosti (annullati).
-export const ritocchi = async env => { try { const r = JSON.parse(await env.SERATE.get("ritocchi") || "{}"); return { fissati: r.fissati || {}, nascosti: r.nascosti || [], modifiche: r.modifiche || {} }; } catch { return { fissati: {}, nascosti: [], modifiche: {} }; } };
+// ritocchi: locandine fissate in evidenza fino a una data (anche quelle scritte nel sito), eventi nascosti (annullati)
+// ed eventi scritti nel sito tolti dal pannello ("tolti": sono anche tra i nascosti, così spariscono ovunque;
+// la ricerca del mattino li cancella poi dal sito).
+export const ritocchi = async env => { try { const r = JSON.parse(await env.SERATE.get("ritocchi") || "{}"); return { fissati: r.fissati || {}, nascosti: r.nascosti || [], modifiche: r.modifiche || {}, tolti: r.tolti || [] }; } catch { return { fissati: {}, nascosti: [], modifiche: {}, tolti: [] }; } };
 const imOk = s => /^[\w-]{1,80}$/.test(s);
 // Eventi trovati dalla ricerca del mattino (file dati/candidati.json, non pubblico): restano in attesa finché
 // non li accetti o scarti dal pannello. Le decisioni stanno in KV ("decisi": {im: "ok" | "no"}).
@@ -83,7 +85,7 @@ export async function onRequest({ request, env }) {
 
   if ((request.headers.get("content-type") || "").includes("multipart/form-data")) return aggiungi(request, env);
   let q; try { q = await request.json(); } catch { return j({ errore: "Richiesta non valida." }, 400); }
-  if (["fissa", "sfissa", "nascondi", "mostra", "modsito", "ripristina"].includes(q.azione)) {
+  if (["fissa", "sfissa", "nascondi", "mostra", "modsito", "ripristina", "togli", "rimetti"].includes(q.azione)) {
     const im = txt(q.im, 80);
     if (!imOk(im)) return j({ errore: "Evento non valido." }, 400);
     const r = await ritocchi(env);
@@ -110,10 +112,14 @@ export async function onRequest({ request, env }) {
     }
     if (q.azione === "ripristina") delete r.modifiche[im];
     if (q.azione === "nascondi" && !r.nascosti.includes(im)) r.nascosti.push(im);
-    if (q.azione === "mostra") r.nascosti = r.nascosti.filter(x => x !== im);
+    if (q.azione === "mostra") { r.nascosti = r.nascosti.filter(x => x !== im); r.tolti = r.tolti.filter(x => x !== im); }
+    // «Togli» per un evento scritto nel sito: sparisce subito da tutte le pagine (come nascosto) e la ricerca del mattino lo cancella.
+    if (q.azione === "togli") { if (!r.tolti.includes(im)) r.tolti.push(im); if (!r.nascosti.includes(im)) r.nascosti.push(im); delete r.fissati[im]; }
+    if (q.azione === "rimetti") { r.tolti = r.tolti.filter(x => x !== im); r.nascosti = r.nascosti.filter(x => x !== im); }
     const oggi = new Date().toISOString().slice(0, 10);
     for (const k in r.fissati) if (r.fissati[k] < oggi) delete r.fissati[k];
-    r.nascosti = r.nascosti.slice(-200);
+    r.nascosti = r.nascosti.slice(-400);
+    r.tolti = r.tolti.slice(-300);
     await env.SERATE.put("ritocchi", JSON.stringify(r));
     return j({ ok: true });
   }

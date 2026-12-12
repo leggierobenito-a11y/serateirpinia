@@ -20,10 +20,28 @@ function articolo(e, anno) {
     (e.x ? "<p>" + esc(e.x).replace(/\s*\n+\s*/g, "<br>") + "</p>" : "") + "</article>";
 }
 
+// Pagine dei paesi, delle categorie, del calendario e dei singoli eventi (file scritti dal sito):
+// gli eventi nascosti o tolti dal pannello spariscono subito, senza aspettare che le pagine vengano riscritte.
+async function senzaNascosti(request, res, env) {
+  if (res.status !== 200 || !(res.headers.get("content-type") || "").includes("text/html")) return res;
+  let R; try { R = await ritocchi(env); } catch { return res; }
+  if (!R.nascosti.length) return res;
+  const N = new Set(R.nascosti), url = new URL(request.url);
+  const m = url.pathname.match(/^\/eventi\/([\w-]+?)(?:\.html)?\/?$/);
+  if (m && N.has(m[1])) return Response.redirect(url.origin + "/", 302);
+  const h = new Headers(res.headers);
+  h.delete("content-length"); h.delete("etag"); h.set("cache-control", "no-cache");
+  return new HTMLRewriter()
+    .on("a.ev[data-im]", { element(el) { if (N.has(el.getAttribute("data-im"))) el.remove(); } })
+    .transform(new Response(res.body, { status: res.status, headers: h }));
+}
+
 export async function onRequest({ request, next, env }) {
   const res = await next();
   const url = new URL(request.url);
-  if (request.method !== "GET" || !env.SERATE || !(url.pathname === "/" || url.pathname === "/index.html")) return res;
+  if (request.method !== "GET" || !env.SERATE) return res;
+  if (/^\/(paesi|categorie|eventi)\//.test(url.pathname)) return senzaNascosti(request, res, env);
+  if (!(url.pathname === "/" || url.pathname === "/index.html")) return res;
   if (!(res.headers.get("content-type") || "").includes("text/html") || res.status !== 200) return res;
   let L;
   try { L = await leggiApprovati(env, request.url); } catch { return res; }
@@ -34,11 +52,13 @@ export async function onRequest({ request, next, env }) {
   let html = await res.text();
   const dati = "<script>window.EVENTI_APPROVATI=" + JSON.stringify(L).replace(/</g, "\\u003c") + ";window.SI_RIT=" + JSON.stringify(R).replace(/</g, "\\u003c") + ";</script>";
   html = html.replace("<!-- EVENTI_APPROVATI -->", dati);
-  if (L.length) {
+  if (L.length || R.nascosti.length) {
     const m = html.match(/(<!-- AGENDA:INIZIO[^\n]*\n<p class="lead">[^\n]*\n)([\s\S]*?)(\n<!-- AGENDA:FINE -->)/);
     if (m) {
       const anno = iso(oggi).getUTCFullYear();
-      const righe = m[2].split(/(?<=<\/article>)\s*/).map(r => r.trim()).filter(Boolean).map(r => [(r.match(/datetime="([^"]+)"/) || [])[1] || "", r]);
+      const righe = m[2].split(/(?<=<\/article>)\s*/).map(r => r.trim()).filter(Boolean)
+        .filter(r => !R.nascosti.includes((r.match(/href="\/eventi\/([\w-]+)"/) || [])[1]))
+        .map(r => [(r.match(/datetime="([^"]+)"/) || [])[1] || "", r]);
       L.forEach(e => righe.push([e.s, articolo(e, anno)]));
       righe.sort((a, b) => a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0);
       html = html.replace(m[0], m[1] + righe.map(r => r[1]).join("\n") + m[3])

@@ -23,6 +23,9 @@ Se una fonte affidabile (organizzatore, Comune, Pro Loco, portale della Provinci
 - **annullato**: togli la riga dall'elenco `EVENTI`, la voce in `AR` e i file `locandine/<im>.webp` e `locandine/min/<im>.webp`.
 Non cambiare `im`. Non toccare un evento se le fonti si contraddicono: segnalalo nel resoconto.
 
+### Eventi tolti dal pannello
+Apri `https://serateirpinia.it/api/ritocchi`: l’elenco `tolti` contiene gli eventi scritti nel sito che la proprietaria ha tolto dal pannello (pulsante 🗑 Togli). Sul sito sono già spariti; tu cancellali davvero: per ogni `im` di `tolti` che è ancora in `index.html` togli la riga da `EVENTI`, la voce in `AR` e i file `locandine/<im>.webp` e `locandine/min/<im>.webp` (come per un evento annullato). Mettili nel rapporto tra i «tolti» con motivo «tolto da te dal pannello». Non cancellare gli eventi dell’elenco `nascosti` che non sono in `tolti`: sono solo nascosti per ora.
+
 Poi apri `dati/ricerca.json`, elenco `sospesi`, (eventi lasciati fuori per dati incerti): ricontrolla ognuno; se ora la data è confermata e c'è la locandina ufficiale, aggiungilo e toglilo dall'elenco; se la data è passata, toglilo. Quando scarti un evento per dati in contrasto, aggiungilo a `sospesi` con `n`, `z`, `fonte`, `motivo`, `dal`.
 
 ### Descrizioni degli eventi approvati dal pannello
