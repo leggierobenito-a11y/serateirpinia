@@ -156,7 +156,7 @@ h2.sec,h1.sec{font:700 2rem/1.1 var(--head);margin:34px 0 10px}
 .bar input,.bar select{font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:10px 14px}
 .bar input{flex:1 1 220px}
 .bar select{flex:1 1 140px}
-.dsel{position:relative;flex:0 1 210px;display:flex;align-items:center;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;cursor:pointer;min-height:46px}
+.dsel{position:relative;flex:0 1 210px;display:flex;align-items:center;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;cursor:pointer;min-height:46px;font:inherit;color:var(--ink)}
 .dsel span{pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dsel.on{border-color:var(--y,#F5B82E);color:var(--y,#F5B82E)}
 .dsel input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0;padding:0;margin:0}
@@ -260,7 +260,7 @@ body{background:radial-gradient(70% 38% at 85% 0%,rgba(245,184,46,.09),transpare
 @media (hover:hover) and (pointer:fine){.card:hover{border-color:var(--y);box-shadow:0 0 26px rgba(245,184,46,.28)}}
 .chip{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.14)}
 .chip[aria-pressed="true"]{box-shadow:none}
-.bar input,.bar select{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.14)}
+.bar input,.bar select,.bar .dsel{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.14)}
 .btn{box-shadow:none}
 .plan{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.12)}
 .tg.y{box-shadow:none}
