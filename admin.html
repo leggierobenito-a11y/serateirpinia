@@ -160,7 +160,7 @@ section.tab{display:none}section.tab.on{display:block}
 #feed time{color:var(--muted);font-variant-numeric:tabular-nums;flex:0 0 auto}
 /* diario in diretta */
 .pn[data-p="feed"]{display:flex;flex-direction:column}
-.pn[data-p="feed"] #feed{flex:1 1 auto;min-height:0}
+.pn[data-p="feed"]>*{flex:0 0 auto}.pn[data-p="feed"] #feed{flex:1 1 auto;min-height:120px}
 .pn[data-p="feed"][style*="height"] #feed{max-height:none}
 .donl{margin-left:auto;font:700 .8rem system-ui;color:var(--g);text-transform:none;letter-spacing:0;white-space:nowrap}
 .donl::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--g);margin-right:6px;vertical-align:1px;animation:pls 1.6s infinite}

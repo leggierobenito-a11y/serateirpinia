@@ -110,6 +110,7 @@
       else if (el.tagName === "IMG" && el.closest("dialog,.zoom,.zx,.full")) tipo = "zoom";
       if (el.tagName === "INPUT" && /text|search|date|email|tel|number/.test(el.type)) return; // si registra quando si scrive o si sceglie
       if (el.tagName === "SELECT") return;
+      if (el.closest("dialog") && /^chiudi/i.test(el.getAttribute("aria-label") || "") ) return; // la chiusura si registra già con il tempo di visione
       if (!cosa) cosa = el.tagName.toLowerCase();
       if (dove && tipo !== "mappa") dett = dett ? dett + " · " + dove : dove;
       log(tipo, cosa, dett);
