@@ -4,6 +4,7 @@
 import { DurableObject } from "cloudflare:workers";
 
 const GIORNI = 45;
+const giornoRoma = t => new Date(t).toLocaleDateString("sv-SE", { timeZone: "Europe/Rome" });
 const T = s => String(s ?? "").replace(/[\u0000-\u001f]/g, " ").trim();
 
 export class Diario extends DurableObject {
@@ -17,6 +18,15 @@ export class Diario extends DurableObject {
     try { this.sql.exec("ALTER TABLE log ADD COLUMN im TEXT"); } catch (e) {}
     // i pannelli collegati restano in ascolto anche quando il Durable Object "dorme"; il ping riceve risposta senza svegliarlo
     try { ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair("ping", "pong")); } catch (e) {}
+    // conteggi per giorno (non si cancellano mai): visite, persone, pagine viste, azioni
+    this.sql.exec("CREATE TABLE IF NOT EXISTS giorni(g TEXT PRIMARY KEY, visite INTEGER DEFAULT 0, persone INTEGER DEFAULT 0, pagine INTEGER DEFAULT 0, azioni INTEGER DEFAULT 0)");
+    this.sql.exec("CREATE TABLE IF NOT EXISTS vg(v TEXT, g TEXT, PRIMARY KEY(v,g))");
+    this.sql.exec("CREATE TABLE IF NOT EXISTS sg(s TEXT, g TEXT, PRIMARY KEY(s,g))");
+    this.sql.exec("CREATE TABLE IF NOT EXISTS vis(v TEXT PRIMARY KEY, primo TEXT)");
+    // la prima volta: ricostruisce i conteggi dalle azioni già registrate
+    if (!this.sql.exec("SELECT COUNT(*) n FROM giorni").one().n && this.sql.exec("SELECT COUNT(*) n FROM log").one().n) {
+      for (const r of this.sql.exec("SELECT t,v,s,tipo FROM log ORDER BY id").toArray()) this.conta(r);
+    }
     this.ultRiep = 0;
   }
   async aggiungi(righe) {
@@ -24,9 +34,14 @@ export class Diario extends DurableObject {
       this.sql.exec("INSERT INTO log(t,v,s,tipo,cosa,pag,dett,disp,citta,fonte,info,im) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)",
       r.t, r.v, r.s, r.tipo, r.cosa, r.pag, r.dett, r.disp, r.citta, r.fonte, r.info || null, r.im || null);
       r.id = this.sql.exec("SELECT last_insert_rowid() id").one().id;
+      this.conta(r);
     }
     // pulizia ogni tanto
-    if (Math.random() < 0.02) this.sql.exec("DELETE FROM log WHERE t < ?", Date.now() - GIORNI * 864e5);
+    if (Math.random() < 0.02) {
+      this.sql.exec("DELETE FROM log WHERE t < ?", Date.now() - GIORNI * 864e5);
+      const lim = giornoRoma(Date.now() - 70 * 864e5);
+      this.sql.exec("DELETE FROM vg WHERE g < ?", lim); this.sql.exec("DELETE FROM sg WHERE g < ?", lim);
+    }
     // subito ai pannelli collegati
     const ws = this.ctx.getWebSockets();
     if (ws.length) {
@@ -49,6 +64,31 @@ export class Diario extends DurableObject {
   webSocketMessage(ws, m) { if (m === "riep") { try { ws.send(JSON.stringify({ riep: this.riepilogo() })); } catch (e) {} } }
   webSocketClose(ws, code) { try { ws.close(code === 1005 || code === 1006 ? 1000 : code); } catch (e) {} }
   webSocketError() {}
+  conta(r) {
+    const g = giornoRoma(r.t);
+    this.sql.exec("INSERT OR IGNORE INTO giorni(g) VALUES(?)", g);
+    let vis = 0, per = 0;
+    if (r.s && r.s !== "?") { this.sql.exec("INSERT OR IGNORE INTO sg(s,g) VALUES(?,?)", r.s, g); vis = this.sql.exec("SELECT changes() n").one().n; }
+    if (r.v && r.v !== "?") {
+      this.sql.exec("INSERT OR IGNORE INTO vg(v,g) VALUES(?,?)", r.v, g); per = this.sql.exec("SELECT changes() n").one().n;
+      this.sql.exec("INSERT OR IGNORE INTO vis(v,primo) VALUES(?,?)", r.v, g);
+    }
+    this.sql.exec("UPDATE giorni SET azioni=azioni+1, pagine=pagine+?, visite=visite+?, persone=persone+? WHERE g=?", r.tipo === "pagina" ? 1 : 0, vis, per, g);
+  }
+  periodi() {
+    const ora = Date.now(), oggi = giornoRoma(ora), ieri = giornoRoma(ora - 864e5), g7 = giornoRoma(ora - 6 * 864e5), g30 = giornoRoma(ora - 29 * 864e5), mese = oggi.slice(0, 8) + "01";
+    const somma = (da, a) => this.sql.exec("SELECT COALESCE(SUM(visite),0) visite, COALESCE(SUM(pagine),0) pagine, COALESCE(SUM(azioni),0) azioni FROM giorni WHERE g >= ? AND g <= ?", da, a).one();
+    const pers = (da, a) => this.sql.exec("SELECT COUNT(DISTINCT v) n FROM vg WHERE g >= ? AND g <= ?", da, a).one().n;
+    const P = (da, a) => Object.assign(somma(da, a), { persone: pers(da, a) });
+    const tot = this.sql.exec("SELECT COALESCE(SUM(visite),0) visite, COALESCE(SUM(pagine),0) pagine, COALESCE(SUM(azioni),0) azioni, MIN(g) dal FROM giorni").one();
+    tot.persone = this.sql.exec("SELECT COUNT(*) n FROM vis").one().n;
+    const mp = giornoRoma(Date.parse(mese + "T12:00:00Z") - 864e5).slice(0, 8) + "01", mpf = giornoRoma(Date.parse(mese + "T12:00:00Z") - 864e5);
+    const nuovi = this.sql.exec("SELECT COUNT(*) n FROM vis WHERE primo >= ?", g30).one().n;
+    return {
+      oggi: P(oggi, oggi), ieri: P(ieri, ieri), sett: P(g7, oggi), mese: P(mese, oggi), mesePrima: P(mp, mpf), trenta: P(g30, oggi), tot, nuovi30: nuovi,
+      giorni: this.sql.exec("SELECT g, visite, persone, pagine FROM giorni WHERE g >= ? ORDER BY g", g30).toArray(),
+    };
+  }
   riepilogo() {
     const ora = Date.now(), rs = new Date(ora).toLocaleString("sv-SE", { timeZone: "Europe/Rome" });
     const off = Date.parse(rs.replace(" ", "T") + "Z") - ora, inizio = Date.parse(rs.slice(0, 10) + "T00:00:00Z") - off;
@@ -64,6 +104,7 @@ export class Diario extends DurableObject {
       citta: this.sql.exec("SELECT citta, COUNT(DISTINCT v) n FROM log WHERE t > ? AND citta <> '' GROUP BY citta ORDER BY n DESC LIMIT 8", inizio).toArray(),
       ricerche: this.sql.exec("SELECT cosa, COUNT(*) n FROM log WHERE t > ? AND tipo = 'cerca' GROUP BY lower(cosa) ORDER BY n DESC LIMIT 10", ora - 7 * 864e5).toArray(),
       pagine: this.sql.exec("SELECT pag, COUNT(*) n FROM log WHERE t > ? AND tipo = 'pagina' GROUP BY pag ORDER BY n DESC LIMIT 10", inizio).toArray(),
+      periodi: this.periodi(),
     };
   }
   async leggi({ dopo = 0, prima = 0, n = 200, tipo = "" } = {}) {

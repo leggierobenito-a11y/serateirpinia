@@ -105,7 +105,7 @@ nav.tabs .bd{display:inline-block;min-width:20px;padding:0 6px;margin-left:5px;b
 nav.tabs .bd:empty{display:none}
 section.tab{display:none}section.tab.on{display:block}
 /* home */
-.home{display:grid;gap:16px;grid-template-columns:minmax(0,1fr);grid-template-areas:"fare" "kpi" "sera" "gg" "top" "feed" "ric"}
+.home{display:grid;gap:16px;grid-template-columns:minmax(0,1fr);grid-template-areas:"fare" "kpi" "vis" "sera" "gg" "top" "feed" "ric"}
 .home>div{min-width:0}
 .pn{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:14px 16px}
 /* schede della Home spostabili */
@@ -185,6 +185,19 @@ section.tab{display:none}section.tab.on{display:block}
 #feed .dx{display:none;margin-top:6px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.04);font-size:.78rem;line-height:1.6;color:var(--muted)}
 #feed .dx b{display:inline;color:var(--ink);font-weight:600}
 #feed li.ap .dx{display:block}
+
+.visg{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px}
+.vc{border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;background:rgba(255,255,255,.03)}
+.vc .n{font:800 1.7rem system-ui;color:var(--y);font-variant-numeric:tabular-nums;line-height:1.1}
+.vc .t{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700}
+.vc small{display:block;color:var(--muted);font-size:.76rem;margin-top:3px;line-height:1.35}
+.vc .su{color:var(--g)}.vc .giu{color:#ff8a7a}
+.vc.flash .n{animation:fl 1.5s}
+.visb{display:flex;align-items:flex-end;gap:3px;height:90px;margin-top:14px;padding-bottom:18px;position:relative}
+.visb i{flex:1;min-width:3px;background:linear-gradient(180deg,var(--y),#c98d12);border-radius:4px 4px 1px 1px;position:relative;cursor:pointer}
+.visb i.og{background:var(--g)}
+.visb i:hover::after,.visb i:focus::after{content:attr(data-t);position:absolute;bottom:calc(100% + 4px);left:50%;transform:translateX(-50%);white-space:nowrap;background:#000;color:#fff;font:600 .72rem system-ui;padding:3px 6px;border-radius:6px;z-index:3}
+.visb .ax{position:absolute;bottom:0;font-size:.68rem;color:var(--muted)}
 .drie{margin-top:10px;font-size:.85rem}.drie summary{cursor:pointer;color:var(--y);font-weight:600}
 .drie .rgr{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));margin-top:10px}
 .drie h4{margin:0 0 4px;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
@@ -195,12 +208,12 @@ section.tab{display:none}section.tab.on{display:block}
 .stbtn{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
 /* PC orizzontale: tre colonne */
 @media (min-width:1100px) and (orientation:landscape){
-  .home{grid-template-columns:minmax(0,1.05fr) minmax(0,1.25fr) minmax(0,1fr);grid-template-areas:"fare kpi feed" "fare kpi feed" "sera gg feed" "sera top ric";align-items:start}
+  .home{grid-template-columns:minmax(0,1.05fr) minmax(0,1.25fr) minmax(0,1fr);grid-template-areas:"fare kpi feed" "fare kpi feed" "vis vis feed" "sera gg feed" "sera top ric";align-items:start}
   .kpi{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 /* PC verticale o tablet: due colonne */
 @media (min-width:760px) and (orientation:portrait),(min-width:760px) and (max-width:1099px){
-  .home{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"fare kpi" "gg gg" "sera top" "feed ric"}
+  .home{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"fare kpi" "vis vis" "gg gg" "sera top" "feed ric"}
 }
 /* schermo intero */
 body.fs .w{max-width:none;padding:0 2vw 30px}
@@ -211,7 +224,7 @@ body.fs .top{margin:0 -2vw 18px;padding:10px 2vw 0}
 body.fs .kpi b{font-size:2.4em}
 body.fs #feed{max-height:62vh}
 @media (min-width:1100px) and (orientation:landscape){body.fs .kpi{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (orientation:portrait){body.fs .home{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"fare kpi" "gg gg" "sera top" "feed ric"}body.fs .kpi{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (orientation:portrait){body.fs .home{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"fare kpi" "vis vis" "gg gg" "sera top" "feed ric"}body.fs .kpi{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .login{max-width:420px;margin:12vh auto 0}
 @media (max-width:560px){.card{grid-template-columns:minmax(0,1fr)}.card img{max-height:320px;object-fit:contain}.tb{flex-wrap:nowrap;gap:8px}.tb h1{font-size:1rem}.tb h1 .px{display:none}#fsb{display:none}.live{font-size:.75rem}.ib{padding:6px 10px;min-height:34px}.sera{display:flex;overflow-x:auto;gap:10px;scroll-snap-type:x mandatory}.sera a{flex:0 0 96px;scroll-snap-align:start}.kpi b{font-size:1.7rem}}
 /* revisione veloce (proposte e ricerca) */
@@ -309,6 +322,7 @@ body.fs #feed{max-height:62vh}
       <div class="home">
         <div class="pn" data-p="fare" style="grid-area:fare"><h3>✅ Da fare oggi</h3><div id="fare"></div></div>
         <div data-p="kpi" style="grid-area:kpi"><div class="kpi" id="pano"></div></div>
+        <div class="pn" data-p="vis" style="grid-area:vis"><h3>📈 Visite al sito<span class="topsn" id="visdal"></span></h3><div class="visg" id="visg"><p class="leg">I numeri arrivano appena il pannello si collega in diretta.</p></div><div class="visb" id="visb" aria-label="Visite degli ultimi 30 giorni"></div><p class="leg" id="visl"></p></div>
         <div class="pn" data-p="sera" style="grid-area:sera"><h3>🌙 Stasera <span id="seran"></span><button type="button" data-vai="eventi" data-g="0">Vedi tutti</button></h3><div class="sera" id="sera"></div></div>
         <div class="pn" data-p="gg" style="grid-area:gg"><h3>📆 Prossimi 14 giorni</h3><div class="gg" id="giorni"></div>
           <p class="leg"><span style="color:var(--r)">Rosso</span> = nessun evento, <span style="color:var(--y)">giallo</span> = pochi: sono i giorni in cui cercare locandine. Tocca un giorno per vedere i suoi eventi.</p></div>
@@ -957,7 +971,7 @@ function diarioRender(nuovi){
   $("feed").innerHTML=R.length?R.slice(0,400).map(r=>{const nw=nuovi&&r.id>DMAX-nuovi;
     return '<li'+(r._n?' class="nw"':'')+' data-id="'+r.id+'"><time>'+new Date(r.t).toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit",second:"2-digit"})+'</time><span class="dic">'+(DIC[r.tipo]||"•")+'</span><div class="dtx"><b>'+esc(dFrase(r))+'</b><small>'+esc(dRiga(r))+' · <button type="button" class="vis" data-v="'+esc(r.v)+'" style="color:'+dCol(r.v)+'">👤 '+esc(dChi(r.v))+'</button></small><div class="dx">'+dDett(r)+'</div></div></li>';}).join(""):'<li><span class="leg">'+(DR.length?"Niente con questo filtro, per ora.":"Qui compare in tempo reale tutto quello che fanno le persone sul sito: pagine aperte, locandine, pulsanti, ricerche, filtri, mappa. Lascia il pannello aperto.")+'</span></li>';
   $("feed").scrollTop=sc;DR.forEach(r=>delete r._n);APERTE.forEach(id=>{const l=$("feed").querySelector('li[data-id="'+id+'"]');if(l)l.classList.add("ap");});
-  if(DRI){const I=DRI;
+  if(DRI){const I=DRI;visRender(I.periodi);
     $("donl").textContent=I.online+" online ora";
     $("dsum").innerHTML='Oggi: <b>'+I.visitatori+'</b> persone ('+I.visite+' visite) · <b>'+I.azioni+'</b> azioni'+(I.ieri?' · ieri '+I.ieri+' persone':'');
     const ol=(t,L,f)=>'<div><h4>'+t+'</h4>'+(L&&L.length?'<ol>'+L.map(x=>'<li>'+esc(f(x))+'</li>').join("")+'</ol>':'<span class="leg">—</span>')+'</div>';
@@ -980,6 +994,24 @@ $("dora").addEventListener("click",e=>{const b=e.target.closest(".vis");if(!b)re
 setInterval(()=>{if(!WSOK)diario();},5000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)diario();});
 
+
+/* ===== Visite al sito: oggi, ieri, settimana, mese, totale ===== */
+var VISPRIMA=null;
+function visRender(P){
+  if(!P)return;const f=n=>(+n||0).toLocaleString("it-IT");
+  const var_=(a,b)=>{if(!b)return "";const d=Math.round((a-b)/b*100);return d?' <span class="'+(d>0?"su":"giu")+'">'+(d>0?"▲ +":"▼ ")+d+'%</span>':"";};
+  const mesi=["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agosto","settembre","ottobre","novembre","dicembre"],mn=mesi[new Date().getMonth()];
+  const C=[["oggi","Oggi",P.oggi,var_(P.oggi.visite,P.ieri.visite)+(P.ieri.visite?" rispetto a ieri":"")],["ieri","Ieri",P.ieri,""],["sett","Ultimi 7 giorni",P.sett,""],["mese","Mese di "+mn,P.mese,P.mesePrima&&P.mesePrima.visite?"mese scorso: "+f(P.mesePrima.visite):""],["trenta","Ultimi 30 giorni",P.trenta,P.nuovi30?f(P.nuovi30)+" persone nuove":""],["tot","Dal primo giorno",P.tot,""]];
+  $("visg").innerHTML=C.map(([k,t,x,extra])=>{const cambiato=VISPRIMA&&VISPRIMA[k]&&VISPRIMA[k].visite!==x.visite;
+    return '<div class="vc'+(cambiato?" flash":"")+'"><div class="t">'+t+'</div><div class="n">'+f(x.visite)+'</div><small>visite · <b>'+f(x.persone)+'</b> persone<br>'+f(x.pagine)+' pagine viste'+(extra?'<br>'+extra:'')+'</small></div>';}).join("");
+  VISPRIMA=P;
+  if(P.tot&&P.tot.dal)$("visdal").textContent="dal "+new Date(P.tot.dal+"T12:00").toLocaleDateString("it-IT",{day:"numeric",month:"short",year:"numeric"});
+  // ultimi 30 giorni
+  const G={};(P.giorni||[]).forEach(d=>G[d.g]=d);const L=[];for(let i=29;i>=0;i--){const d=new Date(Date.now()-i*864e5).toLocaleDateString("sv-SE",{timeZone:"Europe/Rome"});L.push(G[d]||{g:d,visite:0,persone:0,pagine:0});}
+  const mx=Math.max(1,...L.map(d=>d.visite));
+  $("visb").innerHTML=L.map((d,i)=>'<i tabindex="0" class="'+(i===29?"og":"")+'" style="height:'+Math.max(2,d.visite/mx*100)+'%" data-t="'+new Date(d.g+"T12:00").toLocaleDateString("it-IT",{weekday:"short",day:"numeric",month:"short"})+": "+d.visite+" visite, "+d.persone+' persone"></i>').join("")+'<span class="ax" style="left:0">'+new Date(L[0].g+"T12:00").toLocaleDateString("it-IT",{day:"numeric",month:"short"})+'</span><span class="ax" style="right:0">oggi</span>';
+  $("visl").textContent="Visita = una persona che apre il sito (se torna dopo aver chiuso il browser conta come nuova visita). Persone = telefoni o computer diversi. Tocca una barra per vedere il giorno.";
+}
 /* ===== Collegamento in diretta (WebSocket): ogni azione arriva nell'istante in cui succede ===== */
 var WSOK=false,WS=null,WSRIT=1500,WSPING=0,SSERVER={},PEND=[];const SEEN=new Set();
 const AK={locandina:"v",portami:"nav",condividi:"shr",calendario:"cal",instagram:"ig",salva:"sv",scarica:"dl"};
@@ -1028,7 +1060,7 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden)wsConnetti
 addEventListener("online",()=>wsConnetti());
 /* ===== Home: schede spostabili e ridimensionabili (salvate su questo dispositivo) ===== */
 (function(){
-  const H=document.querySelector(".home"),K="si_home_layout",DEF=["fare","kpi","sera","gg","top","feed","ric"];
+  const H=document.querySelector(".home"),K="si_home_layout",DEF=["fare","kpi","vis","sera","gg","top","feed","ric"];
   const P=()=>[...H.querySelectorAll(":scope>[data-p]")];
   // numero di colonne vere (senza quelle aggiunte da sole dalla griglia): misurato su una griglia vuota gemella
   const sonda=document.createElement("div");sonda.className="home";sonda.setAttribute("aria-hidden","true");sonda.style.cssText="position:absolute;left:0;right:0;visibility:hidden;height:0;overflow:hidden;pointer-events:none";
