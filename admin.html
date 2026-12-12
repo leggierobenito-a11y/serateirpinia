@@ -113,8 +113,8 @@ section.tab{display:none}section.tab.on{display:block}
 .hbar .hhelp{flex:1 1 260px;font-size:.85rem;color:var(--muted)}
 .hbar .ib.ok{background:var(--g);border-color:var(--g);color:#0B0F17}
 .home.cus{grid-template-areas:none!important;grid-auto-flow:row dense}
-.home.cus>[data-p]{grid-area:auto;grid-row:auto!important}
-.home.cus{grid-auto-flow:row dense}
+.home.cus{grid-auto-flow:row dense;grid-auto-rows:8px;row-gap:0!important;align-items:start!important;grid-template-rows:none!important}
+.home.cus>[data-p]{margin-bottom:16px;align-self:start}
 .home>[data-p]{-webkit-touch-callout:none}
 .home.ed>[data-p]{-webkit-user-select:none;user-select:none}
 .rz{position:absolute;right:2px;bottom:2px;width:34px;height:34px;z-index:5;cursor:nwse-resize;touch-action:none;background:linear-gradient(135deg,transparent 50%,var(--y) 50%);border-radius:0 0 16px 0}
@@ -865,7 +865,10 @@ if(PW)entra();
 (function(){
   const H=document.querySelector(".home"),K="si_home_layout",DEF=["fare","kpi","sera","gg","top","feed","ric"];
   const P=()=>[...H.querySelectorAll(":scope>[data-p]")];
-  const cols=()=>getComputedStyle(H).gridTemplateColumns.split(" ").filter(Boolean).length||1;
+  // numero di colonne vere (senza quelle aggiunte da sole dalla griglia): misurato su una griglia vuota gemella
+  const sonda=document.createElement("div");sonda.className="home";sonda.setAttribute("aria-hidden","true");sonda.style.cssText="position:absolute;left:0;right:0;visibility:hidden;height:0;overflow:hidden;pointer-events:none";
+  H.parentNode.insertBefore(sonda,H);sonda.style.width=H.offsetWidth+"px";
+  const cols=()=>{sonda.style.width=H.offsetWidth+"px";return getComputedStyle(sonda).gridTemplateColumns.split(" ").filter(Boolean).length||1;};
   const gap=()=>parseFloat(getComputedStyle(H).columnGap)||16;
   let L=null;try{L=JSON.parse(localStorage.getItem(K)||"null");}catch(_){}
   if(L){L.s=L.s||{};L.h=L.h||[];L.c=L.c||{};L.a=L.a||{};}
@@ -873,12 +876,14 @@ if(PW)entra();
   function posiz(x){const id=x.dataset.p,c=cols(),w=Math.min(c,L.s[id]||1),st=L.c[id];
     x.style.gridColumn=(st&&st+w-1<=c)?st+" / span "+w:"span "+w;
     const a=L.a[id];if(a){x.style.height=a+"px";x.style.overflow="auto";}else{x.style.height="";x.style.overflow="";}
+    const hh=x.classList.contains("via")&&!ed()?0:(a||x.offsetHeight);x._h=hh;
+    x.style.gridRow=hh?"span "+Math.max(1,Math.ceil((hh+16)/8)):"";
     const b=x.querySelector(".pctl [data-w]");if(b)b.textContent="⇔ "+w;}
   function applica(){
-    if(!L){H.classList.remove("cus");P().forEach(x=>{x.classList.remove("via");x.style.gridColumn="";x.style.gridArea=x.dataset.p;x.style.height="";x.style.overflow="";});return;}
+    if(!L){H.classList.remove("cus");P().forEach(x=>{x.classList.remove("via");x.style.gridColumn="";x.style.gridRow="";x.style.gridArea=x.dataset.p;x.style.height="";x.style.overflow="";});return;}
     H.classList.add("cus");
     (L.o||[]).forEach(id=>{const x=H.querySelector(':scope>[data-p="'+id+'"]');if(x)H.appendChild(x);});
-    P().forEach(x=>{posiz(x);x.classList.toggle("via",L.h.includes(x.dataset.p));});
+    P().forEach(x=>{x.classList.toggle("via",L.h.includes(x.dataset.p));posiz(x);});riempi();
   }
   function salva(){L.o=P().map(x=>x.dataset.p);L.h=P().filter(x=>x.classList.contains("via")).map(x=>x.dataset.p);localStorage.setItem(K,JSON.stringify(L));}
   function colDa(px){const r=H.getBoundingClientRect(),c=cols(),w=(r.width-gap()*(c-1))/c;return Math.max(1,Math.min(c,Math.floor((px-r.left)/(w+gap()))+1));}
@@ -899,7 +904,7 @@ if(PW)entra();
     if(m.clientY<70)scrollBy(0,-16);else if(m.clientY>innerHeight-90)scrollBy(0,16);
   }
   function fineDrag(){if(!D)return;D.x.classList.remove("drag");D=null;
-    document.removeEventListener("pointermove",muovi);document.removeEventListener("pointerup",fineDrag);document.removeEventListener("pointercancel",fineDrag);salva();}
+    document.removeEventListener("pointermove",muovi);document.removeEventListener("pointerup",fineDrag);document.removeEventListener("pointercancel",fineDrag);salva();tutto();}
   // ridimensionamento: angolo ◢ in basso a destra
   let R=null;
   function inizioRz(x,ev){ev.preventDefault();ev.stopPropagation();const r=x.getBoundingClientRect();R={x,id:x.dataset.p,top:r.top+scrollY,left:r.left};
@@ -909,7 +914,7 @@ if(PW)entra();
     const st=L.c[R.id];if(st&&st+w-1>c)L.c[R.id]=c-w+1;
     L.s[R.id]=w;L.a[R.id]=Math.max(140,Math.round(m.clientY+scrollY-R.top));posiz(R.x);
     if(m.clientY>innerHeight-60)scrollBy(0,14);}
-  function fineRz(){if(!R)return;R=null;document.removeEventListener("pointermove",rz);document.removeEventListener("pointerup",fineRz);document.removeEventListener("pointercancel",fineRz);salva();}
+  function fineRz(){if(!R)return;R=null;document.removeEventListener("pointermove",rz);document.removeEventListener("pointerup",fineRz);document.removeEventListener("pointercancel",fineRz);salva();tutto();}
   // durante drag/ridimensionamento su iPhone la pagina non deve scorrere col dito
   document.addEventListener("touchmove",e=>{if(D||R)e.preventDefault();},{passive:false});
   // tieni premuto (mezzo secondo) su una scheda: entra in modifica e la prendi
@@ -933,19 +938,32 @@ if(PW)entra();
       x.prepend(d);
       const z=document.createElement("div");z.className="rz";z.title="Trascina per ingrandire o rimpicciolire";x.appendChild(z);
       z.onpointerdown=ev=>inizioRz(x,ev);
-      d.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{const L2=P(),i=L2.indexOf(x),j=i+ +b.dataset.m;if(j<0||j>=L2.length)return;if(+b.dataset.m<0)H.insertBefore(x,L2[j]);else H.insertBefore(x,L2[j].nextSibling);salva();});
-      d.querySelector("[data-w]").onclick=()=>{const c=cols(),id=x.dataset.p;let w=Math.min(c,L.s[id]||1)+1;if(w>c)w=1;L.s[id]=w;posiz(x);salva();};
-      d.querySelector("[data-hh]").onclick=()=>{delete L.a[x.dataset.p];posiz(x);salva();};
-      d.querySelector("[data-v]").onclick=e=>{x.classList.toggle("via");e.currentTarget.textContent=x.classList.contains("via")?"👁":"🙈";salva();};
+      d.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{const L2=P(),i=L2.indexOf(x),j=i+ +b.dataset.m;if(j<0||j>=L2.length)return;if(+b.dataset.m<0)H.insertBefore(x,L2[j]);else H.insertBefore(x,L2[j].nextSibling);salva();tutto();});
+      d.querySelector("[data-w]").onclick=()=>{const c=cols(),id=x.dataset.p;let w=Math.min(c,L.s[id]||1)+1;if(w>c)w=1;L.s[id]=w;salva();tutto();};
+      d.querySelector("[data-hh]").onclick=()=>{delete L.a[x.dataset.p];salva();tutto();};
+      d.querySelector("[data-v]").onclick=e=>{x.classList.toggle("via");e.currentTarget.textContent=x.classList.contains("via")?"👁":"🙈";salva();tutto();};
       d.querySelector(".mh").onpointerdown=ev=>{ev.preventDefault();inizioDrag(x,ev);};
       posiz(x);
     });
+    tutto();
   }
   function fine(){H.classList.remove("ed");H.querySelectorAll(".pctl,.rz").forEach(d=>d.remove());["hhelp","hrip","hfin"].forEach(i=>$(i).hidden=true);$("hsis").hidden=false;applica();}
   $("hsis").onclick=inizia;$("hfin").onclick=fine;
   $("hrip").onclick=()=>{if(!confirm("Rimettere le schede della Home come all’inizio?"))return;localStorage.removeItem(K);L=null;
     DEF.forEach(id=>H.appendChild(H.querySelector(':scope>[data-p="'+id+'"]')));fine();};
-  addEventListener("resize",()=>{if(L)P().forEach(posiz);});
+  addEventListener("resize",()=>{if(L)tutto();});
+  // allunga le schede fino a coprire lo spazio vuoto sotto di loro
+  function riempi(){
+    const V=P().filter(x=>!x.classList.contains("via")||ed()).map(x=>{const r=x.getBoundingClientRect();return {x,l:r.left,r:r.right,t:r.top,b:r.top+(x._h||r.height)};});
+    if(!V.length)return;const fondo=Math.max(...V.map(v=>v.b));
+    V.forEach(v=>{if(L.a[v.x.dataset.p])return;
+      const sotto=V.filter(o=>o!==v&&o.l<v.r-1&&o.r>v.l+1&&o.t>v.t+1).map(o=>o.t-16);
+      const fine=sotto.length?Math.min(...sotto):fondo;const h=Math.round(fine-v.t);
+      if(h>(v.x._h||0)+4)v.x.style.height=h+"px";});
+  }
+  function tutto(){P().forEach(posiz);riempi();}
+  let rq=0;const ro=new ResizeObserver(()=>{if(!L||rq)return;rq=requestAnimationFrame(()=>{rq=0;tutto();});});
+  P().forEach(x=>{[...x.children].forEach(ch=>ro.observe(ch));});
   applica();
 })();
 </script>
