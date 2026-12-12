@@ -39,7 +39,9 @@ const card = e => '<a class="ev" data-im="' + esc(e.im) + '" href="' + link(e) +
 export async function onRequest({ request, env }) {
   const url = new URL(request.url), quale = url.pathname.replace(/\/$/, "");
   const oggi = iso(new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Rome" }).format(new Date()));
-  const L = (await tutti(request, env)).sort((a, b) => a.s < b.s ? -1 : a.s > b.s ? 1 : 0);
+  const PRI = {"DJ set":0,"Serate e feste":0,"Sagre":0,"Concerti":1}, pri = e => PRI[e.c] ?? 2;
+  // in ordine di data; a parità di giorno prima DJ set, serate e sagre, poi concerti, poi il resto
+  const L = (await tutti(request, env)).sort((a, b) => (a.s < b.s ? -1 : a.s > b.s ? 1 : 0) || pri(a) - pri(b));
   let a, b, titolo, h1, intro, descr;
   if (quale === "/stasera") {
     a = b = oggi;

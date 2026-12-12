@@ -1,6 +1,8 @@
 // Rigenera il "Calendario eventi in Irpinia" in index.html a partire dall'elenco EVENTI,
 // e aggiorna la data in sitemap.xml. Uso: node strumenti/aggiorna-agenda.js [AAAA-MM-GG]
 const fs = require("fs"), path = require("path");
+// a parità di giorno: prima DJ set, serate e sagre, poi concerti, poi il resto
+const PRI = {"DJ set":0,"Serate e feste":0,"Sagre":0,"Concerti":1};
 const root = path.join(__dirname, ".."), file = path.join(root, "index.html");
 let html = fs.readFileSync(file, "utf8");
 const a = html.indexOf("const EVENTI="), b = html.indexOf("\n];", a);
@@ -46,7 +48,7 @@ const quando = e => {
 };
 const prezzo = e => e.p > 0 ? "Prezzo: " + e.p + " €." + (e.pt ? " " + e.pt : "") : e.p === 0 ? (e.pt || "Ingresso gratuito") : (e.pt || "");
 const L = EVENTI.map((e, i) => [e, i]).filter(([e]) => iso(fine(e)) >= oggi)
-  .sort((x, y) => iso(x[0].s) - iso(y[0].s) || x[1] - y[1]).map(([e]) => e);
+  .sort((x, y) => iso(x[0].s) - iso(y[0].s) || ((PRI[x[0].c] ?? 2) - (PRI[y[0].c] ?? 2)) || x[1] - y[1]).map(([e]) => e);
 const art = e => {
   const extra = [e.h, prezzo(e)].filter(Boolean).join(" · ");
   return '<article class="ag"><h3><a href="/eventi/' + e.im + '">' + esc(e.n) + '</a></h3><p class="agm"><time datetime="' + e.s + '">' + esc(quando(e)) + "</time> · " +

@@ -5,6 +5,8 @@
 //   /categorie/<cat>  gli eventi di ogni categoria
 // e riscrive sitemap.xml. Viene chiamato da aggiorna-agenda.js (non serve lanciarlo a mano).
 const fs = require("fs"), path = require("path");
+// a parità di giorno: prima DJ set, serate e sagre, poi concerti, poi il resto
+const PRI = {"DJ set":0,"Serate e feste":0,"Sagre":0,"Concerti":1};
 const root = path.join(__dirname, ".."), SITO = "https://serateirpinia.it";
 
 const a_ = z => (/^[AaÀà]/.test(z) ? "ad " : "a ") + z;
@@ -27,7 +29,7 @@ module.exports = function genera({ EVENTI, AR, oggiS, quando, prezzo }) {
   const anno = oggiS.slice(0, 4), oggi = iso(oggiS), oggiTxt = oggi.getUTCDate() + " " + MM[oggi.getUTCMonth()] + " " + oggi.getUTCFullYear();
   const fine = e => e.e || e.s;
   const L = EVENTI.map((e, i) => [e, i]).filter(([e]) => iso(fine(e)) >= oggi)
-    .sort((x, y) => iso(x[0].s) - iso(y[0].s) || x[1] - y[1]).map(([e]) => e);
+    .sort((x, y) => iso(x[0].s) - iso(y[0].s) || ((PRI[x[0].c] ?? 2) - (PRI[y[0].c] ?? 2)) || x[1] - y[1]).map(([e]) => e);
   const urlE = e => "/eventi/" + e.im, urlP = z => "/paesi/" + slug(z), urlC = c => "/categorie/" + slug(c);
   const corto = (s, n) => s.length <= n ? s : s.slice(0, s.lastIndexOf(" ", n - 1)) + "…";
 
