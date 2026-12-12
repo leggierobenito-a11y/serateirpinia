@@ -2,6 +2,84 @@
  "rapporti": [
   {
    "data": "2026-12-12",
+   "nota": "Ricerca di prova avviata a mano nel pomeriggio, con le nuove fonti (iltaccodibacco.it, sagre, teatri, locali, Pro Loco).",
+   "proposti": [
+    {
+     "n": "Tre pecore viziose, la commedia di Caudium Theatrum",
+     "z": "Cervinara",
+     "s": "2026-12-13",
+     "im": "trepecoreviziosecervinara",
+     "fonte": "https://sistemairpinia.provincia.avellino.it/it/eventi/cervinara-caudium-theatrum-portera-scena-tre-pecore-viziose"
+    },
+    {
+     "n": "’E che culore tiene o’ core al Teatro Biancardi",
+     "z": "Avella",
+     "s": "2026-12-13",
+     "im": "checulorecoreavella",
+     "fonte": "https://sistemairpinia.provincia.avellino.it/it/eventi/avella-al-teatro-biancardi-arriva-e-che-culore-tiene-o-core"
+    }
+   ],
+   "aggiornati": [],
+   "tolti": [],
+   "scartati": [
+    {
+     "n": "Dodici Dodici Night con DJ Sena Giovanni",
+     "z": "Pratola Serra",
+     "motivo": "già sul sito (Sena Giovanni in concerto)",
+     "fonte": "https://lamiacampania.it/eventi/?event_slug=dodici-dodici-night-t6fORVhBm"
+    },
+    {
+     "n": "Jazz & Christmas Melodies",
+     "z": "Avellino",
+     "motivo": "già sul sito dentro Cimarosa Xmas",
+     "fonte": "https://lamiacampania.it/eventi/?event_slug=jazz-christmas-melodies-E1FuW82GX"
+    },
+    {
+     "n": "Pensa, bevi e balla e Irpinia Festival",
+     "z": "Montemiletto",
+     "motivo": "già sul sito dentro Natale a Montemiletto",
+     "fonte": "https://corriereirpinia.it/a-montemiletto-il-natale-e-spettacolo-nel-segno-di-musica-e-tradizioni/"
+    },
+    {
+     "n": "Aperitivo di Capodanno con Jimmy Sax",
+     "z": "Avellino",
+     "motivo": "manca la locandina ufficiale",
+     "fonte": "https://www.irpinianews.it/avellino-aperitivo-di-capodanno-con-jimmy-sax-il-23-dicembre-centro-arriva-rockin1000-con-cento-musicisti/"
+    },
+    {
+     "n": "L'Angolo del Natale",
+     "z": "Lacedonia",
+     "motivo": "è un invito ad addobbare l'albero, non una serata",
+     "fonte": "https://lamiacampania.it/eventi/?event_slug=langolo-del-natale-fmkZI9Q2O"
+    },
+    {
+     "n": "Mercatini Artistici",
+     "z": "Montefalcione",
+     "motivo": "senza data e programma precisi",
+     "fonte": "https://lamiacampania.it/eventi/?event_slug=mercatini-artistici-TUnw8NGsT"
+    },
+    {
+     "n": "Spettacoli al Teatro di Lacedonia e al Gesualdo (gennaio-aprile)",
+     "z": "Lacedonia, Avellino",
+     "motivo": "c'è solo la foto dell'artista, non la locandina",
+     "fonte": "https://iltaccodibacco.it/avellino"
+    },
+    {
+     "n": "Voglia di Natale",
+     "z": "Ariano Irpino",
+     "motivo": "tombolata di beneficenza, senza locandina",
+     "fonte": "https://www.avellinotoday.it/eventi/voglia-di-natale-ariano-irpino.html"
+    },
+    {
+     "n": "Escursioni, laboratori per bambini, tombolate, open day e incontri",
+     "z": "vari",
+     "motivo": "non sono serate",
+     "fonte": "https://lamiacampania.it/eventi"
+    }
+   ]
+  },
+  {
+   "data": "2026-12-12",
    "nota": "Ricerca del mattino del 12 dicembre (partita in ritardo). Il Falò dell’Immacolata di Pietradefusi esce dai sospesi: la locandina ufficiale ora dice «Rinviato al 13 dicembre». Da controllare: il Concerto di Natale a Luogosano (23 dicembre) è sul sito due volte, quello che hai mandato tu e quello accettato dal pannello: togli quello del pannello dalla scheda Eventi. Forever Young al Duomo (13 dicembre): la locandina dice ore 21:00, il programma del Comune riportato da Ci Vuole Costanza dice ore 20:00; non l’ho cambiato. brokeless.it: nessun evento nuovo. Nel pomeriggio aggiunta la nuova fonte iltaccodibacco.it: 2 eventi in più da approvare.",
    "proposti": [
     {
