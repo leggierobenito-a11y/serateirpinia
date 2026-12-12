@@ -50,23 +50,24 @@
   }
   var da = function (d) { return (/^elenco/.test(d) ? "dall’" : /^(carosello|menu|fondo)/.test(d) ? "dal " : /^(mappa|scheda|sezione|finestra)/.test(d) ? "dalla " : "da ") + d; };
   var ultimoEsplicito = 0, CTX = { t: 0, dove: "" }, LOC = null;
-  function log(tipo, cosa, dett, esplicito) {
+  var tmr = 0;
+  function log(tipo, cosa, dett, esplicito, im) {
     if (esplicito) {
       ultimoEsplicito = Date.now();
       if (tipo === "locandina") { dett = Date.now() - CTX.t < 1500 && CTX.dove ? da(CTX.dove) : /[?&]e=/.test(location.search) && !LOC ? "da un link condiviso" : (dett || ""); LOC = { n: cosa, t: Date.now() }; }
       else if (!dett && Date.now() - CTX.t < 1500 && CTX.dove) dett = CTX.dove;
     }
-    Q.push({ t: Date.now(), tipo: tipo, cosa: String(cosa || "").slice(0, 120), pag: pag, dett: String(dett || "").slice(0, 160) });
-    if (Q.length > 40) invia();
+    Q.push({ t: Date.now(), tipo: tipo, cosa: String(cosa || "").slice(0, 120), pag: pag, dett: String(dett || "").slice(0, 160), im: im || undefined });
+    // in diretta: si manda quasi subito (raggruppando i clic di uno stesso istante)
+    clearTimeout(tmr); tmr = setTimeout(invia, Q.length > 30 ? 0 : 300);
   }
-  window.siLog = function (tipo, cosa, dett) { log(tipo, cosa, dett, true); };
+  window.siLog = function (tipo, cosa, dett, im) { log(tipo, cosa, dett, true, im); };
   // quanto tempo resta aperta una locandina (o un altro riquadro)
   document.addEventListener("close", function (e) {
     var d = e.target; if (!d || d.tagName !== "DIALOG") return;
     if (LOC && (d.id === "dlg" || /\bsi\b/.test(d.className))) { log("chiudi", LOC.n, "guardata per " + Math.max(1, Math.round((Date.now() - LOC.t) / 1000)) + " s"); LOC = null; }
     else if (d.id === "zoom") log("chiudi", "locandina a schermo intero", "");
   }, true);
-  setInterval(invia, 4000);
   addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") { var sec = Math.round((Date.now() - T0) / 1000); log("esci", titolo, (sec >= 60 ? Math.floor(sec / 60) + " min " + (sec % 60) + " s" : sec + " s") + " sulla pagina"); invia(); } });
   addEventListener("pagehide", invia);
   var T0 = Date.now();

@@ -842,7 +842,7 @@ function filtra(){
     setTimeout(()=>{if(my!==FT)return;g.classList.remove("entra");g.style.minHeight="";},900);},170);
 }
 /* statistiche: un solo invio per visita, quando la pagina viene chiusa o nascosta */
-const STQ=[],SIT={v:"locandina",pg:"locandina",nav:"portami",shr:"condividi",cal:"calendario",ig:"instagram",sv:"salva",dl:"scarica"};const traccia=(im,a)=>{if(window.siLog&&SIT[a]){const e=EVENTI.find(x=>x.im===im);siLog(SIT[a],e?e.n+" · "+e.z:im,a==="v"?"scheda aperta":"");}if(im&&!STQ.some(x=>x[0]===im&&x[1]===a))STQ.push([im,a]);};
+const STQ=[],SIT={v:"locandina",pg:"locandina",nav:"portami",shr:"condividi",cal:"calendario",ig:"instagram",sv:"salva",dl:"scarica"};const traccia=(im,a)=>{if(window.siLog&&SIT[a]){const e=EVENTI.find(x=>x.im===im);siLog(SIT[a],e?e.n+" · "+e.z:im,a==="v"?"scheda aperta":"",im);}if(im&&!STQ.some(x=>x[0]===im&&x[1]===a))STQ.push([im,a]);};
 const stInvia=()=>{if(!STQ.length)return;const b=JSON.stringify(STQ.splice(0));if(navigator.sendBeacon)navigator.sendBeacon("/api/stat",b);else fetch("/api/stat",{method:"POST",body:b,keepalive:true}).catch(()=>{});};
 addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")stInvia();});addEventListener("pagehide",stInvia);
 const IC={
@@ -1109,6 +1109,6 @@ app.onclick=async()=>{
 </script>
 <!-- STATISTICHE: Cloudflare Web Analytics (senza cookie) -->
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8eddb8d7ff1e4193a5c62293e74c5583"}'></script><!-- End Cloudflare Web Analytics -->
-<script src="/traccia.js?v=2" defer></script>
+<script src="/traccia.js?v=3" defer></script>
 </body>
 </html>

@@ -1,3 +1,4 @@
+import { avvisaPannello } from "./diario.js";
 // POST /api/proposte: un organizzatore propone un evento. Resta in attesa finché non lo approvi da /admin.html.
 // Serve un namespace KV collegato al progetto con il nome SERATE.
 const CAT = ["Sagre", "Concerti", "DJ set", "Serate e feste", "Natale e mercatini", "Tradizioni e cultura"];
@@ -52,5 +53,6 @@ export async function onRequestPost({ request, env }) {
   await env.SERATE.put("img:" + id, buf, { metadata: { tipo } });
   if (mb) { await env.SERATE.put("imgmin:" + id, mb.x, { metadata: { tipo: mb.t } }); ev.mini = 1; }
   await env.SERATE.put("p:" + id, JSON.stringify(ev));
+  await avvisaPannello(env, { proposta: ev.n || "nuovo evento" });
   return j({ ok: true });
 }

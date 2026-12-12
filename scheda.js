@@ -79,7 +79,7 @@ const IC={nav:'<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColo
  dl:'<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>',
  ig:'<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>'};
 /* statistiche, come in home */
-const Q=[],SIT={v:"locandina",pg:"locandina",nav:"portami",shr:"condividi",cal:"calendario",ig:"instagram",sv:"salva",dl:"scarica"};let SIN={};const tr=(im,a)=>{if(window.siLog&&SIT[a])siLog(SIT[a],SIN[im]||im,a==="v"?"scheda aperta":"");if(!Q.some(x=>x[0]===im&&x[1]===a))Q.push([im,a]);};
+const Q=[],SIT={v:"locandina",pg:"locandina",nav:"portami",shr:"condividi",cal:"calendario",ig:"instagram",sv:"salva",dl:"scarica"};let SIN={};const tr=(im,a)=>{if(window.siLog&&SIT[a])siLog(SIT[a],SIN[im]||im,a==="v"?"scheda aperta":"",im);if(!Q.some(x=>x[0]===im&&x[1]===a))Q.push([im,a]);};
 const invia=()=>{if(Q.length&&navigator.sendBeacon)navigator.sendBeacon("/api/stat",JSON.stringify(Q.splice(0)));};
 addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")invia();});addEventListener("pagehide",invia);
 /* eventi */

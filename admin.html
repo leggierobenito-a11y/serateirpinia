@@ -288,7 +288,7 @@ body.fs #feed{max-height:62vh}
       <div class="tb">
         <h1>Serate <span>Irpinia</span><span class="px"> · Pannello</span></h1>
         <span id="ora"></span>
-        <span class="live" id="live" title="I numeri si aggiornano da soli ogni minuto"><i></i><span id="livet">Live</span></span>
+        <span class="live" id="live" title="Il pannello è collegato al sito: tutto arriva nell’istante in cui succede"><i></i><span id="livet">Live</span></span>
         <button class="ib" type="button" id="fsb" title="Schermo intero (tasto F)">⛶ <span class="tx">Schermo intero</span></button>
         <button class="ib" type="button" id="esci">Esci</button>
       </div>
@@ -604,7 +604,7 @@ async function vivo(){
   if(POLLING||document.hidden||$("app").hidden)return;POLLING=true;
   try{
     const conP=NPOLL++%5===0,o=await api("GET",null,"?vivo=1"+(conP?"&p=1":""));
-    const S=o.stat||{},n=feedDiff(STAT,S);STAT=S;
+    const S=o.stat||{},n=feedDiff(STAT,S);STAT=statUnisci(S);
     if(n)feedRender(n);
     if(o.proposte!=null)NPROP=o.proposte;
     if(o.candidati!=null&&o.candidati!==NCAND&&!occupato()){await carica();}
@@ -618,7 +618,7 @@ async function vivo(){
 }
 setInterval(()=>{
   if(!ULT||$("app").hidden)return;const s=Math.round((Date.now()-ULT)/1000);
-  if(!$("live").classList.contains("off"))$("livet").textContent="Live · aggiornato "+(s<5?"ora":s<60?s+" s fa":Math.floor(s/60)+" min fa");
+  if(!$("live").classList.contains("off"))$("livet").textContent=WSOK?"Live · in diretta":"Live · aggiornato "+(s<5?"ora":s<60?s+" s fa":Math.floor(s/60)+" min fa");
   if(s>=60)vivo();
   if(document.body.classList.contains("fs"))$("ora").textContent=new Date().toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"});
 },1000);
@@ -881,7 +881,7 @@ function ricerca(R){
 }
 async function carica(){
   const o=await api("GET");
-  RIT=Object.assign({fissati:{},nascosti:[],modifiche:{},tolti:[]},o.ritocchi||{});STAT=o.stat||{};
+  RIT=Object.assign({fissati:{},nascosti:[],modifiche:{},tolti:[]},o.ritocchi||{});STAT=o.stat||{};SSERVER=JSON.parse(JSON.stringify(STAT));PEND=[];
   await nomi(o.approvati);statistiche(STAT);ricerca(o.ricerca);
   $("tp").textContent="In attesa ("+o.proposte.length+")";ULTCARICA=Date.now();
   $("prop").innerHTML=o.proposte.length?"":'<p class="vuoto">Nessuna proposta in attesa.</p>';
@@ -894,7 +894,7 @@ async function entra(){
   $("lerr").textContent="";
   try{await carica();localStorage.setItem("si_admin",PW);$("login").hidden=true;$("app").hidden=false;
     try{const prima=JSON.parse(localStorage.getItem("si_snap")||"null");if(prima)feedDiff(prima,STAT,"prima");}catch(_){}
-    localStorage.setItem("si_snap",JSON.stringify(STAT));feedRender(0);diario();ULT=Date.now();
+    localStorage.setItem("si_snap",JSON.stringify(STAT));feedRender(0);diario().then(wsConnetti);ULT=Date.now();
     const t=localStorage.getItem("si_tab");if(t&&document.querySelector('section.tab[data-t="'+t+'"]'))vai(t);}
   catch(e){$("lerr").textContent=e.message;$("login").hidden=false;$("app").hidden=true;}
 }
@@ -970,15 +970,62 @@ async function diario(){
   try{const o=await api("GET",null,"?diario=1&n=300"+(DMAX?"&dopo="+DMAX:""));
     if(o.manca){DOK=false;feedRender(0);return;}
     const prima=DOK;DOK=true;const N=o.righe||[];
-    if(N.length){if(DMAX)N.forEach(r=>r._n=1);DR=N.concat(DR).slice(0,1500);DMAX=Math.max(DMAX,...N.map(r=>r.id));}
-    DRI=o.riep;diarioRender(N.length);
+    const n=nuoveRighe(N);
+    DRI=o.riep;diarioRender(n);
   }catch(_){}finally{DPOLL=false;}
 }
 $("dfil").onclick=e=>{const b=e.target.closest("[data-f]");if(!b)return;DF=b.dataset.f;$("dfil").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));diarioRender(0);};
 $("feed").addEventListener("click",e=>{const b=e.target.closest(".vis");if(b){DCHI=b.dataset.v;diarioRender(0);$("feed").scrollTop=0;return;}const l=e.target.closest("li[data-id]");if(l)l.classList.toggle("ap");});
 $("dora").addEventListener("click",e=>{const b=e.target.closest(".vis");if(!b)return;DCHI=DCHI===b.dataset.v?"":b.dataset.v;diarioRender(0);$("feed").scrollTop=0;});
-setInterval(diario,5000);
+setInterval(()=>{if(!WSOK)diario();},5000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)diario();});
+
+/* ===== Collegamento in diretta (WebSocket): ogni azione arriva nell'istante in cui succede ===== */
+var WSOK=false,WS=null,WSRIT=1500,WSPING=0,SSERVER={},PEND=[];const SEEN=new Set();
+const AK={locandina:"v",portami:"nav",condividi:"shr",calendario:"cal",instagram:"ig",salva:"sv",scarica:"dl"};
+function statUnisci(S){
+  // toglie dalle azioni "in attesa" quelle che il server ora conta già
+  const conta={};PEND=PEND.filter(p=>Date.now()-p.t<40*60e3);
+  PEND.forEach(p=>{const k=p.im+"|"+p.k;conta[k]=(conta[k]||0)+1;});
+  for(const k in conta){const [im,a]=k.split("|"),d=((S[im]||{})[a]||0)-((SSERVER[im]||{})[a]||0);let tog=Math.min(Math.max(0,d),conta[k]);
+    if(tog)PEND=PEND.filter(p=>!(p.im===im&&p.k===a&&tog-->0));}
+  SSERVER=JSON.parse(JSON.stringify(S));const T=JSON.parse(JSON.stringify(S));
+  PEND.forEach(p=>{const c=T[p.im]||(T[p.im]={});c[p.k]=(c[p.k]||0)+1;});return T;
+}
+function statLive(righe,soloSegna){
+  let cambia=false;
+  righe.forEach(r=>{const k=AK[r.tipo];if(!k||!r.im)return;const key=r.s+"|"+r.im+"|"+k;if(SEEN.has(key))return;SEEN.add(key);if(soloSegna)return;
+    PEND.push({im:r.im,k,t:Date.now()});const c=STAT[r.im]||(STAT[r.im]={});c[k]=(c[k]||0)+1;cambia=true;});
+  if(cambia){panoramica();tops();aggiornaMini();if($("stbox").classList.contains("on"))statistiche(STAT);}
+}
+function nuoveRighe(N){
+  const gia=new Set(DR.map(r=>r.id));N=N.filter(r=>!gia.has(r.id));
+  if(!N.length)return 0;
+  if(DMAX)N.forEach(r=>r._n=1);
+  statLive(N,!DMAX);
+  DR=N.concat(DR).sort((a,b)=>b.id-a.id).slice(0,1500);DMAX=Math.max(DMAX,...N.map(r=>r.id));
+  return N.length;
+}
+async function wsConnetti(){
+  if(WS&&(WS.readyState===0||WS.readyState===1))return;
+  if($("app").hidden||document.hidden)return;
+  try{
+    const {b}=await api("GET",null,"?biglietto=1");
+    WS=new WebSocket((location.protocol==="https:"?"wss://":"ws://")+location.host+"/api/diretta?b="+encodeURIComponent(b));
+    WS.onopen=()=>{WSOK=true;WSRIT=1500;$("live").classList.remove("off");$("livet").textContent="Live · in diretta";diario();
+      clearInterval(WSPING);WSPING=setInterval(()=>{try{WS.send("ping");}catch(_){}},25000);};
+    WS.onmessage=ev=>{if(ev.data==="pong")return;let m;try{m=JSON.parse(ev.data);}catch(_){return;}
+      if(m.riep)DRI=m.riep;
+      if(m.righe){DOK=true;const n=nuoveRighe(m.righe);diarioRender(n);}
+      else if(m.riep&&DOK)diarioRender(0);
+      if(m.avviso&&m.avviso.proposta){toast("📥 Nuova proposta: "+m.avviso.proposta);if(!occupato())carica();}
+    };
+    WS.onclose=()=>{WSOK=false;clearInterval(WSPING);WS=null;if(!$("app").hidden){setTimeout(wsConnetti,WSRIT);WSRIT=Math.min(WSRIT*2,30000);}};
+    WS.onerror=()=>{try{WS.close();}catch(_){}};
+  }catch(e){WSOK=false;setTimeout(wsConnetti,WSRIT);WSRIT=Math.min(WSRIT*2,30000);}
+}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)wsConnetti();});
+addEventListener("online",()=>wsConnetti());
 /* ===== Home: schede spostabili e ridimensionabili (salvate su questo dispositivo) ===== */
 (function(){
   const H=document.querySelector(".home"),K="si_home_layout",DEF=["fare","kpi","sera","gg","top","feed","ric"];

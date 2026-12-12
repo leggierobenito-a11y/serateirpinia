@@ -14,26 +14,46 @@ export class Diario extends DurableObject {
       id INTEGER PRIMARY KEY AUTOINCREMENT, t INTEGER, v TEXT, s TEXT, tipo TEXT, cosa TEXT, pag TEXT, dett TEXT, disp TEXT, citta TEXT, fonte TEXT)`);
     this.sql.exec("CREATE INDEX IF NOT EXISTS log_t ON log(t)");
     try { this.sql.exec("ALTER TABLE log ADD COLUMN info TEXT"); } catch (e) {}
+    try { this.sql.exec("ALTER TABLE log ADD COLUMN im TEXT"); } catch (e) {}
+    // i pannelli collegati restano in ascolto anche quando il Durable Object "dorme"; il ping riceve risposta senza svegliarlo
+    try { ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair("ping", "pong")); } catch (e) {}
+    this.ultRiep = 0;
   }
   async aggiungi(righe) {
-    for (const r of righe) this.sql.exec("INSERT INTO log(t,v,s,tipo,cosa,pag,dett,disp,citta,fonte,info) VALUES(?,?,?,?,?,?,?,?,?,?,?)",
-      r.t, r.v, r.s, r.tipo, r.cosa, r.pag, r.dett, r.disp, r.citta, r.fonte, r.info || null);
+    for (const r of righe) {
+      this.sql.exec("INSERT INTO log(t,v,s,tipo,cosa,pag,dett,disp,citta,fonte,info,im) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)",
+      r.t, r.v, r.s, r.tipo, r.cosa, r.pag, r.dett, r.disp, r.citta, r.fonte, r.info || null, r.im || null);
+      r.id = this.sql.exec("SELECT last_insert_rowid() id").one().id;
+    }
     // pulizia ogni tanto
     if (Math.random() < 0.02) this.sql.exec("DELETE FROM log WHERE t < ?", Date.now() - GIORNI * 864e5);
+    // subito ai pannelli collegati
+    const ws = this.ctx.getWebSockets();
+    if (ws.length) {
+      const msg = { righe: righe.slice().reverse() };
+      if (Date.now() - this.ultRiep > 2500) { this.ultRiep = Date.now(); msg.riep = this.riepilogo(); }
+      const txt = JSON.stringify(msg);
+      for (const w of ws) { try { w.send(txt); } catch (e) {} }
+    }
     return righe.length;
   }
-  async leggi({ dopo = 0, prima = 0, n = 200, tipo = "" } = {}) {
-    n = Math.max(1, Math.min(500, n | 0));
-    let q = "SELECT id,t,v,s,tipo,cosa,pag,dett,disp,citta,fonte,info FROM log WHERE 1=1", a = [];
-    if (dopo) { q += " AND id > ?"; a.push(dopo); }
-    if (prima) { q += " AND id < ?"; a.push(prima); }
-    if (tipo) { q += " AND tipo = ?"; a.push(tipo); }
-    q += " ORDER BY id DESC LIMIT ?"; a.push(n);
-    const righe = this.sql.exec(q, ...a).toArray();
+  // altri avvisi in diretta (per esempio: nuova proposta arrivata)
+  async avvisa(o) { const txt = JSON.stringify({ avviso: o }); for (const w of this.ctx.getWebSockets()) { try { w.send(txt); } catch (e) {} } }
+  async fetch(request) {
+    if (request.headers.get("upgrade") !== "websocket") return new Response("Solo WebSocket", { status: 426 });
+    const pair = new WebSocketPair();
+    this.ctx.acceptWebSocket(pair[1]);
+    pair[1].send(JSON.stringify({ ciao: 1, riep: this.riepilogo() }));
+    return new Response(null, { status: 101, webSocket: pair[0] });
+  }
+  webSocketMessage(ws, m) { if (m === "riep") { try { ws.send(JSON.stringify({ riep: this.riepilogo() })); } catch (e) {} } }
+  webSocketClose(ws, code) { try { ws.close(code === 1005 || code === 1006 ? 1000 : code); } catch (e) {} }
+  webSocketError() {}
+  riepilogo() {
     const ora = Date.now(), rs = new Date(ora).toLocaleString("sv-SE", { timeZone: "Europe/Rome" });
     const off = Date.parse(rs.replace(" ", "T") + "Z") - ora, inizio = Date.parse(rs.slice(0, 10) + "T00:00:00Z") - off;
     const uno = (q2, ...b) => this.sql.exec(q2, ...b).toArray()[0] || {};
-    const riep = {
+    return {
       online: uno("SELECT COUNT(DISTINCT v) n FROM log WHERE t > ?", ora - 5 * 60e3).n || 0,
       visitatori: uno("SELECT COUNT(DISTINCT v) n FROM log WHERE t > ?", inizio).n || 0,
       visite: uno("SELECT COUNT(DISTINCT s) n FROM log WHERE t > ?", inizio).n || 0,
@@ -45,7 +65,16 @@ export class Diario extends DurableObject {
       ricerche: this.sql.exec("SELECT cosa, COUNT(*) n FROM log WHERE t > ? AND tipo = 'cerca' GROUP BY lower(cosa) ORDER BY n DESC LIMIT 10", ora - 7 * 864e5).toArray(),
       pagine: this.sql.exec("SELECT pag, COUNT(*) n FROM log WHERE t > ? AND tipo = 'pagina' GROUP BY pag ORDER BY n DESC LIMIT 10", inizio).toArray(),
     };
-    return { righe, riep, ora };
+  }
+  async leggi({ dopo = 0, prima = 0, n = 200, tipo = "" } = {}) {
+    n = Math.max(1, Math.min(500, n | 0));
+    let q = "SELECT id,t,v,s,tipo,cosa,pag,dett,disp,citta,fonte,info,im FROM log WHERE 1=1", a = [];
+    if (dopo) { q += " AND id > ?"; a.push(dopo); }
+    if (prima) { q += " AND id < ?"; a.push(prima); }
+    if (tipo) { q += " AND tipo = ?"; a.push(tipo); }
+    q += " ORDER BY id DESC LIMIT ?"; a.push(n);
+    const righe = this.sql.exec(q, ...a).toArray();
+    return { righe, riep: this.riepilogo(), ora: Date.now() };
   }
 }
 
@@ -76,7 +105,7 @@ export async function registra(request, env) {
   for (const x of q.a.slice(0, 60)) {
     if (!x || !TIPI.includes(x.tipo)) continue;
     let t = +x.t || ora; if (t > ora || t < ora - 30 * 60e3) t = ora;
-    righe.push({ t, v, s, tipo: x.tipo, cosa: T(x.cosa).slice(0, 120), pag: T(x.pag).slice(0, 120), dett: T(x.dett).slice(0, 160), disp, citta, fonte: T(q.f).slice(0, 30), info: x.tipo === "pagina" ? info : null });
+    righe.push({ t, v, s, tipo: x.tipo, cosa: T(x.cosa).slice(0, 120), pag: T(x.pag).slice(0, 120), dett: T(x.dett).slice(0, 160), disp, citta, fonte: T(q.f).slice(0, 30), info: x.tipo === "pagina" ? info : null, im: /^[\w-]{1,80}$/.test(x.im) ? x.im : null });
   }
   if (!righe.length) return ok;
   const st = env.DIARIO.get(env.DIARIO.idFromName("sito"));
@@ -89,3 +118,18 @@ export async function leggiDiario(env, url) {
   const st = env.DIARIO.get(env.DIARIO.idFromName("sito"));
   return st.leggi({ dopo: +p.get("dopo") || 0, prima: +p.get("prima") || 0, n: +p.get("n") || 200, tipo: (p.get("tipo") || "").slice(0, 20) });
 }
+
+// biglietto per il collegamento in diretta del pannello: valido 2 minuti, firmato con la password del pannello
+const enc = new TextEncoder();
+async function firma(env, testo) {
+  const k = await crypto.subtle.importKey("raw", enc.encode("diretta:" + (env.ADMIN_PASSWORD || "")), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  return [...new Uint8Array(await crypto.subtle.sign("HMAC", k, enc.encode(testo)))].map(b => b.toString(16).padStart(2, "0")).join("");
+}
+export async function biglietto(env) { const scad = Date.now() + 120e3; return scad + "." + await firma(env, String(scad)); }
+export async function diretta(request, env) {
+  if (!env.DIARIO || !env.ADMIN_PASSWORD) return new Response("Non disponibile", { status: 503 });
+  const b = new URL(request.url).searchParams.get("b") || "", [scad, f] = b.split(".");
+  if (!scad || +scad < Date.now() || !f || f !== await firma(env, scad)) return new Response("Biglietto non valido", { status: 401 });
+  return env.DIARIO.get(env.DIARIO.idFromName("sito")).fetch(request);
+}
+export async function avvisaPannello(env, o) { try { if (env.DIARIO) await env.DIARIO.get(env.DIARIO.idFromName("sito")).avvisa(o); } catch (e) {} }
