@@ -108,6 +108,21 @@ section.tab{display:none}section.tab.on{display:block}
 .home{display:grid;gap:16px;grid-template-columns:minmax(0,1fr);grid-template-areas:"fare" "kpi" "sera" "gg" "top" "feed" "ric"}
 .home>div{min-width:0}
 .pn{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:14px 16px}
+/* schede della Home spostabili */
+.hbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end;margin:0 0 10px}
+.hbar .hhelp{flex:1 1 260px;font-size:.85rem;color:var(--muted)}
+.hbar .ib.ok{background:var(--g);border-color:var(--g);color:#0B0F17}
+.home.cus{grid-template-areas:none!important;grid-auto-flow:row dense}
+.home.cus>[data-p]{grid-row:auto!important;grid-column:span var(--sp,1)!important}
+.home>[data-p].via{display:none}
+.home.ed>[data-p]{position:relative;outline:2px dashed rgba(245,184,46,.55);outline-offset:3px;border-radius:18px;padding-top:44px;transition:transform .15s}
+.home.ed>[data-p].via{display:block;opacity:.35}
+.home.ed>[data-p].drag{opacity:.6;transform:scale(.98);outline-color:var(--y)}
+.pctl{position:absolute;top:6px;left:6px;right:6px;display:flex;gap:6px;align-items:center;z-index:4}
+.pctl button{min-width:34px;height:32px;border-radius:9px;border:1.5px solid var(--line);background:var(--bg,#0B0F17);color:var(--ink);font:700 .9rem system-ui;cursor:pointer;padding:0 8px}
+.pctl .mh{cursor:grab;touch-action:none;background:var(--y);color:#0B0F17;border-color:var(--y);font-size:1.1rem}
+.pctl .sp{margin-left:auto}
+
 .pn h3{margin:0 0 10px;font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);display:flex;align-items:center;gap:8px}
 .pn h3 a,.pn h3 button{margin-left:auto;text-transform:none;letter-spacing:0;font:600 .82rem system-ui;color:var(--y);background:none;border:0;cursor:pointer;text-decoration:none;padding:0}
 #fare{display:grid;gap:8px}
@@ -249,15 +264,16 @@ body.fs #feed{max-height:none}
     </header>
 
     <section class="tab on" data-t="home">
+      <div class="hbar"><button type="button" class="ib" id="hsis">✥ Sposta le schede</button><span class="hhelp" id="hhelp" hidden>Trascina le schede dalla maniglia <b>⠿</b> oppure usa ◀ ▶; con ⇔ cambi la larghezza, con 🙈 la nascondi.</span><button type="button" class="ib" id="hrip" hidden>↺ Ripristina</button><button type="button" class="ib ok" id="hfin" hidden>✓ Fatto</button></div>
       <div class="home">
-        <div class="pn" style="grid-area:fare"><h3>✅ Da fare oggi</h3><div id="fare"></div></div>
-        <div style="grid-area:kpi"><div class="kpi" id="pano"></div></div>
-        <div class="pn" style="grid-area:sera"><h3>🌙 Stasera <span id="seran"></span><button type="button" data-vai="eventi" data-g="0">Vedi tutti</button></h3><div class="sera" id="sera"></div></div>
-        <div class="pn" style="grid-area:gg"><h3>📆 Prossimi 14 giorni</h3><div class="gg" id="giorni"></div>
+        <div class="pn" data-p="fare" style="grid-area:fare"><h3>✅ Da fare oggi</h3><div id="fare"></div></div>
+        <div data-p="kpi" style="grid-area:kpi"><div class="kpi" id="pano"></div></div>
+        <div class="pn" data-p="sera" style="grid-area:sera"><h3>🌙 Stasera <span id="seran"></span><button type="button" data-vai="eventi" data-g="0">Vedi tutti</button></h3><div class="sera" id="sera"></div></div>
+        <div class="pn" data-p="gg" style="grid-area:gg"><h3>📆 Prossimi 14 giorni</h3><div class="gg" id="giorni"></div>
           <p class="leg"><span style="color:var(--r)">Rosso</span> = nessun evento, <span style="color:var(--y)">giallo</span> = pochi: sono i giorni in cui cercare locandine. Tocca un giorno per vedere i suoi eventi.</p></div>
-        <div class="pn" style="grid-area:top"><h3>🔥 Locandine più viste<button type="button" data-vai="stat">Tutte</button></h3><div class="tops" id="tops"></div></div>
-        <div class="pn" style="grid-area:feed"><h3>⚡ In diretta<span class="leg" style="margin-left:auto;text-transform:none;letter-spacing:0">cosa fanno le persone sul sito</span></h3><ul id="feed"></ul></div>
-        <div class="pn" style="grid-area:ric"><h3>🤖 Ricerca del mattino<button type="button" data-vai="ric">Dettagli</button></h3><div id="ricH"></div></div>
+        <div class="pn" data-p="top" style="grid-area:top"><h3>🔥 Locandine più viste<button type="button" data-vai="stat">Tutte</button></h3><div class="tops" id="tops"></div></div>
+        <div class="pn" data-p="feed" style="grid-area:feed"><h3>⚡ In diretta<span class="leg" style="margin-left:auto;text-transform:none;letter-spacing:0">cosa fanno le persone sul sito</span></h3><ul id="feed"></ul></div>
+        <div class="pn" data-p="ric" style="grid-area:ric"><h3>🤖 Ricerca del mattino<button type="button" data-vai="ric">Dettagli</button></h3><div id="ricH"></div></div>
       </div>
     </section>
 
@@ -840,6 +856,52 @@ $("lb").onclick=()=>$("lb").close();
 $("login").onsubmit=e=>{e.preventDefault();PW=$("pw").value;entra();};
 $("esci").onclick=()=>{if(fsOn())fsToggle();localStorage.removeItem("si_admin");PW="";$("pw").value="";$("app").hidden=true;$("login").hidden=false;};
 if(PW)entra();
+
+/* ===== Home: schede spostabili (ordine, larghezza e schede nascoste salvati su questo dispositivo) ===== */
+(function(){
+  const H=document.querySelector(".home"),K="si_home_layout";
+  const P=()=>[...H.querySelectorAll(":scope>[data-p]")];
+  const NOMI={fare:"Da fare oggi",kpi:"Numeri",sera:"Stasera",gg:"Prossimi 14 giorni",top:"Più viste",feed:"In diretta",ric:"Ricerca"};
+  const cols=()=>getComputedStyle(H).gridTemplateColumns.split(" ").filter(Boolean).length||1;
+  let L=null;try{L=JSON.parse(localStorage.getItem(K)||"null");}catch(_){}
+  function applica(){
+    if(!L){H.classList.remove("cus");P().forEach(x=>{x.classList.remove("via");x.style.removeProperty("--sp");});return;}
+    H.classList.add("cus");
+    (L.o||[]).forEach(id=>{const x=H.querySelector(':scope>[data-p="'+id+'"]');if(x)H.appendChild(x);});
+    const c=cols();
+    P().forEach(x=>{const id=x.dataset.p;x.style.setProperty("--sp",Math.min(c,(L.s||{})[id]||1));x.classList.toggle("via",(L.h||[]).includes(id));});
+  }
+  function salva(){L={o:P().map(x=>x.dataset.p),s:Object.fromEntries(P().map(x=>[x.dataset.p,+getComputedStyle(x).getPropertyValue("--sp")||1])),h:P().filter(x=>x.classList.contains("via")).map(x=>x.dataset.p)};localStorage.setItem(K,JSON.stringify(L));}
+  function inizia(){
+    if(!L){L={o:P().map(x=>x.dataset.p),s:{},h:[]};}
+    applica();H.classList.add("ed");["hhelp","hrip","hfin"].forEach(i=>$(i).hidden=false);$("hsis").hidden=true;
+    P().forEach(x=>{
+      const d=document.createElement("div");d.className="pctl";
+      d.innerHTML='<button type="button" class="mh" title="Trascina">⠿</button><button type="button" data-m="-1" title="Prima">◀</button><button type="button" data-m="1" title="Dopo">▶</button><button type="button" class="sp" data-w title="Larghezza">⇔ '+(+getComputedStyle(x).getPropertyValue("--sp")||1)+'</button><button type="button" data-v title="Nascondi o mostra">'+(x.classList.contains("via")?"👁":"🙈")+'</button>';
+      x.prepend(d);
+      d.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{const L2=P(),i=L2.indexOf(x),j=i+ +b.dataset.m;if(j<0||j>=L2.length)return;if(+b.dataset.m<0)H.insertBefore(x,L2[j]);else H.insertBefore(x,L2[j].nextSibling);salva();});
+      d.querySelector("[data-w]").onclick=e=>{const c=cols();let w=(+getComputedStyle(x).getPropertyValue("--sp")||1)+1;if(w>c)w=1;x.style.setProperty("--sp",w);e.currentTarget.textContent="⇔ "+w;salva();};
+      d.querySelector("[data-v]").onclick=e=>{x.classList.toggle("via");e.currentTarget.textContent=x.classList.contains("via")?"👁":"🙈";salva();};
+      const mh=d.querySelector(".mh");
+      mh.onpointerdown=ev=>{
+        ev.preventDefault();mh.setPointerCapture(ev.pointerId);x.classList.add("drag");
+        mh.onpointermove=m=>{
+          const t=document.elementsFromPoint(m.clientX,m.clientY).map(el=>el.closest&&el.closest(".home>[data-p]")).find(el=>el&&el!==x);
+          if(!t)return;const r=t.getBoundingClientRect(),dopo=(m.clientY-r.top)/r.height>.5||((m.clientX-r.left)/r.width>.5&&Math.abs(m.clientY-(r.top+r.height/2))<r.height/3);
+          H.insertBefore(x,dopo?t.nextSibling:t);
+          if(m.clientY<60)scrollBy(0,-14);else if(m.clientY>innerHeight-60)scrollBy(0,14);
+        };
+        mh.onpointerup=mh.onpointercancel=()=>{mh.onpointermove=null;x.classList.remove("drag");salva();};
+      };
+    });
+  }
+  function fine(){H.classList.remove("ed");H.querySelectorAll(".pctl").forEach(d=>d.remove());["hhelp","hrip","hfin"].forEach(i=>$(i).hidden=true);$("hsis").hidden=false;applica();}
+  $("hsis").onclick=inizia;$("hfin").onclick=fine;
+  $("hrip").onclick=()=>{if(!confirm("Rimettere le schede della Home come all’inizio?"))return;localStorage.removeItem(K);L=null;
+    const def=["fare","kpi","sera","gg","top","feed","ric"];def.forEach(id=>H.appendChild(H.querySelector(':scope>[data-p="'+id+'"]')));fine();};
+  addEventListener("resize",()=>{if(L&&!H.classList.contains("ed"))applica();});
+  applica();
+})();
 </script>
 </body>
 </html>
