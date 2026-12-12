@@ -144,7 +144,12 @@ section.tab{display:none}section.tab.on{display:block}
 .sera a{display:block;color:var(--ink);text-decoration:none;font-size:.78rem;line-height:1.25}
 .sera img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:10px;display:block;margin-bottom:4px;background:var(--card2)}
 .sera small{color:var(--muted)}
-.tops{display:grid;gap:9px}
+.tops{display:grid;gap:9px;align-content:start;max-height:min(372px,60vh);overflow-y:auto;overscroll-behavior:contain;padding-right:6px;scrollbar-width:thin;scrollbar-color:var(--y) transparent}
+.pn[data-p="top"]{display:flex;flex-direction:column}.pn[data-p="top"] .tops{flex:1 1 auto;min-height:0}
+.pn[data-p="top"][style*="height"] .tops{max-height:none}
+.tops .n0{font:700 .8rem system-ui;color:var(--muted);min-width:1.6em;text-align:right}
+.tops .rg{grid-template-columns:auto 38px minmax(0,1fr) auto!important}
+.topsn{font-size:.8rem;color:var(--muted);font-weight:500;margin-left:6px;text-transform:none;letter-spacing:0}
 .tops .rg{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:10px;align-items:center}
 .tops img{width:38px;height:48px;object-fit:cover;border-radius:6px}
 .tops .nm{font-size:.88rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -275,7 +280,7 @@ body.fs #feed{max-height:none}
         <div class="pn" data-p="sera" style="grid-area:sera"><h3>🌙 Stasera <span id="seran"></span><button type="button" data-vai="eventi" data-g="0">Vedi tutti</button></h3><div class="sera" id="sera"></div></div>
         <div class="pn" data-p="gg" style="grid-area:gg"><h3>📆 Prossimi 14 giorni</h3><div class="gg" id="giorni"></div>
           <p class="leg"><span style="color:var(--r)">Rosso</span> = nessun evento, <span style="color:var(--y)">giallo</span> = pochi: sono i giorni in cui cercare locandine. Tocca un giorno per vedere i suoi eventi.</p></div>
-        <div class="pn" data-p="top" style="grid-area:top"><h3>🔥 Locandine più viste<button type="button" data-vai="stat">Tutte</button></h3><div class="tops" id="tops"></div></div>
+        <div class="pn" data-p="top" style="grid-area:top"><h3>🔥 Locandine più viste<span class="topsn" id="topsn"></span><button type="button" data-vai="stat">Tutte</button></h3><div class="tops" id="tops"></div></div>
         <div class="pn" data-p="feed" style="grid-area:feed"><h3>⚡ In diretta<span class="leg" style="margin-left:auto;text-transform:none;letter-spacing:0">cosa fanno le persone sul sito</span></h3><ul id="feed"></ul></div>
         <div class="pn" data-p="ric" style="grid-area:ric"><h3>🤖 Ricerca del mattino<button type="button" data-vai="ric">Dettagli</button></h3><div id="ricH"></div></div>
       </div>
@@ -531,10 +536,11 @@ function stasera(){
   $("sera").innerHTML=L.length?L.map(e=>'<a href="'+esc(linkEv(e))+'" target="_blank" rel="noopener"><img src="'+esc(mini(e))+'" data-f="'+esc(img(e))+'" onerror="fallback(this)" alt="" loading="lazy">'+esc(e.n)+'<br><small>'+esc(e.z)+'</small></a>').join(""):'<p class="leg">Nessun evento stasera.</p>';
 }
 function tops(){
-  const R=Object.entries(STAT).filter(([im])=>NOMI[im]&&!(RIT.tolti||[]).includes(im)).map(([im,c])=>({e:NOMI[im],v:(c.v||0)+(c.pg||0)})).sort((a,b)=>b.v-a.v).slice(0,6);
+  const R=Object.entries(STAT).filter(([im])=>NOMI[im]&&!(RIT.tolti||[]).includes(im)).map(([im,c])=>({e:NOMI[im],v:(c.v||0)+(c.pg||0)})).sort((a,b)=>b.v-a.v);
+  $("topsn").textContent=R.length?"("+R.length+")":"";
   if(!R.length){$("tops").innerHTML='<p class="leg">Ancora nessun dato.</p>';return;}
   const mx=R[0].v||1;
-  $("tops").innerHTML=R.map(r=>'<div class="rg"><img src="'+esc(mini(r.e))+'" data-f="'+esc(img(r.e))+'" onerror="fallback(this)" alt=""><div><div class="nm">'+esc(r.e.n)+'</div><div class="bar"><i style="width:'+Math.max(4,r.v/mx*100)+'%"></i></div></div><span class="v">'+r.v+'</span></div>').join("");
+  const sc=$("tops").scrollTop;$("tops").innerHTML=R.map((r,i)=>'<div class="rg"><span class="n0">'+(i+1)+'</span><img src="'+esc(mini(r.e))+'" data-f="'+esc(img(r.e))+'" onerror="fallback(this)" alt="" loading="lazy"><div><div class="nm">'+esc(r.e.n)+'</div><div class="bar"><i style="width:'+Math.max(4,r.v/mx*100)+'%"></i></div></div><span class="v">'+r.v+'</span></div>').join("");$("tops").scrollTop=sc;
 }
 /* ---- diretta: ogni minuto, senza premere niente ---- */
 const AZN={v:["👁","aperta"],pg:["📄","pagina aperta"],nav:["📍","Portami lì"],shr:["↗️","condivisa"],cal:["🗓","messa in calendario"],ig:["📸","Instagram aperto"],sv:["♥","salvata"],dl:["⬇️","scaricata"]};
