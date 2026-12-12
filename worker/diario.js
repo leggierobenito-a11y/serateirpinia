@@ -4,6 +4,7 @@
 import { DurableObject } from "cloudflare:workers";
 
 const GIORNI = 45;
+const oraRoma = t => +new Date(t).toLocaleString("en-GB", { timeZone: "Europe/Rome", hour: "2-digit", hourCycle: "h23" });
 const giornoRoma = t => new Date(t).toLocaleDateString("sv-SE", { timeZone: "Europe/Rome" });
 const T = s => String(s ?? "").replace(/[\u0000-\u001f]/g, " ").trim();
 
@@ -23,9 +24,20 @@ export class Diario extends DurableObject {
     this.sql.exec("CREATE TABLE IF NOT EXISTS vg(v TEXT, g TEXT, PRIMARY KEY(v,g))");
     this.sql.exec("CREATE TABLE IF NOT EXISTS sg(s TEXT, g TEXT, PRIMARY KEY(s,g))");
     this.sql.exec("CREATE TABLE IF NOT EXISTS vis(v TEXT PRIMARY KEY, primo TEXT)");
+    // visite per ora del giorno (ora italiana)
+    this.sql.exec("CREATE TABLE IF NOT EXISTS ore(g TEXT, h INTEGER, visite INTEGER DEFAULT 0, pagine INTEGER DEFAULT 0, azioni INTEGER DEFAULT 0, PRIMARY KEY(g,h))");
+    const oreVuote = !this.sql.exec("SELECT COUNT(*) n FROM ore").one().n;
     // la prima volta: ricostruisce i conteggi dalle azioni già registrate
     if (!this.sql.exec("SELECT COUNT(*) n FROM giorni").one().n && this.sql.exec("SELECT COUNT(*) n FROM log").one().n) {
       for (const r of this.sql.exec("SELECT t,v,s,tipo FROM log ORDER BY id").toArray()) this.conta(r);
+    } else if (oreVuote) {
+      // conteggi per giorno già fatti: ricostruisce solo quelli per ora
+      const viste = new Set();
+      for (const r of this.sql.exec("SELECT t,s,tipo FROM log ORDER BY id").toArray()) {
+        const g = giornoRoma(r.t), h = oraRoma(r.t), k = r.s + "|" + g, nuova = r.s && r.s !== "?" && !viste.has(k); viste.add(k);
+        this.sql.exec("INSERT OR IGNORE INTO ore(g,h) VALUES(?,?)", g, h);
+        this.sql.exec("UPDATE ore SET azioni=azioni+1, pagine=pagine+?, visite=visite+? WHERE g=? AND h=?", r.tipo === "pagina" ? 1 : 0, nuova ? 1 : 0, g, h);
+      }
     }
     this.ultRiep = 0;
   }
@@ -74,6 +86,9 @@ export class Diario extends DurableObject {
       this.sql.exec("INSERT OR IGNORE INTO vis(v,primo) VALUES(?,?)", r.v, g);
     }
     this.sql.exec("UPDATE giorni SET azioni=azioni+1, pagine=pagine+?, visite=visite+?, persone=persone+? WHERE g=?", r.tipo === "pagina" ? 1 : 0, vis, per, g);
+    const h = oraRoma(r.t);
+    this.sql.exec("INSERT OR IGNORE INTO ore(g,h) VALUES(?,?)", g, h);
+    this.sql.exec("UPDATE ore SET azioni=azioni+1, pagine=pagine+?, visite=visite+? WHERE g=? AND h=?", r.tipo === "pagina" ? 1 : 0, vis, g, h);
   }
   periodi() {
     const ora = Date.now(), oggi = giornoRoma(ora), ieri = giornoRoma(ora - 864e5), g7 = giornoRoma(ora - 6 * 864e5), g30 = giornoRoma(ora - 29 * 864e5), mese = oggi.slice(0, 8) + "01";
@@ -87,6 +102,13 @@ export class Diario extends DurableObject {
     return {
       oggi: P(oggi, oggi), ieri: P(ieri, ieri), sett: P(g7, oggi), mese: P(mese, oggi), mesePrima: P(mp, mpf), trenta: P(g30, oggi), tot, nuovi30: nuovi,
       giorni: this.sql.exec("SELECT g, visite, persone, pagine FROM giorni WHERE g >= ? ORDER BY g", g30).toArray(),
+      ore: {
+        oggi: this.sql.exec("SELECT h, visite, pagine FROM ore WHERE g = ? ORDER BY h", oggi).toArray(),
+        ieri: this.sql.exec("SELECT h, visite, pagine FROM ore WHERE g = ? ORDER BY h", ieri).toArray(),
+        // media per ora negli ultimi 30 giorni (solo i giorni in cui il conteggio era attivo)
+        media: this.sql.exec("SELECT h, ROUND(SUM(visite)*1.0/MAX(1,(SELECT COUNT(*) FROM giorni WHERE g >= ?)),1) visite, SUM(visite) tot FROM ore WHERE g >= ? GROUP BY h ORDER BY h", g30, g30).toArray(),
+        ora: oraRoma(ora),
+      },
     };
   }
   riepilogo() {

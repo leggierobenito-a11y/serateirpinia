@@ -198,6 +198,17 @@ section.tab{display:none}section.tab.on{display:block}
 .visb i.og{background:var(--g)}
 .visb i:hover::after,.visb i:focus::after{content:attr(data-t);position:absolute;bottom:calc(100% + 4px);left:50%;transform:translateX(-50%);white-space:nowrap;background:#000;color:#fff;font:600 .72rem system-ui;padding:3px 6px;border-radius:6px;z-index:3}
 .visb .ax{position:absolute;bottom:0;font-size:.68rem;color:var(--muted)}
+
+.vore{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+.voh{display:flex;flex-wrap:wrap;align-items:center;gap:8px;justify-content:space-between;font-size:.9rem}
+.vot{display:flex;gap:6px}.vot button{font:600 .76rem system-ui;padding:5px 10px;border-radius:99px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.vot button.on{background:var(--y);border-color:var(--y);color:#0B0F17}
+.vob{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));align-items:end;gap:2px;height:110px;margin-top:12px;padding-bottom:20px;position:relative}
+.vob i{display:block;background:linear-gradient(180deg,var(--y),#c98d12);border-radius:3px 3px 1px 1px;position:relative;cursor:pointer;min-height:2px}
+.vob i.ad{background:var(--g)}.vob i.fu{background:rgba(255,255,255,.08)}
+.vob i:hover::after,.vob i:focus::after{content:attr(data-t);position:absolute;bottom:calc(100% + 4px);left:50%;transform:translateX(-50%);white-space:nowrap;background:#000;color:#fff;font:600 .72rem system-ui;padding:3px 6px;border-radius:6px;z-index:3}
+.vob .hx{position:absolute;bottom:0;font-size:.66rem;color:var(--muted);transform:translateX(-50%)}
+.vop{font-size:.84rem;margin:6px 0 0;color:var(--muted)}.vop b{color:var(--ink)}
 .drie{margin-top:10px;font-size:.85rem}.drie summary{cursor:pointer;color:var(--y);font-weight:600}
 .drie .rgr{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));margin-top:10px}
 .drie h4{margin:0 0 4px;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
@@ -322,7 +333,10 @@ body.fs #feed{max-height:62vh}
       <div class="home">
         <div class="pn" data-p="fare" style="grid-area:fare"><h3>✅ Da fare oggi</h3><div id="fare"></div></div>
         <div data-p="kpi" style="grid-area:kpi"><div class="kpi" id="pano"></div></div>
-        <div class="pn" data-p="vis" style="grid-area:vis"><h3>📈 Visite al sito<span class="topsn" id="visdal"></span></h3><div class="visg" id="visg"><p class="leg">I numeri arrivano appena il pannello si collega in diretta.</p></div><div class="visb" id="visb" aria-label="Visite degli ultimi 30 giorni"></div><p class="leg" id="visl"></p></div>
+        <div class="pn" data-p="vis" style="grid-area:vis"><h3>📈 Visite al sito<span class="topsn" id="visdal"></span></h3><div class="visg" id="visg"><p class="leg">I numeri arrivano appena il pannello si collega in diretta.</p></div><div class="visb" id="visb" aria-label="Visite degli ultimi 30 giorni"></div>
+          <div class="vore"><div class="voh"><b>🕒 Visite per ora</b><span class="vot" id="vot"><button type="button" data-o="oggi" class="on">Oggi</button><button type="button" data-o="ieri">Ieri</button><button type="button" data-o="media">Media 30 giorni</button></span></div>
+          <div class="vob" id="vob" aria-label="Visite per ora del giorno"></div><p class="vop" id="vop"></p></div>
+          <p class="leg" id="visl"></p></div>
         <div class="pn" data-p="sera" style="grid-area:sera"><h3>🌙 Stasera <span id="seran"></span><button type="button" data-vai="eventi" data-g="0">Vedi tutti</button></h3><div class="sera" id="sera"></div></div>
         <div class="pn" data-p="gg" style="grid-area:gg"><h3>📆 Prossimi 14 giorni</h3><div class="gg" id="giorni"></div>
           <p class="leg"><span style="color:var(--r)">Rosso</span> = nessun evento, <span style="color:var(--y)">giallo</span> = pochi: sono i giorni in cui cercare locandine. Tocca un giorno per vedere i suoi eventi.</p></div>
@@ -1004,7 +1018,7 @@ function visRender(P){
   const C=[["oggi","Oggi",P.oggi,var_(P.oggi.visite,P.ieri.visite)+(P.ieri.visite?" rispetto a ieri":"")],["ieri","Ieri",P.ieri,""],["sett","Ultimi 7 giorni",P.sett,""],["mese","Mese di "+mn,P.mese,P.mesePrima&&P.mesePrima.visite?"mese scorso: "+f(P.mesePrima.visite):""],["trenta","Ultimi 30 giorni",P.trenta,P.nuovi30?f(P.nuovi30)+" persone nuove":""],["tot","Dal primo giorno",P.tot,""]];
   $("visg").innerHTML=C.map(([k,t,x,extra])=>{const cambiato=VISPRIMA&&VISPRIMA[k]&&VISPRIMA[k].visite!==x.visite;
     return '<div class="vc'+(cambiato?" flash":"")+'"><div class="t">'+t+'</div><div class="n">'+f(x.visite)+'</div><small>visite · <b>'+f(x.persone)+'</b> persone<br>'+f(x.pagine)+' pagine viste'+(extra?'<br>'+extra:'')+'</small></div>';}).join("");
-  VISPRIMA=P;
+  VISPRIMA=P;oreRender(P.ore);
   if(P.tot&&P.tot.dal)$("visdal").textContent="dal "+new Date(P.tot.dal+"T12:00").toLocaleDateString("it-IT",{day:"numeric",month:"short",year:"numeric"});
   // ultimi 30 giorni
   const G={};(P.giorni||[]).forEach(d=>G[d.g]=d);const L=[];for(let i=29;i>=0;i--){const d=new Date(Date.now()-i*864e5).toLocaleDateString("sv-SE",{timeZone:"Europe/Rome"});L.push(G[d]||{g:d,visite:0,persone:0,pagine:0});}
@@ -1012,6 +1026,24 @@ function visRender(P){
   $("visb").innerHTML=L.map((d,i)=>'<i tabindex="0" class="'+(i===29?"og":"")+'" style="height:'+Math.max(2,d.visite/mx*100)+'%" data-t="'+new Date(d.g+"T12:00").toLocaleDateString("it-IT",{weekday:"short",day:"numeric",month:"short"})+": "+d.visite+" visite, "+d.persone+' persone"></i>').join("")+'<span class="ax" style="left:0">'+new Date(L[0].g+"T12:00").toLocaleDateString("it-IT",{day:"numeric",month:"short"})+'</span><span class="ax" style="right:0">oggi</span>';
   $("visl").textContent="Visita = una persona che apre il sito (se torna dopo aver chiuso il browser conta come nuova visita). Persone = telefoni o computer diversi. Tocca una barra per vedere il giorno.";
 }
+
+var VORE="oggi",VOREP=null;
+function oreRender(O){
+  if(O)VOREP=O;O=VOREP;if(!O)return;
+  const L=O[VORE]||[],M={};L.forEach(x=>M[x.h]=x);
+  const V=[];for(let h=0;h<24;h++)V.push(M[h]?+M[h].visite:0);
+  const mx=Math.max(1,...V),tot=V.reduce((a,b)=>a+b,0);
+  const fmt=v=>VORE==="media"?String(v).replace(".",","):v;
+  $("vob").innerHTML=V.map((v,h)=>{const fut=VORE==="oggi"&&h>O.ora,ad=VORE==="oggi"&&h===O.ora;
+    return '<i tabindex="0" class="'+(ad?"ad":fut?"fu":"")+'" style="height:'+(fut?2:Math.max(2,v/mx*100))+'%" data-t="'+String(h).padStart(2,"0")+':00–'+String((h+1)%24).padStart(2,"0")+':00 · '+fmt(v)+(VORE==="media"?" visite in media":" visite")+'"></i>';}).join("")
+    +[0,6,12,18].map(h=>'<span class="hx" style="left:'+(h/24*100)+'%;transform:none">'+h+':00</span>').join("")+'<span class="hx" style="right:0;transform:none">24:00</span>';
+  if(!tot){$("vop").textContent=VORE==="oggi"?"Ancora nessuna visita oggi.":"Nessun dato.";return;}
+  const top=V.map((v,h)=>[v,h]).sort((a,b)=>b[0]-a[0]).slice(0,3).filter(x=>x[0]>0);
+  const fasce=[["notte (0–6)",0,6],["mattina (6–12)",6,12],["pomeriggio (12–18)",12,18],["sera (18–24)",18,24]].map(([n,a,b])=>[n,V.slice(a,b).reduce((x,y)=>x+y,0)]);
+  const fm=fasce.slice().sort((a,b)=>b[1]-a[1])[0];
+  $("vop").innerHTML='Ora di punta: <b>'+top.map(x=>x[1]+":00–"+(x[1]+1)+":00 ("+fmt(x[0])+")").join("</b>, <b>")+'</b><br>Fascia con più visite: <b>'+fm[0]+'</b>, '+Math.round(fm[1]/tot*100)+'% delle visite'+(VORE==="media"?" (media degli ultimi 30 giorni)":"");
+}
+document.addEventListener("click",e=>{const b=e.target.closest("#vot [data-o]");if(!b)return;VORE=b.dataset.o;$("vot").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));oreRender();});
 /* ===== Collegamento in diretta (WebSocket): ogni azione arriva nell'istante in cui succede ===== */
 var WSOK=false,WS=null,WSRIT=1500,WSPING=0,SSERVER={},PEND=[];const SEEN=new Set();
 const AK={locandina:"v",portami:"nav",condividi:"shr",calendario:"cal",instagram:"ig",salva:"sv",scarica:"dl"};
