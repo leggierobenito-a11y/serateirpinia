@@ -2,7 +2,7 @@
  "rapporti": [
   {
    "data": "2026-12-12",
-   "nota": "Ricerca del mattino del 12 dicembre (partita in ritardo). Il Falò dell’Immacolata di Pietradefusi esce dai sospesi: la locandina ufficiale ora dice «Rinviato al 13 dicembre». Da controllare: il Concerto di Natale a Luogosano (23 dicembre) è sul sito due volte, quello che hai mandato tu e quello accettato dal pannello: togli quello del pannello dalla scheda Eventi. Forever Young al Duomo (13 dicembre): la locandina dice ore 21:00, il programma del Comune riportato da Ci Vuole Costanza dice ore 20:00; non l’ho cambiato. brokeless.it: nessun evento nuovo.",
+   "nota": "Ricerca del mattino del 12 dicembre (partita in ritardo). Il Falò dell’Immacolata di Pietradefusi esce dai sospesi: la locandina ufficiale ora dice «Rinviato al 13 dicembre». Da controllare: il Concerto di Natale a Luogosano (23 dicembre) è sul sito due volte, quello che hai mandato tu e quello accettato dal pannello: togli quello del pannello dalla scheda Eventi. Forever Young al Duomo (13 dicembre): la locandina dice ore 21:00, il programma del Comune riportato da Ci Vuole Costanza dice ore 20:00; non l’ho cambiato. brokeless.it: nessun evento nuovo. Nel pomeriggio aggiunta la nuova fonte iltaccodibacco.it: 2 eventi in più da approvare.",
    "proposti": [
     {
      "n": "Falò dell’Immacolata",
@@ -52,6 +52,18 @@
      "s": "2026-12-31",
      "im": "cenonesansilvestroblackwolf",
      "fonte": "https://lamiacampania.it/eventi/?event_slug=cenone-di-san-silvestro-Z2YTZalB3"
+    },
+    {
+     "n": "Christmas Experience da Urciuolo Vini",
+     "z": "Forino",
+     "s": "2026-12-13",
+     "fonte": "https://iltaccodibacco.it/campania/eventi/339936.html"
+    },
+    {
+     "n": "Danilo Sacco canta Guccini",
+     "z": "Lacedonia",
+     "s": "2027-01-16",
+     "fonte": "https://iltaccodibacco.it/campania/eventi/340287.html"
     }
    ],
    "aggiornati": [],
