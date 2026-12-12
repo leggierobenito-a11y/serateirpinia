@@ -1,3 +1,4 @@
+import { leggiDiario } from "./diario.js";
 import { leggiApprovati } from "./approvati.js";
 import { leggiLocandina } from "./leggi.js";
 // /api/admin: solo per te. Serve la password impostata su Cloudflare come ADMIN_PASSWORD.
@@ -43,6 +44,8 @@ export async function onRequest({ request, env }) {
     return j({ errore: "Password sbagliata." }, 401);
   }
   if (request.method === "GET") {
+    // diario in diretta di tutto quello che succede sul sito
+    if (new URL(request.url).searchParams.has("diario")) return j(await leggiDiario(env, request.url));
     // aggiornamento in diretta del pannello (ogni 30 secondi): solo statistiche e numero di proposte, con poche letture
     if (new URL(request.url).searchParams.has("vivo")) {
       const stat = {};

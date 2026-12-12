@@ -14,5 +14,8 @@
   }
   // Workers AI: legge le locandine caricate nel pannello e compila i campi (piano gratuito, nessuna chiave da impostare)
   ,"ai": { "binding": "AI" }
+  // Diario in diretta (Durable Object con SQLite, piano gratuito): ogni azione delle persone sul sito, per il pannello
+  ,"durable_objects": { "bindings": [{ "name": "DIARIO", "class_name": "Diario" }] }
+  ,"migrations": [{ "tag": "v1", "new_sqlite_classes": ["Diario"] }]
   ,"kv_namespaces": [{ "binding": "SERATE", "id": "0dfd3a7b2b9640d19c55563e4dd97340" }]
 }

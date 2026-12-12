@@ -155,9 +155,32 @@ section.tab{display:none}section.tab.on{display:block}
 .tops .nm{font-size:.88rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tops .bar{height:7px;border-radius:9px;background:var(--card2);margin-top:5px;overflow:hidden}.tops .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--y),#ffd77a);border-radius:9px;transition:width .8s}
 .tops .v{font:700 1.05rem system-ui;color:var(--y);font-variant-numeric:tabular-nums}
-#feed{list-style:none;margin:0;padding:0;max-height:360px;overflow-y:auto}
+#feed{list-style:none;margin:0;padding:0 4px 0 0;max-height:430px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--y) transparent}
 #feed li{display:flex;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:.88rem}#feed li:first-child{border-top:0}
 #feed time{color:var(--muted);font-variant-numeric:tabular-nums;flex:0 0 auto}
+/* diario in diretta */
+.pn[data-p="feed"]{display:flex;flex-direction:column}
+.pn[data-p="feed"] #feed{flex:1 1 auto;min-height:0}
+.pn[data-p="feed"][style*="height"] #feed{max-height:none}
+.donl{margin-left:auto;font:700 .8rem system-ui;color:var(--g);text-transform:none;letter-spacing:0;white-space:nowrap}
+.donl::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--g);margin-right:6px;vertical-align:1px;animation:pls 1.6s infinite}
+@keyframes pls{50%{opacity:.25}}
+.dsum{font-size:.85rem;color:var(--muted);margin:-4px 0 10px;line-height:1.5}.dsum b{color:var(--ink)}
+.dfil{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:4px;scrollbar-width:none}
+.dfil button{flex:0 0 auto;font:600 .78rem system-ui;padding:6px 10px;border-radius:99px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;white-space:nowrap}
+.dfil button.on{background:var(--y);border-color:var(--y);color:#0B0F17}
+.dchi{display:flex;align-items:center;gap:8px;font-size:.85rem;margin-bottom:6px}.dchi button{margin-left:auto}
+#feed li{align-items:flex-start}
+#feed .dic{flex:0 0 22px;text-align:center}
+#feed .dtx{min-width:0;flex:1}
+#feed .dtx b{font-weight:600;display:block;overflow-wrap:anywhere}
+#feed .dtx small{display:block;color:var(--muted);font-size:.76rem;margin-top:2px}
+#feed .vis{border:0;background:none;padding:0;font:inherit;cursor:pointer;font-weight:700}
+.drie{margin-top:10px;font-size:.85rem}.drie summary{cursor:pointer;color:var(--y);font-weight:600}
+.drie .rgr{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));margin-top:10px}
+.drie h4{margin:0 0 4px;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.drie ol{margin:0;padding-left:18px}.drie li{margin:2px 0}
+
 #feed li.nw{animation:fl 2s}
 #ricH .rr{padding:4px 0}
 .stbtn{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
@@ -177,7 +200,7 @@ body.fs .top{margin:0 -2vw 18px;padding:10px 2vw 0}
 @media (orientation:landscape){body.fs{font-size:clamp(16px,.95vw,26px)}}
 @media (orientation:portrait){body.fs{font-size:clamp(16px,1.6vw,28px)}}
 body.fs .kpi b{font-size:2.4em}
-body.fs #feed{max-height:none}
+body.fs #feed{max-height:62vh}
 @media (min-width:1100px) and (orientation:landscape){body.fs .kpi{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (orientation:portrait){body.fs .home{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"fare kpi" "gg gg" "sera top" "feed ric"}body.fs .kpi{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .login{max-width:420px;margin:12vh auto 0}
@@ -281,7 +304,13 @@ body.fs #feed{max-height:none}
         <div class="pn" data-p="gg" style="grid-area:gg"><h3>📆 Prossimi 14 giorni</h3><div class="gg" id="giorni"></div>
           <p class="leg"><span style="color:var(--r)">Rosso</span> = nessun evento, <span style="color:var(--y)">giallo</span> = pochi: sono i giorni in cui cercare locandine. Tocca un giorno per vedere i suoi eventi.</p></div>
         <div class="pn" data-p="top" style="grid-area:top"><h3>🔥 Locandine più viste<span class="topsn" id="topsn"></span><button type="button" data-vai="stat">Tutte</button></h3><div class="tops" id="tops"></div></div>
-        <div class="pn" data-p="feed" style="grid-area:feed"><h3>⚡ In diretta<span class="leg" style="margin-left:auto;text-transform:none;letter-spacing:0">cosa fanno le persone sul sito</span></h3><ul id="feed"></ul></div>
+        <div class="pn" data-p="feed" style="grid-area:feed"><h3>⚡ In diretta<span class="donl" id="donl"></span></h3>
+          <div class="dsum" id="dsum">Tutto quello che le persone fanno sul sito, in tempo reale.</div>
+          <div class="dfil" id="dfil"><button type="button" data-f="tutto" class="on">Tutto</button><button type="button" data-f="pag">📄 Pagine</button><button type="button" data-f="loc">👁 Locandine</button><button type="button" data-f="az">🧭 Portami, condividi, salva</button><button type="button" data-f="cer">🔎 Ricerche e filtri</button><button type="button" data-f="pul">👆 Pulsanti e link</button></div>
+          <div class="dchi" id="dchi" hidden></div>
+          <ul id="feed"></ul>
+          <details class="drie" id="drie"><summary>📊 Riepilogo di oggi: da dove arrivano, città, pagine, ricerche</summary><div id="driep"></div></details>
+        </div>
         <div class="pn" data-p="ric" style="grid-area:ric"><h3>🤖 Ricerca del mattino<button type="button" data-vai="ric">Dettagli</button></h3><div id="ricH"></div></div>
       </div>
     </section>
@@ -547,6 +576,7 @@ const AZN={v:["👁","aperta"],pg:["📄","pagina aperta"],nav:["📍","Portami 
 let FEED=[];try{FEED=JSON.parse(localStorage.getItem("si_feed")||"[]");}catch(_){}
 const hhmm=t=>new Date(t).toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"});
 function feedRender(nuovi){
+  if(DOK)return;
   $("feed").innerHTML=FEED.length?FEED.map((x,i)=>'<li'+(i<nuovi?' class="nw"':"")+'><time>'+esc(hhmm(x.t))+'</time><span>'+esc(x.s)+'</span></li>').join(""):'<li><span class="leg">Qui compare in tempo reale chi apre le locandine, preme Portami lì, condivide o salva. Lascia il pannello aperto.</span></li>';
 }
 function feedDiff(prima,dopoS,via){
@@ -854,7 +884,7 @@ async function entra(){
   $("lerr").textContent="";
   try{await carica();localStorage.setItem("si_admin",PW);$("login").hidden=true;$("app").hidden=false;
     try{const prima=JSON.parse(localStorage.getItem("si_snap")||"null");if(prima)feedDiff(prima,STAT,"prima");}catch(_){}
-    localStorage.setItem("si_snap",JSON.stringify(STAT));feedRender(0);ULT=Date.now();
+    localStorage.setItem("si_snap",JSON.stringify(STAT));feedRender(0);diario();ULT=Date.now();
     const t=localStorage.getItem("si_tab");if(t&&document.querySelector('section.tab[data-t="'+t+'"]'))vai(t);}
   catch(e){$("lerr").textContent=e.message;$("login").hidden=false;$("app").hidden=true;}
 }
@@ -867,6 +897,64 @@ $("login").onsubmit=e=>{e.preventDefault();PW=$("pw").value;entra();};
 $("esci").onclick=()=>{if(fsOn())fsToggle();localStorage.removeItem("si_admin");PW="";$("pw").value="";$("app").hidden=true;$("login").hidden=false;};
 if(PW)entra();
 
+
+/* ===== Diario in diretta: ogni azione delle persone sul sito ===== */
+var DOK=null,DR=[],DMAX=0,DF="tutto",DCHI="",DRI=null,DPOLL=false;
+const DG={pag:["pagina","scorri","esci","app"],loc:["locandina","zoom"],az:["portami","condividi","salva","calendario","instagram","scarica"],cer:["cerca","filtro","data","zona"],pul:["clic","link","mappa","modulo","errore"]};
+const DIC={pagina:"📄",clic:"👆",locandina:"👁",cerca:"🔎",filtro:"🎛",data:"📅",zona:"📍",mappa:"🗺",condividi:"↗️",portami:"🧭",salva:"♥",calendario:"🗓",instagram:"📸",scarica:"⬇️",link:"🔗",modulo:"📨",zoom:"🔍",scorri:"📜",app:"📲",esci:"🚪",errore:"⚠️"};
+const q=t=>"«"+t+"»";
+function dFrase(r){const c=r.cosa||"",d=r.dett||"";switch(r.tipo){
+  case"pagina":return "Ha aperto "+(c?q(c):"una pagina")+(d?" · "+d:"");
+  case"locandina":return "Ha aperto la locandina "+q(c);
+  case"cerca":return "Ha cercato "+q(c);
+  case"filtro":return "Ha scelto il filtro "+q(c);
+  case"data":return "Ha scelto la data "+c;
+  case"zona":return "Ha scelto la zona "+q(c);
+  case"mappa":return "Sulla mappa: "+c;
+  case"condividi":return "Ha condiviso "+q(c);
+  case"portami":return "Ha premuto Portami lì: "+c;
+  case"salva":return "Ha salvato "+q(c);
+  case"calendario":return "Ha messo in calendario "+q(c);
+  case"instagram":return "Ha aperto Instagram"+(c?": "+c:"");
+  case"scarica":return "Ha scaricato la locandina "+q(c);
+  case"link":return "Ha premuto il link "+q(c)+(d?" → "+d:"");
+  case"modulo":return "Ha inviato il modulo "+q(c.replace(/ inviato$/,""));
+  case"zoom":return "Ha ingrandito la locandina";
+  case"scorri":return "Ha scorso "+c+(r.pag?" in "+r.pag:"");
+  case"app":return "Ha installato l’app 📲";
+  case"esci":return "Ha lasciato "+q(c)+(d?" dopo "+d.replace(" sulla pagina",""):"");
+  case"errore":return "Errore sul sito: "+c+(d?" ("+d+")":"");
+  default:return "Ha premuto "+q(c);}}
+const dChi=v=>(v||"?").slice(-3).toUpperCase();
+const dCol=v=>{let h=0;for(const ch of v||"")h=(h*31+ch.charCodeAt(0))%360;return "hsl("+h+",80%,65%)";};
+function diarioRender(nuovi){
+  if(!DOK)return;
+  const R=DR.filter(r=>(DF==="tutto"||DG[DF].includes(r.tipo))&&(!DCHI||r.v===DCHI));
+  const sc=$("feed").scrollTop;
+  $("feed").innerHTML=R.length?R.slice(0,400).map(r=>{const nw=nuovi&&r.id>DMAX-nuovi;
+    return '<li'+(r._n?' class="nw"':'')+'><time>'+new Date(r.t).toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit",second:"2-digit"})+'</time><span class="dic">'+(DIC[r.tipo]||"•")+'</span><div class="dtx"><b>'+esc(dFrase(r))+'</b><small>'+esc([r.disp,r.citta,r.fonte&&r.fonte!=="Diretto"?"da "+r.fonte:""].filter(Boolean).join(" · "))+' · <button type="button" class="vis" data-v="'+esc(r.v)+'" style="color:'+dCol(r.v)+'">👤 '+esc(dChi(r.v))+'</button></small></div></li>';}).join(""):'<li><span class="leg">'+(DR.length?"Niente con questo filtro, per ora.":"Qui compare in tempo reale tutto quello che fanno le persone sul sito: pagine aperte, locandine, pulsanti, ricerche, filtri, mappa. Lascia il pannello aperto.")+'</span></li>';
+  $("feed").scrollTop=sc;DR.forEach(r=>delete r._n);
+  if(DRI){const I=DRI;
+    $("donl").textContent=I.online+" online ora";
+    $("dsum").innerHTML='Oggi: <b>'+I.visitatori+'</b> persone ('+I.visite+' visite) · <b>'+I.azioni+'</b> azioni'+(I.ieri?' · ieri '+I.ieri+' persone':'');
+    const ol=(t,L,f)=>'<div><h4>'+t+'</h4>'+(L&&L.length?'<ol>'+L.map(x=>'<li>'+esc(f(x))+'</li>').join("")+'</ol>':'<span class="leg">—</span>')+'</div>';
+    $("driep").innerHTML='<div class="rgr">'+ol("Da dove arrivano",I.fonti,x=>x.fonte+": "+x.n+" visite")+ol("Città (circa)",I.citta,x=>x.citta+": "+x.n)+ol("Pagine più aperte",I.pagine,x=>(x.pag||"/")+": "+x.n)+ol("Ricerche (7 giorni)",I.ricerche,x=>x.cosa+": "+x.n)+'</div>';}
+  if(DCHI){const r=DR.find(x=>x.v===DCHI);$("dchi").hidden=false;$("dchi").innerHTML='Stai seguendo solo <b style="color:'+dCol(DCHI)+'">👤 '+esc(dChi(DCHI))+'</b>'+(r?' ('+esc([r.disp,r.citta].filter(Boolean).join(", "))+')':'')+'<button type="button" class="ib" id="dchix">✕ Tutti</button>';$("dchix").onclick=()=>{DCHI="";$("dchi").hidden=true;diarioRender(0);};}
+  else $("dchi").hidden=true;
+}
+async function diario(){
+  if(DPOLL||document.hidden||$("app").hidden)return;DPOLL=true;
+  try{const o=await api("GET",null,"?diario=1&n=300"+(DMAX?"&dopo="+DMAX:""));
+    if(o.manca){DOK=false;feedRender(0);return;}
+    const prima=DOK;DOK=true;const N=o.righe||[];
+    if(N.length){if(DMAX)N.forEach(r=>r._n=1);DR=N.concat(DR).slice(0,1500);DMAX=Math.max(DMAX,...N.map(r=>r.id));}
+    DRI=o.riep;diarioRender(N.length);
+  }catch(_){}finally{DPOLL=false;}
+}
+$("dfil").onclick=e=>{const b=e.target.closest("[data-f]");if(!b)return;DF=b.dataset.f;$("dfil").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));diarioRender(0);};
+$("feed").addEventListener("click",e=>{const b=e.target.closest(".vis");if(!b)return;DCHI=b.dataset.v;diarioRender(0);$("feed").scrollTop=0;});
+setInterval(diario,8000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)diario();});
 /* ===== Home: schede spostabili e ridimensionabili (salvate su questo dispositivo) ===== */
 (function(){
   const H=document.querySelector(".home"),K="si_home_layout",DEF=["fare","kpi","sera","gg","top","feed","ric"];
