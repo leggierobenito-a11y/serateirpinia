@@ -19,24 +19,55 @@
       sessionStorage.setItem("si_f", F);
     }
   } catch (e) { F = ""; }
+  // dettagli tecnici (niente dati personali): browser, sistema, schermo, lingua, numero della visita
+  var ua = navigator.userAgent, I = {};
+  try {
+    I.b = /Instagram/.test(ua) ? "Instagram (app)" : /FBAN|FBAV|FB_IAB/.test(ua) ? "Facebook (app)" : /musical_ly|TikTok|BytedanceWebview/i.test(ua) ? "TikTok (app)" :
+      /WhatsApp/i.test(ua) ? "WhatsApp" : /EdgiOS|Edg\//.test(ua) ? "Edge" : /SamsungBrowser/.test(ua) ? "Samsung Internet" : /OPR\/|OPiOS/.test(ua) ? "Opera" :
+      /CriOS|Chrome\//.test(ua) ? "Chrome" : /FxiOS|Firefox\//.test(ua) ? "Firefox" : /Safari\//.test(ua) ? "Safari" : "Altro";
+    var m = ua.match(/OS (\d+)[_.](\d+)/); if (/iPhone|iPad|iPod/.test(ua) && m) I.os = "iOS " + m[1] + "." + m[2];
+    else if ((m = ua.match(/Android (\d+(\.\d+)?)/))) I.os = "Android " + m[1];
+    else if (/Windows NT 10/.test(ua)) I.os = "Windows 10/11"; else if ((m = ua.match(/Mac OS X (\d+)[_.](\d+)/))) I.os = "macOS " + m[1] + "." + m[2];
+    if ((m = ua.match(/Android [^;)]*; (?:[a-z]{2}-[a-z]{2}; )?([^;)]+?)(?: Build|\))/i))) I.mod = m[1].trim();
+    I.sc = screen.width + "×" + screen.height + (devicePixelRatio > 1 ? " @" + Math.round(devicePixelRatio * 10) / 10 + "x" : "");
+    I.l = navigator.language || "";
+    var cn = navigator.connection; if (cn && cn.effectiveType) I.con = cn.effectiveType + (cn.saveData ? " (risparmio dati)" : "");
+    I.tema = matchMedia("(prefers-color-scheme: dark)").matches ? "scuro" : "chiaro";
+    var nv = +(localStorage.getItem("si_n") || 0);
+    if (!sessionStorage.getItem("si_nv")) { nv++; localStorage.setItem("si_n", nv); sessionStorage.setItem("si_nv", "1"); }
+    I.n = nv; I.d0 = localStorage.getItem("si_d0") || (localStorage.setItem("si_d0", new Date().toISOString().slice(0, 10)), new Date().toISOString().slice(0, 10));
+    try { I.r = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, "") : ""; } catch (e) {}
+    var sp = new URLSearchParams(location.search); if (sp.get("utm_campaign") || sp.get("utm_source")) I.c = [sp.get("utm_source"), sp.get("utm_campaign")].filter(Boolean).join(" / ");
+  } catch (e) {}
   var Q = [], pag = location.pathname + (location.search && !/fbclid|igsh/.test(location.search) ? location.search : "");
   var titolo = (document.querySelector("h1") || {}).textContent || document.title || pag;
   titolo = titolo.replace(/\s+/g, " ").trim().slice(0, 90);
   function invia() {
     if (!Q.length) return;
-    var b = JSON.stringify({ v: V, s: S, f: F, a: Q.splice(0, 60) });
+    var b = JSON.stringify({ v: V, s: S, f: F, i: I, a: Q.splice(0, 60) });
     try { if (navigator.sendBeacon && navigator.sendBeacon("/api/log", new Blob([b], { type: "text/plain" }))) return; } catch (e) {}
     try { fetch("/api/log", { method: "POST", body: b, keepalive: true }).catch(function () {}); } catch (e) {}
   }
-  var ultimoEsplicito = 0;
+  var da = function (d) { return (/^elenco/.test(d) ? "dall’" : /^(carosello|menu|fondo)/.test(d) ? "dal " : /^(mappa|scheda|sezione|finestra)/.test(d) ? "dalla " : "da ") + d; };
+  var ultimoEsplicito = 0, CTX = { t: 0, dove: "" }, LOC = null;
   function log(tipo, cosa, dett, esplicito) {
-    if (esplicito) ultimoEsplicito = Date.now();
+    if (esplicito) {
+      ultimoEsplicito = Date.now();
+      if (tipo === "locandina") { dett = Date.now() - CTX.t < 1500 && CTX.dove ? da(CTX.dove) : /[?&]e=/.test(location.search) && !LOC ? "da un link condiviso" : (dett || ""); LOC = { n: cosa, t: Date.now() }; }
+      else if (!dett && Date.now() - CTX.t < 1500 && CTX.dove) dett = CTX.dove;
+    }
     Q.push({ t: Date.now(), tipo: tipo, cosa: String(cosa || "").slice(0, 120), pag: pag, dett: String(dett || "").slice(0, 160) });
     if (Q.length > 40) invia();
   }
   window.siLog = function (tipo, cosa, dett) { log(tipo, cosa, dett, true); };
+  // quanto tempo resta aperta una locandina (o un altro riquadro)
+  document.addEventListener("close", function (e) {
+    var d = e.target; if (!d || d.tagName !== "DIALOG") return;
+    if (LOC && (d.id === "dlg" || /\bsi\b/.test(d.className))) { log("chiudi", LOC.n, "guardata per " + Math.max(1, Math.round((Date.now() - LOC.t) / 1000)) + " s"); LOC = null; }
+    else if (d.id === "zoom") log("chiudi", "locandina a schermo intero", "");
+  }, true);
   setInterval(invia, 4000);
-  addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") { log("esci", titolo, Math.round((Date.now() - T0) / 1000) + " s sulla pagina"); invia(); } });
+  addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") { var sec = Math.round((Date.now() - T0) / 1000); log("esci", titolo, (sec >= 60 ? Math.floor(sec / 60) + " min " + (sec % 60) + " s" : sec + " s") + " sulla pagina"); invia(); } });
   addEventListener("pagehide", invia);
   var T0 = Date.now();
   var prima = true; try { prima = !sessionStorage.getItem("si_p"); sessionStorage.setItem("si_p", "1"); } catch (e) {}
@@ -51,7 +82,16 @@
   document.addEventListener("click", function (e) {
     var el = e.target.closest && e.target.closest("a,button,[role=button],label,summary,select,input,.chip,.card,[data-im],.leaflet-marker-icon,img");
     if (!el) return;
-    var t0 = Date.now();
+    var t0 = Date.now(), dove = "";
+    var lst = el.closest(".card[data-i],[data-im]");
+    if (el.closest("#cf")) dove = "carosello in alto";
+    else if (el.closest(".leaflet-container")) dove = "mappa";
+    else if (el.closest("dialog")) { var dg = el.closest("dialog"); dove = dg.id === "dlg" || /\bsi\b/.test(dg.className) ? "scheda della locandina" : (dg.getAttribute("aria-label") || "finestra"); }
+    else if (lst && lst.parentElement) { var fr = [].filter.call(lst.parentElement.children, function (x) { return x.matches(".card,[data-im]"); }); dove = "elenco eventi, " + (fr.indexOf(lst) + 1) + "ª locandina"; }
+    else if (el.closest("header,nav,.top,.menu")) dove = "menu in alto";
+    else if (el.closest("footer")) dove = "fondo pagina";
+    else { var sx = el.closest("section[id],div[id]"); if (sx && sx.id) dove = "sezione " + sx.id; }
+    CTX = { t: t0, dove: dove };
     setTimeout(function () {
       if (ultimoEsplicito >= t0) return; // già registrato con più dettagli (locandina, Portami lì…)
       var tipo = "clic", cosa = testo(el), dett = "";
@@ -70,6 +110,7 @@
       if (el.tagName === "INPUT" && /text|search|date|email|tel|number/.test(el.type)) return; // si registra quando si scrive o si sceglie
       if (el.tagName === "SELECT") return;
       if (!cosa) cosa = el.tagName.toLowerCase();
+      if (dove && tipo !== "mappa") dett = dett ? dett + " · " + dove : dove;
       log(tipo, cosa, dett);
     }, 0);
   }, true);

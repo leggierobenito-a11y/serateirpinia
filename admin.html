@@ -169,13 +169,22 @@ section.tab{display:none}section.tab.on{display:block}
 .dfil{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:4px;scrollbar-width:none}
 .dfil button{flex:0 0 auto;font:600 .78rem system-ui;padding:6px 10px;border-radius:99px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;white-space:nowrap}
 .dfil button.on{background:var(--y);border-color:var(--y);color:#0B0F17}
-.dchi{display:flex;align-items:center;gap:8px;font-size:.85rem;margin-bottom:6px}.dchi button{margin-left:auto}
+.dchi{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:.85rem;margin-bottom:6px}.dchi b{white-space:nowrap}.dchi button{margin-left:auto}
 #feed li{align-items:flex-start}
 #feed .dic{flex:0 0 22px;text-align:center}
 #feed .dtx{min-width:0;flex:1}
 #feed .dtx b{font-weight:600;display:block;overflow-wrap:anywhere}
 #feed .dtx small{display:block;color:var(--muted);font-size:.76rem;margin-top:2px}
 #feed .vis{border:0;background:none;padding:0;font:inherit;cursor:pointer;font-weight:700}
+
+.dora{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:thin}
+.dora:empty{display:none}
+.dpc{flex:0 0 210px;text-align:left;border:1.5px solid var(--line);border-radius:14px;padding:9px 11px;background:var(--card2,rgba(255,255,255,.04));color:var(--ink);font:inherit;font-size:.8rem;cursor:pointer;line-height:1.45}
+.dpc b{font-size:.9rem}.dpc i{font-style:normal;color:var(--muted)}.dpc .ul{display:block;margin-top:4px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#feed li{cursor:pointer}
+#feed .dx{display:none;margin-top:6px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.04);font-size:.78rem;line-height:1.6;color:var(--muted)}
+#feed .dx b{display:inline;color:var(--ink);font-weight:600}
+#feed li.ap .dx{display:block}
 .drie{margin-top:10px;font-size:.85rem}.drie summary{cursor:pointer;color:var(--y);font-weight:600}
 .drie .rgr{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));margin-top:10px}
 .drie h4{margin:0 0 4px;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
@@ -307,6 +316,7 @@ body.fs #feed{max-height:62vh}
         <div class="pn" data-p="feed" style="grid-area:feed"><h3>⚡ In diretta<span class="donl" id="donl"></span></h3>
           <div class="dsum" id="dsum">Tutto quello che le persone fanno sul sito, in tempo reale.</div>
           <div class="dfil" id="dfil"><button type="button" data-f="tutto" class="on">Tutto</button><button type="button" data-f="pag">📄 Pagine</button><button type="button" data-f="loc">👁 Locandine</button><button type="button" data-f="az">🧭 Portami, condividi, salva</button><button type="button" data-f="cer">🔎 Ricerche e filtri</button><button type="button" data-f="pul">👆 Pulsanti e link</button></div>
+          <div class="dora" id="dora"></div>
           <div class="dchi" id="dchi" hidden></div>
           <ul id="feed"></ul>
           <details class="drie" id="drie"><summary>📊 Riepilogo di oggi: da dove arrivano, città, pagine, ricerche</summary><div id="driep"></div></details>
@@ -900,19 +910,19 @@ if(PW)entra();
 
 /* ===== Diario in diretta: ogni azione delle persone sul sito ===== */
 var DOK=null,DR=[],DMAX=0,DF="tutto",DCHI="",DRI=null,DPOLL=false;
-const DG={pag:["pagina","scorri","esci","app"],loc:["locandina","zoom"],az:["portami","condividi","salva","calendario","instagram","scarica"],cer:["cerca","filtro","data","zona"],pul:["clic","link","mappa","modulo","errore"]};
-const DIC={pagina:"📄",clic:"👆",locandina:"👁",cerca:"🔎",filtro:"🎛",data:"📅",zona:"📍",mappa:"🗺",condividi:"↗️",portami:"🧭",salva:"♥",calendario:"🗓",instagram:"📸",scarica:"⬇️",link:"🔗",modulo:"📨",zoom:"🔍",scorri:"📜",app:"📲",esci:"🚪",errore:"⚠️"};
+const DG={pag:["pagina","scorri","esci","app"],loc:["locandina","zoom","chiudi"],az:["portami","condividi","salva","calendario","instagram","scarica"],cer:["cerca","filtro","data","zona"],pul:["clic","link","mappa","modulo","errore"]};
+const DIC={pagina:"📄",clic:"👆",locandina:"👁",cerca:"🔎",filtro:"🎛",data:"📅",zona:"📍",mappa:"🗺",condividi:"↗️",portami:"🧭",salva:"♥",calendario:"🗓",instagram:"📸",scarica:"⬇️",link:"🔗",modulo:"📨",zoom:"🔍",scorri:"📜",app:"📲",esci:"🚪",errore:"⚠️",chiudi:"✖️"};
 const q=t=>"«"+t+"»";
 function dFrase(r){const c=r.cosa||"",d=r.dett||"";switch(r.tipo){
-  case"pagina":return "Ha aperto "+(c?q(c):"una pagina")+(d?" · "+d:"");
-  case"locandina":return "Ha aperto la locandina "+q(c);
+  case"pagina":return "Ha aperto la pagina "+(c?q(c):"")+(d?" · "+d:"");
+  case"locandina":return "Ha aperto la locandina "+q(c)+(d&&d!=="scheda aperta"?" "+d:"");
   case"cerca":return "Ha cercato "+q(c);
   case"filtro":return "Ha scelto il filtro "+q(c);
   case"data":return "Ha scelto la data "+c;
   case"zona":return "Ha scelto la zona "+q(c);
   case"mappa":return "Sulla mappa: "+c;
   case"condividi":return "Ha condiviso "+q(c);
-  case"portami":return "Ha premuto Portami lì: "+c;
+  case"portami":return "Ha premuto Portami lì: "+c+(d&&!/scheda/.test(d)?" · "+d:"");
   case"salva":return "Ha salvato "+q(c);
   case"calendario":return "Ha messo in calendario "+q(c);
   case"instagram":return "Ha aperto Instagram"+(c?": "+c:"");
@@ -924,22 +934,35 @@ function dFrase(r){const c=r.cosa||"",d=r.dett||"";switch(r.tipo){
   case"app":return "Ha installato l’app 📲";
   case"esci":return "Ha lasciato "+q(c)+(d?" dopo "+d.replace(" sulla pagina",""):"");
   case"errore":return "Errore sul sito: "+c+(d?" ("+d+")":"");
-  default:return "Ha premuto "+q(c);}}
+  case"chiudi":return "Ha chiuso "+q(c)+(d?" · "+d:"");
+  default:return "Ha premuto "+q(c)+(d?" · "+d:"");}}
+const INFO={};
+function dInfo(){DR.forEach(r=>{if(r.info&&!INFO[r.v])try{INFO[r.v]=JSON.parse(r.info);}catch(_){}});}
+const nVis=n=>n?(+n===1?"1ª visita":n+"ª visita"):"";
+function dRiga(r){const I=INFO[r.v]||{};return [r.disp,I.mod,I.os,I.b,r.citta+(I.rg&&I.rg!==r.citta?" ("+I.rg+")":""),r.fonte&&r.fonte!=="Diretto"?"da "+r.fonte:"",nVis(I.n)].filter(x=>x&&x.trim()).join(" · ");}
+function dDett(r){const I=INFO[r.v]||{},x=[["Ora",new Date(r.t).toLocaleString("it-IT")],["Pagina",r.pag],["Dettaglio",r.dett],["Dispositivo",[r.disp,I.mod].filter(Boolean).join(" ")],["Sistema",I.os],["Browser",I.b],["Schermo",I.sc],["Lingua",I.l],["Connessione",I.con],["Tema",I.tema],["Città",[r.citta,I.rg,I.nz].filter(Boolean).join(", ")],["Arrivato da",r.fonte],["Sito di provenienza",I.r],["Campagna",I.c],["Visite fatte",I.n],["Prima volta sul sito",I.d0&&new Date(I.d0).toLocaleDateString("it-IT")],["Codice visitatore",dChi(r.v)]];
+  return x.filter(a=>a[1]!=null&&a[1]!=="").map(a=>a[0]+": <b>"+esc(String(a[1]))+"</b>").join("<br>");}
+function dOra(){const ora=Date.now(),P={};
+  DR.forEach(r=>{if(ora-r.t>5*60e3)return;const p=P[r.v]||(P[r.v]={v:r.v,n:0,t0:r.t,t1:r.t,ult:r,pag:null,r});p.n++;p.t0=Math.min(p.t0,r.t);if(r.t>=p.t1){p.t1=r.t;p.ult=r;}if(r.tipo==="pagina"&&(!p.pag||r.t>p.pag.t))p.pag=r;});
+  const L=Object.values(P).sort((a,b)=>b.t1-a.t1);
+  $("dora").innerHTML=L.map(p=>{const I=INFO[p.v]||{},m=Math.max(1,Math.round((p.t1-p.t0)/60e3));
+    return '<button type="button" class="dpc vis" data-v="'+esc(p.v)+'" style="border-color:'+dCol(p.v)+'"><b style="color:'+dCol(p.v)+'">👤 '+esc(dChi(p.v))+'</b> <i>· '+esc(nVis(I.n)||"")+'</i><br>'+esc([p.r.disp,I.b].filter(Boolean).join(" · "))+'<br><i>'+esc([p.r.citta,p.r.fonte&&p.r.fonte!=="Diretto"?"da "+p.r.fonte:""].filter(Boolean).join(" · "))+'</i><br>'+p.n+' azioni · da '+m+' min<span class="ul">'+(DIC[p.ult.tipo]||"")+" "+esc(dFrase(p.ult))+'</span></button>';}).join("");}
 const dChi=v=>(v||"?").slice(-3).toUpperCase();
 const dCol=v=>{let h=0;for(const ch of v||"")h=(h*31+ch.charCodeAt(0))%360;return "hsl("+h+",80%,65%)";};
 function diarioRender(nuovi){
   if(!DOK)return;
+  dInfo();dOra();const APERTE=new Set([...$("feed").querySelectorAll("li.ap")].map(l=>l.dataset.id));
   const R=DR.filter(r=>(DF==="tutto"||DG[DF].includes(r.tipo))&&(!DCHI||r.v===DCHI));
   const sc=$("feed").scrollTop;
   $("feed").innerHTML=R.length?R.slice(0,400).map(r=>{const nw=nuovi&&r.id>DMAX-nuovi;
-    return '<li'+(r._n?' class="nw"':'')+'><time>'+new Date(r.t).toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit",second:"2-digit"})+'</time><span class="dic">'+(DIC[r.tipo]||"•")+'</span><div class="dtx"><b>'+esc(dFrase(r))+'</b><small>'+esc([r.disp,r.citta,r.fonte&&r.fonte!=="Diretto"?"da "+r.fonte:""].filter(Boolean).join(" · "))+' · <button type="button" class="vis" data-v="'+esc(r.v)+'" style="color:'+dCol(r.v)+'">👤 '+esc(dChi(r.v))+'</button></small></div></li>';}).join(""):'<li><span class="leg">'+(DR.length?"Niente con questo filtro, per ora.":"Qui compare in tempo reale tutto quello che fanno le persone sul sito: pagine aperte, locandine, pulsanti, ricerche, filtri, mappa. Lascia il pannello aperto.")+'</span></li>';
-  $("feed").scrollTop=sc;DR.forEach(r=>delete r._n);
+    return '<li'+(r._n?' class="nw"':'')+' data-id="'+r.id+'"><time>'+new Date(r.t).toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit",second:"2-digit"})+'</time><span class="dic">'+(DIC[r.tipo]||"•")+'</span><div class="dtx"><b>'+esc(dFrase(r))+'</b><small>'+esc(dRiga(r))+' · <button type="button" class="vis" data-v="'+esc(r.v)+'" style="color:'+dCol(r.v)+'">👤 '+esc(dChi(r.v))+'</button></small><div class="dx">'+dDett(r)+'</div></div></li>';}).join(""):'<li><span class="leg">'+(DR.length?"Niente con questo filtro, per ora.":"Qui compare in tempo reale tutto quello che fanno le persone sul sito: pagine aperte, locandine, pulsanti, ricerche, filtri, mappa. Lascia il pannello aperto.")+'</span></li>';
+  $("feed").scrollTop=sc;DR.forEach(r=>delete r._n);APERTE.forEach(id=>{const l=$("feed").querySelector('li[data-id="'+id+'"]');if(l)l.classList.add("ap");});
   if(DRI){const I=DRI;
     $("donl").textContent=I.online+" online ora";
     $("dsum").innerHTML='Oggi: <b>'+I.visitatori+'</b> persone ('+I.visite+' visite) · <b>'+I.azioni+'</b> azioni'+(I.ieri?' · ieri '+I.ieri+' persone':'');
     const ol=(t,L,f)=>'<div><h4>'+t+'</h4>'+(L&&L.length?'<ol>'+L.map(x=>'<li>'+esc(f(x))+'</li>').join("")+'</ol>':'<span class="leg">—</span>')+'</div>';
     $("driep").innerHTML='<div class="rgr">'+ol("Da dove arrivano",I.fonti,x=>x.fonte+": "+x.n+" visite")+ol("Città (circa)",I.citta,x=>x.citta+": "+x.n)+ol("Pagine più aperte",I.pagine,x=>(x.pag||"/")+": "+x.n)+ol("Ricerche (7 giorni)",I.ricerche,x=>x.cosa+": "+x.n)+'</div>';}
-  if(DCHI){const r=DR.find(x=>x.v===DCHI);$("dchi").hidden=false;$("dchi").innerHTML='Stai seguendo solo <b style="color:'+dCol(DCHI)+'">👤 '+esc(dChi(DCHI))+'</b>'+(r?' ('+esc([r.disp,r.citta].filter(Boolean).join(", "))+')':'')+'<button type="button" class="ib" id="dchix">✕ Tutti</button>';$("dchix").onclick=()=>{DCHI="";$("dchi").hidden=true;diarioRender(0);};}
+  if(DCHI){const r=DR.find(x=>x.v===DCHI);$("dchi").hidden=false;$("dchi").innerHTML='Stai seguendo solo <b style="color:'+dCol(DCHI)+'">👤 '+esc(dChi(DCHI))+'</b>'+(r?' ('+esc(dRiga(r))+')':'')+'<button type="button" class="ib" id="dchix">✕ Tutti</button>';$("dchix").onclick=()=>{DCHI="";$("dchi").hidden=true;diarioRender(0);};}
   else $("dchi").hidden=true;
 }
 async function diario(){
@@ -952,8 +975,9 @@ async function diario(){
   }catch(_){}finally{DPOLL=false;}
 }
 $("dfil").onclick=e=>{const b=e.target.closest("[data-f]");if(!b)return;DF=b.dataset.f;$("dfil").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));diarioRender(0);};
-$("feed").addEventListener("click",e=>{const b=e.target.closest(".vis");if(!b)return;DCHI=b.dataset.v;diarioRender(0);$("feed").scrollTop=0;});
-setInterval(diario,8000);
+$("feed").addEventListener("click",e=>{const b=e.target.closest(".vis");if(b){DCHI=b.dataset.v;diarioRender(0);$("feed").scrollTop=0;return;}const l=e.target.closest("li[data-id]");if(l)l.classList.toggle("ap");});
+$("dora").addEventListener("click",e=>{const b=e.target.closest(".vis");if(!b)return;DCHI=DCHI===b.dataset.v?"":b.dataset.v;diarioRender(0);$("feed").scrollTop=0;});
+setInterval(diario,5000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)diario();});
 /* ===== Home: schede spostabili e ridimensionabili (salvate su questo dispositivo) ===== */
 (function(){

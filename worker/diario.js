@@ -13,17 +13,18 @@ export class Diario extends DurableObject {
     this.sql.exec(`CREATE TABLE IF NOT EXISTS log(
       id INTEGER PRIMARY KEY AUTOINCREMENT, t INTEGER, v TEXT, s TEXT, tipo TEXT, cosa TEXT, pag TEXT, dett TEXT, disp TEXT, citta TEXT, fonte TEXT)`);
     this.sql.exec("CREATE INDEX IF NOT EXISTS log_t ON log(t)");
+    try { this.sql.exec("ALTER TABLE log ADD COLUMN info TEXT"); } catch (e) {}
   }
   async aggiungi(righe) {
-    for (const r of righe) this.sql.exec("INSERT INTO log(t,v,s,tipo,cosa,pag,dett,disp,citta,fonte) VALUES(?,?,?,?,?,?,?,?,?,?)",
-      r.t, r.v, r.s, r.tipo, r.cosa, r.pag, r.dett, r.disp, r.citta, r.fonte);
+    for (const r of righe) this.sql.exec("INSERT INTO log(t,v,s,tipo,cosa,pag,dett,disp,citta,fonte,info) VALUES(?,?,?,?,?,?,?,?,?,?,?)",
+      r.t, r.v, r.s, r.tipo, r.cosa, r.pag, r.dett, r.disp, r.citta, r.fonte, r.info || null);
     // pulizia ogni tanto
     if (Math.random() < 0.02) this.sql.exec("DELETE FROM log WHERE t < ?", Date.now() - GIORNI * 864e5);
     return righe.length;
   }
   async leggi({ dopo = 0, prima = 0, n = 200, tipo = "" } = {}) {
     n = Math.max(1, Math.min(500, n | 0));
-    let q = "SELECT id,t,v,s,tipo,cosa,pag,dett,disp,citta,fonte FROM log WHERE 1=1", a = [];
+    let q = "SELECT id,t,v,s,tipo,cosa,pag,dett,disp,citta,fonte,info FROM log WHERE 1=1", a = [];
     if (dopo) { q += " AND id > ?"; a.push(dopo); }
     if (prima) { q += " AND id < ?"; a.push(prima); }
     if (tipo) { q += " AND tipo = ?"; a.push(tipo); }
@@ -49,7 +50,7 @@ export class Diario extends DurableObject {
 }
 
 // POST /api/log dal sito: [{tipo,cosa,pag,dett}], con v (visitatore) e s (visita) in testa
-const TIPI = ["pagina", "clic", "locandina", "cerca", "filtro", "data", "zona", "mappa", "condividi", "portami", "salva", "calendario", "instagram", "scarica", "link", "modulo", "zoom", "scorri", "app", "esci", "errore"];
+const TIPI = ["pagina", "clic", "locandina", "cerca", "filtro", "data", "zona", "mappa", "condividi", "portami", "salva", "calendario", "instagram", "scarica", "link", "modulo", "zoom", "scorri", "app", "esci", "errore", "chiudi"];
 export async function registra(request, env) {
   const ok = new Response(null, { status: 204 });
   if (!env.DIARIO) return ok;
@@ -61,12 +62,21 @@ export async function registra(request, env) {
   const disp = /iPad/.test(ua) ? "iPad" : /iPhone/.test(ua) ? "iPhone" : /Android/.test(ua) ? (/Mobile/.test(ua) ? "Android" : "Tablet Android") : /Macintosh/.test(ua) ? "Mac" : /Windows/.test(ua) ? "PC Windows" : /Linux/.test(ua) ? "PC Linux" : "Altro";
   const cf = request.cf || {};
   const citta = T(cf.city).slice(0, 40);
+  // dettagli del dispositivo e della visita (solo sulla riga "pagina")
+  let info = null;
+  if (q.i && typeof q.i === "object") {
+    const o = {};
+    for (const k of ["b", "os", "mod", "sc", "l", "n", "d0", "r", "c", "con", "tema"]) if (q.i[k] != null) o[k] = T(q.i[k]).slice(0, 60);
+    if (cf.region) o.rg = T(cf.region).slice(0, 40);
+    if (cf.country) o.nz = T(cf.country).slice(0, 4);
+    info = JSON.stringify(o);
+  }
   const ora = Date.now();
   const righe = [];
   for (const x of q.a.slice(0, 60)) {
     if (!x || !TIPI.includes(x.tipo)) continue;
     let t = +x.t || ora; if (t > ora || t < ora - 30 * 60e3) t = ora;
-    righe.push({ t, v, s, tipo: x.tipo, cosa: T(x.cosa).slice(0, 120), pag: T(x.pag).slice(0, 120), dett: T(x.dett).slice(0, 160), disp, citta, fonte: T(q.f).slice(0, 30) });
+    righe.push({ t, v, s, tipo: x.tipo, cosa: T(x.cosa).slice(0, 120), pag: T(x.pag).slice(0, 120), dett: T(x.dett).slice(0, 160), disp, citta, fonte: T(q.f).slice(0, 30), info: x.tipo === "pagina" ? info : null });
   }
   if (!righe.length) return ok;
   const st = env.DIARIO.get(env.DIARIO.idFromName("sito"));
