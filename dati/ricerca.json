@@ -1,6 +1,131 @@
 {
  "rapporti": [
   {
+   "data": "2026-12-12",
+   "nota": "Ricerca del mattino del 12 dicembre (partita in ritardo). Il Falò dell’Immacolata di Pietradefusi esce dai sospesi: la locandina ufficiale ora dice «Rinviato al 13 dicembre». Da controllare: il Concerto di Natale a Luogosano (23 dicembre) è sul sito due volte, quello che hai mandato tu e quello accettato dal pannello: togli quello del pannello dalla scheda Eventi. Forever Young al Duomo (13 dicembre): la locandina dice ore 21:00, il programma del Comune riportato da Ci Vuole Costanza dice ore 20:00; non l’ho cambiato. brokeless.it: nessun evento nuovo.",
+   "proposti": [
+    {
+     "n": "Falò dell’Immacolata",
+     "z": "Pietradefusi",
+     "s": "2026-12-13",
+     "im": "falopietradefusi",
+     "fonte": "https://lamiacampania.it/eventi/?event_slug=falo-dellimmacolata-w6lL6iXP2"
+    },
+    {
+     "n": "Aspettando la Magia del Natale con Mago Acetino",
+     "z": "Senerchia",
+     "s": "2026-12-12",
+     "im": "magoacetinosenerchia",
+     "fonte": "https://sistemairpinia.provincia.avellino.it/it/eventi/senerchia-si-veste-di-magia-arriva-il-mago-acetino"
+    },
+    {
+     "n": "Cesinali si accende di Natale!",
+     "z": "Cesinali",
+     "s": "2026-12-19",
+     "im": "cesinaliaccendenatale",
+     "fonte": "https://lamiacampania.it/eventi/?event_slug=cesinali-si-accende-di-natale-PO3ErTdhi"
+    },
+    {
+     "n": "Aperitivo con Delitto",
+     "z": "Avellino",
+     "s": "2026-12-19",
+     "im": "aperitivodelittolsd",
+     "fonte": "https://lamiacampania.it/eventi/?event_slug=aperitivo-con-delitto-19-dicembre-5ox8v0BxX"
+    },
+    {
+     "n": "Capodanno al Castello",
+     "z": "Taurasi",
+     "s": "2026-12-31",
+     "im": "capodannocastellotaurasi",
+     "fonte": "https://lamiacampania.it/eventi/?event_slug=capodanno-al-castello-egroBCC5Y"
+    },
+    {
+     "n": "C’era una volta: le musiche dei classici dell’animazione",
+     "z": "Solofra",
+     "s": "2027-01-08",
+     "im": "ceraunavoltasolofra",
+     "fonte": "https://lamiacampania.it/eventi/?event_slug=cera-una-volta-concerto-eJCbujota"
+    },
+    {
+     "n": "Cenone di San Silvestro al Black Wolf",
+     "z": "Montella",
+     "s": "2026-12-31",
+     "im": "cenonesansilvestroblackwolf",
+     "fonte": "https://lamiacampania.it/eventi/?event_slug=cenone-di-san-silvestro-Z2YTZalB3"
+    }
+   ],
+   "aggiornati": [],
+   "tolti": [],
+   "scartati": [
+    {
+     "n": "Forever Young (orario)",
+     "z": "Avellino",
+     "motivo": "la locandina dice ore 21:00, il programma del Comune dice ore 20:00: non cambiato, da verificare",
+     "fonte": "https://www.civuolecostanza.it/2026/12/12/avellino-un-weekend-tra-eventi-natalizi-sport-musica-e-visite-guidate/"
+    },
+    {
+     "n": "Concerto di Natale a Luogosano (doppione)",
+     "z": "Luogosano",
+     "motivo": "è sul sito due volte: togli dal pannello quello accettato dalla ricerca",
+     "fonte": "https://lamiacampania.it/eventi"
+    },
+    {
+     "n": "La Magia del Natale (laboratori per bambini)",
+     "z": "Candida",
+     "motivo": "laboratori per bambini, non una serata",
+     "fonte": "https://sistemairpinia.provincia.avellino.it/it/eventi/la-magia-del-natale-arriva-candida"
+    },
+    {
+     "n": "Carifolio 2026",
+     "z": "Carife",
+     "motivo": "c’è solo un banner orizzontale, non la locandina",
+     "fonte": "https://lamiacampania.it/eventi/?event_slug=carifolio-2026-hxexBKVkh"
+    },
+    {
+     "n": "Anteprima Taurasi e Taurasi Riserva",
+     "z": "Taurasi",
+     "motivo": "presentazione dei vini, non una serata",
+     "fonte": "https://lamiacampania.it/eventi/?event_slug=anteprima-taurasi-e-taurasi-riserva-dJZnMupVm"
+    },
+    {
+     "n": "Scambio di regali brutti",
+     "z": "Aiello del Sabato",
+     "motivo": "l’immagine non ha data né luogo, non è la locandina completa",
+     "fonte": "https://lamiacampania.it/eventi/?event_slug=scambio-di-regali-brutti-Wh47GZ6i4"
+    },
+    {
+     "n": "Il Natale della Pro Loco Banzano",
+     "z": "Montoro",
+     "motivo": "solo due aperitivi in piazza (24 e 31 dicembre), senza orari",
+     "fonte": "https://lamiacampania.it/eventi/?event_slug=aperitivo-in-piazza-con-il-nuovo-anno-bJnnH8lPJ"
+    },
+    {
+     "n": "Nativitas, Jazz & Christmas Melodies, Buon Natale Avellino",
+     "z": "Avellino",
+     "motivo": "fanno già parte di Cimarosa Xmas, sul sito; il resto delle Giornate della Musica Antica sono seminari",
+     "fonte": "https://lamiacampania.it/eventi/?event_slug=nativitas-exF83yTPb"
+    },
+    {
+     "n": "Cenone di fine anno all’XBacco",
+     "z": "Montella",
+     "motivo": "cenone senza spettacolo, solo una foto",
+     "fonte": "https://lamiacampania.it/eventi/?event_slug=cenone-di-fine-anno-WJnx8wR84"
+    },
+    {
+     "n": "Mercatini Artistici",
+     "z": "Montefalcione",
+     "motivo": "volantino generico, senza date",
+     "fonte": "https://lamiacampania.it/eventi/?event_slug=mercatini-artistici-TUnw8NGsT"
+    },
+    {
+     "n": "Funky & Soul Christmas, Scorribande canore, Enocentrica",
+     "z": "Avellino",
+     "motivo": "nel programma del Comune ma senza locandina ufficiale",
+     "fonte": "https://www.civuolecostanza.it/2026/12/12/avellino-un-weekend-tra-eventi-natalizi-sport-musica-e-visite-guidate/"
+    }
+   ]
+  },
+  {
    "data": "2026-12-11",
    "proposti": [
     {
@@ -502,13 +627,5 @@
    ]
   }
  ],
- "sospesi": [
-  {
-   "n": "Falò dell’Immacolata",
-   "z": "Pietradefusi",
-   "fonte": "https://sistemairpinia.provincia.avellino.it/it/eventi/il-falo-dellimmacolata-pietradefusi",
-   "motivo": "Data incerta: locandina e portale dicono 8 dicembre, il testo del portale dice 13. Si aggiunge appena una fonte conferma il rinvio.",
-   "dal": "2026-12-09"
-  }
- ]
+ "sospesi": []
 }
