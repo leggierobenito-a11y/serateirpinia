@@ -43,7 +43,18 @@ label{display:block;margin:0 0 10px;font-size:.88rem;font-weight:600}
 .ap img{width:56px;border-radius:8px;display:block}.ap div{min-width:0}.ap b{display:block}.ap span{color:var(--muted);font-size:.88rem}
 .err{color:var(--r)}
 .box{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;margin:0 0 16px}
-#nprev{max-width:180px;border-radius:10px;margin:0 0 10px;display:block}
+.up{position:relative;overflow:hidden;width:100%;justify-content:center;padding:14px 16px;font-size:1.05rem}
+.up input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.nall{position:sticky;top:8px;z-index:5;background:var(--bg,#0B0F17);padding:8px 0;margin:0 0 10px;align-items:center}
+.nc{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;align-items:start}
+.nc>img{width:110px;border-radius:10px;display:block;cursor:zoom-in}
+.nc .sto{font-size:.9rem;font-weight:600;margin:0 0 8px}
+.nc .sto.y{color:var(--y)}.nc .sto.g{color:var(--g)}.nc .sto.r{color:var(--r)}
+.nc form,.nc .acts,.nc .err{grid-column:1/-1;margin:0}
+.nc .dup{background:rgba(245,184,46,.12);border:1px solid var(--y);border-radius:10px;padding:8px 10px;font-size:.85rem;margin:0 0 8px}
+.nc.fatto{grid-template-columns:56px minmax(0,1fr);opacity:.75}.nc.fatto>img{width:56px}
+.nc input.no{border-color:var(--r)}
+@media(min-width:700px){.nc{grid-template-columns:180px minmax(0,1fr)}.nc>img{width:180px}.nc form{grid-column:2}.nc .acts,.nc .err{grid-column:2}}
 table{width:100%;border-collapse:collapse;font-size:.88rem}
 th,td{text-align:right;padding:7px 6px;border-bottom:1px solid var(--line)}
 th:first-child,td:first-child{text-align:left}
@@ -270,21 +281,13 @@ body.fs #feed{max-height:none}
     </section>
 
     <section class="tab st" data-t="nuovo" id="nuovo">
-      <h2 style="margin-top:0">➕ Aggiungi un evento</h2>
+      <h2 style="margin-top:0">➕ Aggiungi locandine</h2>
       <div class="box">
-      <form id="nf">
-        <label>Locandina<input type="file" name="locandina" accept="image/*" required></label>
-        <img id="nprev" alt="" hidden>
-        <label>Nome dell’evento<input name="n" required maxlength="120"></label>
-        <div class="two"><label>Primo giorno<input type="date" name="s" required></label><label>Ultimo giorno<input type="date" name="e"></label></div>
-        <label>Orari<input name="h" maxlength="200" placeholder="Es. Dalle 22:00"></label>
-        <div class="two"><label>Paese<input name="z" list="comuni" required></label><label>Categoria<select name="c"></select></label></div>
-        <label>Luogo<input name="l" required maxlength="120" placeholder="Locale, piazza…"></label>
-        <div class="two"><label>Prezzo € <small>(0 = gratis, vuoto = non noto)</small><input name="p" inputmode="decimal"></label><label>Note prezzo<input name="pt" maxlength="200"></label></div>
-        <label>Descrizione<textarea name="x" maxlength="1200"></textarea></label>
-        <label class="chk"><input type="checkbox" name="top" value="1"> Locandina fissata in prima posizione (sponsor)</label>
-        <div class="acts"><button class="btn" type="submit">Pubblica sul sito</button></div><p class="err" id="nerr"></p>
-      </form>
+        <p class="m" style="margin-bottom:10px">Scegli una o più locandine dal telefono: il pannello le <b>legge da sola</b> e compila nome, date, orari, luogo, paese, categoria, prezzo e descrizione. Tu controlli e premi <b>Pubblica</b>.</p>
+        <label class="btn up">📷 Scegli le locandine<input type="file" id="nfiles" accept="image/*" multiple></label>
+      </div>
+      <div class="acts nall" id="nall" hidden><button class="btn ok" type="button" id="npuball">✅ Pubblica tutte</button><span class="m" id="nstato"></span></div>
+      <div id="ncode"></div>
       <datalist id="comuni"></datalist>
       </div>
     </section>
@@ -658,8 +661,6 @@ $("capq").querySelectorAll("button").forEach(b=>b.onclick=()=>{CAPQ=b.dataset.q;
 $("capc").onclick=e=>copia($("cap").value,e.target);
 const COMUNI=["Aiello del Sabato", "Altavilla Irpina", "Andretta", "Aquilonia", "Ariano Irpino", "Atripalda", "Avella", "Avellino", "Bagnoli Irpino", "Baiano", "Bisaccia", "Bonito", "Cairano", "Calabritto", "Calitri", "Candida", "Caposele", "Capriglia Irpina", "Carife", "Casalbore", "Cassano Irpino", "Castel Baronia", "Castelfranci", "Castelvetere sul Calore", "Cervinara", "Cesinali", "Chianche", "Chiusano di San Domenico", "Contrada", "Conza della Campania", "Domicella", "Flumeri", "Fontanarosa", "Forino", "Frigento", "Gesualdo", "Greci", "Grottaminarda", "Grottolella", "Guardia Lombardi", "Lacedonia", "Lapio", "Lauro", "Lioni", "Luogosano", "Manocalzati", "Marzano di Nola", "Melito Irpino", "Mercogliano", "Mirabella Eclano", "Montaguto", "Montecalvo Irpino", "Montefalcione", "Monteforte Irpino", "Montefredane", "Montefusco", "Montella", "Montemarano", "Montemiletto", "Monteverde", "Montoro", "Morra De Sanctis", "Moschiano", "Mugnano del Cardinale", "Nusco", "Ospedaletto d’Alpinolo", "Pago del Vallo di Lauro", "Parolise", "Paternopoli", "Petruro Irpino", "Pietradefusi", "Pietrastornina", "Prata di Principato Ultra", "Pratola Serra", "Quadrelle", "Quindici", "Roccabascerana", "Rocca San Felice", "Rotondi", "Salza Irpina", "San Mango sul Calore", "San Martino Valle Caudina", "San Michele di Serino", "San Nicola Baronia", "San Potito Ultra", "San Sossio Baronia", "Sant’Andrea di Conza", "Sant’Angelo a Scala", "Sant’Angelo all’Esca", "Sant’Angelo dei Lombardi", "Santa Lucia di Serino", "Santa Paolina", "Santo Stefano del Sole", "Savignano Irpino", "Scampitella", "Senerchia", "Serino", "Sirignano", "Solofra", "Sorbo Serpico", "Sperone", "Sturno", "Summonte", "Taurano", "Taurasi", "Teora", "Torella dei Lombardi", "Torre Le Nocelle", "Torrioni", "Trevico", "Tufo", "Vallata", "Vallesaccarda", "Venticano", "Villamaina", "Villanova del Battista", "Volturara Irpina", "Zungoli"];
 $("comuni").innerHTML=COMUNI.map(c=>'<option value="'+esc(c)+'">').join("");
-$("nf").elements.c.innerHTML=CAT.map(c=>"<option>"+c+"</option>").join("");
-let NIMG=null;
 /* miniatura larga 520 px: le pagine del sito caricano questa e non la locandina intera */
 const faiMini=async c=>{const k=Math.min(1,520/c.width),m=document.createElement("canvas");m.width=Math.round(c.width*k);m.height=Math.round(c.height*k);m.getContext("2d").drawImage(c,0,0,m.width,m.height);let x=await new Promise(r=>m.toBlob(r,"image/webp",.72));if(!x||x.type!=="image/webp")x=await new Promise(r=>m.toBlob(r,"image/jpeg",.75));return x;};
 /* una volta sola: miniature per gli eventi aggiunti prima che esistessero (in sottofondo, uno alla volta) */
@@ -676,24 +677,105 @@ async function miniMancanti(L){
     }catch(_){}
   }
 }
-$("nf").elements.locandina.onchange=async e=>{
-  NIMG=null;const file=e.target.files[0];if(!file)return;
+/* ===== Aggiungi locandine: lettura automatica (Workers AI) ===== */
+const norm=t=>String(t||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g," ").trim();
+function trovaComune(z){
+  const n=norm(z);if(!n)return "";
+  const es=COMUNI.find(c=>norm(c)===n);if(es)return es;
+  const c=COMUNI.filter(c=>n.includes(norm(c))||norm(c).includes(n)).sort((a,b)=>b.length-a.length);
+  return c[0]||z;
+}
+function forseDoppio(ev){
+  const n=norm(ev.n).split(" ").filter(w=>w.length>3);if(!ev.s)return null;
+  return TUTTI.find(e=>{const fin=e.e||e.s;if(!(ev.s<=fin&&(ev.e||ev.s)>=e.s))return false;const m=norm(e.n);return n.some(w=>m.includes(w))&&(!ev.z||!e.z||norm(e.z)===norm(ev.z));})||null;
+}
+const QUEUE=[];let LEGGO=false;
+async function prepara(file){
   const u=URL.createObjectURL(file),im=new Image();im.src=u;await im.decode();
-  const k=Math.min(1,1400/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement("canvas");
-  c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);
-  let b=await new Promise(r=>c.toBlob(r,"image/webp",.85));if(!b||b.type!=="image/webp")b=await new Promise(r=>c.toBlob(r,"image/jpeg",.85));
-  NIMG={b,ar:c.width/c.height,m:await faiMini(c).catch(()=>null)};$("nprev").src=u;$("nprev").hidden=false;
-};
-$("nf").onsubmit=async e=>{
-  e.preventDefault();const f=$("nf"),E=f.elements,bt=f.querySelector("[type=submit]");$("nerr").textContent="";
-  if(!NIMG){$("nerr").textContent="Scegli la locandina.";return;}
+  const dis=(max,tipo,q)=>{const k=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement("canvas");c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);return [c,new Promise(r=>c.toBlob(r,tipo,q))];};
+  const [c,pb]=dis(1400,"image/webp",.85);let b=await pb;if(!b||b.type!=="image/webp")b=await new Promise(r=>c.toBlob(r,"image/jpeg",.85));
+  const [,pl]=dis(1100,"image/jpeg",.82);
+  return {u,b,ar:c.width/c.height,m:await faiMini(c).catch(()=>null),l:await pl};
+}
+function campi(){
+  return '<form>'
+   +'<label>Nome dell’evento<input name="n" required maxlength="120"></label>'
+   +'<div class="two"><label>Primo giorno<input type="date" name="s" required></label><label>Ultimo giorno<input type="date" name="e"></label></div>'
+   +'<label>Orari<input name="h" maxlength="200" placeholder="Es. Dalle 22:00"></label>'
+   +'<div class="two"><label>Paese<input name="z" list="comuni" required></label><label>Categoria<select name="c">'+CAT.map(c=>"<option>"+c+"</option>").join("")+'</select></label></div>'
+   +'<label>Luogo<input name="l" required maxlength="120" placeholder="Locale, piazza…"></label>'
+   +'<div class="two"><label>Prezzo € <small>(0 = gratis, vuoto = non noto)</small><input name="p" inputmode="decimal"></label><label>Note prezzo<input name="pt" maxlength="200"></label></div>'
+   +'<label>Descrizione<textarea name="x" maxlength="1200" rows="5"></textarea></label>'
+   +'<label class="chk"><input type="checkbox" name="top" value="1"> Locandina fissata in prima posizione (sponsor)</label>'
+   +'</form>';
+}
+function nuovaScheda(file){
+  const d=document.createElement("div");d.className="box nc";
+  d.innerHTML='<img alt="Locandina"><div><p class="sto y">⏳ In coda…</p><div class="dupw"></div></div>'+campi()
+   +'<div class="acts"><button class="btn ok" type="button" data-a="pub">✅ Pubblica</button><button class="btn o" type="button" data-a="rileggi">🔄 Rileggi</button><button class="btn r" type="button" data-a="via">✕ Scarta</button></div><p class="err"></p>';
+  $("ncode").prepend(d);
+  const S={d,file,img:null,stato:"coda"};
+  const sto=(t,k)=>{const p=d.querySelector(".sto");p.textContent=t;p.className="sto "+(k||"");};
+  S.sto=sto;
+  d.querySelector('[data-a=via]').onclick=()=>{S.stato="via";d.remove();aggTutte();};
+  d.querySelector('[data-a=rileggi]').onclick=()=>{if(S.img){S.stato="coda";sto("⏳ In coda…","y");QUEUE.push(S);leggiCoda();}};
+  d.querySelector('[data-a=pub]').onclick=()=>pubblica(S);
+  d.querySelector("img").onclick=()=>S.img&&window.open(S.img.u,"_blank");
+  d.querySelector('[name=z]').oninput=e=>e.target.classList.toggle("no",!!e.target.value&&!COMUNI.includes(e.target.value));
+  prepara(file).then(x=>{S.img=x;d.querySelector("img").src=x.u;QUEUE.push(S);leggiCoda();}).catch(()=>{sto("Immagine non valida","r");S.stato="errore";});
+  return S;
+}
+const SCHEDE=[];
+function riempi(S,ev){
+  const E=S.d.querySelector("form").elements;
+  ["n","s","e","h","l","p","pt","x"].forEach(k=>{if(ev[k]!=null)E[k].value=ev[k];});
+  E.z.value=trovaComune(ev.z);E.z.classList.toggle("no",!!E.z.value&&!COMUNI.includes(E.z.value));
+  if(CAT.includes(ev.c))E.c.value=ev.c;
+  const dp=forseDoppio({n:E.n.value,s:E.s.value,e:E.e.value,z:E.z.value});
+  S.d.querySelector(".dupw").innerHTML=dp?'<div class="dup">⚠️ Forse è già sul sito: <b>'+esc(dp.n)+'</b> ('+esc(giorno(dp.s))+'). Controlla prima di pubblicare.</div>':"";
+}
+async function leggiCoda(){
+  if(LEGGO)return;LEGGO=true;
+  while(QUEUE.length){
+    const S=QUEUE.shift();if(S.stato==="via"||S.stato==="pubblicata")continue;
+    S.stato="leggo";S.sto("🔎 Leggo la locandina…","y");aggTutte();
+    try{
+      const d=new FormData();d.append("azione","leggi");d.append("img",S.img.l,"locandina.jpg");
+      const o=await api("POST",d);riempi(S,o.ev||{});
+      S.stato="pronta";S.sto("✨ Dati compilati in automatico: controlla e premi Pubblica","g");
+    }catch(x){S.stato="pronta";S.sto("✍️ Non sono riuscito a leggerla: compila i campi a mano","r");S.d.querySelector(".err").textContent=x.message;}
+    aggTutte();
+  }
+  LEGGO=false;
+}
+function aggTutte(){
+  const pr=SCHEDE.filter(S=>S.stato==="pronta"),att=SCHEDE.filter(S=>S.stato==="coda"||S.stato==="leggo");
+  $("nall").hidden=!pr.length&&!att.length;
+  $("npuball").textContent="✅ Pubblica tutte ("+pr.length+")";$("npuball").disabled=!pr.length||!!att.length;
+  $("nstato").textContent=att.length?"Sto leggendo "+att.length+" locandin"+(att.length>1?"e":"a")+"…":"";
+}
+async function pubblica(S,muto){
+  const f=S.d.querySelector("form"),E=f.elements,er=S.d.querySelector(".err");er.textContent="";
+  if(!S.img){er.textContent="Immagine non pronta.";return false;}
+  if(!E.n.value.trim()||!E.s.value||!E.l.value.trim()||!E.z.value.trim()){er.textContent="Servono almeno nome, primo giorno, luogo e paese.";return false;}
+  if(!COMUNI.includes(E.z.value.trim())){er.textContent="Il paese deve essere un comune della provincia di Avellino: sceglilo dall’elenco.";E.z.classList.add("no");return false;}
   const d=new FormData();["n","s","e","h","z","c","l","p","pt","x"].forEach(k=>d.append(k,E[k].value.trim()));if(E.top.checked)d.append("top","1");
-  d.append("ar",String(NIMG.ar));d.append("locandina",NIMG.b,"locandina."+(NIMG.b.type==="image/webp"?"webp":"jpg"));
-  if(NIMG.m)d.append("mini",NIMG.m,"mini."+(NIMG.m.type==="image/webp"?"webp":"jpg"));
-  bt.disabled=true;bt.textContent="Pubblico…";
-  try{await api("POST",d);f.reset();NIMG=null;$("nprev").hidden=true;await carica();vai("eventi");alert("Pubblicato! Lo vedi sul sito entro un minuto.");}
-  catch(x){$("nerr").textContent=x.message;}
-  bt.disabled=false;bt.textContent="Pubblica sul sito";
+  d.append("ar",String(S.img.ar));d.append("locandina",S.img.b,"locandina."+(S.img.b.type==="image/webp"?"webp":"jpg"));
+  if(S.img.m)d.append("mini",S.img.m,"mini."+(S.img.m.type==="image/webp"?"webp":"jpg"));
+  const bt=S.d.querySelector("[data-a=pub]");bt.disabled=true;bt.textContent="Pubblico…";
+  try{await api("POST",d);S.stato="pubblicata";S.d.classList.add("fatto");f.remove();S.d.querySelector(".acts").remove();S.d.querySelector(".dupw").innerHTML="";
+    S.sto("✅ Pubblicata: "+E.n.value.trim()+" · sul sito entro un minuto","g");
+    if(!muto){await carica();toast("Pubblicata sul sito");}
+    aggTutte();return true;}
+  catch(x){er.textContent=x.message;bt.disabled=false;bt.textContent="✅ Pubblica";return false;}
+}
+$("nfiles").onchange=e=>{[...e.target.files].forEach(f=>SCHEDE.push(nuovaScheda(f)));e.target.value="";aggTutte();};
+$("npuball").onclick=async()=>{
+  const L=SCHEDE.filter(S=>S.stato==="pronta");if(!L.length)return;
+  if(!confirm("Pubblico "+L.length+" locandin"+(L.length>1?"e":"a")+" sul sito?"))return;
+  $("npuball").disabled=true;let ok=0;
+  for(const S of L)if(await pubblica(S,true))ok++;
+  await carica();toast(ok+" pubblicat"+(ok===1?"a":"e")+" sul sito"+(ok<L.length?" · "+(L.length-ok)+" da sistemare":""));aggTutte();
 };
 let NOMI={};
 async function nomi(app){

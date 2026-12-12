@@ -12,5 +12,7 @@
     // così gli eventi nascosti o tolti dal pannello spariscono subito; tutti gli altri file vengono serviti direttamente
     "run_worker_first": ["/", "/index.html", "/api/*", "/stasera", "/weekend", "/stasera/", "/weekend/", "/dati/*", "/eventi/*", "/paesi/*", "/categorie/*"]
   }
+  // Workers AI: legge le locandine caricate nel pannello e compila i campi (piano gratuito, nessuna chiave da impostare)
+  ,"ai": { "binding": "AI" }
   ,"kv_namespaces": [{ "binding": "SERATE", "id": "0dfd3a7b2b9640d19c55563e4dd97340" }]
 }

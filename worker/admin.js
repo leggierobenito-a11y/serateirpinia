@@ -1,4 +1,5 @@
 import { leggiApprovati } from "./approvati.js";
+import { leggiLocandina } from "./leggi.js";
 // /api/admin: solo per te. Serve la password impostata su Cloudflare come ADMIN_PASSWORD.
 // GET: proposte in attesa ed eventi approvati. POST {azione, id, evento}: approva, rifiuta, rimuovi.
 const CAT = ["Sagre", "Concerti", "DJ set", "Serate e feste", "Natale e mercatini", "Tradizioni e cultura"];
@@ -220,6 +221,7 @@ async function salvaMini(f, env) {
 async function aggiungi(request, env) {
   let f; try { f = await request.formData(); } catch { return j({ errore: "Richiesta non valida." }, 400); }
   if (txt(f.get("azione"), 10) === "mini") return salvaMini(f, env);
+  if (txt(f.get("azione"), 10) === "leggi") return leggiLocandina(f, env);
   const id = Date.now().toString(36) + crypto.getRandomValues(new Uint32Array(2)).join("").slice(0, 10);
   const ev = {
     id, s: txt(f.get("s"), 10), e: txt(f.get("e"), 10), h: txt(f.get("h"), 200), n: txt(f.get("n"), 120), l: txt(f.get("l"), 120), z: txt(f.get("z"), 60),
