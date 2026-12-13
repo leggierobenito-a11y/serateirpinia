@@ -489,7 +489,7 @@ html[class*=" sf"] body,html[class^="sf"] body{background:var(--bg)}
   <div class="chips" id="chips" role="group" aria-label="Categoria"></div>
   <div class="bar">
     <input type="search" id="q" placeholder="Cerca eventi, paesi o date (es. 20 dicembre)" aria-label="Cerca eventi">
-    <label class="dsel" id="dsel"><span id="dl">📅 Seleziona data</span><input type="date" id="d" aria-label="Seleziona data"><button type="button" id="dx" aria-label="Togli la data" hidden>✕</button></label>
+    <label class="dsel" id="dsel"><span id="dlab">📅 Seleziona data</span><input type="date" id="d" aria-label="Seleziona data"><button type="button" id="dx" aria-label="Togli la data" hidden>✕</button></label>
     <select id="z" aria-label="Zona"><option value="">Tutte le zone</option></select>
   </div>
   <p class="count" id="count" aria-live="polite"></p>
@@ -808,7 +808,7 @@ COMUNI.sort((a,b)=>a.localeCompare(b,"it")).forEach(z=>{
 });
 $("q").oninput=e=>{S.q=e.target.value;lista();};
 $("z").onchange=e=>{S.z=e.target.value;filtra();};
-{const d=$("d"),dl=$("dl"),dx=$("dx"),bx=$("dsel");const t=new Date(oggi);d.min=t.getFullYear()+"-"+("0"+(t.getMonth()+1)).slice(-2)+"-"+("0"+t.getDate()).slice(-2);
+{const d=$("d"),dl=$("dlab"),dx=$("dx"),bx=$("dsel");const t=new Date(oggi);d.min=t.getFullYear()+"-"+("0"+(t.getMonth()+1)).slice(-2)+"-"+("0"+t.getDate()).slice(-2);
  const mostra=()=>{S.d=d.value;bx.classList.toggle("on",!!S.d);dx.hidden=!S.d;dl.textContent=S.d?"📅 "+iso(S.d).toLocaleDateString("it-IT",{weekday:"short",day:"numeric",month:"short"}).replace(".",""):"📅 Seleziona data";filtra();};
  d.onchange=mostra;d.oninput=mostra;dx.onclick=ev=>{ev.preventDefault();ev.stopPropagation();d.value="";mostra();};
  bx.onclick=ev=>{if(ev.target!==dx&&d.showPicker)try{d.showPicker();}catch(_){}};}
