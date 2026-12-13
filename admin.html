@@ -1131,6 +1131,7 @@ async function wsConnetti(){
       if(m.riep)DRI=m.riep;
       if(m.righe){DOK=true;const n=nuoveRighe(m.righe);diarioRender(n);}
       else if(m.riep&&DOK)diarioRender(0);
+      if(m.avviso&&Array.isArray(m.avviso.vt)){m.avviso.vt.forEach(im=>{(STAT[im]||(STAT[im]={})).vt=(STAT[im].vt||0)+1;});try{tops();aggiornaMini();}catch(_){}}
       if(m.avviso&&m.avviso.proposta){toast("📥 Nuova proposta: "+m.avviso.proposta);if(!occupato())carica();}
     };
     WS.onclose=()=>{WSOK=false;clearInterval(WSPING);WS=null;if(!$("app").hidden){setTimeout(wsConnetti,WSRIT);WSRIT=Math.min(WSRIT*2,30000);}};

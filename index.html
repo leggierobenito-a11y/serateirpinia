@@ -824,9 +824,11 @@ function filtra(){
     setTimeout(()=>{if(my!==FT)return;g.classList.remove("entra");g.style.minHeight="";},900);},170);
 }
 /* statistiche: un solo invio per visita, quando la pagina viene chiusa o nascosta */
-const STQ=[],SIT={v:"locandina",pg:"locandina",nav:"portami",shr:"condividi",cal:"calendario",ig:"instagram",sv:"salva",dl:"scarica"};const traccia=(im,a)=>{if(window.siLog&&SIT[a]){const e=EVENTI.find(x=>x.im===im);siLog(SIT[a],e?e.n+" · "+e.z:im,a==="v"?"scheda aperta":"",im);}if(im&&!STQ.some(x=>x[0]===im&&x[1]===a))STQ.push([im,a]);};
+const STQ=[],SIT={v:"locandina",pg:"locandina",nav:"portami",shr:"condividi",cal:"calendario",ig:"instagram",sv:"salva",dl:"scarica"};const traccia=(im,a)=>{if(window.siLog&&SIT[a]){const e=EVENTI.find(x=>x.im===im);siLog(SIT[a],e?e.n+" · "+e.z:im,a==="v"?"scheda aperta":"",im);}if(!im||STF.has(im+"|"+a))return;STF.add(im+"|"+a);if(a==="vt"){VTQ.push([im,a]);clearTimeout(VTT);VTT=setTimeout(vtInvia,2500);}else STQ.push([im,a]);};
+/* viste nella vetrina: inviate subito (a gruppi), così il pannello le conta in diretta */
+const STF=new Set(),VTQ=[];let VTT=0;const vtInvia=()=>{if(!VTQ.length)return;const b=JSON.stringify(VTQ.splice(0));if(navigator.sendBeacon)navigator.sendBeacon("/api/stat",b);else fetch("/api/stat",{method:"POST",body:b,keepalive:true}).catch(()=>{});};
 const stInvia=()=>{if(!STQ.length)return;const b=JSON.stringify(STQ.splice(0));if(navigator.sendBeacon)navigator.sendBeacon("/api/stat",b);else fetch("/api/stat",{method:"POST",body:b,keepalive:true}).catch(()=>{});};
-addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")stInvia();});addEventListener("pagehide",stInvia);
+addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")stInvia();});addEventListener("pagehide",()=>{stInvia();vtInvia();});
 const IC={
  nav:'<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M21.7 2.3a1 1 0 0 0-1.1-.2l-18 8a1 1 0 0 0 .1 1.9l7.4 2 2 7.4a1 1 0 0 0 1.9.1l8-18a1 1 0 0 0-.3-1.2z"/></svg>',
  shr:'<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>',

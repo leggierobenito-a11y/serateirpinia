@@ -82,7 +82,7 @@ export class Diario extends DurableObject {
     }
     return righe.length;
   }
-  async vetrina(ims) { for (const im of ims) this.sql.exec("INSERT INTO vetrina(im,n) VALUES(?,1) ON CONFLICT(im) DO UPDATE SET n=n+1", im); return ims.length; }
+  async vetrina(ims) { for (const im of ims) this.sql.exec("INSERT INTO vetrina(im,n) VALUES(?,1) ON CONFLICT(im) DO UPDATE SET n=n+1", im); await this.avvisa({ vt: ims }); return ims.length; }
   async vetrinaTutte() { const o = {}; for (const r of this.sql.exec("SELECT im,n FROM vetrina").toArray()) o[r.im] = r.n; return o; }
   // altri avvisi in diretta (per esempio: nuova proposta arrivata)
   async avvisa(o) { const txt = JSON.stringify({ avviso: o }); for (const w of this.ctx.getWebSockets()) { try { w.send(txt); } catch (e) {} } }
