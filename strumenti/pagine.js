@@ -260,7 +260,7 @@ ${nav || ""}
 </footer>
 <script defer src="/scheda.js?v=9"></script>
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8eddb8d7ff1e4193a5c62293e74c5583"}'></script>
-<script src="/traccia.js?v=4" defer></script>
+<script src="/traccia.js?v=5" defer></script>
 </body>
 </html>
 `;

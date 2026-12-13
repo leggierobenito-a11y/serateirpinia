@@ -137,5 +137,11 @@
     [50, 90].forEach(function (k) { if (p >= k && !fatto[k]) { fatto[k] = 1; log("scorri", k === 90 ? "fino in fondo" : "metà pagina"); } });
   }, { passive: true });
   addEventListener("appinstalled", function () { log("app", "app installata"); });
-  var ne = 0; addEventListener("error", function (e) { if (ne++ < 3 && e.message) log("errore", e.message.slice(0, 100), (e.filename || "").split("/").pop() + ":" + e.lineno); });
+  // errori del sito: si ignorano quelli dei browser interni di Instagram/Facebook e delle estensioni, che non dipendono dal sito
+  var ne = 0, FUORI = /_AutofillCallbackHandler|webkit\.messageHandlers|instantSearchSDKJSBridge|__gCrWeb|zaloJSV2|Script error|ResizeObserver loop|Non-Error promise|extension:\/\/|Can't find variable: (fbq|_fb|SymBrowser|MyApp)/i;
+  addEventListener("error", function (e) {
+    if (!e.message || FUORI.test(e.message)) return;
+    var f = e.filename || ""; if (f && f.indexOf(location.origin) !== 0 && !/^\//.test(f)) return; // script esterni al sito
+    if (ne++ < 3) log("errore", e.message.slice(0, 100), f.split("/").pop().split("?")[0] + ":" + e.lineno);
+  });
 })();
