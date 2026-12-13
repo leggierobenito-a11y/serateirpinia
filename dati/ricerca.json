@@ -1,6 +1,104 @@
 {
  "rapporti": [
   {
+   "data": "2026-12-13",
+   "nota": "Ricerca del mattino del 13 dicembre. Nessun evento sul sito risulta rinviato o annullato. brokeless.it: un evento nuovo (DJ Rauz a Scampitella). Da controllare ancora: il Concerto di Natale a Luogosano (23 dicembre) è sul sito due volte, togli quello del pannello dalla scheda Eventi.",
+   "proposti": [
+    {
+     "n": "DJ Rauz, The Art of Rising",
+     "z": "Scampitella",
+     "s": "2026-12-22",
+     "im": "djrauzscampitella",
+     "fonte": "https://brokeless.it/scampitella/events/dj-rauz-the-art-of-rising-official-debut"
+    },
+    {
+     "n": "Rockin’1000 Power Drums",
+     "z": "Avellino",
+     "s": "2026-12-23",
+     "im": "rockin1000powerdrums",
+     "fonte": "https://lamiacampania.it/eventi/?event_slug=rockin1000-power-drums-XtJLweZFK"
+    },
+    {
+     "n": "Irpinia Terra di Mezzo: il Natale ad Atripalda",
+     "z": "Atripalda",
+     "s": "2026-12-21",
+     "im": "terradimezzoatripalda",
+     "fonte": "https://lamiacampania.it/eventi/?event_slug=mostra-fotografica-e-rassegna-teatrale-per-il-natale-ad-atripalda-BrmgJOcBj"
+    },
+    {
+     "n": "Cenone di Capodanno in famiglia alle Masserie Piano",
+     "z": "Cesinali",
+     "s": "2026-12-31",
+     "im": "capodannomasseriepiano",
+     "fonte": "https://lamiacampania.it/eventi/?event_slug=cenone-di-capodanno-in-famiglia-rdfoNJwte"
+    }
+   ],
+   "aggiornati": [],
+   "tolti": [],
+   "scartati": [
+    {
+     "n": "Presepe Vivente",
+     "z": "Bisaccia",
+     "motivo": "la locandina è di Montenero di Bisaccia, in Molise: fuori provincia",
+     "fonte": "https://lamiacampania.it/eventi/?event_slug=presepe-vivente-Hy2CHQWhM"
+    },
+    {
+     "n": "Capodanno a Je so’ pazz ('a Malafemmena)",
+     "z": "Mercogliano",
+     "motivo": "è solo l’offerta del menù del ristorante (cena del 31 e pranzo dell’1), senza serata",
+     "fonte": "https://lamiacampania.it/eventi/?event_slug=capodanno-a-je-so-pazz-be01C6uXg"
+    },
+    {
+     "n": "The Magic of Christmas",
+     "z": "Gesualdo",
+     "motivo": "manca la locandina ufficiale (c’è solo un’immagine del giornale)",
+     "fonte": "https://www.napolike.it/gesualdo-magic-of-christmas-2026"
+    },
+    {
+     "n": "Ghemon, La prima volta, l’ultima volta, l’unica volta",
+     "z": "Avellino",
+     "motivo": "c’è solo la foto dell’artista, non la locandina",
+     "fonte": "https://iltaccodibacco.it/campania/eventi/330345.html"
+    },
+    {
+     "n": "Shakespeare è nato a Napoli",
+     "z": "Solofra",
+     "motivo": "c’è solo il manifesto della stagione teatrale, non la locandina dello spettacolo",
+     "fonte": "https://lamiacampania.it/eventi/?event_slug=shakespeare-e-nato-a-napoli-c7ek5JqTT"
+    },
+    {
+     "n": "Buon Natale Avellino, Giornate della Musica Antica, Nativitas",
+     "z": "Avellino",
+     "motivo": "già sul sito dentro Cimarosa Xmas",
+     "fonte": "https://lamiacampania.it/eventi/?event_slug=buon-natale-avellino-41xrEhG3v"
+    },
+    {
+     "n": "Aperitivo della Vigilia (Casa Gufo)",
+     "z": "Avellino",
+     "motivo": "c’è solo una grafica generica, non la locandina",
+     "fonte": "https://lamiacampania.it/eventi/?event_slug=aperitivo-della-vigilia-Z9PO1MSsu"
+    },
+    {
+     "n": "Serate musicali aperte a musicisti (Il Conte e la Baronessa)",
+     "z": "Avellino",
+     "motivo": "c’è solo il logo del locale",
+     "fonte": "https://lamiacampania.it/eventi/?event_slug=serate-musicali-aperte-a-musicisti-bruD6A2KZ"
+    },
+    {
+     "n": "Aperitivo in piazza con il nuovo anno e aperitivi della Pro Loco",
+     "z": "Montoro",
+     "motivo": "senza orari e senza locandina della serata",
+     "fonte": "https://lamiacampania.it/eventi/?event_slug=aperitivo-in-piazza-con-il-nuovo-anno-bJnnH8lPJ"
+    },
+    {
+     "n": "Tombola Scostumata, pranzi di Capodanno, laboratori, escursioni, quiz e open day",
+     "z": "vari",
+     "motivo": "non sono serate",
+     "fonte": "https://lamiacampania.it/eventi"
+    }
+   ]
+  },
+  {
    "data": "2026-12-12",
    "nota": "Ricerca di prova avviata a mano nel pomeriggio, con le nuove fonti (iltaccodibacco.it, sagre, teatri, locali, Pro Loco).",
    "proposti": [
