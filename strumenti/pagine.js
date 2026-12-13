@@ -101,7 +101,7 @@ module.exports = function genera({ EVENTI, AR, oggiS, quando, prezzo }) {
     const stat = '<script>(function(){var q=[["' + e.im + '","pg"]];function s(){if(q.length){navigator.sendBeacon&&navigator.sendBeacon("/api/stat",JSON.stringify(q.splice(0)));}}' +
       'document.addEventListener("click",function(v){var a=v.target.closest("a");if(a&&a.href.indexOf("google.com/maps")>-1)q.push(["' + e.im + '","nav"]);});' +
       'addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden")s();});addEventListener("pagehide",s);})();</script>';
-    scrivi(urlE(e), pagina({ titolo: conPaese(e) + " – " + quando(e) + " | Serate Irpinia", descr, url: urlE(e), corpo: corpo + stat, ld, img: "/locandine/" + e.im + ".webp", nav }));
+    scrivi(urlE(e), pagina({ titolo: conPaese(e) + " – " + quando(e.r && e.r.length > 2 ? Object.assign({}, e, { r: undefined }) : e) + " | Serate Irpinia", descr, url: urlE(e), corpo: corpo + stat, ld, img: "/locandine/" + e.im + ".webp", nav }));
     urls.push([urlE(e), "weekly"]);
   }
 
