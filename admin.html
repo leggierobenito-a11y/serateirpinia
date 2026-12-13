@@ -321,6 +321,15 @@ body.fs #feed{max-height:62vh}
 .bgl{display:flex;justify-content:space-between;font-size:.72rem;color:var(--muted);margin:0 0 12px}
 .bsp details{margin-top:6px}.bsp summary{cursor:pointer;font-weight:600;padding:6px 0}
 .bsp .prev{max-width:180px;border-radius:10px;margin:6px 0;display:block}
+
+/* report organizzatori */
+#repf{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}#repf button{border:1px solid var(--bd,#2a3550);background:transparent;color:inherit;border-radius:99px;padding:7px 13px;font:inherit;font-size:.9rem}#repf button.on{background:var(--y,#ffd23f);color:#111;border-color:transparent;font-weight:700}#repf input{flex:1 1 160px;min-width:0;border-radius:99px;border:1px solid var(--bd,#2a3550);background:rgba(255,255,255,.04);color:inherit;padding:7px 13px;font:inherit}
+.rp{display:grid;grid-template-columns:74px 1fr;gap:12px;padding:12px;border:1px solid var(--bd,#2a3550);border-radius:14px;margin:0 0 10px;background:rgba(255,255,255,.03);min-width:0}
+.rp.ok{opacity:.62}.rp img,.rp .ni{width:74px;height:98px;object-fit:cover;border-radius:8px;background:#1b2338;display:block}.rp .ni{display:grid;place-items:center;font-size:1.6rem}
+.rp h4{margin:0 0 2px;font-size:1rem;line-height:1.25;overflow-wrap:anywhere}.rp .q{font-size:.82rem;opacity:.7;margin:0 0 8px;overflow-wrap:anywhere}
+.rp .nn{display:flex;flex-wrap:wrap;gap:5px 10px;font-size:.85rem;margin:0 0 9px}.rp .nn b{font-size:1.02rem}
+.rp .bt{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.rp .bt button{border:0;border-radius:10px;padding:9px 6px;font:inherit;font-size:.84rem;font-weight:600;background:#243049;color:inherit}.rp .bt .y{background:var(--y,#ffd23f);color:#111}.rp .bt .g{background:#1f6f4a}
+.rp .zero{font-size:.82rem;opacity:.6;margin:0 0 6px}
 </style>
 </head>
 <body>
@@ -346,7 +355,9 @@ body.fs #feed{max-height:62vh}
         <button type="button" data-t="prop">📥 Proposte<span class="bd" id="bdp"></span></button>
         <button type="button" data-t="eventi">📅 Eventi</button>
         <button type="button" data-t="nuovo">➕ Aggiungi</button>
-        <button type="button" data-t="stat">📊 Statistiche</button>
+        <button type="button" data-t="rep">📨 Report per gli organizzatori</button>
+  <button type="button" data-t="stat">📊 Statistiche</button>
+        <button type="button" data-t="rep">📨 Report<span class="bd" id="bdrep"></span></button>
         <button type="button" data-t="social">📱 Social</button>
         <button type="button" data-t="ban">📣 Banner</button>
         <button type="button" data-t="ric">🤖 Ricerca<span class="bd" id="bdr" style="background:var(--g)"></span></button>
@@ -436,6 +447,12 @@ body.fs #feed{max-height:62vh}
       <p class="m">Due spazi pubblicitari sul sito: la <b>locandina sponsor nella vetrina</b> in alto e la <b>card tra gli eventi</b>. Senza sponsor mostrano «Aggiungi il tuo banner pubblicitario» e portano ai tuoi messaggi Instagram. Una vista conta quando il banner resta sullo schermo almeno 1–1,5 secondi, una volta per visita; un clic quando qualcuno lo tocca. I numeri si aggiornano in diretta.</p>
       <div id="ban"></div>
     </section>
+    <section class="tab st" data-t="rep" id="repbox">
+      <h2 style="margin-top:0">📨 Report per gli organizzatori <span id="repn" class="leg"></span></h2>
+      <p class="m">Quando un evento finisce compare qui con i suoi numeri. Copia il testo o scarica l’immagine e mandali a chi l’ha organizzato (WhatsApp, Instagram, email), poi premi <b>Segna come inviato</b>.</p>
+      <div class="fil" id="repf"><button type="button" data-f="da" class="on">Da inviare</button><button type="button" data-f="ok">Inviati</button><button type="button" data-f="tutti">Tutti</button><input id="repq" type="search" placeholder="Cerca evento o paese" autocomplete="off"></div>
+      <div id="rep"></div>
+    </section>
     <section class="tab st" data-t="ric" id="ricbox">
       <h2 style="margin-top:0">🤖 Ricerca del mattino <span id="ricn" class="leg"></span></h2>
       <p class="m">Ogni mattina alle 7:37 la ricerca automatica controlla il portale della Provincia e i giornali locali: aggiunge gli eventi nuovi con la locandina ufficiale, aggiorna quelli cambiati e toglie quelli annullati. Qui trovi cosa ha fatto, giorno per giorno.</p>
@@ -460,7 +477,7 @@ body.fs #feed{max-height:62vh}
   <button type="button" data-t="prop"><b>📥</b>Proposte<i class="bd" id="bbdp"></i></button>
   <button type="button" data-t="eventi"><b>📅</b>Eventi</button>
   <button type="button" data-t="nuovo"><b>➕</b>Aggiungi</button>
-  <button type="button" data-t="altro"><b>☰</b>Altro<i class="bd" id="bbdr" style="background:var(--g)"></i></button>
+  <button type="button" data-t="altro"><b>☰</b>Altro<i class="bd" id="bbdr" style="background:var(--g)"></i><i class="bd" id="bbdrep" style="left:auto;right:calc(50% + 6px)"></i></button>
 </nav>
 <div class="sheet" id="sheet"><div>
   <div class="gr"></div>
@@ -625,6 +642,7 @@ function fare(){
   const ult=RIC&&RIC.rapporti&&RIC.rapporti[0],oggiS=new Date().toLocaleDateString("sv-SE");
   if(ult&&ult.data===oggiS){const a=(ult.aggiunti||[]).length+(ult.proposti||[]).length,u=(ult.aggiornati||[]).length,t=(ult.tolti||[]).length;add("k","🤖",a+u+t?"La ricerca di stamattina: "+a+" nuovi, "+u+" aggiornati"+(t?", "+t+" tolti":""):"La ricerca di stamattina non ha trovato novità","Tocca per vedere i dettagli",()=>vai("ric"));}
   else if(new Date().getHours()>=9)add("y","🤖","Nessun rapporto della ricerca di stamattina","Controlla la notifica nell’app Claude",()=>vai("ric"));
+  {const inv=repInv(),n=ARCH.filter(e=>!inv[e.im]&&repTot(STAT[e.im]||{})>0).length;if(n)add("y","📨",n===1?"1 report da mandare a un organizzatore":n+" report da mandare agli organizzatori","Eventi finiti: copia il report e mandalo a chi li ha organizzati",()=>vai("rep"));}
   const st=V.filter(e=>tocca(e,OGGI,OGGI)).length;
   add("k","📱","Pubblica la storia di stasera ("+st+(st===1?" evento":" eventi")+")","Apre la storia pronta da scaricare",()=>window.open("/storia.html","_blank"));
   $("fare").innerHTML="";
@@ -667,7 +685,7 @@ async function vivo(){
   if(POLLING||document.hidden||$("app").hidden)return;POLLING=true;
   try{
     const conP=NPOLL++%5===0,o=await api("GET",null,"?vivo=1"+(conP?"&p=1":""));
-    const S=o.stat||{},n=feedDiff(STAT,S);STAT=statUnisci(S);
+    const S=o.stat||{},n=feedDiff(STAT,S);STAT=statUnisci(S);if($("repbox").classList.contains("on"))report();
     if(n)feedRender(n);
     if(o.proposte!=null)NPROP=o.proposte;
     if(o.candidati!=null&&o.candidati!==NCAND&&!occupato()){await carica();}
@@ -694,7 +712,7 @@ function vai(t){
   document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));
   const prin=["home","prop","eventi","nuovo"].includes(t)?t:"altro";document.querySelectorAll("#bnav button").forEach(b=>b.classList.toggle("on",b.dataset.t===prin));
   document.querySelectorAll("section.tab").forEach(x=>x.classList.toggle("on",x.dataset.t===t));
-  localStorage.setItem("si_tab",t);if(t==="stat")statistiche(STAT);
+  localStorage.setItem("si_tab",t);if(t==="stat")statistiche(STAT);if(t==="rep")report();
   window.scrollTo({top:0});
 }
 $("tabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{if(b.dataset.t==="eventi"&&GIORNO!==null){GIORNO=null;giorni();lista();}vai(b.dataset.t);});
@@ -925,6 +943,75 @@ function statistiche(S){
     try{await navigator.clipboard.writeText(t);b.textContent="Copiato ✓";}catch(_){prompt("Copia il testo:",t);}
   });
 }
+/* ===== Report per gli organizzatori (eventi finiti) ===== */
+let ARCH=[],REPF="da";
+const REPK="si_rep_inviati",repInv=()=>{try{return JSON.parse(localStorage.getItem(REPK)||"{}")}catch(_){return{}}};
+const repTot=c=>(c.v||0)+(c.pg||0)+(c.vt||0)+(c.nav||0)+(c.shr||0)+(c.cal||0)+(c.ig||0)+(c.sv||0)+(c.dl||0);
+const repData=e=>{const f=x=>new Date(x+"T12:00").toLocaleDateString("it-IT",{weekday:"short",day:"numeric",month:"short"});return e.e&&e.e!==e.s?"dal "+f(e.s)+" al "+f(e.e):f(e.s);};
+const repRighe=c=>[[(c.v||0)+(c.pg||0),"👀","persone hanno aperto la locandina","persona ha aperto la locandina"],[c.vt||0,"🏠","l’hanno vista nella vetrina in home","l’ha vista nella vetrina in home"],[c.nav||0,"📍","hanno chiesto le indicazioni per arrivare","ha chiesto le indicazioni per arrivare"],[c.shr||0,"📤","l’hanno condivisa con gli amici","l’ha condivisa con gli amici"],[c.sv||0,"❤️","l’hanno salvata tra i preferiti","l’ha salvata tra i preferiti"],[c.cal||0,"📅","l’hanno aggiunta al calendario","l’ha aggiunta al calendario"],[c.dl||0,"⬇️","hanno scaricato la locandina","ha scaricato la locandina"],[c.ig||0,"📸","hanno aperto il vostro Instagram","ha aperto il vostro Instagram"]].filter(r=>r[0]>0);
+function repTesto(e,c){
+  const R=repRighe(c),dove=[e.l&&e.l!==e.z?e.l:"",e.z].filter(Boolean).join(", ");
+  return "Ciao! 👋 Ecco com’è andato «"+e.n+"» ("+repData(e)+(dove?", "+dove:"")+") su Serate Irpinia:\n\n"+
+    (R.length?R.map(r=>r[1]+" "+r[0]+" "+(r[0]===1?r[3]:r[2])).join("\n"):"La locandina è stata pubblicata sul sito, sulla mappa e nella pagina del paese.")+
+    "\n\nGrazie per averci fatto conoscere l’evento! 🙏 Per i prossimi mandateci pure la locandina in privato o caricatela da serateirpinia.it (pulsante «Pubblica un evento»): è gratis.\nSe volete più visibilità (locandina fissata in alto, storie o post su Instagram, banner sul sito) scriveteci.\n\nSerate Irpinia · serateirpinia.it · @serateirpinia";
+}
+function repImg(e){
+  if(!e.src)return Promise.resolve(null);
+  return new Promise(r=>{const i=new Image();i.crossOrigin="anonymous";i.onload=()=>r(i);i.onerror=()=>r(null);i.src=e.src+(e.src.startsWith("/api/")?(e.src.includes("?")?"&":"?")+"min=1":"");});
+}
+async function repCanvas(e,c){
+  const W=1080,H=1350,cv=document.createElement("canvas");cv.width=W;cv.height=H;const x=cv.getContext("2d");
+  const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,"#0b1226");g.addColorStop(1,"#141d3a");x.fillStyle=g;x.fillRect(0,0,W,H);
+  const rr=(X,Y,w,h,r)=>{x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath();};
+  const F='"Barlow Condensed","Arial Narrow",system-ui,sans-serif',F2='system-ui,-apple-system,"Segoe UI",sans-serif';
+  x.fillStyle="#ffd23f";x.font="800 italic 46px "+F;x.fillText("SERATE IRPINIA",64,104);
+  x.fillStyle="rgba(255,255,255,.7)";x.font="500 30px "+F2;x.fillText("Report del vostro evento",64,150);
+  const im=await repImg(e);let ty=200;
+  if(im){const w=300,h=Math.min(420,w*im.height/im.width);x.save();rr(64,ty,w,h,22);x.clip();x.drawImage(im,64,ty,w,h);x.restore();}
+  const tx=im?400:64,tw=W-tx-64;
+  const wrap=(t,X,Y,w,lh,max)=>{const p=String(t).split(" ");let l="",n=0;for(const q of p){const k=l?l+" "+q:q;if(x.measureText(k).width>w&&l){x.fillText(l,X,Y+n*lh);n++;l=q;if(n>=max-1){/*ultima*/}}else l=k;}x.fillText(l,X,Y+n*lh);return Y+(n+1)*lh;};
+  x.fillStyle="#fff";x.font="800 58px "+F;let y=wrap(e.n,tx,ty+52,tw,62,4);
+  x.fillStyle="rgba(255,255,255,.75)";x.font="500 30px "+F2;y=wrap(repData(e),tx,y+18,tw,40,2);
+  y=wrap([e.l&&e.l!==e.z?e.l:"",e.z].filter(Boolean).join(", "),tx,y+4,tw,40,3);
+  let by=Math.max(y,ty+(im?440:0))+40;
+  const R=repRighe(c).slice(0,6);
+  const cw=(W-128-24)/2,ch=150;
+  R.forEach((r,i)=>{const X=64+(i%2)*(cw+24),Y=by+Math.floor(i/2)*(ch+22);x.fillStyle="rgba(255,255,255,.06)";rr(X,Y,cw,ch,24);x.fill();
+    x.fillStyle="#fff";x.font="52px "+F2;x.fillText(r[1],X+26,Y+72);x.fillStyle="#ffd23f";x.font="800 72px "+F;x.fillText(String(r[0]),X+104,Y+78);
+    x.fillStyle="rgba(255,255,255,.8)";x.font="500 25px "+F2;wrap(r[0]===1?r[3]:r[2],X+26,Y+116,cw-40,28,2);x.fillStyle="#fff";});
+  const fy=by+Math.ceil(R.length/2)*(ch+22)+30,tot=repTot(c);
+  if(R.length&&fy<H-330){x.fillStyle="rgba(255,210,63,.12)";rr(64,fy,W-128,150,28);x.fill();x.fillStyle="#ffd23f";x.font="800 84px "+F;x.textAlign="center";x.fillText(String(tot),W/2,fy+88);x.fillStyle="rgba(255,255,255,.85)";x.font="500 28px "+F2;x.fillText("interazioni totali con il vostro evento",W/2,fy+128);x.textAlign="left";}
+  if(R.length&&fy+190<H-260){x.fillStyle="rgba(255,255,255,.85)";x.font="600 34px "+F2;x.textAlign="center";x.fillText("Grazie per averci fatto conoscere l’evento! 🙏",W/2,Math.min(fy+250,H-220));x.textAlign="left";}
+  if(!R.length){x.fillStyle="rgba(255,255,255,.8)";x.font="500 34px "+F2;wrap("La locandina è stata pubblicata sul sito, sulla mappa e nella pagina del paese.",64,by+40,W-128,46,3);}
+  x.fillStyle="#ffd23f";rr(64,H-170,W-128,96,48);x.fill();x.fillStyle="#111";x.font="800 40px "+F;x.textAlign="center";x.fillText("serateirpinia.it  ·  @serateirpinia",W/2,H-108);x.textAlign="left";
+  return new Promise(r=>cv.toBlob(r,"image/png"));
+}
+function report(){
+  const box=$("rep");if(!box)return;const inv=repInv(),q=($("repq").value||"").trim().toLowerCase();
+  const L=ARCH.map(e=>({e,c:STAT[e.im]||{}})).sort((a,b)=>(b.e.e||b.e.s).localeCompare(a.e.e||a.e.s));
+  const daInv=L.filter(r=>!inv[r.e.im]&&repTot(r.c)>0);
+  const n=daInv.length;["bdrep","bbdrep"].forEach(i=>{const b=$(i);if(b){b.textContent=n||"";b.style.display=n?"":"none";}});
+  $("repn").textContent=n?n+" da inviare":"";
+  let V=REPF==="da"?daInv:REPF==="ok"?L.filter(r=>inv[r.e.im]):L;
+  if(q)V=V.filter(r=>(r.e.n+" "+(r.e.z||"")+" "+(r.e.l||"")).toLowerCase().includes(q));
+  if(!V.length){box.innerHTML='<p class="vuoto">'+(REPF==="da"?"Nessun report da inviare: quando un evento finisce compare qui.":REPF==="ok"?"Non hai ancora segnato report come inviati.":"Nessun evento finito.")+'</p>';return;}
+  box.innerHTML=V.slice(0,120).map(({e,c})=>{const R=repRighe(c),ok=!!inv[e.im],src=e.src?(e.src.startsWith("/api/")?e.src+"?min=1":e.src):"";
+    return '<div class="rp'+(ok?" ok":"")+'" data-im="'+esc(e.im)+'">'+(src?'<img loading="lazy" alt="" src="'+esc(src)+'">':'<div class="ni">🎟️</div>')+
+    '<div style="min-width:0"><h4>'+esc(e.n)+'</h4><p class="q">'+esc(repData(e))+' · '+esc([e.l&&e.l!==e.z?e.l:"",e.z].filter(Boolean).join(", "))+(ok?' · ✅ inviato '+esc(new Date(inv[e.im]).toLocaleDateString("it-IT",{day:"numeric",month:"short"})):"")+'</p>'+
+    (R.length?'<div class="nn">'+R.slice(0,5).map(r=>'<span>'+r[1]+' <b>'+r[0]+'</b></span>').join("")+'</div>':'<p class="zero">Nessun dato registrato per questo evento.</p>')+'</div>'+
+    '<div class="bt"><button type="button" class="y" data-a="txt">📋 Copia testo</button><button type="button" data-a="img">🖼️ Immagine</button><button type="button" class="'+(ok?"":"g")+'" data-a="inv">'+(ok?"↩️ Da inviare":"✓ Inviato")+'</button></div></div>';}).join("");
+  box.querySelectorAll(".rp").forEach(d=>{const e=ARCH.find(x=>x.im===d.dataset.im),c=STAT[e.im]||{};
+    d.querySelector('[data-a="txt"]').onclick=ev=>copia(repTesto(e,c),ev.currentTarget);
+    d.querySelector('[data-a="img"]').onclick=async ev=>{const b=ev.currentTarget;b.disabled=true;b.textContent="…";
+      try{const bl=await repCanvas(e,c),f=new File([bl],"report-"+e.im+".png",{type:"image/png"});
+        if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:repTesto(e,c)}).catch(()=>{});}
+        else{const a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);}
+      }catch(_){toast("Immagine non riuscita");}b.disabled=false;b.textContent="🖼️ Immagine";};
+    d.querySelector('[data-a="inv"]').onclick=()=>{const I=repInv();if(I[e.im])delete I[e.im];else I[e.im]=Date.now();localStorage.setItem(REPK,JSON.stringify(I));report();fare();};
+  });
+}
+$("repf").querySelectorAll("button").forEach(b=>b.onclick=()=>{REPF=b.dataset.f;$("repf").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));report();});
+$("repq").oninput=()=>report();
 function ricerca(R){
   const box=$("ric");RIC=R||null;if(!R||!R.rapporti){$("ricH").innerHTML='<p class="leg">Il primo rapporto arriva domani mattina.</p>';box.innerHTML='<p class="vuoto">Ancora nessun rapporto: il primo arriva domani mattina.</p>';return;}
   const f=u=>u?' · <a href="'+esc(u)+'" target="_blank" rel="noopener">fonte</a>':"";
@@ -993,7 +1080,7 @@ function bannerBump(m){const g=m.g||gRoma();let r=BSTAT.find(x=>x.g===g&&x.s===m
 async function carica(){
   const o=await api("GET");
   RIT=Object.assign({fissati:{},nascosti:[],modifiche:{},tolti:[]},o.ritocchi||{});STAT=o.stat||{};SSERVER=JSON.parse(JSON.stringify(STAT));PEND=[];
-  await nomi(o.approvati);statistiche(STAT);ricerca(o.ricerca);BCONF=o.banner||{};BSTAT=o.bstat||[];banner();bannerHome();
+  ARCH=o.archivio||[];await nomi(o.approvati);statistiche(STAT);report();ricerca(o.ricerca);BCONF=o.banner||{};BSTAT=o.bstat||[];banner();bannerHome();
   $("tp").textContent="In attesa ("+o.proposte.length+")";ULTCARICA=Date.now();
   $("prop").innerHTML=o.proposte.length?"":'<p class="vuoto">Nessuna proposta in attesa.</p>';
   o.proposte.forEach(p=>$("prop").appendChild(scheda(p)));

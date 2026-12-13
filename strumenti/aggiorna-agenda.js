@@ -10,23 +10,42 @@ const oggiS = process.argv[2] || new Date().toISOString().slice(0, 10);
 const iso = s => { const [y, m, d] = s.split("-").map(Number); return new Date(Date.UTC(y, m - 1, d)); };
 const oggi = iso(oggiS), anno = oggi.getUTCFullYear();
 
+// archivio degli eventi finiti (dati/archivio.json, non pubblico): serve ai report per gli organizzatori
+function archivia(L) {
+  const fa = path.join(root, "dati", "archivio.json");
+  let A = []; try { A = JSON.parse(fs.readFileSync(fa, "utf8")); } catch {}
+  const gia = new Set(A.map(e => e.im));
+  for (const e of L) {
+    if (gia.has(e.im)) continue;
+    const o = { im: e.im, src: "/locandine/archivio/" + e.im + ".webp" };
+    for (const k of ["n", "s", "e", "h", "l", "z", "c", "pt"]) if (e[k]) o[k] = e[k];
+    if (e.x) o.x = String(e.x).slice(0, 300);
+    A.push(o);
+  }
+  fs.mkdirSync(path.dirname(fa), { recursive: true });
+  fs.writeFileSync(fa, JSON.stringify(A.slice(-800), null, 0).replace(/\},\{/g, "},\n{") + "\n");
+}
 // toglie da index.html gli eventi già finiti (riga dell'evento, rapporto in AR e file della locandina)
 {
   const righe = html.slice(a, b).split("\n");
-  const tolti = [];
+  const tolti = [], finiti = [];
   const tieni = righe.filter(r => {
     if (!r.startsWith("{")) return true;
     const ev = Function("return " + r.replace(/,\s*$/, ""))();
     if (iso(ev.e || ev.s) >= oggi) return true;
-    tolti.push(ev.im); return false;
+    tolti.push(ev.im); finiti.push(ev); return false;
   });
   if (tolti.length) {
     html = html.slice(0, a) + tieni.join("\n") + html.slice(b);
     for (const im of tolti) {
       html = html.replace(new RegExp('"' + im + '": [0-9.]+, ?'), "").replace(new RegExp(', "' + im + '": [0-9.]+'), "");
-      for (const f of [path.join(root, "locandine", im + ".webp"), path.join(root, "locandine", "min", im + ".webp")])
-        if (fs.existsSync(f)) fs.unlinkSync(f);
+      // la miniatura resta in locandine/archivio/ per i report agli organizzatori
+      const mi = path.join(root, "locandine", "min", im + ".webp"), ad = path.join(root, "locandine", "archivio");
+      if (fs.existsSync(mi)) { fs.mkdirSync(ad, { recursive: true }); fs.renameSync(mi, path.join(ad, im + ".webp")); }
+      const f = path.join(root, "locandine", im + ".webp");
+      if (fs.existsSync(f)) fs.unlinkSync(f);
     }
+    archivia(finiti);
     console.log("Tolti " + tolti.length + " eventi passati: " + tolti.join(", "));
   }
 }

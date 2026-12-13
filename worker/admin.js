@@ -37,6 +37,25 @@ async function candidati(env, url) {
   return (await tuttiCandidati(env, url)).filter(c => c && c.im && !D[c.im] && (c.e || c.s) >= oggi);
 }
 
+
+// Archivio degli eventi finiti (per i report agli organizzatori): eventi del pannello (KV "archivio") + file dati/archivio.json.
+const leggero = e => { const o = {}; for (const k of ["id","im","n","s","e","h","l","z","c","pt","src","mini"]) if (e[k] != null && e[k] !== "") o[k] = e[k]; if (e.x) o.x = String(e.x).slice(0, 300); return o; };
+async function archivia(env, vecchi) {
+  if (!vecchi.length) return;
+  let A = []; try { A = JSON.parse(await env.SERATE.get("archivio") || "[]"); } catch {}
+  const gia = new Set(A.map(e => e.im));
+  for (const v of vecchi) if (!gia.has(v.im)) A.push(leggero(v));
+  await env.SERATE.put("archivio", JSON.stringify(A.slice(-500)));
+}
+async function archivio(env, url) {
+  let A = []; try { A = JSON.parse(await env.SERATE.get("archivio") || "[]"); } catch {}
+  try { const r = await env.ASSETS.fetch(new Request(new URL("/dati/archivio.json", url))); if (r.ok) A = A.concat(await r.json()); } catch {}
+  // eventi del pannello già scaduti ma non ancora archiviati
+  const oggi = new Date().toISOString().slice(0, 10);
+  try { for (const e of JSON.parse(await env.SERATE.get("approvati") || "[]")) if ((e.e || e.s) < oggi) A.push(leggero(e)); } catch {}
+  const v = new Set(); return A.filter(e => e && e.im && !v.has(e.im) && v.add(e.im));
+}
+
 export async function onRequest({ request, env }) {
   if (!env.SERATE) return j({ errore: "Manca il collegamento KV SERATE su Cloudflare." }, 503);
   if (!env.ADMIN_PASSWORD) return j({ errore: "Manca la password ADMIN_PASSWORD su Cloudflare." }, 503);
@@ -88,7 +107,7 @@ export async function onRequest({ request, env }) {
     // resoconti della ricerca automatica del mattino (file dati/ricerca.json, non pubblico)
     let ricerca = null;
     try { const r = await env.ASSETS.fetch(new Request(new URL("/dati/ricerca.json", request.url))); if (r.ok) ricerca = await r.json(); } catch {}
-    return j({ proposte, approvati: await leggiApprovati(env, request.url), stat, ritocchi: await ritocchi(env), ricerca, candidati: await candidati(env, request.url), banner: await impostazioni(env), bstat: await bannerStat(env) });
+    return j({ proposte, approvati: await leggiApprovati(env, request.url), stat, ritocchi: await ritocchi(env), ricerca, candidati: await candidati(env, request.url), banner: await impostazioni(env), bstat: await bannerStat(env), archivio: await archivio(env, request.url) });
   }
   if (request.method !== "POST") return j({ errore: "Metodo non permesso." }, 405);
 
@@ -159,7 +178,9 @@ export async function onRequest({ request, env }) {
       for (const k of ["e", "h", "pt", "x", "fonte"]) if (!ev[k]) delete ev[k];
       if (ev.e === ev.s) delete ev.e;
       const oggi = new Date().toISOString().slice(0, 10);
-      const L = (await approvati(env)).filter(e => e.id !== id && (e.e || e.s) >= oggi);
+      const L0 = (await approvati(env)).filter(e => e.id !== id);
+      await archivia(env, L0.filter(e => (e.e || e.s) < oggi));
+      const L = L0.filter(e => (e.e || e.s) >= oggi);
       L.push(ev);
       await env.SERATE.put("approvati", JSON.stringify(L));
     }
@@ -201,7 +222,8 @@ export async function onRequest({ request, env }) {
     vivi.push(ev);
     await env.SERATE.put("approvati", JSON.stringify(vivi));
     await env.SERATE.delete("p:" + id);
-    for (const v of vecchi) { await env.SERATE.delete("img:" + v.id); await env.SERATE.delete("imgmin:" + v.id); }
+    await archivia(env, vecchi);
+    for (const v of vecchi) { if (v.mini) await env.SERATE.delete("img:" + v.id); }
     return j({ ok: true });
   }
   return j({ errore: "Azione sconosciuta." }, 400);
@@ -256,7 +278,9 @@ async function aggiungi(request, env) {
   const mi = f.get("mini");
   if (mi && typeof mi !== "string") { const x = new Uint8Array(await mi.arrayBuffer()), t = tipoImg(x); if (t && x.length <= 400 * 1024) { await env.SERATE.put("imgmin:" + id, x, { metadata: { tipo: t } }); ev.mini = 1; } }
   const oggi = new Date().toISOString().slice(0, 10);
-  const L = (await approvati(env)).filter(e => (e.e || e.s) >= oggi);
+  const L0 = await approvati(env);
+  await archivia(env, L0.filter(e => (e.e || e.s) < oggi));
+  const L = L0.filter(e => (e.e || e.s) >= oggi);
   L.push(ev);
   await env.SERATE.put("approvati", JSON.stringify(L));
   return j({ ok: true });
