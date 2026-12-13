@@ -105,7 +105,7 @@ nav.tabs .bd{display:inline-block;min-width:20px;padding:0 6px;margin-left:5px;b
 nav.tabs .bd:empty{display:none}
 section.tab{display:none}section.tab.on{display:block}
 /* home */
-.home{display:grid;gap:16px;grid-template-columns:minmax(0,1fr);grid-template-areas:"fare" "kpi" "vis" "sera" "gg" "top" "feed" "ric"}
+.home{display:grid;gap:16px;grid-template-columns:minmax(0,1fr);grid-template-areas:"fare" "kpi" "vis" "sera" "gg" "top" "ban" "feed" "ric"}
 .home>div{min-width:0}
 .pn{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:14px 16px}
 /* schede della Home spostabili */
@@ -231,12 +231,12 @@ section.tab{display:none}section.tab.on{display:block}
 .stbtn{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
 /* PC orizzontale: tre colonne */
 @media (min-width:1100px) and (orientation:landscape){
-  .home{grid-template-columns:minmax(0,1.05fr) minmax(0,1.25fr) minmax(0,1fr);grid-template-areas:"fare kpi feed" "fare kpi feed" "vis vis feed" "sera gg feed" "sera top ric";align-items:start}
+  .home{grid-template-columns:minmax(0,1.05fr) minmax(0,1.25fr) minmax(0,1fr);grid-template-areas:"fare kpi feed" "fare kpi feed" "vis vis feed" "sera gg feed" "sera top ric" "ban ban ric";align-items:start}
   .kpi{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 /* PC verticale o tablet: due colonne */
 @media (min-width:760px) and (orientation:portrait),(min-width:760px) and (max-width:1099px){
-  .home{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"fare kpi" "vis vis" "gg gg" "sera top" "feed ric"}
+  .home{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"fare kpi" "vis vis" "gg gg" "sera top" "feed ric" "ban ban"}
 }
 /* schermo intero */
 body.fs .w{max-width:none;padding:0 2vw 30px}
@@ -247,7 +247,7 @@ body.fs .top{margin:0 -2vw 18px;padding:10px 2vw 0}
 body.fs .kpi b{font-size:2.4em}
 body.fs #feed{max-height:62vh}
 @media (min-width:1100px) and (orientation:landscape){body.fs .kpi{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (orientation:portrait){body.fs .home{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"fare kpi" "vis vis" "gg gg" "sera top" "feed ric"}body.fs .kpi{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (orientation:portrait){body.fs .home{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"fare kpi" "vis vis" "gg gg" "sera top" "feed ric" "ban ban"}body.fs .kpi{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .login{max-width:420px;margin:12vh auto 0}
 @media (max-width:560px){.card{grid-template-columns:minmax(0,1fr)}.card img{max-height:320px;object-fit:contain}.tb{flex-wrap:nowrap;gap:8px}.tb h1{font-size:1rem}.tb h1 .px{display:none}#fsb{display:none}.live{font-size:.75rem}.ib{padding:6px 10px;min-height:34px}.sera{display:flex;overflow-x:auto;gap:10px;scroll-snap-type:x mandatory}.sera a{flex:0 0 96px;scroll-snap-align:start}.kpi b{font-size:1.7rem}}
 /* revisione veloce (proposte e ricerca) */
@@ -308,6 +308,19 @@ body.fs #feed{max-height:62vh}
   .sheet button.r{color:var(--r)}
   .rv{padding:12px}
 }
+
+.bsp{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;margin:0 0 18px}
+.bsp h3{margin:0 0 2px;font-size:1.1rem}.bsp .st0{margin:0 0 12px;color:var(--muted);font-size:.9rem}.bsp .st0 b{color:var(--g)}
+.bk{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:0 0 12px}
+.bk div{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px;padding:9px 11px}
+.bk b{display:block;font-size:1.45rem;color:var(--y);line-height:1.1}.bk span{font-size:.8rem;color:var(--muted)}.bk em{font-style:normal;font-size:.78rem;color:var(--ink);display:block;margin-top:2px}
+.bk div.fl{animation:bfl 1.2s}@keyframes bfl{0%{background:rgba(46,204,113,.35)}100%{background:rgba(255,255,255,.04)}}
+.bgr{display:flex;align-items:flex-end;gap:3px;height:90px;margin:4px 0 4px;padding-top:14px}
+.bgr i{flex:1;min-width:0;background:var(--y);border-radius:4px 4px 0 0;position:relative;opacity:.85}
+.bgr i.o{background:var(--g)}.bgr i u{position:absolute;left:30%;right:30%;bottom:0;background:#e74c3c;border-radius:3px 3px 0 0;text-decoration:none}
+.bgl{display:flex;justify-content:space-between;font-size:.72rem;color:var(--muted);margin:0 0 12px}
+.bsp details{margin-top:6px}.bsp summary{cursor:pointer;font-weight:600;padding:6px 0}
+.bsp .prev{max-width:180px;border-radius:10px;margin:6px 0;display:block}
 </style>
 </head>
 <body>
@@ -335,6 +348,7 @@ body.fs #feed{max-height:62vh}
         <button type="button" data-t="nuovo">➕ Aggiungi</button>
         <button type="button" data-t="stat">📊 Statistiche</button>
         <button type="button" data-t="social">📱 Social</button>
+        <button type="button" data-t="ban">📣 Banner</button>
         <button type="button" data-t="ric">🤖 Ricerca<span class="bd" id="bdr" style="background:var(--g)"></span></button>
         <button type="button" data-t="link">🔗 Link</button>
       </nav>
@@ -363,6 +377,7 @@ body.fs #feed{max-height:62vh}
           <ul id="feed"></ul>
           <details class="drie" id="drie"><summary>📊 Riepilogo di oggi: da dove arrivano, città, pagine, ricerche</summary><div id="driep"></div></details>
         </div>
+        <div class="pn" data-p="ban" style="grid-area:ban"><h3>📣 Banner sponsor<button type="button" data-vai="ban">Gestisci</button></h3><div id="banH"></div></div>
         <div class="pn" data-p="ric" style="grid-area:ric"><h3>🤖 Ricerca del mattino<button type="button" data-vai="ric">Dettagli</button></h3><div id="ricH"></div></div>
       </div>
     </section>
@@ -416,6 +431,11 @@ body.fs #feed{max-height:62vh}
       </div>
     </section>
 
+    <section class="tab st" data-t="ban" id="banbox">
+      <h2 style="margin-top:0">📣 Banner sponsor</h2>
+      <p class="m">Due spazi pubblicitari sul sito: la <b>locandina sponsor nella vetrina</b> in alto e la <b>card tra gli eventi</b>. Senza sponsor mostrano «Aggiungi il tuo banner pubblicitario» e portano ai tuoi messaggi Instagram. Una vista conta quando il banner resta sullo schermo almeno 1–1,5 secondi, una volta per visita; un clic quando qualcuno lo tocca. I numeri si aggiornano in diretta.</p>
+      <div id="ban"></div>
+    </section>
     <section class="tab st" data-t="ric" id="ricbox">
       <h2 style="margin-top:0">🤖 Ricerca del mattino <span id="ricn" class="leg"></span></h2>
       <p class="m">Ogni mattina alle 7:37 la ricerca automatica controlla il portale della Provincia e i giornali locali: aggiunge gli eventi nuovi con la locandina ufficiale, aggiorna quelli cambiati e toglie quelli annullati. Qui trovi cosa ha fatto, giorno per giorno.</p>
@@ -446,6 +466,7 @@ body.fs #feed{max-height:62vh}
   <div class="gr"></div>
   <button type="button" data-t="stat">📊 Statistiche</button>
   <button type="button" data-t="social">📱 Social e storie</button>
+  <button type="button" data-t="ban">📣 Banner sponsor</button>
   <button type="button" data-t="ric">🤖 Ricerca del mattino</button>
   <button type="button" data-t="link">🔗 Link utili</button>
   <button type="button" class="r" id="esci2">Esci dal pannello</button>
@@ -650,6 +671,7 @@ async function vivo(){
     if(n)feedRender(n);
     if(o.proposte!=null)NPROP=o.proposte;
     if(o.candidati!=null&&o.candidati!==NCAND&&!occupato()){await carica();}
+    if(o.bstat){BSTAT=o.bstat;bannerHome();if($("banbox").classList.contains("on")&&!(document.activeElement&&document.activeElement.closest&&document.activeElement.closest("#ban form")))banner();}
     panoramica();tops();aggiornaMini();
     if($("stbox").classList.contains("on"))statistiche(STAT);
     localStorage.setItem("si_snap",JSON.stringify(STAT));
@@ -921,10 +943,57 @@ function ricerca(R){
     lista("🗑️ Tolti (annullati)",r.tolti,x=>'<li><b>'+esc(x.n)+'</b> · '+esc(x.z||"")+' — '+esc(x.motivo||"")+f(x.fonte)+'</li>')+
     lista("⏭️ Non aggiunti",r.scartati,x=>'<li><b>'+esc(x.n)+'</b> · '+esc(x.z||"")+' — '+esc(x.motivo||"")+f(x.fonte)+'</li>')+'</div>';}).join("");
 }
+/* ===== banner sponsor: impostazioni e statistiche ===== */
+let BCONF={},BSTAT=[];const BNOMI={vetrina:"🎠 Locandina sponsor nella vetrina",lista:"🧩 Card tra gli eventi"};
+const gRoma=(d=0)=>{const x=new Date();x.setDate(x.getDate()-d);return x.toLocaleDateString("sv-SE",{timeZone:"Europe/Rome"});};
+const fmtG=g=>new Date(g+"T12:00:00").toLocaleDateString("it-IT",{day:"numeric",month:"short"});
+function bSomma(s,f){let v=0,c=0;BSTAT.forEach(r=>{if(r.s===s&&f(r)){v+=r.v;c+=r.c;}});return {v,c};}
+function bCTR(v,c){return v?(c/v*100).toLocaleString("it-IT",{maximumFractionDigits:1})+"%":"–";}
+function banner(){
+  const box=$("ban");if(!box)return;const aperto={};box.querySelectorAll("details").forEach(d=>aperto[d.dataset.s]=d.open);
+  box.innerHTML=["vetrina","lista"].map(s=>{
+    const b=BCONF[s]||{},att=b.on&&b.nome,oggi=gRoma(),dal=b.dal||"",al=b.al||"";
+    const attivoOra=att&&(!dal||dal<=oggi)&&(!al||al>=oggi);
+    const per=(d)=>bSomma(s,r=>r.g>=gRoma(d-1));
+    const T=bSomma(s,r=>r.g===oggi),S7=per(7),S30=per(30),TOT=bSomma(s,()=>true);
+    const SP=att?bSomma(s,r=>r.sp===b.nome&&(!dal||r.g>=dal)&&(!al||r.g<=al)):null;
+    const giorni=[...Array(14)].map((_,k)=>gRoma(13-k)),vv=giorni.map(g=>bSomma(s,r=>r.g===g)),mx=Math.max(1,...vv.map(x=>x.v));
+    const k=(n,t,e)=>'<div data-k="'+s+t+'"><b>'+n.toLocaleString("it-IT")+'</b><span>'+t+'</span>'+(e?'<em>'+e+'</em>':'')+'</div>';
+    return '<div class="bsp" data-s="'+s+'"><h3>'+BNOMI[s]+'</h3><p class="st0">'+(attivoOra?'<b>● Attivo</b>: '+esc(b.nome)+(dal||al?' · '+(dal?'dal '+fmtG(dal):'')+(al?' al '+fmtG(al):''):''):att?'⏸ '+esc(b.nome)+' non è attivo oggi'+(dal&&dal>oggi?' (parte il '+fmtG(dal)+')':al&&al<oggi?' (scaduto il '+fmtG(al)+')':''):'Spazio libero: mostra «Aggiungi il tuo banner pubblicitario»')+'</p>'
+     +'<div class="bk">'+k(T.v,"viste oggi","👆 "+T.c+" clic")+k(S7.v,"viste in 7 giorni","👆 "+S7.c+" clic · "+bCTR(S7.v,S7.c))+k(S30.v,"viste in 30 giorni","👆 "+S30.c+" clic · "+bCTR(S30.v,S30.c))+k(TOT.v,"viste da sempre","👆 "+TOT.c+" clic")+(SP?k(SP.v,"viste di "+b.nome,"👆 "+SP.c+" clic · "+bCTR(SP.v,SP.c)+" lo tocca"):'')+'</div>'
+     +'<div class="bgr" title="Ultimi 14 giorni">'+vv.map((x,i)=>'<i class="'+(i===13?'o':'')+'" style="height:'+Math.max(3,x.v/mx*100)+'%" title="'+fmtG(giorni[i])+': '+x.v+' viste, '+x.c+' clic">'+(x.c?'<u style="height:'+Math.max(4,Math.min(100,x.c/Math.max(1,x.v)*100))+'%"></u>':'')+'</i>').join("")+'</div><div class="bgl"><span>'+fmtG(giorni[0])+'</span><span>giallo = viste · rosso = clic · verde = oggi</span><span>oggi</span></div>'
+     +(att?'<div class="acts" style="margin-bottom:6px"><button class="btn" type="button" data-rep="'+s+'">📋 Copia report per lo sponsor</button></div>':'')
+     +'<details data-s="'+s+'"'+(aperto[s]?' open':'')+'><summary>'+(att?'✏️ Modifica lo sponsor':'➕ Metti uno sponsor')+'</summary><form data-s="'+s+'">'
+     +'<label>Nome dello sponsor<input name="nome" maxlength="80" value="'+esc(b.nome||"")+'" placeholder="es. Discoteca Mythos"></label>'
+     +'<label>Link (Instagram o sito)<input name="link" maxlength="300" value="'+esc(b.link||"")+'" placeholder="https://instagram.com/…"></label>'
+     +'<label>Frase breve <span class="leg">(se non metti l’immagine)</span><input name="testo" maxlength="120" value="'+esc(b.testo||"")+'"></label>'
+     +'<label>Immagine del banner <span class="leg">('+(s==="vetrina"?"verticale, come una locandina: 1080×1500":"orizzontale o quadrata, larga almeno 800 px")+')</span><input name="img" type="file" accept="image/jpeg,image/png,image/webp"></label>'
+     +(b.img?'<img class="prev" src="/api/banner/img/'+s+'?v='+esc(b.img)+'" alt="">':'')
+     +'<div class="two"><label>Dal<input name="dal" type="date" value="'+esc(dal)+'"></label><label>Al<input name="al" type="date" value="'+esc(al)+'"></label></div>'
+     +'<label class="chk"><input name="on" type="checkbox"'+(b.on?' checked':'')+'> Attivo sul sito</label>'
+     +'<div class="acts"><button class="btn ok" type="submit">Salva</button>'+(b.nome?'<button class="btn r" type="button" data-togli="'+s+'">Togli lo sponsor</button>':'')+'</div><p class="err"></p></form></details></div>';
+  }).join("");
+  box.querySelectorAll("form").forEach(f=>f.onsubmit=async ev=>{ev.preventDefault();const d=new FormData(f);d.append("azione","banner");d.append("spazio",f.dataset.s);if(!f.on.checked)d.delete("on");
+    const im=f.img.files[0];if(!im)d.delete("img");const bt=f.querySelector("[type=submit]");bt.disabled=true;
+    try{const o=await api("POST",d);BCONF=o.banner||{};banner();bannerHome();toast("Banner salvato · sul sito entro un minuto");}catch(x){f.querySelector(".err").textContent=x.message;bt.disabled=false;}});
+  box.querySelectorAll("[data-togli]").forEach(b=>b.onclick=async()=>{if(!confirm("Togliere lo sponsor da questo spazio? Torna «Aggiungi il tuo banner pubblicitario». Le statistiche restano."))return;
+    const d=new FormData();d.append("azione","banner");d.append("spazio",b.dataset.togli);d.append("togli","1");try{const o=await api("POST",d);BCONF=o.banner||{};banner();bannerHome();toast("Sponsor tolto");}catch(x){toast(x.message);}});
+  box.querySelectorAll("[data-rep]").forEach(b=>b.onclick=async()=>{const s=b.dataset.rep,c=BCONF[s]||{},dal=c.dal||"",al=c.al||"";
+    const R=BSTAT.filter(r=>r.s===s&&r.sp===c.nome&&(!dal||r.g>=dal)&&(!al||r.g<=al));const v=R.reduce((a,r)=>a+r.v,0),k=R.reduce((a,r)=>a+r.c,0);
+    const g0=R.length?R[0].g:gRoma(),best=R.slice().sort((a,b)=>b.v-a.v)[0];
+    const t="📣 Il tuo banner su Serate Irpinia\n"+(s==="vetrina"?"Spazio: locandina sponsor nella vetrina della home":"Spazio: card tra gli eventi della home")+"\nPeriodo: dal "+fmtG(dal||g0)+" a oggi ("+fmtG(gRoma())+")\n\n👀 "+v.toLocaleString("it-IT")+" visualizzazioni\n👆 "+k+" clic sul banner ("+bCTR(v,k)+")\n"+(best?"📈 Giorno migliore: "+fmtG(best.g)+" con "+best.v+" visualizzazioni\n":"")+"\nUna visualizzazione conta quando il banner resta sullo schermo almeno un secondo, una volta per visita.\nserateirpinia.it";
+    try{await navigator.clipboard.writeText(t);toast("Report copiato: incollalo su Instagram o WhatsApp");}catch(_){prompt("Copia il report:",t);}});
+}
+function bannerHome(){const h=$("banH");if(!h)return;const o=gRoma();
+  h.innerHTML='<div class="bk">'+["vetrina","lista"].map(s=>{const b=BCONF[s]||{},T=bSomma(s,r=>r.g===o),S7=bSomma(s,r=>r.g>=gRoma(6));
+    return '<div data-k="h'+s+'"><span>'+BNOMI[s]+'</span><b>'+T.v.toLocaleString("it-IT")+'</b><span>viste oggi · 👆 '+T.c+' clic</span><em>7 giorni: '+S7.v+' viste, '+S7.c+' clic ('+bCTR(S7.v,S7.c)+')</em><em>'+(b.on&&b.nome?'● '+esc(b.nome):'Spazio libero')+'</em></div>';}).join("")+'</div>';}
+function bannerBump(m){const g=m.g||gRoma();let r=BSTAT.find(x=>x.g===g&&x.s===m.s&&x.sp===m.sp);if(!r){r={g,s:m.s,sp:m.sp,v:0,c:0};BSTAT.push(r);}r[m.a]++;
+  bannerHome();const hk=document.querySelector('#banH [data-k="h'+m.s+'"]');if(hk){hk.classList.remove("fl");void hk.offsetWidth;hk.classList.add("fl");}
+  if($("banbox").classList.contains("on")&&!document.activeElement.closest?.("#ban form")){banner();const el=document.querySelector('#ban [data-k="'+m.s+'viste oggi"]');if(el)el.classList.add("fl");}}
 async function carica(){
   const o=await api("GET");
   RIT=Object.assign({fissati:{},nascosti:[],modifiche:{},tolti:[]},o.ritocchi||{});STAT=o.stat||{};SSERVER=JSON.parse(JSON.stringify(STAT));PEND=[];
-  await nomi(o.approvati);statistiche(STAT);ricerca(o.ricerca);
+  await nomi(o.approvati);statistiche(STAT);ricerca(o.ricerca);BCONF=o.banner||{};BSTAT=o.bstat||[];banner();bannerHome();
   $("tp").textContent="In attesa ("+o.proposte.length+")";ULTCARICA=Date.now();
   $("prop").innerHTML=o.proposte.length?"":'<p class="vuoto">Nessuna proposta in attesa.</p>';
   o.proposte.forEach(p=>$("prop").appendChild(scheda(p)));
@@ -1131,6 +1200,7 @@ async function wsConnetti(){
       if(m.riep)DRI=m.riep;
       if(m.righe){DOK=true;const n=nuoveRighe(m.righe);diarioRender(n);}
       else if(m.riep&&DOK)diarioRender(0);
+      if(m.avviso&&m.avviso.banner){try{bannerBump(m.avviso.banner);}catch(_){}}
       if(m.avviso&&Array.isArray(m.avviso.vt)){m.avviso.vt.forEach(im=>{(STAT[im]||(STAT[im]={})).vt=(STAT[im].vt||0)+1;});try{panoramica();tops();aggiornaMini();}catch(_){}}
       if(m.avviso&&m.avviso.proposta){toast("📥 Nuova proposta: "+m.avviso.proposta);if(!occupato())carica();}
     };
@@ -1142,7 +1212,7 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden)wsConnetti
 addEventListener("online",()=>wsConnetti());
 /* ===== Home: schede spostabili e ridimensionabili (salvate su questo dispositivo) ===== */
 (function(){
-  const H=document.querySelector(".home"),K="si_home_layout",DEF=["fare","kpi","vis","sera","gg","top","feed","ric"];
+  const H=document.querySelector(".home"),K="si_home_layout",DEF=["fare","kpi","vis","sera","gg","top","ban","feed","ric"];
   const P=()=>[...H.querySelectorAll(":scope>[data-p]")];
   // numero di colonne vere (senza quelle aggiunte da sole dalla griglia): misurato su una griglia vuota gemella
   const sonda=document.createElement("div");sonda.className="home";sonda.setAttribute("aria-hidden","true");sonda.style.cssText="position:absolute;left:0;right:0;visibility:hidden;height:0;overflow:hidden;pointer-events:none";
@@ -1161,7 +1231,7 @@ addEventListener("online",()=>wsConnetti());
   function applica(){
     if(!L){H.classList.remove("cus");P().forEach(x=>{x.classList.remove("via");x.style.gridColumn="";x.style.gridRow="";x.style.gridArea=x.dataset.p;x.style.height="";x.style.overflow="";});return;}
     H.classList.add("cus");
-    (L.o||[]).forEach(id=>{const x=H.querySelector(':scope>[data-p="'+id+'"]');if(x)H.appendChild(x);});
+    (L.o||[]).forEach(id=>{const x=H.querySelector(':scope>[data-p="'+id+'"]');if(x)H.appendChild(x);});P().filter(x=>!(L.o||[]).includes(x.dataset.p)).forEach(x=>H.appendChild(x));
     P().forEach(x=>{x.classList.toggle("via",L.h.includes(x.dataset.p));posiz(x);});riempi();
   }
   function salva(){L.o=P().map(x=>x.dataset.p);L.h=P().filter(x=>x.classList.contains("via")).map(x=>x.dataset.p);localStorage.setItem(K,JSON.stringify(L));}

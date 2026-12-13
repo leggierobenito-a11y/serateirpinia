@@ -1,3 +1,4 @@
+import { bannerApi } from "./banner.js";
 // Worker del sito: serve i file statici e gestisce le proposte di eventi.
 // Collegamenti (wrangler.jsonc): ASSETS = i file del sito, SERATE = namespace KV delle proposte.
 // Segreto da impostare su Cloudflare: ADMIN_PASSWORD (per /admin.html).
@@ -24,6 +25,7 @@ export default {
     if (p === "/api/ritocchi") return m === "GET" ? new Response(JSON.stringify(env.SERATE ? await ritocchi(env) : {}), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=60" } }) : nonPermesso();
     if (p === "/api/diretta") return diretta(request, env);
     if (p === "/api/log") return m === "POST" ? registra(request, env) : nonPermesso();
+    if (p === "/api/banner" || p.startsWith("/api/banner/img/")) return bannerApi(request, env, p);
     if (p === "/api/stat") return m === "POST" ? stat(ctx) : nonPermesso();
     if (p === "/stasera" || p === "/weekend" || p === "/stasera/" || p === "/weekend/") return m === "GET" || m === "HEAD" ? dinamiche(ctx) : nonPermesso();
     if (p.startsWith("/api/") || p.startsWith("/dati/")) return new Response("Non trovato", { status: 404 });

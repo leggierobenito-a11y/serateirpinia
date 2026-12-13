@@ -42,6 +42,8 @@ export class Diario extends DurableObject {
     this.sql.exec("CREATE TABLE IF NOT EXISTS vis(v TEXT PRIMARY KEY, primo TEXT)");
     // quante volte ogni locandina è stata vista nella vetrina della home (una volta per visita)
     this.sql.exec("CREATE TABLE IF NOT EXISTS vetrina(im TEXT PRIMARY KEY, n INTEGER DEFAULT 0)");
+    // banner pubblicitari: viste e clic per giorno, spazio e sponsor
+    this.sql.exec("CREATE TABLE IF NOT EXISTS banner(g TEXT, s TEXT, sp TEXT, v INTEGER DEFAULT 0, c INTEGER DEFAULT 0, PRIMARY KEY(g,s,sp))");
     // visite per ora del giorno (ora italiana)
     this.sql.exec("CREATE TABLE IF NOT EXISTS ore(g TEXT, h INTEGER, visite INTEGER DEFAULT 0, pagine INTEGER DEFAULT 0, azioni INTEGER DEFAULT 0, PRIMARY KEY(g,h))");
     const oreVuote = !this.sql.exec("SELECT COUNT(*) n FROM ore").one().n;
@@ -83,6 +85,8 @@ export class Diario extends DurableObject {
     return righe.length;
   }
   async vetrina(ims) { for (const im of ims) this.sql.exec("INSERT INTO vetrina(im,n) VALUES(?,1) ON CONFLICT(im) DO UPDATE SET n=n+1", im); await this.avvisa({ vt: ims }); return ims.length; }
+  async bannerConta(s, a, sp, g) { const col = a === "c" ? "c" : "v"; this.sql.exec("INSERT INTO banner(g,s,sp," + col + ") VALUES(?,?,?,1) ON CONFLICT(g,s,sp) DO UPDATE SET " + col + "=" + col + "+1", g, s, sp); await this.avvisa({ banner: { s, a: col, sp, g } }); }
+  async bannerStat() { return this.sql.exec("SELECT g,s,sp,v,c FROM banner WHERE g >= date('now','-400 days') ORDER BY g").toArray(); }
   async vetrinaTutte() { const o = {}; for (const r of this.sql.exec("SELECT im,n FROM vetrina").toArray()) o[r.im] = r.n; return o; }
   // altri avvisi in diretta (per esempio: nuova proposta arrivata)
   async avvisa(o) { const txt = JSON.stringify({ avviso: o }); for (const w of this.ctx.getWebSockets()) { try { w.send(txt); } catch (e) {} } }

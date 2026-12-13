@@ -443,6 +443,27 @@ html[class*=" sf"] body,html[class^="sf"] body{background:var(--bg)}
 .cta2 .c2:active span{transform:translateX(4px)}
 @media (hover:hover) and (pointer:fine){.cta2 .c2:hover span{transform:translateX(4px)}}
 @media (max-width:520px){.cta2{flex-direction:column;align-items:stretch}.cta2 .btn.c1{width:100%}.cta2 .c2{align-self:center}}
+
+/* banner pubblicitari (spazi sponsor) */
+.cv.spv{background:linear-gradient(170deg,#1c2232,#0b0f17);border:2px solid var(--y,#F5B82E);box-shadow:0 0 0 4px rgba(245,184,46,.15),0 24px 46px rgba(0,0,0,.55)}
+.cv.spv img{object-fit:cover}
+.spv .spi{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10%;color:#F4F1E8;pointer-events:none}
+.spv .spi img{width:34%;height:auto;aspect-ratio:1;border-radius:50%;margin:8px 0}
+.spv .spi small{font:600 clamp(8px,1.6vw,11px) Barlow,sans-serif;letter-spacing:1px;color:#F5B82E}
+.spv .spi b{font:italic 800 clamp(17px,3.6vw,28px)/1 "Barlow Condensed",sans-serif;text-transform:uppercase;margin:4px 0 6px}
+.spv .spi span{font-size:clamp(10px,1.9vw,13px);color:#bbb}
+.spv .spi em{margin-top:10px;font:700 clamp(10px,1.9vw,13px) Barlow,sans-serif;font-style:normal;background:#F5B82E;color:#111;border-radius:99px;padding:6px 12px}
+.spc{position:relative;display:block;border-radius:16px;overflow:hidden;color:#F4F1E8;text-decoration:none;background:linear-gradient(120deg,#2a1f05,#5a4310 55%,#F5B82E);border:1.5px solid rgba(245,184,46,.5)}
+.spc .tg{position:absolute;top:7px;right:8px;z-index:1;font:600 9px Barlow,sans-serif;letter-spacing:.6px;background:rgba(0,0,0,.5);color:#fffc;border-radius:5px;padding:2px 5px}
+.spc .bx{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:16px 14px 14px}
+.spc .bx img{width:46px;height:46px;border-radius:50%}
+.spc .bx b{font:italic 800 21px/1 "Barlow Condensed",sans-serif;text-transform:uppercase}
+.spc .bx span{font-size:13px;color:#eee}
+.spc .bx em,.spc .ft em{font:700 12.5px Barlow,sans-serif;font-style:normal;background:#111;color:#F5B82E;border-radius:99px;padding:7px 12px}
+.spc>img{display:block;width:100%;height:auto}
+.spc .ft{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 11px;background:#0B0F17}
+.spc .ft b{font:600 13px Barlow,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.spc .ft em{background:#F5B82E;color:#111}
 </style>
 <script defer src="/zoom.js?v=1"></script>
 </head>
@@ -638,7 +659,7 @@ function avvia(EXTRA){
 /* MODIFICA QUI: gli eventi del sito.
    s = primo giorno (AAAA-MM-GG), e = ultimo giorno (se dura più giorni), r = più periodi separati, es. [["2026-12-19","2026-12-20"],["2026-12-23","2026-12-24"]], h = orari (facoltativo),
    c = categoria (Sagre, Concerti, DJ set, Serate e feste, Natale e mercatini, Tradizioni e cultura), im = locandina, p = prezzo in € (0 = gratis, ometti se non noto), pt = testo del prezzo se serve spiegarlo, top = 1 per metterlo in evidenza (sponsor), x = descrizione. */
-const AR={"gospelnightbeccafolkes": 0.5625, "aperitivonorarichtaurasi": 0.5625, "winterfestivalsossiano": 0.8003, "festalentasanbarbato": 0.7526, "jadorelaveduta": 0.6529, "beviamocisunday": 0.777, "nataleabisaccia": 0.8086, "mollamy35mm": 0.7485, "kaffeinachristmaseve": 0.7493, "villaggionatalegrottolella": 0.7997, "scugnizzidesanctis": 0.7852, "notticampanellemontoro": 0.8178, "nightskinnysansossio": 0.8136, "rizzremixdivino": 1.0034, "xmaslievitum": 0.8008, "foreveryoungduomo": 1.2971, "christmasvillageavellino": 0.7997, "serafuoritempo": 0.7662, "sagraindoordragone": 0.7514, "uglysweaterdapino": 0.8091, "finessecalitri": 0.7509, "christmastratturo": 0.7539, "ciucciodifuoco": 0.7662, "mythosnatale": 0.8102, "nostalgia90sansossio": 0.8119, "discolandgeordie": 0.7519, "discolandkaffeina": 0.7519, "nataleaquilonia": 0.7529, "obbi": 0.7519, "demix": 0.7519, "santasjam": 0.7984, "concertoluogosano": 0.8019, "natalevallesaccarda": 0.8014, "candidamente": 0.7986, "presepefontanarosa": 0.7519, "cicciolata": 0.7524, "sundayaffaire": 0.5426, "hustle": 0.806, "astro": 0.7984, "montemaranonatale": 0.7774, "natalenusco": 0.7723, "montemilettonatale": 0.7524, "paradisco": 0.8043, "focaroni": 1.0022, "bonito": 0.7519, "morra": 0.7519, "madeinitaly": 0.5307, "nusco": 0.7506, "christmasparty": 0.5639, "mugnanoinluce": 0.7979, "villaquercia": 0.8357, "movenatale": 0.7514, "mascarata": 0.9989, "natalecentrostorico": 0.7601, "guardianatale": 0.7513, "torella": 0.7525, "paesinomeraviglie": 0.7513, "avellinobrilla": 0.7944, "zonasul": 0.7450};
+const AR={"__sp": 0.72, "gospelnightbeccafolkes": 0.5625, "aperitivonorarichtaurasi": 0.5625, "winterfestivalsossiano": 0.8003, "festalentasanbarbato": 0.7526, "jadorelaveduta": 0.6529, "beviamocisunday": 0.777, "nataleabisaccia": 0.8086, "mollamy35mm": 0.7485, "kaffeinachristmaseve": 0.7493, "villaggionatalegrottolella": 0.7997, "scugnizzidesanctis": 0.7852, "notticampanellemontoro": 0.8178, "nightskinnysansossio": 0.8136, "rizzremixdivino": 1.0034, "xmaslievitum": 0.8008, "foreveryoungduomo": 1.2971, "christmasvillageavellino": 0.7997, "serafuoritempo": 0.7662, "sagraindoordragone": 0.7514, "uglysweaterdapino": 0.8091, "finessecalitri": 0.7509, "christmastratturo": 0.7539, "ciucciodifuoco": 0.7662, "mythosnatale": 0.8102, "nostalgia90sansossio": 0.8119, "discolandgeordie": 0.7519, "discolandkaffeina": 0.7519, "nataleaquilonia": 0.7529, "obbi": 0.7519, "demix": 0.7519, "santasjam": 0.7984, "concertoluogosano": 0.8019, "natalevallesaccarda": 0.8014, "candidamente": 0.7986, "presepefontanarosa": 0.7519, "cicciolata": 0.7524, "sundayaffaire": 0.5426, "hustle": 0.806, "astro": 0.7984, "montemaranonatale": 0.7774, "natalenusco": 0.7723, "montemilettonatale": 0.7524, "paradisco": 0.8043, "focaroni": 1.0022, "bonito": 0.7519, "morra": 0.7519, "madeinitaly": 0.5307, "nusco": 0.7506, "christmasparty": 0.5639, "mugnanoinluce": 0.7979, "villaquercia": 0.8357, "movenatale": 0.7514, "mascarata": 0.9989, "natalecentrostorico": 0.7601, "guardianatale": 0.7513, "torella": 0.7525, "paesinomeraviglie": 0.7513, "avellinobrilla": 0.7944, "zonasul": 0.7450};
 const EVENTI=[
 {s:"2026-12-06",e:"2027-01-06",h:"Dal 6 dicembre al 6 gennaio. Il programma completo è sulla locandina.",n:"Mo’ vene Natale",l:"Grottaminarda",z:"Grottaminarda",c:"Natale e mercatini",im:"movenatale",x:"Il Natale di Grottaminarda, a cura del Comune. Tra gli appuntamenti: Il Fantastico Castello di Babbo Natale al Castello D’Aquino (6, 13 e 20 dicembre), il Villaggio di Babbo Natale al Parco Frank Zappa dall’8 dicembre, la Fiera dell’Immacolata l’8 dicembre, il Concerto di Natale il 19 dicembre, la Tombolata Solidale il 26 dicembre, presepi viventi, spettacoli e laboratori fino alla Befana del 6 gennaio."},
 {s:"2026-12-19",h:"Apertura porte alle 20:30. Dalle 23:31 omaggio ingresso donna.",n:"Made in Italy Tribute Band: dinner show",l:"Piper Event",z:"Montella",c:"Concerti",pt:"Cena 30 € con drink. After show 10 € con drink.",im:"madeinitaly",x:"Live band tribute a 883, Vasco e Cesare Cremonini, con la voce di Alberto Pascucci e after show dj set di Mario Carbone. Vietato ai minori di 18 anni. Info e prenotazioni tavoli: 329 635 8285, 339 212 2713, 327 293 3007."},
@@ -771,6 +792,22 @@ function dataQ(q){
 }
 /* a parità di giorno: prima DJ set, serate e sagre, poi concerti, poi il resto */
 const PRI={"DJ set":0,"Serate e feste":0,"Sagre":0,"Concerti":1},pri=e=>PRI[e.c]??2;
+/* ===== banner pubblicitari: «vetrina» (nel carosello) e «lista» (tra gli eventi). Senza sponsor: «Aggiungi il tuo banner» ===== */
+const IGDM="https://ig.me/m/serateirpinia",SPV={sp:1,im:"__sp",n:"Spazio pubblicitario",col:"#3a2a08",s:"2000-01-01"};let BAN={};
+const banLink=s=>(BAN[s]&&BAN[s].link)||IGDM;
+const BANF=new Set();
+function banConta(s,a){const k=s+a;if(BANF.has(k))return;BANF.add(k);const b=JSON.stringify({s,a});try{if(navigator.sendBeacon)navigator.sendBeacon("/api/banner",b);else fetch("/api/banner",{method:"POST",body:b,keepalive:true}).catch(()=>{});}catch(_){}
+  if(window.siLog)siLog("banner",(s==="vetrina"?"Banner nella vetrina":"Banner tra gli eventi")+(BAN[s]?" · "+BAN[s].nome:" · spazio libero"),a==="c"?"premuto":"visto");}
+function banApri(s){banConta(s,"c");const w=window.open(banLink(s),"_blank","noopener");if(!w)location.href=banLink(s);}
+function spvHtml(){const B=BAN.vetrina;return B&&B.img?'<img src="'+esc(B.img)+'" alt="'+esc(B.nome)+'" draggable="false">':'<div class="spi"><small>SPAZIO PUBBLICITARIO</small><img src="/logo.webp" alt=""><b>'+(B?esc(B.nome):'Il tuo locale<br>in vetrina')+'</b><span>'+(B?esc(B.testo||"Scopri di più"):'Aggiungi il tuo banner pubblicitario')+'</span><em>'+(B?"Scopri di più":"Scrivici su Instagram")+'</em></div>';}
+function splHtml(){const B=BAN.lista,h=' href="'+esc(banLink("lista"))+'" target="_blank" rel="noopener sponsored" data-ban="lista"';
+  if(B&&B.img)return '<a class="spc"'+h+'><span class="tg">SPONSOR</span><img src="'+esc(B.img)+'" alt="'+esc(B.nome)+'" loading="lazy"><div class="ft"><b>'+esc(B.nome)+'</b><em>Scopri di più</em></div></a>';
+  return '<a class="spc"'+h+'><span class="tg">'+(B?"SPONSOR":"PUBBLICITÀ")+'</span><div class="bx"><img src="/logo.webp" alt=""><b>'+(B?esc(B.nome):"Il tuo banner qui")+'</b><span>'+(B?esc(B.testo||""):"Aggiungi il tuo banner pubblicitario: lo vede chi cerca una serata in Irpinia.")+'</span><em>'+(B?"Scopri di più":"Scrivici su Instagram")+'</em></div></a>';}
+document.addEventListener("click",ev=>{const a=ev.target.closest("[data-ban]");if(a)banConta(a.dataset.ban,"c");},true);
+let banIO=null;function banOsserva(){const el=document.querySelector("[data-ban=lista]");if(!el||!("IntersectionObserver" in window))return;
+  if(!banIO){let t=0;banIO=new IntersectionObserver(es=>{es.forEach(x=>{clearTimeout(t);if(x.isIntersecting)t=setTimeout(()=>banConta("lista","v"),1000);});},{threshold:.5});}
+  banIO.disconnect();banIO.observe(el);}
+fetch("/api/banner").then(r=>r.ok?r.json():{}).then(o=>{BAN=o||{};if(BAN.vetrina&&SPV.ridisegna)SPV.ridisegna();if(BAN.lista)lista();}).catch(()=>{});
 function lista(){
   const q=S.q.trim().toLowerCase(),qd=q?dataQ(q):null;
   const r=vivi.filter(e=>(!S.c||e.c===S.c)&&(!S.z||e.z===S.z)
@@ -782,8 +819,9 @@ function lista(){
   const nc=innerWidth<640?2:innerWidth<980?3:4;window._nc=nc;
   if(!r.length){$("grid").className="grid";$("grid").innerHTML='<p class="empty">Nessun evento con questi filtri. Cambia giorno, zona o categoria, oppure segui @serateirpinia per gli aggiornamenti.</p>';}
   else{const cols=Array.from({length:nc},()=>({h:0,s:""}));
-    r.forEach(e=>{const c=cols.reduce((a,b)=>b.h<a.h?b:a);c.s+=card(e);c.h+=1/AR[e.im]+.5;});
+    r.forEach((e,i)=>{const c=cols.reduce((a,b)=>b.h<a.h?b:a);c.s+=card(e);c.h+=1/AR[e.im]+.5;if(i===Math.min(3,r.length-1)){const d=cols.reduce((a,b)=>b.h<a.h?b:a);d.s+=splHtml();d.h+=1.2;}});
     $("grid").className="grid mas";$("grid").innerHTML=cols.map(c=>'<div class="col">'+c.s+'</div>').join("");}
+  banOsserva();
   if(window.osserva)window.osserva();
   vedi();
 }
@@ -837,6 +875,7 @@ const IC={
  ig:'<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>'
 };
 document.addEventListener("click",ev=>{
+  if(ev.target.closest("#sb[data-sp]")){banApri("vetrina");return;}
   const b=ev.target.closest("[data-i]");if(!b)return;
   apri(+b.dataset.i);
 });
@@ -926,18 +965,18 @@ addEventListener("resize",()=>{const n=innerWidth<640?2:innerWidth<980?3:4;if(n!
   const pin=vic.filter(e=>e.top).sort(byDate);
   let L=vic.filter(e=>!e.top).sort(byDate),tag="prossimi 10 giorni";
   if(L.length+pin.length<3){L=L.concat(vivi.filter(e=>!e.top&&!L.includes(e)).sort(byDate)).slice(0,Math.max(0,3-pin.length));tag="in evidenza";}
-  L=pin.concat(L);const N=L.length;
+  L=pin.concat(L);if(L.length>=3)L.splice(Math.min(2,L.length),0,SPV);const N=L.length;
   if(N<3){show.style.display="none";mq.style.display="none";return;}
-  cf.innerHTML=L.map((e,i)=>'<button class="cv" type="button" data-k="'+i+'" aria-label="'+esc(e.n)+'"><img data-src="'+MIN[e.im]+'" alt="" decoding="async" draggable="false" onerror="mancaMin(this)"'+(i===0?' fetchpriority="high"':'')+'></button>').join("");
+  cf.innerHTML=L.map((e,i)=>e.sp?'<button class="cv spv" type="button" data-k="'+i+'" aria-label="Spazio pubblicitario">'+spvHtml()+'</button>':'<button class="cv" type="button" data-k="'+i+'" aria-label="'+esc(e.n)+'"><img data-src="'+MIN[e.im]+'" alt="" decoding="async" draggable="false" onerror="mancaMin(this)"'+(i===0?' fetchpriority="high"':'')+'></button>').join("");SPV.ridisegna=()=>{const k=L.indexOf(SPV);if(k>=0){fl[k].innerHTML=spvHtml();if(k===act){act=-1;paint();}}};
   dots.innerHTML=L.map(()=>"<i></i>").join("");
   const fl=[...cf.children],dt=[...dots.children];
   let pos=0,tgt=0,act=-1,raf=0,down=false,stepA=150,cc=0,lastUser=0,vis=true,vtT=0;
   const mod=(a,n)=>((a%n)+n)%n;
   /* carica solo le locandine vicine a quella in primo piano (le altre quando ci si avvicina) */
-  const carica=c=>{for(let d=-2;d<=3;d++){const im=fl[mod(c+d,N)].firstChild;if(im.dataset.src){im.src=im.dataset.src;im.removeAttribute("data-src");}}};
+  const carica=c=>{for(let d=-2;d<=3;d++){const im=fl[mod(c+d,N)].firstChild;if(im&&im.dataset&&im.dataset.src){im.src=im.dataset.src;im.removeAttribute("data-src");}}};
   /* colore dello sfondo preso dalla locandina in primo piano, calcolato una volta sola e senza bloccare la pagina */
   const cv=document.createElement("canvas");cv.width=cv.height=12;let cx=null;
-  const colore=i=>{const e=L[i];if(e.col)return;const im=fl[i].firstChild;
+  const colore=i=>{const e=L[i];if(e.col||e.sp)return;const im=fl[i].firstChild;
     const fai=()=>{const t=()=>{if(e.col)return;try{cx=cx||cv.getContext("2d",{willReadFrequently:true});cx.drawImage(im,0,0,12,12);const d=cx.getImageData(0,0,12,12).data;let r=0,g=0,b=0,n=0;
       for(let k=0;k<d.length;k+=4){if(Math.max(d[k],d[k+1],d[k+2])>40){r+=d[k];g+=d[k+1];b+=d[k+2];n++;}}
       if(n){e.col="rgb("+Math.round(r/n*.75)+","+Math.round(g/n*.75)+","+Math.round(b/n*.75)+")";if(i===act)setCol(e.col);}}catch(_){}};
@@ -963,7 +1002,9 @@ addEventListener("resize",()=>{const n=innerWidth<640?2:innerWidth<980?3:4;if(n!
     big.lastElementChild.style.transform="translate3d("+(Math.cos(pos*.8)*-44).toFixed(1)+"px,0,0)";
     flo.style.transform="translate3d(0,"+(mod(pos*44,44)).toFixed(1)+"px,0)";
     const a=mod(Math.round(tgt),N);
-    if(a!==act){act=a;const e=L[a];clearTimeout(vtT);vtT=setTimeout(()=>{if(act===a&&vis&&!document.hidden&&L[a]&&L[a].im)traccia(L[a].im,"vt");},1500);
+    if(a!==act){act=a;const e=L[a];clearTimeout(vtT);vtT=setTimeout(()=>{if(act===a&&vis&&!document.hidden&&L[a]){if(L[a].sp)banConta("vetrina","v");else if(L[a].im)traccia(L[a].im,"vt");}},1500);
+      if(e.sp){const B=BAN.vetrina;$("ct").textContent=B?"Sponsor":"Spazio pubblicitario";$("sn").textContent=B?B.nome:"Il tuo banner qui";$("sd").textContent=B?(B.testo||"In collaborazione con Serate Irpinia"):"Avellino e provincia";$("sb").textContent=B?"Scopri di più":"Scrivici su Instagram";$("sb").setAttribute("data-sp","1");$("sb").removeAttribute("data-i");dt.forEach((d,i)=>d.classList.toggle("on",i===a));carica(a);setCol("#3a2a08");return;}
+      $("sb").textContent="Vedi i dettagli";$("sb").removeAttribute("data-sp");
       $("ct").textContent=("0"+(a+1)).slice(-2)+" / "+("0"+N).slice(-2)+" · "+(e.org?"organizzato da "+e.org:tag);
       $("sn").textContent=e.n;$("sd").textContent=lab(e)+", "+e.z;
       $("sb").setAttribute("data-i",EVENTI.indexOf(e));

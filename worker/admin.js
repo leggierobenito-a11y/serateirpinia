@@ -1,6 +1,7 @@
 import { leggiDiario, biglietto, vetrinaUnisci } from "./diario.js";
 import { leggiApprovati } from "./approvati.js";
 import { leggiLocandina } from "./leggi.js";
+import { impostazioni, bannerSalva, bannerStat } from "./banner.js";
 // /api/admin: solo per te. Serve la password impostata su Cloudflare come ADMIN_PASSWORD.
 // GET: proposte in attesa ed eventi approvati. POST {azione, id, evento}: approva, rifiuta, rimuovi.
 const CAT = ["Sagre", "Concerti", "DJ set", "Serate e feste", "Natale e mercatini", "Tradizioni e cultura"];
@@ -66,7 +67,7 @@ export async function onRequest({ request, env }) {
       if (new URL(request.url).searchParams.has("p")) { np = 0; let c2; do { const r = await env.SERATE.list({ prefix: "p:", cursor: c2 }); np += r.keys.length; c2 = r.list_complete ? null : r.cursor; } while (c2); }
       const nc = np == null ? null : (await candidati(env, request.url)).length;
       await vetrinaUnisci(env, stat);
-      return j({ stat, proposte: np, candidati: nc, ora: Date.now() });
+      return j({ stat, proposte: np, candidati: nc, ora: Date.now(), bstat: await bannerStat(env) });
     }
     const proposte = [];
     let cursor;
@@ -87,7 +88,7 @@ export async function onRequest({ request, env }) {
     // resoconti della ricerca automatica del mattino (file dati/ricerca.json, non pubblico)
     let ricerca = null;
     try { const r = await env.ASSETS.fetch(new Request(new URL("/dati/ricerca.json", request.url))); if (r.ok) ricerca = await r.json(); } catch {}
-    return j({ proposte, approvati: await leggiApprovati(env, request.url), stat, ritocchi: await ritocchi(env), ricerca, candidati: await candidati(env, request.url) });
+    return j({ proposte, approvati: await leggiApprovati(env, request.url), stat, ritocchi: await ritocchi(env), ricerca, candidati: await candidati(env, request.url), banner: await impostazioni(env), bstat: await bannerStat(env) });
   }
   if (request.method !== "POST") return j({ errore: "Metodo non permesso." }, 405);
 
@@ -229,6 +230,7 @@ async function aggiungi(request, env) {
   let f; try { f = await request.formData(); } catch { return j({ errore: "Richiesta non valida." }, 400); }
   if (txt(f.get("azione"), 10) === "mini") return salvaMini(f, env);
   if (txt(f.get("azione"), 10) === "leggi") return leggiLocandina(f, env);
+  if (txt(f.get("azione"), 10) === "banner") return bannerSalva(f, env);
   const id = Date.now().toString(36) + crypto.getRandomValues(new Uint32Array(2)).join("").slice(0, 10);
   const ev = {
     id, s: txt(f.get("s"), 10), e: txt(f.get("e"), 10), h: txt(f.get("h"), 200), n: txt(f.get("n"), 120), l: txt(f.get("l"), 120), z: txt(f.get("z"), 60),
