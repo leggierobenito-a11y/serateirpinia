@@ -862,7 +862,7 @@ function filtra(){
     setTimeout(()=>{if(my!==FT)return;g.classList.remove("entra");g.style.minHeight="";},900);},170);
 }
 /* statistiche: un solo invio per visita, quando la pagina viene chiusa o nascosta */
-const STQ=[],SIT={v:"locandina",pg:"locandina",nav:"portami",shr:"condividi",cal:"calendario",ig:"instagram",sv:"salva",dl:"scarica"};const traccia=(im,a)=>{if(window.siLog&&SIT[a]){const e=EVENTI.find(x=>x.im===im);siLog(SIT[a],e?e.n+" · "+e.z:im,a==="v"?"scheda aperta":"",im);}if(!im||STF.has(im+"|"+a))return;STF.add(im+"|"+a);if(a==="vt"){VTQ.push([im,a]);clearTimeout(VTT);VTT=setTimeout(vtInvia,2500);}else STQ.push([im,a]);};
+const STQ=[],SIT={v:"locandina",pg:"locandina",nav:"portami",shr:"condividi",cal:"calendario",ig:"instagram",sv:"salva",dl:"scarica"};const traccia=(im,a,muto)=>{if(window.siLog&&SIT[a]&&!muto){const e=EVENTI.find(x=>x.im===im);siLog(SIT[a],e?e.n+" · "+e.z:im,a==="v"?"scheda aperta":"",im);}if(!im||STF.has(im+"|"+a))return;STF.add(im+"|"+a);if(a==="vt"){VTQ.push([im,a]);clearTimeout(VTT);VTT=setTimeout(vtInvia,2500);}else STQ.push([im,a]);};
 /* viste nella vetrina: inviate subito (a gruppi), così il pannello le conta in diretta */
 const STF=new Set(),VTQ=[];let VTT=0;const vtInvia=()=>{if(!VTQ.length)return;const b=JSON.stringify(VTQ.splice(0));if(navigator.sendBeacon)navigator.sendBeacon("/api/stat",b);else fetch("/api/stat",{method:"POST",body:b,keepalive:true}).catch(()=>{});};
 const stInvia=()=>{if(!STQ.length)return;const b=JSON.stringify(STQ.splice(0));if(navigator.sendBeacon)navigator.sendBeacon("/api/stat",b);else fetch("/api/stat",{method:"POST",body:b,keepalive:true}).catch(()=>{});};
@@ -925,7 +925,7 @@ function apri(i){
   };
   $("sv").onclick=()=>{salva(e.im);const on=SAV.includes(e.im);$("sv").textContent=on?"♥ Salvato":"♡ Salva";$("sv").setAttribute("aria-pressed",String(on));if(on)traccia(e.im,"sv");lista();};
   /* il link condiviso apre il sito con questa locandina già aperta */
-  $("shr").onclick=()=>{traccia(e.im,"shr");const d={title:e.n,text:e.n+" · "+lab(e)+", "+e.z+" · Serate Irpinia",url:location.origin+"/?e="+encodeURIComponent(e.im)};
+  $("shr").onclick=()=>{traccia(e.im,"shr");traccia(e.im,"dl",1);const d={title:e.n,text:e.n+" · "+lab(e)+", "+e.z+" · Serate Irpinia",url:location.origin+"/?e="+encodeURIComponent(e.im)};
     if(puoFile()){navigator.share({files:[FILE],text:d.text+"\n👉 "+d.url}).catch(()=>{});return;}
     if(navigator.share)navigator.share(d).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(d.text+" "+d.url).then(()=>{$("shr").querySelector("span").textContent="Link copiato";});};
 }
