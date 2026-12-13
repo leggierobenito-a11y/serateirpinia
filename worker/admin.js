@@ -1,4 +1,4 @@
-import { leggiDiario, biglietto } from "./diario.js";
+import { leggiDiario, biglietto, vetrinaUnisci } from "./diario.js";
 import { leggiApprovati } from "./approvati.js";
 import { leggiLocandina } from "./leggi.js";
 // /api/admin: solo per te. Serve la password impostata su Cloudflare come ADMIN_PASSWORD.
@@ -65,6 +65,7 @@ export async function onRequest({ request, env }) {
       let np = null;
       if (new URL(request.url).searchParams.has("p")) { np = 0; let c2; do { const r = await env.SERATE.list({ prefix: "p:", cursor: c2 }); np += r.keys.length; c2 = r.list_complete ? null : r.cursor; } while (c2); }
       const nc = np == null ? null : (await candidati(env, request.url)).length;
+      await vetrinaUnisci(env, stat);
       return j({ stat, proposte: np, candidati: nc, ora: Date.now() });
     }
     const proposte = [];
@@ -82,6 +83,7 @@ export async function onRequest({ request, env }) {
       await Promise.all(r.keys.map(async k => { const v = await env.SERATE.get(k.name); if (v) stat[k.name.slice(3)] = JSON.parse(v); }));
       cursor = r.list_complete ? null : r.cursor;
     } while (cursor);
+    await vetrinaUnisci(env, stat);
     // resoconti della ricerca automatica del mattino (file dati/ricerca.json, non pubblico)
     let ricerca = null;
     try { const r = await env.ASSETS.fetch(new Request(new URL("/dati/ricerca.json", request.url))); if (r.ok) ricerca = await r.json(); } catch {}

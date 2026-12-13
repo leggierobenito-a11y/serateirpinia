@@ -929,7 +929,7 @@ addEventListener("resize",()=>{const n=innerWidth<640?2:innerWidth<980?3:4;if(n!
   cf.innerHTML=L.map((e,i)=>'<button class="cv" type="button" data-k="'+i+'" aria-label="'+esc(e.n)+'"><img data-src="'+MIN[e.im]+'" alt="" decoding="async" draggable="false" onerror="mancaMin(this)"'+(i===0?' fetchpriority="high"':'')+'></button>').join("");
   dots.innerHTML=L.map(()=>"<i></i>").join("");
   const fl=[...cf.children],dt=[...dots.children];
-  let pos=0,tgt=0,act=-1,raf=0,down=false,stepA=150,cc=0,lastUser=0,vis=true;
+  let pos=0,tgt=0,act=-1,raf=0,down=false,stepA=150,cc=0,lastUser=0,vis=true,vtT=0;
   const mod=(a,n)=>((a%n)+n)%n;
   /* carica solo le locandine vicine a quella in primo piano (le altre quando ci si avvicina) */
   const carica=c=>{for(let d=-2;d<=3;d++){const im=fl[mod(c+d,N)].firstChild;if(im.dataset.src){im.src=im.dataset.src;im.removeAttribute("data-src");}}};
@@ -961,7 +961,7 @@ addEventListener("resize",()=>{const n=innerWidth<640?2:innerWidth<980?3:4;if(n!
     big.lastElementChild.style.transform="translate3d("+(Math.cos(pos*.8)*-44).toFixed(1)+"px,0,0)";
     flo.style.transform="translate3d(0,"+(mod(pos*44,44)).toFixed(1)+"px,0)";
     const a=mod(Math.round(tgt),N);
-    if(a!==act){act=a;const e=L[a];
+    if(a!==act){act=a;const e=L[a];clearTimeout(vtT);vtT=setTimeout(()=>{if(act===a&&vis&&!document.hidden&&L[a]&&L[a].im)traccia(L[a].im,"vt");},1500);
       $("ct").textContent=("0"+(a+1)).slice(-2)+" / "+("0"+N).slice(-2)+" · "+(e.org?"organizzato da "+e.org:tag);
       $("sn").textContent=e.n;$("sd").textContent=lab(e)+", "+e.z;
       $("sb").setAttribute("data-i",EVENTI.indexOf(e));

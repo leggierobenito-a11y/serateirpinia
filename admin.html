@@ -354,7 +354,7 @@ body.fs #feed{max-height:62vh}
         <div class="pn" data-p="sera" style="grid-area:sera"><h3>🌙 Stasera <span id="seran"></span><button type="button" data-vai="eventi" data-g="0">Vedi tutti</button></h3><div class="sera" id="sera"></div></div>
         <div class="pn" data-p="gg" style="grid-area:gg"><h3>📆 Prossimi 14 giorni</h3><div class="gg" id="giorni"></div>
           <p class="leg"><span style="color:var(--r)">Rosso</span> = nessun evento, <span style="color:var(--y)">giallo</span> = pochi: sono i giorni in cui cercare locandine. Tocca un giorno per vedere i suoi eventi.</p></div>
-        <div class="pn" data-p="top" style="grid-area:top"><h3>🔥 Locandine più viste<span class="topsn" id="topsn"></span><button type="button" data-vai="stat">Tutte</button></h3><div class="tops" id="tops"></div></div>
+        <div class="pn" data-p="top" style="grid-area:top"><h3>🔥 Locandine più viste<small style="font-weight:500;opacity:.6;font-size:.7em;margin-left:6px">aperte + vetrina</small><span class="topsn" id="topsn"></span><button type="button" data-vai="stat">Tutte</button></h3><div class="tops" id="tops"></div></div>
         <div class="pn" data-p="feed" style="grid-area:feed"><h3>⚡ In diretta<span class="donl" id="donl"></span></h3>
           <div class="dsum" id="dsum">Tutto quello che le persone fanno sul sito, in tempo reale.</div>
           <div class="dfil" id="dfil"><button type="button" data-f="tutto" class="on">Tutto</button><button type="button" data-f="pag">📄 Pagine</button><button type="button" data-f="loc">👁 Locandine</button><button type="button" data-f="az">🧭 Portami, condividi, salva</button><button type="button" data-f="cer">🔎 Ricerche e filtri</button><button type="button" data-f="pul">👆 Pulsanti e link</button></div>
@@ -577,7 +577,7 @@ const leggiData=t=>{t=(t||"").trim();let m=t.match(/^(\d{4})-(\d{1,2})-(\d{1,2})
   m=t.match(/^(\d{1,2})[\/.\-](\d{1,2})(?:[\/.\-](\d{2,4}))?$/);if(!m)return"";const y=m[3]?(m[3].length===2?"20"+m[3]:m[3]):String(OGGI.getFullYear());return y+"-"+m[2].padStart(2,"0")+"-"+m[1].padStart(2,"0");};
 
 let NPROP=0,RIC=null,NCAND=0;
-const SOMMA=S=>{const t={ap:0,nav:0,shr:0,sv:0,dl:0,cal:0,ig:0};Object.values(S).forEach(c=>{t.ap+=(c.v||0)+(c.pg||0);t.nav+=c.nav||0;t.shr+=c.shr||0;t.sv+=c.sv||0;t.dl+=c.dl||0;t.cal+=c.cal||0;t.ig+=c.ig||0;});return t;};
+const SOMMA=S=>{const t={ap:0,nav:0,shr:0,sv:0,dl:0,cal:0,ig:0};Object.values(S).forEach(c=>{t.ap+=(c.v||0)+(c.pg||0);t.vt=(t.vt||0)+(c.vt||0);t.nav+=c.nav||0;t.shr+=c.shr||0;t.sv+=c.sv||0;t.dl+=c.dl||0;t.cal+=c.cal||0;t.ig+=c.ig||0;});return t;};
 let BASE=null; // totali all'apertura del pannello, per il "+N"
 function panoramica(proposte){
   if(proposte!=null)NPROP=proposte;
@@ -617,11 +617,11 @@ function stasera(){
   $("sera").innerHTML=L.length?L.map(e=>'<a href="'+esc(linkEv(e))+'" target="_blank" rel="noopener"><img src="'+esc(mini(e))+'" data-f="'+esc(img(e))+'" onerror="fallback(this)" alt="" loading="lazy">'+esc(e.n)+'<br><small>'+esc(e.z)+'</small></a>').join(""):'<p class="leg">Nessun evento stasera.</p>';
 }
 function tops(){
-  const R=Object.entries(STAT).filter(([im])=>NOMI[im]&&!(RIT.tolti||[]).includes(im)).map(([im,c])=>({e:NOMI[im],v:(c.v||0)+(c.pg||0)})).sort((a,b)=>b.v-a.v);
+  const R=Object.entries(STAT).filter(([im])=>NOMI[im]&&!(RIT.tolti||[]).includes(im)).map(([im,c])=>({e:NOMI[im],v:(c.v||0)+(c.pg||0)+(c.vt||0),ap:(c.v||0)+(c.pg||0),vt:c.vt||0})).sort((a,b)=>b.v-a.v);
   $("topsn").textContent=R.length?"("+R.length+")":"";
   if(!R.length){$("tops").innerHTML='<p class="leg">Ancora nessun dato.</p>';return;}
   const mx=R[0].v||1;
-  const sc=$("tops").scrollTop;$("tops").innerHTML=R.map((r,i)=>'<div class="rg"><span class="n0">'+(i+1)+'</span><img src="'+esc(mini(r.e))+'" data-f="'+esc(img(r.e))+'" onerror="fallback(this)" alt="" loading="lazy"><div><div class="nm">'+esc(r.e.n)+'</div><div class="bar"><i style="width:'+Math.max(4,r.v/mx*100)+'%"></i></div></div><span class="v">'+r.v+'</span></div>').join("");$("tops").scrollTop=sc;
+  const sc=$("tops").scrollTop;$("tops").innerHTML=R.map((r,i)=>'<div class="rg"><span class="n0">'+(i+1)+'</span><img src="'+esc(mini(r.e))+'" data-f="'+esc(img(r.e))+'" onerror="fallback(this)" alt="" loading="lazy"><div><div class="nm">'+esc(r.e.n)+'</div><div class="bar"><i style="width:'+Math.max(4,r.v/mx*100)+'%"></i></div></div><span class="v" title="'+r.ap+' aperture + '+r.vt+' viste in vetrina">'+r.v+(r.vt?'<small style="display:block;font-size:.68em;opacity:.7;font-weight:500">🎠 '+r.vt+'</small>':'')+'</span></div>').join("");$("tops").scrollTop=sc;
 }
 /* ---- diretta: ogni minuto, senza premere niente ---- */
 const AZN={v:["👁","aperta"],pg:["📄","pagina aperta"],nav:["📍","Portami lì"],shr:["↗️","condivisa"],cal:["🗓","messa in calendario"],ig:["📸","Instagram aperto"],sv:["♥","salvata"],dl:["⬇️","scaricata"]};
@@ -639,7 +639,7 @@ function feedDiff(prima,dopoS,via){
   if(via){const T1=SOMMA(prima),T2=SOMMA(dopoS);items.length=0;items.push({t:Date.now(),s:"🌙 Mentre eri via: +"+(T2.ap-T1.ap)+" aperture, +"+(T2.nav-T1.nav)+" Portami lì, +"+(T2.shr-T1.shr)+" condivisioni, +"+(T2.sv-T1.sv)+" salvati"});}
   FEED=items.concat(FEED).slice(0,60);localStorage.setItem("si_feed",JSON.stringify(FEED));return items.length;
 }
-function aggiornaMini(){document.querySelectorAll("#tutti .mini[data-im]").forEach(m=>{const c=STAT[m.dataset.im]||{};m.textContent="👁 "+((c.v||0)+(c.pg||0))+" aperture · 📍 "+(c.nav||0)+" Portami lì · ↗ "+(c.shr||0)+" condivisi · ♥ "+(c.sv||0)+" · ⬇ "+(c.dl||0);});}
+function aggiornaMini(){document.querySelectorAll("#tutti .mini[data-im]").forEach(m=>{const c=STAT[m.dataset.im]||{};m.textContent="👁 "+((c.v||0)+(c.pg||0))+" aperture · 🎠 "+(c.vt||0)+" in vetrina · 📍 "+(c.nav||0)+" Portami lì · ↗ "+(c.shr||0)+" condivisi · ♥ "+(c.sv||0)+" · ⬇ "+(c.dl||0);});}
 let ULT=0,NPOLL=0,POLLING=false,ULTCARICA=0;
 const occupato=()=>{const a=document.activeElement;return (a&&a.closest&&a.closest("form"))||document.querySelector("#tutti .ed form");};
 async function vivo(){
@@ -718,7 +718,7 @@ function riga(e){
    +'<button type="button" class="r" data-a="togli">🗑 Togli</button>';
   d.innerHTML='<a href="'+esc(img(e))+'" target="_blank" rel="noopener"><img src="'+esc(mini(e))+'" data-f="'+esc(img(e))+'" onerror="fallback(this)" alt="" loading="lazy" decoding="async"></a>'
    +'<div class="ed"><b>'+esc(e.n)+'</b><span>'+esc(per)+" · "+esc(e.z)+'</span>'+tg+(e.kv?'<span class="tg k">Aggiunto da qui</span>':"")+(e.mod?'<span class="tg k">✏️ Modificato</span>':"")
-   +'<span class="mini" data-im="'+esc(e.im)+'">👁 '+((c.v||0)+(c.pg||0))+" aperture · 📍 "+(c.nav||0)+" Portami lì · ↗ "+(c.shr||0)+" condivisi · ♥ "+(c.sv||0)+" · ⬇ "+(c.dl||0)+'</span></div>'
+   +'<span class="mini" data-im="'+esc(e.im)+'">👁 '+((c.v||0)+(c.pg||0))+" aperture · 🎠 "+(c.vt||0)+" in vetrina · 📍 "+(c.nav||0)+" Portami lì · ↗ "+(c.shr||0)+" condivisi · ♥ "+(c.sv||0)+" · ⬇ "+(c.dl||0)+'</span></div>'
    +'<div class="bb">'+bt+'</div>';
   const az=async(corpo,b)=>{b.disabled=true;try{await api("POST",corpo);await carica();}catch(x){alert(x.message);b.disabled=false;}};
   d.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{
@@ -893,13 +893,13 @@ async function nomi(app){
   TUTTI=L.map(e=>ritocca(e,RIT.modifiche)).concat(app.map(e=>Object.assign({},e,{kv:1}))).filter(e=>e&&e.s&&e.n&&e.im&&iso(e.e||e.s)>=OGGI);
 }
 function statistiche(S){
-  const righe=Object.entries(S).map(([im,c])=>({im,n:(NOMI[im]&&NOMI[im].n)||im,c})).sort((a,b)=>(b.c.v||0)+(b.c.pg||0)-(a.c.v||0)-(a.c.pg||0));
+  const righe=Object.entries(S).map(([im,c])=>({im,n:(NOMI[im]&&NOMI[im].n)||im,c})).sort((a,b)=>(b.c.v||0)+(b.c.pg||0)+(b.c.vt||0)-(a.c.v||0)-(a.c.pg||0)-(a.c.vt||0));
   if(!righe.length){$("stat").innerHTML='<p class="vuoto">Ancora nessun dato: i numeri arrivano man mano che le persone aprono le locandine.</p>';return;}
-  $("stat").innerHTML='<div class="tw"><table><thead><tr><th>Evento</th><th>Aperture</th><th>Pagina</th><th>Portami lì</th><th>Condivisi</th><th>Calendario</th><th>Instagram</th><th>Salvati ♥</th><th>Scaricati</th><th></th></tr></thead><tbody>'+
-   righe.map((r,i)=>'<tr><td>'+esc(r.n)+'</td><td>'+(r.c.v||0)+'</td><td>'+(r.c.pg||0)+'</td><td>'+(r.c.nav||0)+'</td><td>'+(r.c.shr||0)+'</td><td>'+(r.c.cal||0)+'</td><td>'+(r.c.ig||0)+'</td><td>'+(r.c.sv||0)+'</td><td>'+(r.c.dl||0)+'</td><td><button type="button" data-k="'+i+'">Copia report</button></td></tr>').join("")+'</tbody><tfoot><tr><td>Totale</td>'+["v","pg","nav","shr","cal","ig","sv","dl"].map(k=>"<td>"+righe.reduce((s,r)=>s+(r.c[k]||0),0)+"</td>").join("")+'<td></td></tr></tfoot></table></div>';
+  $("stat").innerHTML='<div class="tw"><table><thead><tr><th>Evento</th><th>In vetrina</th><th>Aperture</th><th>Pagina</th><th>Portami lì</th><th>Condivisi</th><th>Calendario</th><th>Instagram</th><th>Salvati ♥</th><th>Scaricati</th><th></th></tr></thead><tbody>'+
+   righe.map((r,i)=>'<tr><td>'+esc(r.n)+'</td><td>'+(r.c.vt||0)+'</td><td>'+(r.c.v||0)+'</td><td>'+(r.c.pg||0)+'</td><td>'+(r.c.nav||0)+'</td><td>'+(r.c.shr||0)+'</td><td>'+(r.c.cal||0)+'</td><td>'+(r.c.ig||0)+'</td><td>'+(r.c.sv||0)+'</td><td>'+(r.c.dl||0)+'</td><td><button type="button" data-k="'+i+'">Copia report</button></td></tr>').join("")+'</tbody><tfoot><tr><td>Totale</td>'+["vt","v","pg","nav","shr","cal","ig","sv","dl"].map(k=>"<td>"+righe.reduce((s,r)=>s+(r.c[k]||0),0)+"</td>").join("")+'<td></td></tr></tfoot></table></div>';
   $("stat").querySelectorAll("[data-k]").forEach(b=>b.onclick=async()=>{
     const r=righe[+b.dataset.k],c=r.c;
-    const t="📊 «"+r.n+"» su Serate Irpinia\n"+((c.v||0)+(c.pg||0))+" persone hanno aperto la locandina\n"+(c.nav||0)+" hanno chiesto le indicazioni per arrivare\n"+(c.shr||0)+" l’hanno condivisa\n"+(c.cal||0)+" l’hanno salvata nel calendario\n"+(c.sv||0)+" l’hanno salvata tra i preferiti\n"+(c.dl||0)+" hanno scaricato la locandina\n\nVuoi la locandina fissata in prima posizione o nelle storie Instagram? Scrivici!";
+    const t="📊 «"+r.n+"» su Serate Irpinia\n"+((c.v||0)+(c.pg||0))+" persone hanno aperto la locandina\n"+(c.vt?c.vt+" l’hanno vista nella vetrina in home\n":"")+(c.nav||0)+" hanno chiesto le indicazioni per arrivare\n"+(c.shr||0)+" l’hanno condivisa\n"+(c.cal||0)+" l’hanno salvata nel calendario\n"+(c.sv||0)+" l’hanno salvata tra i preferiti\n"+(c.dl||0)+" hanno scaricato la locandina\n\nVuoi la locandina fissata in prima posizione o nelle storie Instagram? Scrivici!";
     try{await navigator.clipboard.writeText(t);b.textContent="Copiato ✓";}catch(_){prompt("Copia il testo:",t);}
   });
 }

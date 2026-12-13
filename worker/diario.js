@@ -40,6 +40,8 @@ export class Diario extends DurableObject {
     this.sql.exec("CREATE TABLE IF NOT EXISTS vg(v TEXT, g TEXT, PRIMARY KEY(v,g))");
     this.sql.exec("CREATE TABLE IF NOT EXISTS sg(s TEXT, g TEXT, PRIMARY KEY(s,g))");
     this.sql.exec("CREATE TABLE IF NOT EXISTS vis(v TEXT PRIMARY KEY, primo TEXT)");
+    // quante volte ogni locandina è stata vista nella vetrina della home (una volta per visita)
+    this.sql.exec("CREATE TABLE IF NOT EXISTS vetrina(im TEXT PRIMARY KEY, n INTEGER DEFAULT 0)");
     // visite per ora del giorno (ora italiana)
     this.sql.exec("CREATE TABLE IF NOT EXISTS ore(g TEXT, h INTEGER, visite INTEGER DEFAULT 0, pagine INTEGER DEFAULT 0, azioni INTEGER DEFAULT 0, PRIMARY KEY(g,h))");
     const oreVuote = !this.sql.exec("SELECT COUNT(*) n FROM ore").one().n;
@@ -80,6 +82,8 @@ export class Diario extends DurableObject {
     }
     return righe.length;
   }
+  async vetrina(ims) { for (const im of ims) this.sql.exec("INSERT INTO vetrina(im,n) VALUES(?,1) ON CONFLICT(im) DO UPDATE SET n=n+1", im); return ims.length; }
+  async vetrinaTutte() { const o = {}; for (const r of this.sql.exec("SELECT im,n FROM vetrina").toArray()) o[r.im] = r.n; return o; }
   // altri avvisi in diretta (per esempio: nuova proposta arrivata)
   async avvisa(o) { const txt = JSON.stringify({ avviso: o }); for (const w of this.ctx.getWebSockets()) { try { w.send(txt); } catch (e) {} } }
   async fetch(request) {
@@ -213,3 +217,9 @@ export async function diretta(request, env) {
   return env.DIARIO.get(env.DIARIO.idFromName("sito")).fetch(request);
 }
 export async function avvisaPannello(env, o) { try { if (env.DIARIO) await env.DIARIO.get(env.DIARIO.idFromName("sito")).avvisa(o); } catch (e) {} }
+
+// viste nella vetrina della home: nel Durable Object (non nel KV, che ha poche scritture gratuite al giorno)
+export async function vetrinaConta(env, ims) { try { if (env.DIARIO && ims.length) await env.DIARIO.get(env.DIARIO.idFromName("sito")).vetrina(ims); } catch (e) {} }
+export async function vetrinaUnisci(env, stat) {
+  try { if (!env.DIARIO) return; const V = await env.DIARIO.get(env.DIARIO.idFromName("sito")).vetrinaTutte(); for (const im in V) (stat[im] ||= {}).vt = V[im]; } catch (e) {}
+}
