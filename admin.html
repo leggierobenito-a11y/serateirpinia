@@ -805,7 +805,7 @@ async function prepara(file){
   const [,pl]=dis(1100,"image/jpeg",.82);
   return {u,b,ar:c.width/c.height,m:await faiMini(c).catch(()=>null),l:await pl};
 }
-function campi(){
+function campiNuovi(){
   return '<form>'
    +'<label>Nome dell’evento<input name="n" required maxlength="120"></label>'
    +'<div class="two"><label>Primo giorno<input type="date" name="s" required></label><label>Ultimo giorno<input type="date" name="e"></label></div>'
@@ -819,7 +819,7 @@ function campi(){
 }
 function nuovaScheda(file){
   const d=document.createElement("div");d.className="box nc";
-  d.innerHTML='<img alt="Locandina"><div><p class="sto y">⏳ In coda…</p><div class="dupw"></div></div>'+campi()
+  d.innerHTML='<img alt="Locandina"><div><p class="sto y">⏳ In coda…</p><div class="dupw"></div></div>'+campiNuovi()
    +'<div class="acts"><button class="btn ok" type="button" data-a="pub">✅ Pubblica</button><button class="btn o" type="button" data-a="rileggi">🔄 Rileggi</button><button class="btn r" type="button" data-a="via">✕ Scarta</button></div><p class="err"></p>';
   $("ncode").prepend(d);
   const S={d,file,img:null,stato:"coda"};
