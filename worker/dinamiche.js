@@ -31,7 +31,7 @@ async function tutti(request, env) {
 
 const img = e => e.src || "/locandine/" + e.im + ".webp";
 const link = e => e.src ? "/?e=" + encodeURIComponent(e.im) : "/eventi/" + e.im;
-const quando = e => e.e && e.e !== e.s ? "Dal " + g(iso(e.s)) + " al " + g(iso(e.e)) : g(iso(e.s));
+const quando = e => e.e && e.e !== e.s ? "Da " + g(iso(e.s)) + " a " + g(iso(e.e)) : g(iso(e.s));
 const mini = e => { const s = e.src; if (!s) return "/locandine/min/" + e.im + ".webp"; const m = s.match(/^\/locandine\/([a-z0-9]+)\.webp$/); if (m) return "/locandine/min/" + m[1] + ".webp"; return e.mini && s.startsWith("/api/locandina/") ? s + "?min=1" : s; };
 const card = e => '<a class="ev" data-im="' + esc(e.im) + '" href="' + link(e) + '"><img src="' + esc(mini(e)) + '" alt="" loading="lazy" decoding="async"' + (mini(e) === img(e) ? "" : ' onerror="this.onerror=null;this.src=\'' + esc(img(e)) + '\'"') + ' style="aspect-ratio:' + (e.ar || .75) + '">' +
   "<span><b>" + esc(e.n) + "</b><small>" + esc(quando(e)) + (e.h ? " · " + esc(e.h.length > 60 ? e.h.slice(0, 58) + "…" : e.h) : "") + "</small><small>" + esc(e.z) + " · " + esc(e.c) + "</small></span></a>";

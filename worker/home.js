@@ -12,7 +12,7 @@ const cap = s => s[0].toUpperCase() + s.slice(1);
 
 function articolo(e, anno) {
   const s = iso(e.s), f = iso(e.e || e.s), y = f.getUTCFullYear() !== anno;
-  const quando = e.e && e.e !== e.s ? "Dal " + g(s) + " al " + g(f, y) : cap(g(s, y));
+  const quando = e.e && e.e !== e.s ? "Da " + g(s) + " a " + g(f, y) : cap(g(s, y));
   const prezzo = e.p > 0 ? "Prezzo: " + e.p + " €." + (e.pt ? " " + e.pt : "") : e.p === 0 ? (e.pt || "Ingresso gratuito") : (e.pt || "");
   const extra = [e.h, prezzo].filter(Boolean).join(" · ");
   return '<article class="ag"><h3>' + esc(e.n) + '</h3><p class="agm"><time datetime="' + esc(e.s) + '">' + esc(quando) + "</time> · " +

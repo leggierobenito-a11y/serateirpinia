@@ -32,6 +32,21 @@ module.exports = function genera({ EVENTI, AR, oggiS, quando, prezzo }) {
     .sort((x, y) => iso(x[0].s) - iso(y[0].s) || ((PRI[x[0].c] ?? 2) - (PRI[y[0].c] ?? 2)) || x[1] - y[1]).map(([e]) => e);
   const urlE = e => "/eventi/" + e.im, urlP = z => "/paesi/" + slug(z), urlC = c => "/categorie/" + slug(c);
   const corto = (s, n) => s.length <= n ? s : s.slice(0, s.lastIndexOf(" ", n - 1)) + "…";
+  const norm = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  const conPaese = e => norm(e.n).includes(norm(e.z)) ? e.n : e.n + " " + a_(e.z);
+  // orario d'inizio per Google: prima ora scritta negli orari ("ore 21:00", "dalle 20.30", "ore 21")
+  const ora = e => {
+    if (e.e && e.e !== e.s) return "";                       // più giorni: a Google basta la data
+    const h = String(e.h || ""), re = /\b([01]?\d|2[0-3])[:.]([0-5]\d)\b|\bore\s+([01]?\d|2[0-3])\b(?![:.]\d)/gi;
+    for (let m; (m = re.exec(h));) {
+      if (/entro\s*(l['’]\s*)?$/i.test(h.slice(Math.max(0, m.index - 10), m.index))) continue; // "entro l'1:00" non è l'inizio
+      const hh = +(m[1] ?? m[3]);
+      return hh < 6 ? "" : String(hh).padStart(2, "0") + ":" + (m[2] ?? "00"); // dopo mezzanotte il giorno è ambiguo
+    }
+    return "";
+  };
+  const fuso = d => { const t = new Date(d + "T12:00:00Z").toLocaleString("en-US", { timeZone: "Europe/Rome", timeZoneName: "shortOffset" }); const m = t.match(/GMT([+-]\d+)/); return (m && +m[1] < 0 ? "-" : "+") + String(Math.abs(m ? +m[1] : 1)).padStart(2, "0") + ":00"; };
+  const inizio = e => { const o = ora(e); return o ? e.s + "T" + o + ":00" + fuso(e.s) : e.s; };
 
   // svuota le cartelle generate, così gli eventi passati spariscono
   for (const d of ["eventi", "paesi", "categorie"]) {
@@ -64,7 +79,7 @@ module.exports = function genera({ EVENTI, AR, oggiS, quando, prezzo }) {
     const righe = [["Quando", quando(e)], ["Orari", e.h], ["Dove", e.l + (e.l === e.z ? "" : ", " + e.z) + " (AV)"], ["Categoria", e.c], ["Ingresso", pr]]
       .filter(r => r[1]).map(([k, v]) => "<dt>" + k + "</dt><dd>" + esc(v) + "</dd>").join("");
     const ld = {
-      "@context": "https://schema.org", "@type": "Event", name: e.n, startDate: e.s, endDate: fine(e),
+      "@context": "https://schema.org", "@type": "Event", name: e.n, startDate: inizio(e), endDate: fine(e),
       eventStatus: "https://schema.org/EventScheduled", eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
       location: { "@type": "Place", name: e.l, address: { "@type": "PostalAddress", addressLocality: e.z, addressRegion: "AV", addressCountry: "IT" } },
       image: [SITO + "/locandine/" + e.im + ".webp"], description: e.x, url: SITO + urlE(e)
@@ -86,7 +101,7 @@ module.exports = function genera({ EVENTI, AR, oggiS, quando, prezzo }) {
     const stat = '<script>(function(){var q=[["' + e.im + '","pg"]];function s(){if(q.length){navigator.sendBeacon&&navigator.sendBeacon("/api/stat",JSON.stringify(q.splice(0)));}}' +
       'document.addEventListener("click",function(v){var a=v.target.closest("a");if(a&&a.href.indexOf("google.com/maps")>-1)q.push(["' + e.im + '","nav"]);});' +
       'addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden")s();});addEventListener("pagehide",s);})();</script>';
-    scrivi(urlE(e), pagina({ titolo: e.n + " " + a_(e.z) + " – " + quando(e) + " | Serate Irpinia", descr, url: urlE(e), corpo: corpo + stat, ld, img: "/locandine/" + e.im + ".webp", nav }));
+    scrivi(urlE(e), pagina({ titolo: conPaese(e) + " – " + quando(e) + " | Serate Irpinia", descr, url: urlE(e), corpo: corpo + stat, ld, img: "/locandine/" + e.im + ".webp", nav }));
     urls.push([urlE(e), "weekly"]);
   }
 

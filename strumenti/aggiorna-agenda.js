@@ -41,10 +41,10 @@ const fine = e => e.e || e.s;
 const quando = e => {
   if (e.r) {
     const anni = e.r.some(r => iso(r[0]).getUTCFullYear() !== anno || iso(r[1]).getUTCFullYear() !== anno);
-    return cap(e.r.map(([x, y]) => x === y ? g(iso(x), anni) : "dal " + g(iso(x)) + " al " + g(iso(y), anni)).join(", "));
+    return cap(e.r.map(([x, y]) => x === y ? g(iso(x), anni) : "da " + g(iso(x)) + " a " + g(iso(y), anni)).join(", "));
   }
   const s = iso(e.s), f = iso(fine(e)), y = f.getUTCFullYear() !== anno;
-  return e.e && e.e !== e.s ? "Dal " + g(s) + " al " + g(f, y) : cap(g(s, y));
+  return e.e && e.e !== e.s ? "Da " + g(s) + " a " + g(f, y) : cap(g(s, y));
 };
 const prezzo = e => e.p > 0 ? "Prezzo: " + e.p + " €." + (e.pt ? " " + e.pt : "") : e.p === 0 ? (e.pt || "Ingresso gratuito") : (e.pt || "");
 const L = EVENTI.map((e, i) => [e, i]).filter(([e]) => iso(fine(e)) >= oggi)
