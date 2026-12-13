@@ -577,12 +577,12 @@ const leggiData=t=>{t=(t||"").trim();let m=t.match(/^(\d{4})-(\d{1,2})-(\d{1,2})
   m=t.match(/^(\d{1,2})[\/.\-](\d{1,2})(?:[\/.\-](\d{2,4}))?$/);if(!m)return"";const y=m[3]?(m[3].length===2?"20"+m[3]:m[3]):String(OGGI.getFullYear());return y+"-"+m[2].padStart(2,"0")+"-"+m[1].padStart(2,"0");};
 
 let NPROP=0,RIC=null,NCAND=0;
-const SOMMA=S=>{const t={ap:0,nav:0,shr:0,sv:0,dl:0,cal:0,ig:0};Object.values(S).forEach(c=>{t.ap+=(c.v||0)+(c.pg||0);t.vt=(t.vt||0)+(c.vt||0);t.nav+=c.nav||0;t.shr+=c.shr||0;t.sv+=c.sv||0;t.dl+=c.dl||0;t.cal+=c.cal||0;t.ig+=c.ig||0;});return t;};
+const SOMMA=S=>{const t={ap:0,nav:0,shr:0,sv:0,dl:0,cal:0,ig:0,vt:0};Object.values(S).forEach(c=>{t.ap+=(c.v||0)+(c.pg||0);t.vt+=c.vt||0;t.nav+=c.nav||0;t.shr+=c.shr||0;t.sv+=c.sv||0;t.dl+=c.dl||0;t.cal+=c.cal||0;t.ig+=c.ig||0;});return t;};
 let BASE=null; // totali all'apertura del pannello, per il "+N"
 function panoramica(proposte){
   if(proposte!=null)NPROP=proposte;
   const V=vivi(),n=(a,b)=>V.filter(e=>tocca(e,a,b)).length,T=SOMMA(STAT);if(!BASE)BASE=T;
-  const C=[["ap",T.ap,"aperture delle locandine"],["nav",T.nav,"“Portami lì” premuti"],["shr",T.shr,"condivisioni"],["sv",T.sv,"salvati tra i preferiti ♥"],["",V.length,"eventi sul sito"],["",n(OGGI,OGGI),"eventi stasera"],["",n(WE[0],WE[1]),"eventi questo weekend"],["p",NPROP,"proposte da approvare"]];
+  const C=[["ap",T.ap,"aperture delle locandine"],["nav",T.nav,"“Portami lì” premuti"],["shr",T.shr,"condivisioni"],["sv",T.sv,"salvati tra i preferiti ♥"],["dl",T.dl,"locandine scaricate ⬇"],["vt",T.vt,"viste nella vetrina 🎠"],["",V.length,"eventi sul sito"],["",n(OGGI,OGGI),"eventi stasera"],["",n(WE[0],WE[1]),"eventi questo weekend"],["p",NPROP,"proposte da approvare"]];
   const box=$("pano"),old=box.children.length===C.length;
   C.forEach(([k,v,t],i)=>{
     const d=T[k]!=null&&BASE[k]!=null?T[k]-BASE[k]:0;
@@ -1131,7 +1131,7 @@ async function wsConnetti(){
       if(m.riep)DRI=m.riep;
       if(m.righe){DOK=true;const n=nuoveRighe(m.righe);diarioRender(n);}
       else if(m.riep&&DOK)diarioRender(0);
-      if(m.avviso&&Array.isArray(m.avviso.vt)){m.avviso.vt.forEach(im=>{(STAT[im]||(STAT[im]={})).vt=(STAT[im].vt||0)+1;});try{tops();aggiornaMini();}catch(_){}}
+      if(m.avviso&&Array.isArray(m.avviso.vt)){m.avviso.vt.forEach(im=>{(STAT[im]||(STAT[im]={})).vt=(STAT[im].vt||0)+1;});try{panoramica();tops();aggiornaMini();}catch(_){}}
       if(m.avviso&&m.avviso.proposta){toast("📥 Nuova proposta: "+m.avviso.proposta);if(!occupato())carica();}
     };
     WS.onclose=()=>{WSOK=false;clearInterval(WSPING);WS=null;if(!$("app").hidden){setTimeout(wsConnetti,WSRIT);WSRIT=Math.min(WSRIT*2,30000);}};
