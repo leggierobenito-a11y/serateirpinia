@@ -1,7 +1,7 @@
 import { leggiDiario, biglietto, vetrinaUnisci } from "./diario.js";
 import { leggiApprovati } from "./approvati.js";
 import { leggiLocandina } from "./leggi.js";
-import { impostazioni, bannerSalva, bannerStat } from "./banner.js";
+import { impostazioni, bannerSalva, bannerStat, storico } from "./banner.js";
 // /api/admin: solo per te. Serve la password impostata su Cloudflare come ADMIN_PASSWORD.
 // GET: proposte in attesa ed eventi approvati. POST {azione, id, evento}: approva, rifiuta, rimuovi.
 const CAT = ["Sagre", "Concerti", "DJ set", "Serate e feste", "Natale e mercatini", "Tradizioni e cultura"];
@@ -107,7 +107,7 @@ export async function onRequest({ request, env }) {
     // resoconti della ricerca automatica del mattino (file dati/ricerca.json, non pubblico)
     let ricerca = null;
     try { const r = await env.ASSETS.fetch(new Request(new URL("/dati/ricerca.json", request.url))); if (r.ok) ricerca = await r.json(); } catch {}
-    return j({ proposte, approvati: await leggiApprovati(env, request.url), stat, ritocchi: await ritocchi(env), ricerca, candidati: await candidati(env, request.url), banner: await impostazioni(env), bstat: await bannerStat(env), archivio: await archivio(env, request.url) });
+    return j({ proposte, approvati: await leggiApprovati(env, request.url), stat, ritocchi: await ritocchi(env), ricerca, candidati: await candidati(env, request.url), bstorico: await storico(env), banner: await impostazioni(env), bstat: await bannerStat(env), archivio: await archivio(env, request.url) });
   }
   if (request.method !== "POST") return j({ errore: "Metodo non permesso." }, 405);
 

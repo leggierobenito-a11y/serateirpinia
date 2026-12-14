@@ -5,6 +5,14 @@ export const SPAZI = ["vetrina", "lista"];
 const j = (o, s = 200, h = {}) => new Response(JSON.stringify(o), { status: s, headers: { "content-type": "application/json; charset=utf-8", ...h } });
 const txt = (v, n) => String(v ?? "").replace(/[\u0000-\u001f\u007f]/g, "").trim().slice(0, n);
 const oggiRoma = () => new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Rome" });
+export async function storico(env) { try { return JSON.parse(await env.SERATE.get("bstorico") || "[]"); } catch { return []; } }
+// quando uno sponsor finisce (tolto o sostituito) resta nello storico, per il report finale
+async function archivia(env, s, b) {
+  if (!b || !b.nome) return;
+  const L = await storico(env), oggi = oggiRoma();
+  L.unshift({ id: Date.now().toString(36), s, nome: b.nome, link: b.link || "", dal: b.dal || b.inizio || "", al: b.al && b.al < oggi ? b.al : oggi, fine: oggi });
+  await env.SERATE.put("bstorico", JSON.stringify(L.slice(0, 200)));
+}
 export async function impostazioni(env) { try { return JSON.parse(await env.SERATE.get("banner") || "{}"); } catch { return {}; } }
 // quello che vede il sito: solo gli sponsor attivi oggi
 export async function bannerPubblici(env) {
@@ -40,12 +48,15 @@ export async function bannerSalva(f, env) {
   const s = txt(f.get("spazio"), 20);
   if (!SPAZI.includes(s)) return j({ errore: "Spazio non valido." }, 400);
   const B = await impostazioni(env), b = B[s] || {};
-  if (f.get("togli")) { delete B[s]; await env.SERATE.delete("bimg:" + s); await env.SERATE.put("banner", JSON.stringify(B)); return j({ ok: true, banner: B }); }
+  if (f.get("togli")) { await archivia(env, s, B[s]); delete B[s]; await env.SERATE.delete("bimg:" + s); await env.SERATE.put("banner", JSON.stringify(B)); return j({ ok: true, banner: B, bstorico: await storico(env) }); }
   let link = txt(f.get("link"), 300);
   if (link && !/^https?:\/\//i.test(link)) link = "https://" + link;
   const dal = txt(f.get("dal"), 10), al = txt(f.get("al"), 10);
   if (!dataOk(dal) || !dataOk(al) || (dal && al && al < dal)) return j({ errore: "Le date non sono valide." }, 400);
-  Object.assign(b, { nome: txt(f.get("nome"), 80), link, testo: txt(f.get("testo"), 120), dal, al, on: !!f.get("on") });
+  const nuovoNome = txt(f.get("nome"), 80);
+  if (b.nome && nuovoNome && nuovoNome !== b.nome) { await archivia(env, s, b); delete b.img; delete b.inizio; await env.SERATE.delete("bimg:" + s); }
+  if (!b.inizio) b.inizio = oggiRoma();
+  Object.assign(b, { nome: nuovoNome, link, testo: txt(f.get("testo"), 120), dal, al, on: !!f.get("on") });
   const img = f.get("img");
   if (img && typeof img !== "string" && img.size) {
     const x = new Uint8Array(await img.arrayBuffer()), t = tipoImg(x);
@@ -55,6 +66,6 @@ export async function bannerSalva(f, env) {
   }
   if (b.on && !b.nome) return j({ errore: "Scrivi il nome dello sponsor." }, 400);
   B[s] = b; await env.SERATE.put("banner", JSON.stringify(B));
-  return j({ ok: true, banner: B });
+  return j({ ok: true, banner: B, bstorico: await storico(env) });
 }
 export async function bannerStat(env) { try { return env.DIARIO ? await dobj(env).bannerStat() : []; } catch { return []; } }

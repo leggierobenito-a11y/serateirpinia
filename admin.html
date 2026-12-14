@@ -330,6 +330,8 @@ body.fs #feed{max-height:62vh}
 .rp .nn{display:flex;flex-wrap:wrap;gap:5px 10px;font-size:.85rem;margin:0 0 9px}.rp .nn b{font-size:1.02rem}
 .rp .bt{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.rp .bt button{border:0;border-radius:10px;padding:9px 6px;font:inherit;font-size:.84rem;font-weight:600;background:#243049;color:inherit}.rp .bt .y{background:var(--y,#ffd23f);color:#111}.rp .bt .g{background:#1f6f4a}
 .rp .zero{font-size:.82rem;opacity:.6;margin:0 0 6px}
+.rp>.acts{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0}.rp>.acts .btn{width:100%}.rp .ni.sp{height:74px}
+.sph{font-size:.95rem;margin:14px 0 8px;opacity:.85}.bsp details.sto{margin:4px 0 8px}
 </style>
 </head>
 <body>
@@ -451,6 +453,7 @@ body.fs #feed{max-height:62vh}
       <h2 style="margin-top:0">📨 Report per gli organizzatori <span id="repn" class="leg"></span></h2>
       <p class="m">Quando un evento finisce compare qui con i suoi numeri. Copia il testo o scarica l’immagine e mandali a chi l’ha organizzato (WhatsApp, Instagram, email), poi premi <b>Segna come inviato</b>.</p>
       <div class="fil" id="repf"><button type="button" data-f="da" class="on">Da inviare</button><button type="button" data-f="ok">Inviati</button><button type="button" data-f="tutti">Tutti</button><input id="repq" type="search" placeholder="Cerca evento o paese" autocomplete="off"></div>
+      <div id="repsp"></div>
       <div id="rep"></div>
     </section>
     <section class="tab st" data-t="ric" id="ricbox">
@@ -643,7 +646,7 @@ function fare(){
   const ult=RIC&&RIC.rapporti&&RIC.rapporti[0],oggiS=new Date().toLocaleDateString("sv-SE");
   if(ult&&ult.data===oggiS){const a=(ult.aggiunti||[]).length+(ult.proposti||[]).length,u=(ult.aggiornati||[]).length,t=(ult.tolti||[]).length;add("k","🤖",a+u+t?"La ricerca di stamattina: "+a+" nuovi, "+u+" aggiornati"+(t?", "+t+" tolti":""):"La ricerca di stamattina non ha trovato novità","Tocca per vedere i dettagli",()=>vai("ric"));}
   else if(new Date().getHours()>=9)add("y","🤖","Nessun rapporto della ricerca di stamattina","Controlla la notifica nell’app Claude",()=>vai("ric"));
-  {const inv=repInv(),n=ARCH.filter(e=>!inv[e.im]&&repTot(STAT[e.im]||{})>0).length;if(n)add("y","📨",n===1?"1 report da mandare a un organizzatore":n+" report da mandare agli organizzatori","Eventi finiti: copia il report e mandalo a chi li ha organizzati",()=>vai("rep"));}
+  {const inv=repInv(),n=ARCH.filter(e=>!inv[e.im]&&repTot(STAT[e.im]||{})>0).length+BSTO.filter(x=>!inv["sp:"+x.id]).length;if(n)add("y","📨",n===1?"1 report da mandare a un organizzatore":n+" report da mandare agli organizzatori","Eventi finiti: copia il report e mandalo a chi li ha organizzati",()=>vai("rep"));}
   const st=V.filter(e=>tocca(e,OGGI,OGGI)).length;
   add("k","📱","Pubblica la storia di stasera ("+st+(st===1?" evento":" eventi")+")","Apre la storia pronta da scaricare",()=>window.open("/storia.html","_blank"));
   $("fare").innerHTML="";
@@ -945,7 +948,7 @@ function statistiche(S){
   });
 }
 /* ===== Report per gli organizzatori (eventi finiti) ===== */
-let ARCH=[],REPF="da";
+let ARCH=[],REPF="da",BSTO=[];
 const REPK="si_rep_inviati",repInv=()=>{try{return JSON.parse(localStorage.getItem(REPK)||"{}")}catch(_){return{}}};
 const repTot=c=>(c.v||0)+(c.pg||0)+(c.vt||0)+(c.nav||0)+(c.shr||0)+(c.cal||0)+(c.ig||0)+(c.sv||0)+(c.dl||0);
 const repData=e=>{const f=x=>new Date(x+"T12:00").toLocaleDateString("it-IT",{weekday:"short",day:"numeric",month:"short"});return e.e&&e.e!==e.s?"dal "+f(e.s)+" al "+f(e.e):f(e.s);};
@@ -991,7 +994,9 @@ function report(){
   const box=$("rep");if(!box)return;const inv=repInv(),q=($("repq").value||"").trim().toLowerCase();
   const L=ARCH.map(e=>({e,c:STAT[e.im]||{}})).sort((a,b)=>(b.e.e||b.e.s).localeCompare(a.e.e||a.e.s));
   const daInv=L.filter(r=>!inv[r.e.im]&&repTot(r.c)>0);
-  const n=daInv.length;["bdrep","bbdrep","sbdrep"].forEach(i=>{const b=$(i);if(b){b.textContent=n||"";b.style.display=n?"":"none";}});
+  const SP=BSTO.filter(x=>REPF==="da"?!inv["sp:"+x.id]:REPF==="ok"?inv["sp:"+x.id]:true).filter(x=>!q||x.nome.toLowerCase().includes(q));
+  const spb=$("repsp");if(spb){spb.innerHTML=SP.length?'<h3 class="sph">📣 Sponsor finiti</h3>'+SP.slice(0,30).map(x=>spCard(x,inv)).join("")+'<h3 class="sph">🎟️ Eventi finiti</h3>':"";spBind(spb);}
+  const n=daInv.length+BSTO.filter(x=>!inv["sp:"+x.id]).length;["bdrep","bbdrep","sbdrep"].forEach(i=>{const b=$(i);if(b){b.textContent=n||"";b.style.display=n?"":"none";}});
   $("repn").textContent=n?n+" da inviare":"";
   let V=REPF==="da"?daInv:REPF==="ok"?L.filter(r=>inv[r.e.im]):L;
   if(q)V=V.filter(r=>(r.e.n+" "+(r.e.z||"")+" "+(r.e.l||"")).toLowerCase().includes(q));
@@ -1037,6 +1042,15 @@ const gRoma=(d=0)=>{const x=new Date();x.setDate(x.getDate()-d);return x.toLocal
 const fmtG=g=>new Date(g+"T12:00:00").toLocaleDateString("it-IT",{day:"numeric",month:"short"});
 function bSomma(s,f){let v=0,c=0;BSTAT.forEach(r=>{if(r.s===s&&f(r)){v+=r.v;c+=r.c;}});return {v,c};}
 function bCTR(v,c){return v?(c/v*100).toLocaleString("it-IT",{maximumFractionDigits:1})+"%":"–";}
+function spNum(x){const R=BSTAT.filter(r=>r.s===x.s&&r.sp===x.nome&&(!x.dal||r.g>=x.dal)&&(!x.al||r.g<=x.al));return {R,v:R.reduce((a,r)=>a+r.v,0),k:R.reduce((a,r)=>a+r.c,0)};}
+function spTesto(x,finito){const {R,v,k}=spNum(x),s=x.s,g0=R.length?R[0].g:(x.dal||gRoma()),fin=x.al||gRoma(),best=R.slice().sort((a,b)=>b.v-a.v)[0];
+  return "📣 "+(finito?"Report finale del tuo banner":"Il tuo banner")+" su Serate Irpinia\n"+(s==="vetrina"?"Spazio: locandina sponsor nella vetrina della home":"Spazio: card tra gli eventi della home")+"\nPeriodo: dal "+fmtG(x.dal||g0)+(finito?" al "+fmtG(fin):" a oggi ("+fmtG(gRoma())+")")+"\n\n👀 "+v.toLocaleString("it-IT")+" visualizzazioni\n👆 "+k+" clic sul banner ("+bCTR(v,k)+")\n"+(best?"📈 Giorno migliore: "+fmtG(best.g)+" con "+best.v+" visualizzazioni\n":"")+"\nI numeri contano le persone reali che hanno visto il banner sul sito (almeno un secondo sullo schermo, una volta per visita) e quelle che lo hanno toccato. Bot esclusi.\n\n"+(finito?"Grazie per aver scelto Serate Irpinia! Se vuoi ripartire, scrivici 🙌\n":"")+"serateirpinia.it · @serateirpinia";}
+async function spCopia(t,msg){try{await navigator.clipboard.writeText(t);toast(msg||"Copiato");}catch(_){prompt("Copia il testo:",t);}}
+function spCard(x,inv){const {v,k}=spNum(x),ok=inv&&inv["sp:"+x.id];
+  return '<div class="rp'+(ok?" ok":"")+'"><div class="ni sp">📣</div><div style="min-width:0"><h4>'+esc(x.nome)+'</h4><p class="q">'+esc(BNOMI[x.s]||x.s)+' · dal '+esc(fmtG(x.dal||x.fine))+' al '+esc(fmtG(x.al||x.fine))+(ok?' · ✅ inviato':'')+'</p><div class="nn"><span>👀 <b>'+v.toLocaleString("it-IT")+'</b> viste</span><span>👆 <b>'+k+'</b> clic</span><span>'+bCTR(v,k)+'</span></div></div>'
+   +'<div class="acts"><button class="btn" type="button" data-spc="'+esc(x.id)+'">📋 Copia report</button>'+(inv?'<button class="btn" type="button" data-spi="'+esc(x.id)+'">'+(ok?'↩️ Da inviare':'✓ Inviato')+'</button>':'')+'</div></div>';}
+function spBind(box){box.querySelectorAll("[data-spc]").forEach(b=>b.onclick=()=>{const x=BSTO.find(y=>y.id===b.dataset.spc);if(x)spCopia(spTesto(x,true),"Report copiato: mandalo allo sponsor");});
+  box.querySelectorAll("[data-spi]").forEach(b=>b.onclick=()=>{const I=repInv(),k="sp:"+b.dataset.spi;if(I[k])delete I[k];else I[k]=Date.now();localStorage.setItem(REPK,JSON.stringify(I));report();fare();banner();});}
 function banner(){
   const box=$("ban");if(!box)return;const aperto={};box.querySelectorAll("details").forEach(d=>aperto[d.dataset.s]=d.open);
   box.innerHTML=["vetrina","lista"].map(s=>{
@@ -1051,6 +1065,7 @@ function banner(){
      +'<div class="bk">'+k(T.v,"viste oggi","👆 "+T.c+" clic")+k(S7.v,"viste in 7 giorni","👆 "+S7.c+" clic · "+bCTR(S7.v,S7.c))+k(S30.v,"viste in 30 giorni","👆 "+S30.c+" clic · "+bCTR(S30.v,S30.c))+k(TOT.v,"viste da sempre","👆 "+TOT.c+" clic")+(SP?k(SP.v,"viste di "+b.nome,"👆 "+SP.c+" clic · "+bCTR(SP.v,SP.c)+" lo tocca"):'')+'</div>'
      +'<div class="bgr" title="Ultimi 14 giorni">'+vv.map((x,i)=>'<i class="'+(i===13?'o':'')+'" style="height:'+Math.max(3,x.v/mx*100)+'%" title="'+fmtG(giorni[i])+': '+x.v+' viste, '+x.c+' clic">'+(x.c?'<u style="height:'+Math.max(4,Math.min(100,x.c/Math.max(1,x.v)*100))+'%"></u>':'')+'</i>').join("")+'</div><div class="bgl"><span>'+fmtG(giorni[0])+'</span><span>giallo = viste · rosso = clic · verde = oggi</span><span>oggi</span></div>'
      +(att?'<div class="acts" style="margin-bottom:6px"><button class="btn" type="button" data-rep="'+s+'">📋 Copia report per lo sponsor</button></div>':'')
+     +(BSTO.some(x=>x.s===s)?'<details class="sto"><summary>📜 Sponsor passati ('+BSTO.filter(x=>x.s===s).length+')</summary>'+BSTO.filter(x=>x.s===s).slice(0,20).map(x=>spCard(x,null)).join("")+'</details>':'')
      +'<details data-s="'+s+'"'+(aperto[s]?' open':'')+'><summary>'+(att?'✏️ Modifica lo sponsor':'➕ Metti uno sponsor')+'</summary><form data-s="'+s+'">'
      +'<label>Nome dello sponsor<input name="nome" maxlength="80" value="'+esc(b.nome||"")+'" placeholder="es. Discoteca Mythos"></label>'
      +'<label>Link (Instagram o sito)<input name="link" maxlength="300" value="'+esc(b.link||"")+'" placeholder="https://instagram.com/…"></label>'
@@ -1063,14 +1078,11 @@ function banner(){
   }).join("");
   box.querySelectorAll("form").forEach(f=>f.onsubmit=async ev=>{ev.preventDefault();const d=new FormData(f);d.append("azione","banner");d.append("spazio",f.dataset.s);if(!f.on.checked)d.delete("on");
     const im=f.img.files[0];if(!im)d.delete("img");const bt=f.querySelector("[type=submit]");bt.disabled=true;
-    try{const o=await api("POST",d);BCONF=o.banner||{};banner();bannerHome();toast("Banner salvato · sul sito entro un minuto");}catch(x){f.querySelector(".err").textContent=x.message;bt.disabled=false;}});
-  box.querySelectorAll("[data-togli]").forEach(b=>b.onclick=async()=>{if(!confirm("Togliere lo sponsor da questo spazio? Torna «Aggiungi il tuo banner pubblicitario». Le statistiche restano."))return;
-    const d=new FormData();d.append("azione","banner");d.append("spazio",b.dataset.togli);d.append("togli","1");try{const o=await api("POST",d);BCONF=o.banner||{};banner();bannerHome();toast("Sponsor tolto");}catch(x){toast(x.message);}});
-  box.querySelectorAll("[data-rep]").forEach(b=>b.onclick=async()=>{const s=b.dataset.rep,c=BCONF[s]||{},dal=c.dal||"",al=c.al||"";
-    const R=BSTAT.filter(r=>r.s===s&&r.sp===c.nome&&(!dal||r.g>=dal)&&(!al||r.g<=al));const v=R.reduce((a,r)=>a+r.v,0),k=R.reduce((a,r)=>a+r.c,0);
-    const g0=R.length?R[0].g:gRoma(),best=R.slice().sort((a,b)=>b.v-a.v)[0];
-    const t="📣 Il tuo banner su Serate Irpinia\n"+(s==="vetrina"?"Spazio: locandina sponsor nella vetrina della home":"Spazio: card tra gli eventi della home")+"\nPeriodo: dal "+fmtG(dal||g0)+" a oggi ("+fmtG(gRoma())+")\n\n👀 "+v.toLocaleString("it-IT")+" visualizzazioni\n👆 "+k+" clic sul banner ("+bCTR(v,k)+")\n"+(best?"📈 Giorno migliore: "+fmtG(best.g)+" con "+best.v+" visualizzazioni\n":"")+"\nUna visualizzazione conta quando il banner resta sullo schermo almeno un secondo, una volta per visita.\nserateirpinia.it";
-    try{await navigator.clipboard.writeText(t);toast("Report copiato: incollalo su Instagram o WhatsApp");}catch(_){prompt("Copia il report:",t);}});
+    try{const o=await api("POST",d);BCONF=o.banner||{};BSTO=o.bstorico||BSTO;banner();bannerHome();report();toast("Banner salvato · sul sito entro un minuto");}catch(x){f.querySelector(".err").textContent=x.message;bt.disabled=false;}});
+  box.querySelectorAll("[data-togli]").forEach(b=>b.onclick=async()=>{if(!confirm("Togliere lo sponsor da questo spazio? Torna «Aggiungi il tuo banner pubblicitario». Le statistiche restano e trovi il report finale in 📨 Report."))return;
+    const d=new FormData();d.append("azione","banner");d.append("spazio",b.dataset.togli);d.append("togli","1");try{const o=await api("POST",d);BCONF=o.banner||{};BSTO=o.bstorico||BSTO;banner();bannerHome();report();fare();toast("Sponsor tolto · il report finale è in 📨 Report");}catch(x){toast(x.message);}});
+  box.querySelectorAll("[data-rep]").forEach(b=>b.onclick=()=>{const s=b.dataset.rep,c=BCONF[s]||{};spCopia(spTesto({s,nome:c.nome,dal:c.dal||c.inizio||"",al:c.al&&c.al<gRoma()?c.al:""},!!(c.al&&c.al<gRoma())),"Report copiato: incollalo su Instagram o WhatsApp");});
+  spBind(box);
 }
 function bannerHome(){const h=$("banH");if(!h)return;const o=gRoma();
   h.innerHTML='<div class="bk">'+["vetrina","lista"].map(s=>{const b=BCONF[s]||{},T=bSomma(s,r=>r.g===o),S7=bSomma(s,r=>r.g>=gRoma(6));
@@ -1081,7 +1093,7 @@ function bannerBump(m){const g=m.g||gRoma();let r=BSTAT.find(x=>x.g===g&&x.s===m
 async function carica(){
   const o=await api("GET");
   RIT=Object.assign({fissati:{},nascosti:[],modifiche:{},tolti:[]},o.ritocchi||{});STAT=o.stat||{};SSERVER=JSON.parse(JSON.stringify(STAT));PEND=[];
-  ARCH=o.archivio||[];await nomi(o.approvati);statistiche(STAT);report();ricerca(o.ricerca);BCONF=o.banner||{};BSTAT=o.bstat||[];banner();bannerHome();
+  ARCH=o.archivio||[];await nomi(o.approvati);statistiche(STAT);report();ricerca(o.ricerca);BCONF=o.banner||{};BSTAT=o.bstat||[];BSTO=o.bstorico||[];banner();bannerHome();
   $("tp").textContent="In attesa ("+o.proposte.length+")";ULTCARICA=Date.now();
   $("prop").innerHTML=o.proposte.length?"":'<p class="vuoto">Nessuna proposta in attesa.</p>';
   o.proposte.forEach(p=>$("prop").appendChild(scheda(p)));
