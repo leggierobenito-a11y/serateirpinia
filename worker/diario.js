@@ -46,6 +46,11 @@ export class Diario extends DurableObject {
     this.sql.exec("CREATE TABLE IF NOT EXISTS banner(g TEXT, s TEXT, sp TEXT, v INTEGER DEFAULT 0, c INTEGER DEFAULT 0, PRIMARY KEY(g,s,sp))");
     // visite per ora del giorno (ora italiana)
     this.sql.exec("CREATE TABLE IF NOT EXISTS ore(g TEXT, h INTEGER, visite INTEGER DEFAULT 0, pagine INTEGER DEFAULT 0, azioni INTEGER DEFAULT 0, PRIMARY KEY(g,h))");
+    // azioni per giorno e per tipo (non si cancellano mai): servono ai totali per tipo nel pannello
+    this.sql.exec("CREATE TABLE IF NOT EXISTS tg(g TEXT, tipo TEXT, n INTEGER DEFAULT 0, PRIMARY KEY(g,tipo))");
+    if (!this.sql.exec("SELECT COUNT(*) n FROM tg").one().n) {
+      for (const r of this.sql.exec("SELECT t,tipo FROM log ORDER BY id").toArray()) this.contaTipo(r);
+    }
     const oreVuote = !this.sql.exec("SELECT COUNT(*) n FROM ore").one().n;
     // la prima volta: ricostruisce i conteggi dalle azioni già registrate
     if (!this.sql.exec("SELECT COUNT(*) n FROM giorni").one().n && this.sql.exec("SELECT COUNT(*) n FROM log").one().n) {
@@ -100,8 +105,13 @@ export class Diario extends DurableObject {
   webSocketMessage(ws, m) { if (m === "riep") { try { ws.send(JSON.stringify({ riep: this.riepilogo() })); } catch (e) {} } }
   webSocketClose(ws, code) { try { ws.close(code === 1005 || code === 1006 ? 1000 : code); } catch (e) {} }
   webSocketError() {}
+  contaTipo(r) {
+    const g = giornoRoma(r.t), tipo = T(r.tipo).slice(0, 20) || "altro";
+    this.sql.exec("INSERT INTO tg(g,tipo,n) VALUES(?,?,1) ON CONFLICT(g,tipo) DO UPDATE SET n=n+1", g, tipo);
+  }
   conta(r) {
     const g = giornoRoma(r.t);
+    this.contaTipo(r);
     this.sql.exec("INSERT OR IGNORE INTO giorni(g) VALUES(?)", g);
     let vis = 0, per = 0;
     if (r.s && r.s !== "?") { this.sql.exec("INSERT OR IGNORE INTO sg(s,g) VALUES(?,?)", r.s, g); vis = this.sql.exec("SELECT changes() n").one().n; }
@@ -124,6 +134,8 @@ export class Diario extends DurableObject {
     const mp = giornoRoma(Date.parse(mese + "T12:00:00Z") - 864e5).slice(0, 8) + "01", mpf = giornoRoma(Date.parse(mese + "T12:00:00Z") - 864e5);
     const nuovi = this.sql.exec("SELECT COUNT(*) n FROM vis WHERE primo >= ?", g30).one().n;
     return {
+      tipi: (() => { const q = (da) => this.sql.exec("SELECT tipo, SUM(n) n FROM tg WHERE g >= ? GROUP BY tipo ORDER BY n DESC", da).toArray();
+        return { oggi: q(oggi), sett: q(g7), trenta: q(g30), tot: q("0000"), dal: (this.sql.exec("SELECT MIN(g) g FROM tg").one().g || null) }; })(),
       oggi: P(oggi, oggi), ieri: P(ieri, ieri), sett: P(g7, oggi), mese: P(mese, oggi), mesePrima: P(mp, mpf), trenta: P(g30, oggi), tot, nuovi30: nuovi,
       giorni: this.sql.exec("SELECT g, visite, persone, pagine FROM giorni WHERE g >= ? ORDER BY g", g30).toArray(),
       settimana: settimanaDa(this.sql.exec("SELECT g, visite, persone, pagine FROM giorni ORDER BY g").toArray(), oggi),
