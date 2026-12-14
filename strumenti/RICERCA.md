@@ -52,6 +52,14 @@ Fai più ricerche web, modalità "extended" per quelle generali e "standard" per
 - Pro Loco: cerca «Pro Loco <paese> <mese>» per i paesi della provincia (in particolare Montella, Bagnoli Irpino, Volturara Irpina, Monteforte Irpino, Taurano, Baiano, Venticano, Moschiano, Serino, Caposele, Conza della Campania, Senerchia, Morra De Sanctis, Lauro, Chianche, Carife, Paternopoli, Montefredane): spesso il programma è ripreso dai giornali locali o da Sistema Irpinia;
 - altre fonti buone: giornalelirpinia.it, corriereirpinia.it, napolike.it (sezione Avellino), avellinotoday.it, ottopagine.it, irpinianews.it, orticalab.it, ilmattino.it (Avellino), ilciriaco.it, irpiniaoggi.it, anteprima24.it, ottochannel.tv, telenostra.tv, notizialocale.it, civuolecostanza.it, ecampania.it, il sito del Comune di Avellino, siti dei Comuni e delle Pro Loco, sagr.it, eventiesagre.it, eventiincampania.it (sezione Avellino; leggere i feed RSS, es. /avellino/m-concerti-av?format=feed&type=rss, con pause tra le richieste perché il sito chiude spesso la connessione; di solito ha solo foto, quindi serve per scoprire eventi di cui cercare poi la locandina ufficiale altrove).
 
+### Firecrawl (siti fuori dalla rete permessa)
+Se è disponibile il connettore **Firecrawl** (strumenti `mcp__Firecrawl__firecrawl_scrape` e `mcp__Firecrawl__firecrawl_search`), usalo per le pagine che `curl` non può aprire (il proxy risponde «Host not in allowlist»): siti dei Comuni (`comune.<paese>.av.it`), delle Pro Loco, dei locali, dei teatri e dei giornali con pagine fatte in JavaScript.
+- `firecrawl_scrape` con `url` e `formats: ["markdown","images"]` (o `"links"`) per leggere una pagina e trovare la locandina; poi scarica l'immagine con `firecrawl_scrape` + `formats: ["file"]` oppure, se l'host è permesso, con curl.
+- `firecrawl_search` per cercare «<evento> <paese> locandina» o «Pro Loco <paese> dicembre» quando la ricerca web normale non basta.
+- Ogni chiamata consuma crediti Firecrawl: usalo per le pagine che servono davvero (al massimo una trentina di pagine per mattina), non per siti che `curl` legge già.
+- Firecrawl NON apre Instagram e Facebook: per quelli non provare.
+- Le regole restano le stesse: solo locandine ufficiali, eventi in attesa in dati/candidati.json.
+
 ## 4. Cosa aggiungere
 Solo eventi:
 - in provincia di Avellino (il paese deve esistere in `comuni.json`, altrimenti non compare sulla mappa: scarta o usa il comune giusto);
