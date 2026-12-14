@@ -1,6 +1,55 @@
 {
  "rapporti": [
   {
+   "data": "2026-12-14",
+   "ora": "07:50",
+   "nota": "Fonti: Sistema Irpinia, brokeless.it, lamiacampania.it, iltaccodibacco.it, AvellinoToday e ricerca web con Firecrawl.",
+   "proposti": [
+    {
+     "n": "Natale ad Avella: tradizione, luce e meraviglia",
+     "z": "Avella",
+     "s": "2026-12-06",
+     "im": "nataleavella",
+     "fonte": "https://www.avellinotoday.it/eventi/natale-avella-tradizione-luce-meraviglia.html"
+    }
+   ],
+   "aggiunti": [],
+   "aggiornati": [],
+   "tolti": [],
+   "scartati": [
+    {
+     "n": "Capodanno in piazza con gli Amba Aradam",
+     "z": "Montella",
+     "motivo": "c’è solo un video sui social, manca la locandina ufficiale",
+     "fonte": "https://www.facebook.com/amba.aradam.5/videos/1686157469637317/"
+    },
+    {
+     "n": "Justine Mattera e Pierluigi Iorio (9 gennaio)",
+     "z": "Lacedonia",
+     "motivo": "manca la locandina: c’è solo una foto piccola",
+     "fonte": "https://iltaccodibacco.it/campania/eventi/329580.html"
+    },
+    {
+     "n": "Lo schiaccianoci (27 dicembre)",
+     "z": "Avellino",
+     "motivo": "manca la locandina ufficiale",
+     "fonte": "https://iltaccodibacco.it/campania/eventi/337334.html"
+    },
+    {
+     "n": "Scambio di regali brutti, Birretta Politica, Cena associativa di Natale",
+     "z": "Aiello del Sabato, Avellino, Monteforte Irpino",
+     "motivo": "non sono serate per il pubblico",
+     "fonte": "https://lamiacampania.it/eventi"
+    },
+    {
+     "n": "Escursioni e tour (Orienteering Trek, E-MTB, Irpinia Segreta Tour)",
+     "z": "Montella, Rotondi, Rocca San Felice",
+     "motivo": "escursioni, non serate",
+     "fonte": "https://lamiacampania.it/eventi"
+    }
+   ]
+  },
+  {
    "data": "2026-12-13",
    "nota": "Ricerca del mattino del 13 dicembre. Nessun evento sul sito risulta rinviato o annullato. brokeless.it: un evento nuovo (DJ Rauz a Scampitella). Da controllare ancora: il Concerto di Natale a Luogosano (23 dicembre) è sul sito due volte, togli quello del pannello dalla scheda Eventi.",
    "proposti": [
