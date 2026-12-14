@@ -481,6 +481,7 @@ body.fs #feed{max-height:62vh}
 </nav>
 <div class="sheet" id="sheet"><div>
   <div class="gr"></div>
+  <button type="button" data-t="rep">📨 Report per gli organizzatori<i id="sbdrep" style="margin-left:auto;min-width:20px;padding:0 6px;border-radius:99px;background:var(--r);color:#0B0F17;font:700 .75rem/20px system-ui;font-style:normal;text-align:center"></i></button>
   <button type="button" data-t="stat">📊 Statistiche</button>
   <button type="button" data-t="social">📱 Social e storie</button>
   <button type="button" data-t="ban">📣 Banner sponsor</button>
@@ -990,7 +991,7 @@ function report(){
   const box=$("rep");if(!box)return;const inv=repInv(),q=($("repq").value||"").trim().toLowerCase();
   const L=ARCH.map(e=>({e,c:STAT[e.im]||{}})).sort((a,b)=>(b.e.e||b.e.s).localeCompare(a.e.e||a.e.s));
   const daInv=L.filter(r=>!inv[r.e.im]&&repTot(r.c)>0);
-  const n=daInv.length;["bdrep","bbdrep"].forEach(i=>{const b=$(i);if(b){b.textContent=n||"";b.style.display=n?"":"none";}});
+  const n=daInv.length;["bdrep","bbdrep","sbdrep"].forEach(i=>{const b=$(i);if(b){b.textContent=n||"";b.style.display=n?"":"none";}});
   $("repn").textContent=n?n+" da inviare":"";
   let V=REPF==="da"?daInv:REPF==="ok"?L.filter(r=>inv[r.e.im]):L;
   if(q)V=V.filter(r=>(r.e.n+" "+(r.e.z||"")+" "+(r.e.l||"")).toLowerCase().includes(q));
