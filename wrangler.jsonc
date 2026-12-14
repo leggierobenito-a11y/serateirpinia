@@ -4,7 +4,7 @@
 {
   "name": "serateirpinia",
   "main": "worker/index.js",
-  "compatibility_date": "2025-11-01",
+  "compatibility_date": "2026-12-01",
   "assets": {
     "directory": ".",
     "binding": "ASSETS",
@@ -17,5 +17,7 @@
   // Diario in diretta (Durable Object con SQLite, piano gratuito): ogni azione delle persone sul sito, per il pannello
   ,"durable_objects": { "bindings": [{ "name": "DIARIO", "class_name": "Diario" }] }
   ,"migrations": [{ "tag": "v1", "new_sqlite_classes": ["Diario"] }]
+  // Registro degli errori del Worker (Cloudflare → Workers → serateirpinia → Logs): serve a scoprire subito se qualcosa si rompe
+  ,"observability": { "enabled": true, "logs": { "enabled": true, "head_sampling_rate": 1, "invocation_logs": true } }
   ,"kv_namespaces": [{ "binding": "SERATE", "id": "0dfd3a7b2b9640d19c55563e4dd97340" }]
 }
