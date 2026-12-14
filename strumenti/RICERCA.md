@@ -97,7 +97,14 @@ Massimo 12 eventi per mattina, i più rilevanti.
 
 ## 8. Resoconto
 Scrivi il resoconto anche in `dati/ricerca.json` (si vede nel pannello admin, sezione "Ricerca del mattino"), PRIMA del commit:
-- aggiungi in cima all'elenco `rapporti` un oggetto `{"data":"<oggi>","proposti":[{n,z,s,im,fonte}],"aggiornati":[{n,z,im,cosa,fonte}],"tolti":[{n,z,motivo,fonte}],"scartati":[{n,z,motivo,fonte}]}`;
+- aggiungi in cima all'elenco `rapporti` un oggetto `{"data":"<oggi>","proposti":[{n,z,s,im,fonte}],"aggiornati":[{n,z,im,cosa,fonte}],"tolti":[{n,z,motivo,fonte}],"scartati":[{n,z,motivo,fonte}],"articoli":[{titolo,sito,data,url}]}` (`articoli` = gli articoli nuovi su Serate Irpinia trovati al punto 9);
 - tieni solo gli ultimi 30 rapporti;
 - scrivi il rapporto anche nei giorni senza novità (elenchi vuoti) e in quel caso fai comunque il commit, con messaggio "Ricerca automatica: nessuna novità".
-Alla fine scrivi un breve riassunto in italiano: eventi messi in attesa di approvazione nel pannello (titolo, paese, data, fonte), eventi aggiornati (cosa è cambiato e la fonte), eventi tolti perché annullati, ed eventi trovati ma scartati con il motivo.
+Alla fine scrivi un breve riassunto in italiano: eventi messi in attesa di approvazione nel pannello (titolo, paese, data, fonte), eventi aggiornati (cosa è cambiato e la fonte), eventi tolti perché annullati, eventi trovati ma scartati con il motivo e, se ci sono, gli articoli nuovi su Serate Irpinia (giornale, titolo, link).
+
+## 9. Articoli su Serate Irpinia (rassegna stampa)
+Abbiamo mandato comunicati stampa a giornali irpini e campani e alla Regione: ogni mattina controlla se qualcuno ha scritto di noi.
+- Cerca con Firecrawl (`firecrawl_search`, `sources: ["web","news"]`) e con la ricerca web: `"Serate Irpinia" -site:serateirpinia.it`, `"serateirpinia.it" -site:serateirpinia.it` (con `tbs: "qdr:w"`, ultima settimana). Controlla in particolare avellinotoday.it, ottopagine.it, irpinianews.it, orticalab.it, corriereirpinia.it, ilmattino.it, napolitoday.it, napolike.it, salernotoday.it, anteprima24.it, giornalelirpinia.it, gazzettadellirpinia.it, itvonline.news, telenostra.tv, ildenaro.it, cronachedellacampania.it, vivonapoli.it, regione.campania.it.
+- Vale solo un articolo/servizio che parla davvero di Serate Irpinia (non pagine nostre, non i nostri post social, non omonimi). Apri la pagina per verificarlo.
+- Tieni l'elenco di quelli già segnalati in `dati/articoli.json` (`{"articoli":[{titolo,sito,data,url,trovato}]}`): aggiungi solo quelli nuovi, così non li segnali due volte.
+- Gli articoli nuovi vanno nel rapporto del giorno (`articoli`) e all'inizio del resoconto in chat e della notifica («📰 Parlano di noi: …»), perché alla proprietaria fa piacere saperlo subito e può condividerli.

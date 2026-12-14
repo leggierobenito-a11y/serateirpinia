@@ -1029,11 +1029,12 @@ function ricerca(R){
   $("bdr").textContent=nov||"";$("bbdr").textContent=nov||"";
   $("ricH").innerHTML=ult?'<div class="rr"><b>'+esc(cap(gg(ult.data)))+(ult.ora?" · "+esc(ult.ora):"")+'</b><p class="leg">'+["✅ "+(ult.aggiunti||[]).length+" aggiunti","✏️ "+(ult.aggiornati||[]).length+" aggiornati","🗑️ "+(ult.tolti||[]).length+" tolti","⏭️ "+(ult.scartati||[]).length+" non aggiunti"].join(" · ")+'</p>'+((ult.aggiunti||[]).length?'<ul>'+ult.aggiunti.slice(0,5).map(x=>'<li><b>'+esc(x.n)+'</b> · '+esc(x.z)+'</li>').join("")+((ult.aggiunti.length>5)?'<li class="leg">e altri '+(ult.aggiunti.length-5)+'…</li>':"")+'</ul>':"")+'</div>'+(R.sospesi&&R.sospesi.length?'<p class="leg">⏳ In sospeso: '+R.sospesi.map(x=>esc(x.n)).join(", ")+'</p>':""):'<p class="leg">Il primo rapporto arriva domani mattina.</p>';
   box.innerHTML=(R.sospesi&&R.sospesi.length?'<div class="rr"><h3>⏳ In sospeso</h3><ul>'+R.sospesi.map(x=>'<li><b>'+esc(x.n)+'</b> · '+esc(x.z)+' — '+esc(x.motivo)+f(x.fonte)+'</li>').join("")+'</ul></div>':"")+
-   R.rapporti.slice(0,10).map(r=>{const v=!(r.proposti||[]).length&&!(r.aggiunti||[]).length&&!(r.aggiornati||[]).length&&!(r.tolti||[]).length;
+   R.rapporti.slice(0,10).map(r=>{const v=!(r.articoli||[]).length&&!(r.proposti||[]).length&&!(r.aggiunti||[]).length&&!(r.aggiornati||[]).length&&!(r.tolti||[]).length;
     return '<div class="rr"><h3>'+esc(gg(r.data))+'</h3>'+(r.nota?'<p class="leg">'+esc(r.nota)+'</p>':"")+(v?'<p class="leg">Nessuna novità.</p>':"")+
     lista("📥 Da approvare (vedi Proposte)",r.proposti,x=>'<li><b>'+esc(x.n)+'</b> · '+esc(x.z)+(x.s?' · '+esc(gg(x.s)):"")+f(x.fonte)+'</li>')+lista("✅ Aggiunti",r.aggiunti,x=>'<li><b>'+esc(x.n)+'</b> · '+esc(x.z)+(x.s?' · '+esc(gg(x.s)):"")+f(x.fonte)+'</li>')+
     lista("✏️ Aggiornati",r.aggiornati,x=>'<li><b>'+esc(x.n)+'</b> · '+esc(x.z||"")+' — '+esc(x.cosa||"")+f(x.fonte)+'</li>')+
     lista("🗑️ Tolti (annullati)",r.tolti,x=>'<li><b>'+esc(x.n)+'</b> · '+esc(x.z||"")+' — '+esc(x.motivo||"")+f(x.fonte)+'</li>')+
+    lista("📰 Parlano di noi",r.articoli,x=>'<li><b>'+esc(x.sito||"")+'</b> · '+esc(x.titolo||"")+f(x.url)+'</li>')+
     lista("⏭️ Non aggiunti",r.scartati,x=>'<li><b>'+esc(x.n)+'</b> · '+esc(x.z||"")+' — '+esc(x.motivo||"")+f(x.fonte)+'</li>')+'</div>';}).join("");
 }
 /* ===== banner sponsor: impostazioni e statistiche ===== */
