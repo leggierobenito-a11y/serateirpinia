@@ -63,6 +63,18 @@ export async function onRequest({ request, env }) {
   // in ordine di data; a parità di giorno prima DJ set, serate e sagre, poi concerti, poi il resto
   const L = (await tutti(request, env)).sort((a, b) => (a.s < b.s ? -1 : a.s > b.s ? 1 : 0) || pri(a) - pri(b));
   let a, b, titolo, h1, intro, descr;
+  if (quale.startsWith("/paesi/")) {
+    // pagina di un paese che non ha la sua pagina fissa (es. solo eventi approvati dal pannello)
+    const sl = quale.slice(7), mie = L.filter(e => slug(e.z) === sl && iso(e.e || e.s) >= oggi);
+    const nome = mie[0] ? mie[0].z : sl.split("-").map(w => /^(di|del|della|sul|le|la|dei)$/.test(w) ? w : w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
+    const t = "Eventi a " + nome + " (AV) | Serate Irpinia";
+    const intro2 = mie.length ? "I prossimi " + (mie.length === 1 ? "evento" : mie.length + " eventi") + " a " + nome + ": tocca per vedere locandina, orari e luogo." : "Per ora non ci sono eventi in programma a " + nome + ". Qui sotto i prossimi appuntamenti in Irpinia.";
+    const lst = mie.length ? mie : L.filter(e => iso(e.e || e.s) >= oggi).slice(0, 12);
+    const corpo2 = '<p class="crumb"><a href="/">Serate Irpinia</a> › <a href="/paesi/">Paesi</a></p><h1>Eventi a ' + esc(nome) + '</h1><p class="lead">' + esc(intro2) + '</p><div class="evs">' + lst.map(card).join("") +
+      '</div><p><a class="btn" href="/">Tutte le locandine</a> <a class="btn alt" href="/stasera">Stasera</a> <a class="btn alt" href="/mappa">Mappa degli eventi</a></p>';
+    return new Response(pagina({ titolo: t, descr: "Eventi, serate e sagre a " + nome + " in provincia di Avellino.", url: quale, corpo: corpo2, img: lst[0] ? img(lst[0]) : "" }),
+      { status: mie.length ? 200 : 404, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=300" } });
+  }
   if (quale === "/stasera") {
     a = b = oggi;
     titolo = "Stasera ad Avellino e in Irpinia: eventi di oggi | Serate Irpinia";

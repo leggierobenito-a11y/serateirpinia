@@ -33,7 +33,10 @@ export default {
     if (p === "/api/stat") return m === "POST" ? stat(ctx) : nonPermesso();
     if (p === "/stasera" || p === "/weekend" || p === "/stasera/" || p === "/weekend/") return m === "GET" || m === "HEAD" ? dinamiche(ctx) : nonPermesso();
     if (p.startsWith("/api/") || p.startsWith("/dati/")) return new Response("Non trovato", { status: 404 });
-    return home({ ...ctx, next: () => env.ASSETS.fetch(request) });
+    const r = await home({ ...ctx, next: () => env.ASSETS.fetch(request) });
+    // paese senza pagina fissa (es. solo eventi approvati dal pannello): pagina fatta al momento
+    if (r.status === 404 && /^\/paesi\/[a-z0-9-]+$/.test(p) && (m === "GET" || m === "HEAD")) return dinamiche(ctx);
+    return r;
   },
   // ogni ora: notifiche automatiche (programma del weekend il venerdì)
   async scheduled(ev, env, ctx) { ctx.waitUntil(automatiche(env).catch(e => console.log("notifiche automatiche", e && e.message))); },

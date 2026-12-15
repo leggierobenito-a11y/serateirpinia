@@ -252,6 +252,8 @@ export class Diario extends DurableObject {
     this.sql.exec("INSERT INTO pushinv(t,tipo,titolo,testo,url,img,dest) VALUES(?,?,?,?,?,?,?)", Date.now(), solo ? "prova" : (o.tipo || "manuale"), T(o.titolo).slice(0, 80), T(o.testo).slice(0, 220), "", T(o.img).slice(0, 300), dest.length);
     const id = this.sql.exec("SELECT last_insert_rowid() id").one().id;
     let u = T(o.url) || "/"; if (!/^\//.test(u)) u = "/";
+    // weekend e stasera si aprono nella home con il filtro già scelto (non nel catalogo)
+    if (/^\/weekend\/?$/.test(u)) u = "/?w=weekend"; else if (/^\/stasera\/?$/.test(u)) u = "/?w=oggi";
     u += (u.includes("?") ? "&" : "?") + "n=" + id;
     this.sql.exec("UPDATE pushinv SET url=? WHERE id=?", u, id);
     for (const d of dest) this.sql.exec("INSERT OR IGNORE INTO pushcoda(inv,id) VALUES(?,?)", id, d.id);
