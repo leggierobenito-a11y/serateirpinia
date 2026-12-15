@@ -279,6 +279,15 @@ export class Diario extends DurableObject {
     this.sql.exec("UPDATE pushinv SET fine=? WHERE fine IS NULL AND id NOT IN (SELECT inv FROM pushcoda)", Date.now());
     this.avvisa({ pushstat: 1 });
   }
+  // notifiche automatiche: elenco di regole {id, tipo: weekend|stasera|libera, rip: settimana|una, giorni:[0-6 lun..dom], data, ora,
+  // attiva, titolo, testo, url, img (titolo/testo vuoti = testo automatico), ultimo}
+  async pushRegole(nuove) {
+    let R = await this.ctx.storage.get("pushregole");
+    if (!R) { const a = (await this.ctx.storage.get("pushauto")) || { weekend: true, ora: 17, ultimo: "" };
+      R = [{ id: "weekend", tipo: "weekend", rip: "settimana", giorni: [4], ora: a.ora || 17, attiva: a.weekend !== false, titolo: "", testo: "", url: "/weekend", img: "auto", ultimo: a.ultimo || "" }]; }
+    if (nuove) { R = nuove; await this.ctx.storage.put("pushregole", R); }
+    return R;
+  }
   async pushAuto(nuove) {
     let a = (await this.ctx.storage.get("pushauto")) || { weekend: true, ora: 17, ultimo: "" };
     if (nuove) { a = Object.assign(a, nuove); await this.ctx.storage.put("pushauto", a); }
@@ -320,6 +329,7 @@ export class Diario extends DurableObject {
       invii: this.sql.exec("SELECT * FROM pushinv ORDER BY id DESC LIMIT 40").toArray(),
       coda: uno("SELECT COUNT(*) n FROM pushcoda").n,
       auto: await this.pushAuto(),
+      regole: await this.pushRegole(),
       orari: this.pushOrari(),
     };
   }

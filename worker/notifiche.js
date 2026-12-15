@@ -3,7 +3,7 @@
 //            POST /api/push/evento {n, tipo: "vista"|"aperta", ep} (lo manda il service worker)
 // Dal pannello (con la password): GET /api/admin/push (numeri) · POST /api/admin/push {azione: "invia"|"prova"|"auto"|"anteprima"|"iscrivi"}
 import { autorizzato } from "./admin.js";
-import { eventiWeekend } from "./dinamiche.js";
+import { eventiWeekend, eventiOggi } from "./dinamiche.js";
 
 const j = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" } });
 const dobj = env => env.DIARIO.get(env.DIARIO.idFromName("sito"));
@@ -36,17 +36,37 @@ export async function messaggioWeekend(env) {
   };
 }
 
-// controllo orario (cron ogni ora): il venerdì all'ora scelta parte il programma del weekend
+export async function messaggioStasera(env) {
+  const L = (await eventiOggi(env)).eventi;
+  if (!L.length) return null;
+  const nomi = L.slice(0, 3).map(e => e.n.length > 38 ? e.n.slice(0, 36) + "…" : e.n);
+  return { tipo: "stasera", titolo: "🌙 Stasera in Irpinia: " + L.length + (L.length === 1 ? " evento" : " eventi"), testo: nomi.join(" · ") + (L.length > 3 ? " e altri " + (L.length - 3) : "") + ". Tocca per vederli 👉", url: "/stasera", img: L[0].img, quanti: L.length };
+}
+// contenuto di una regola automatica (null = niente da mandare, per esempio weekend senza eventi)
+export async function contenutoRegola(env, r) {
+  let m = null;
+  if (r.tipo === "weekend") m = await messaggioWeekend(env);
+  else if (r.tipo === "stasera") m = await messaggioStasera(env);
+  else m = { tipo: "auto", titolo: r.titolo, testo: r.testo, url: r.url || "/", img: r.img && r.img !== "auto" ? r.img : "" };
+  if (!m || !m.titolo) return null;
+  if (r.tipo !== "libera") { if (r.titolo) m.titolo = r.titolo; if (r.testo) m.testo = r.testo; if (r.url) m.url = r.url; if (!r.img) m.img = ""; }
+  m.tipo = r.tipo === "libera" ? "auto" : r.tipo;
+  return m;
+}
+const romaOra = () => { const d = new Date(); return { oggi: d.toLocaleDateString("sv-SE", { timeZone: "Europe/Rome" }), ora: +d.toLocaleString("en-GB", { timeZone: "Europe/Rome", hour: "2-digit", hourCycle: "h23" }) }; };
+// controllo orario (cron ogni ora, al minuto 7): manda le regole automatiche arrivate al loro momento
 export async function automatiche(env) {
   if (!env.DIARIO) return;
-  const o = dobj(env), A = await o.pushAuto();
-  const adesso = new Date(), oggi = adesso.toLocaleDateString("sv-SE", { timeZone: "Europe/Rome" });
-  const dow = new Date(oggi + "T12:00:00Z").getUTCDay(), ora = +adesso.toLocaleString("en-GB", { timeZone: "Europe/Rome", hour: "2-digit", hourCycle: "h23" });
-  if (A.weekend && dow === 5 && ora >= (A.ora || 17) && ora <= 22 && A.ultimo !== oggi) {
-    await o.pushAuto({ ultimo: oggi });
-    const m = await messaggioWeekend(env);
-    if (m) await o.pushInvia(m);
+  const o = dobj(env), R = await o.pushRegole(), { oggi, ora } = romaOra();
+  const gs = (new Date(oggi + "T12:00:00Z").getUTCDay() + 6) % 7; // 0 = lunedì
+  let cambiato = false;
+  for (const r of R) {
+    if (!r.attiva || r.ultimo === oggi || ora < r.ora || ora > r.ora + 2) continue;
+    if (r.rip === "una" ? r.data !== oggi : !(r.giorni || []).includes(gs)) continue;
+    r.ultimo = oggi; if (r.rip === "una") r.attiva = false; cambiato = true;
+    try { const m = await contenutoRegola(env, r); if (m) await o.pushInvia(m); } catch (e) { console.log("regola", r.id, e && e.message); }
   }
+  if (cambiato) await o.pushRegole(R);
 }
 
 export async function pushApi(request, env, p) {
@@ -59,10 +79,28 @@ export async function pushApi(request, env, p) {
   if (p === "/api/admin/push") {
     if (!(await autorizzato(request, env))) return j({ errore: "Password sbagliata" }, 401);
     const o = dobj(env);
-    if (m === "GET") return j({ stat: await o.pushStat(), weekend: await messaggioWeekend(env).catch(() => null) });
+    if (m === "GET") {
+      const stat = await o.pushStat(), ant = {};
+      for (const r of stat.regole) ant[r.id] = await contenutoRegola(env, r).catch(() => null);
+      return j({ stat, weekend: await messaggioWeekend(env).catch(() => null), stasera: await messaggioStasera(env).catch(() => null), anteprime: ant });
+    }
     const q = await corpo(request) || {};
     if (q.azione === "iscrivi") return iscrivi(env, q, ua, true);
     if (q.azione === "auto") { const n = {}; if (typeof q.weekend === "boolean") n.weekend = q.weekend; if (q.ora >= 8 && q.ora <= 22) n.ora = +q.ora; return j({ ok: true, auto: await o.pushAuto(n) }); }
+    if (q.azione === "regola") {
+      const x = q.regola || {}, R = await o.pushRegole();
+      const r = { id: /^[\w-]{1,30}$/.test(x.id || "") ? x.id : "r" + Date.now().toString(36), tipo: ["weekend", "stasera", "libera"].includes(x.tipo) ? x.tipo : "libera",
+        rip: x.rip === "una" ? "una" : "settimana", giorni: Array.isArray(x.giorni) ? [...new Set(x.giorni.map(Number).filter(g => g >= 0 && g <= 6))].sort() : [],
+        data: /^\d{4}-\d{2}-\d{2}$/.test(x.data || "") ? x.data : "", ora: Math.min(22, Math.max(8, +x.ora || 17)), attiva: x.attiva !== false,
+        titolo: T(x.titolo, 80), testo: T(x.testo, 220), url: /^\/(?!\/)/.test(x.url || "") ? T(x.url, 300) : "/", img: x.img === "auto" ? "auto" : (/^\/(locandine|api\/locandina|api\/banner)\//.test(x.img || "") ? T(x.img, 300) : "") };
+      if (r.tipo === "libera" && !r.titolo) return j({ errore: "Scrivi il titolo della notifica" }, 400);
+      if (r.rip === "settimana" && !r.giorni.length) return j({ errore: "Scegli almeno un giorno" }, 400);
+      if (r.rip === "una" && !r.data) return j({ errore: "Scegli la data" }, 400);
+      const i = R.findIndex(z => z.id === r.id); if (i >= 0) { r.ultimo = (r.rip === "una" && R[i].data !== r.data) ? "" : R[i].ultimo || ""; R[i] = r; } else { r.ultimo = ""; R.push(r); }
+      return j({ ok: true, regole: await o.pushRegole(R.slice(0, 30)) });
+    }
+    if (q.azione === "regolaVia") { const R = (await o.pushRegole()).filter(z => z.id !== q.id); return j({ ok: true, regole: await o.pushRegole(R) }); }
+    if (q.azione === "regolaOra") { const r = (await o.pushRegole()).find(z => z.id === q.id); if (!r) return j({ errore: "Non trovata" }, 404); const m = await contenutoRegola(env, r); if (!m) return j({ errore: "In questo momento non c’è niente da mandare (nessun evento)." }, 400); return j(await o.pushInvia(Object.assign(m, { prova: !!q.prova }))); }
     if (q.azione === "invia" || q.azione === "prova") {
       const titolo = T(q.titolo, 80), testo = T(q.testo, 220);
       if (!titolo) return j({ errore: "Scrivi il titolo della notifica" }, 400);

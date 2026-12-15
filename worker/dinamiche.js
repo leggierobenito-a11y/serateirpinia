@@ -48,6 +48,14 @@ export async function eventiWeekend(env) {
   return { a: fmt(a), b: fmt(b), eventi: L.map(e => ({ n: e.n, z: e.z, c: e.c, im: e.im, img: img(e), s: e.s, e: e.e || null })) };
 }
 
+export async function eventiOggi(env) {
+  const request = new Request(SITO + "/stasera");
+  const oggi = iso(new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Rome" }).format(new Date()));
+  const PRI = {"DJ set":0,"Serate e feste":0,"Sagre":0,"Concerti":1}, pri = e => PRI[e.c] ?? 2;
+  const L = (await tutti(request, env)).filter(e => tocca(e, oggi, oggi)).sort((x, y) => (y.top ? 1 : 0) - (x.top ? 1 : 0) || pri(x) - pri(y) || (!!(x.e && x.e !== x.s) - !!(y.e && y.e !== y.s)));
+  return { eventi: L.map(e => ({ n: e.n, z: e.z, c: e.c, im: e.im, img: img(e) })) };
+}
+
 export async function onRequest({ request, env }) {
   const url = new URL(request.url), quale = url.pathname.replace(/\/$/, "");
   const oggi = iso(new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Rome" }).format(new Date()));

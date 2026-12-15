@@ -196,6 +196,7 @@ section.tab{display:none}section.tab.on{display:block}
 .ntpr{margin-top:10px}.ntfun{display:grid;gap:6px;margin-top:6px}.ntfun div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center}.ntfun span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ntfun i{grid-column:1/-1;height:8px;border-radius:5px;background:rgba(255,255,255,.08);overflow:hidden;display:block}.ntfun i u{display:block;height:100%;background:var(--y);border-radius:5px}.ntfun .g u{background:var(--g)}
 .ntbar{display:flex;align-items:flex-end;gap:3px;height:70px;margin-top:8px}.ntbar i{flex:1;background:var(--g);border-radius:3px 3px 0 0;min-height:2px;opacity:.85}.ntbar i.z{background:rgba(255,255,255,.12)}
 .ntore{display:flex;align-items:flex-end;gap:2px;height:110px;margin-top:8px;padding-bottom:18px}.ntore i{flex:1;position:relative;background:rgba(255,255,255,.28);border-radius:3px 3px 0 0;min-height:3px}.ntore i.b{background:var(--y)}.ntore i.g{background:var(--g)}.ntore i span{white-space:nowrap;position:absolute;bottom:-17px;left:50%;transform:translateX(-50%);font-size:.66rem;color:var(--muted);font-style:normal}.ntore.gg{height:80px}.ntore.gg i{background:var(--y);opacity:.8}
+.ntform{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}.ntform h4{margin:0 0 10px}.ntgg{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}.ntgg label{display:flex!important;align-items:center;gap:4px;margin:0!important;padding:6px 10px;border:1.5px solid var(--line);border-radius:99px;font-weight:600}.ntgg input{width:auto;margin:0}.ntreg{border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;margin:0 0 10px}.ntreg.off{opacity:.55}.ntreg .tt{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}.ntreg .tt b{font-size:1rem}.ntreg .q{color:var(--muted);font-size:.86rem;margin:2px 0 6px}
 .ntinv{border-top:1px solid var(--line);padding:10px 0}.ntinv:first-child{border-top:0}.ntinv b{display:block}.ntinv .q{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:.85rem;color:var(--muted);margin-top:4px}.ntinv .q em{font-style:normal;color:var(--ink);font-weight:700}
 .ntg2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
 .mrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08)}.mrow span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mrow i{grid-column:1/-1;display:block;height:5px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden}.mrow i u{display:block;height:100%;background:#f5c518;border-radius:3px}.mrow.app i u{background:#4ade80}
@@ -481,16 +482,30 @@ body.fs #feed{max-height:62vh}
         <label>Quando la toccano si apre<select id="ntur"><option value="/weekend">Le serate del weekend</option><option value="/stasera">Le serate di stasera</option><option value="/">La home</option><option value="/mappa">La mappa</option><option value="ev">L’evento scelto</option></select></label>
         <label class="ntck"><input type="checkbox" id="ntim"> Mostra la locandina nella notifica <span class="leg">(su Android; l’iPhone mostra solo l’icona)</span></label>
         <div class="ntprev" id="ntprev"></div>
-        <div class="ntb"><button type="button" class="btn o" id="ntprova">📱 Prova solo sul mio telefono</button><button type="button" class="btn" id="ntinvia">🚀 Invia a tutti</button></div>
+        <div class="ntb"><button type="button" class="btn o" id="ntprova">📱 Prova solo sul mio telefono</button><button type="button" class="btn" id="ntinvia">🚀 Invia a tutti</button><button type="button" class="btn o" id="ntprog">⏰ Programma per dopo</button></div>
         <p class="leg" id="ntmsg"></p>
         <div class="ntpr" id="ntpr"></div>
       </div>
       <div class="ntc"><h3>⏰ Notifiche automatiche</h3>
-        <label class="ntck"><input type="checkbox" id="ntauto"> Ogni <b>venerdì</b> manda il programma del weekend alle <select id="ntora" style="display:inline-block;width:auto;margin:0 4px"></select></label>
-        <p class="leg" id="ntautol"></p>
-        <div class="ntprev" id="ntwk"></div>
-      </div>
-      <div class="ntc"><h3>📜 Notifiche inviate</h3><div id="ntinv"><p class="leg">Ancora nessuna.</p></div></div>
+        <p class="leg">Partono da sole nel giorno e all’ora che scegli (ora italiana, arrivano entro pochi minuti). Puoi modificarle, spegnerle, crearne di nuove che si ripetono ogni settimana o che partono una volta sola.</p>
+        <div id="ntreg"><p class="leg">Carico…</p></div>
+        <div class="ntb"><button type="button" class="btn o" id="ntnuova">➕ Nuova notifica automatica</button></div>
+        <div id="ntform" class="ntform" hidden>
+          <h4 id="ntft">Nuova notifica automatica</h4>
+          <label>Cosa manda<select id="ntftipo"><option value="weekend">🎉 Programma del weekend (eventi da venerdì a domenica, scritti in automatico)</option><option value="stasera">🌙 Serate di stasera (eventi del giorno, scritti in automatico)</option><option value="libera">✏️ Un mio messaggio</option></select></label>
+          <label>Quando<select id="ntfrip"><option value="settimana">Ogni settimana</option><option value="una">Una volta sola</option></select></label>
+          <div class="ntgg" id="ntfgg"></div>
+          <label id="ntfdl" hidden>Giorno<input type="date" id="ntfdata"></label>
+          <label>Alle ore<select id="ntfora"></select></label>
+          <label>Titolo <span class="leg" id="ntfth"></span><input id="ntfti" maxlength="80"></label>
+          <label>Testo <span class="leg" id="ntfteh"></span><textarea id="ntfte" maxlength="220" style="min-height:64px"></textarea></label>
+          <label>Quando la toccano si apre<select id="ntfur"><option value="/weekend">Le serate del weekend</option><option value="/stasera">Le serate di stasera</option><option value="/">La home</option><option value="/mappa">La mappa</option></select></label>
+          <label class="ntck"><input type="checkbox" id="ntfim" checked> Mostra la locandina <span class="leg">(la prima degli eventi; su Android)</span></label>
+          <label class="ntck"><input type="checkbox" id="ntfat" checked> Attiva</label>
+          <div class="ntb"><button type="button" class="btn" id="ntfsalva">💾 Salva</button><button type="button" class="btn o" id="ntfannulla">Annulla</button><button type="button" class="btn r" id="ntfvia" hidden>🗑 Elimina</button></div>
+          <p class="leg" id="ntfmsg"></p>
+        </div>
+      </div>      <div class="ntc"><h3>📜 Notifiche inviate</h3><div id="ntinv"><p class="leg">Ancora nessuna.</p></div></div>
     </section>
     <section class="tab st" data-t="rep" id="repbox">
       <h2 style="margin-top:0">📨 Report per gli organizzatori <span id="repn" class="leg"></span></h2>
@@ -1249,7 +1264,40 @@ document.querySelectorAll("#aztab button").forEach(b=>b.onclick=()=>{AZTK=b.data
 /* ===== Notifiche e app ===== */
 let NT=null,NTW=null,NTT=0;
 const ntApi=async(c)=>{const r=await fetch("/api/admin/push",{method:c?"POST":"GET",headers:Object.assign({authorization:"Bearer "+PW},c?{"content-type":"application/json"}:{}),body:c?JSON.stringify(c):undefined});const o=await r.json().catch(()=>({}));if(!r.ok)throw new Error(o.errore||"Errore");return o;};
-async function ntCarica(){try{const o=await ntApi();NT=o.stat;NTW=o.weekend;ntRender();if(MTD)mRender(MTD);}catch(e){}}
+
+const NTGG=["lun","mar","mer","gio","ven","sab","dom"],NTGL=["lunedì","martedì","mercoledì","giovedì","venerdì","sabato","domenica"];let NTED=null,NTANT={};
+const ntQuando=r=>r.rip==="una"?"Una volta: "+(r.data?new Date(r.data+"T12:00").toLocaleDateString("it-IT",{weekday:"long",day:"numeric",month:"long"}):"?")+" alle "+r.ora+":00":(r.giorni.length===7?"Ogni giorno":"Ogni "+r.giorni.map(g=>NTGL[g]).join(", "))+" alle "+r.ora+":00";
+const NTTIPO={weekend:"🎉 Programma del weekend",stasera:"🌙 Serate di stasera",libera:"✏️ Messaggio mio"};
+function ntRegRender(){
+  const R=(NT&&NT.regole)||[];
+  $("ntreg").innerHTML=R.length?R.map(r=>{const a=NTANT[r.id];
+    return '<div class="ntreg'+(r.attiva?"":" off")+'"><div class="tt"><b>'+NTTIPO[r.tipo]+'</b><label class="ntck" style="margin:0"><input type="checkbox" data-ra="'+esc(r.id)+'"'+(r.attiva?" checked":"")+'> '+(r.attiva?"Attiva":"Spenta")+'</label></div>'+
+      '<div class="q">⏰ '+ntQuando(r)+(r.ultimo?" · ultima volta: "+new Date(r.ultimo+"T12:00").toLocaleDateString("it-IT",{day:"numeric",month:"short"}):"")+'</div>'+
+      (a?'<div class="ntprev">'+ntAnte(a.titolo,a.testo,a.img,r.rip==="una"?"":NTGG[r.giorni[0]]||"")+'</div>':'<p class="leg">'+(r.tipo==="libera"?"":"Adesso non ci sono eventi: se resta così quel giorno non parte niente.")+'</p>')+
+      '<div class="ntb"><button type="button" class="btn o" data-re="'+esc(r.id)+'">✏️ Modifica</button><button type="button" class="btn o" data-rp="'+esc(r.id)+'">📱 Prova sul mio telefono</button></div></div>';}).join(""):'<p class="leg">Nessuna notifica automatica.</p>';
+  $("ntreg").querySelectorAll("[data-re]").forEach(b=>b.onclick=()=>ntForm(R.find(r=>r.id===b.dataset.re)));
+  $("ntreg").querySelectorAll("[data-rp]").forEach(b=>b.onclick=async()=>{try{const o=await ntApi({azione:"regolaOra",id:b.dataset.rp,prova:true});if(!o.ok)throw new Error(o.errore||"Non inviata");toast("🧪 Prova inviata a "+o.dest+(o.dest===1?" telefono":" telefoni"));ntCarica();}catch(e){toast("⚠️ "+e.message);}});
+  $("ntreg").querySelectorAll("[data-ra]").forEach(c=>c.onchange=async()=>{const r=Object.assign({},R.find(x=>x.id===c.dataset.ra),{attiva:c.checked});try{await ntApi({azione:"regola",regola:r});ntCarica();toast(c.checked?"Attivata":"Spenta");}catch(e){toast("⚠️ "+e.message);}});
+}
+function ntFormTipo(){const t=$("ntftipo").value,au=t!=="libera";
+  $("ntfth").textContent=au?"(vuoto = scritto in automatico con gli eventi)":"";$("ntfteh").textContent=au?"(vuoto = in automatico)":"";
+  $("ntfti").placeholder=au?(t==="weekend"?"🎉 Il weekend in Irpinia: 27 eventi":"🌙 Stasera in Irpinia: 5 eventi"):"Es. 🎄 Stasera tutti in piazza!";
+  $("ntfte").placeholder=au?"I nomi dei primi eventi, scritti da soli":"Il testo della notifica";
+  if(!NTED)$("ntfur").value=t==="stasera"?"/stasera":t==="weekend"?"/weekend":"/";}
+function ntForm(r){
+  NTED=r?r.id:null;$("ntform").hidden=false;$("ntft").textContent=r?"Modifica: "+NTTIPO[r.tipo]:"Nuova notifica automatica";$("ntfvia").hidden=!r;$("ntfmsg").textContent="";
+  $("ntftipo").value=r?r.tipo:"libera";$("ntfrip").value=r?r.rip:"settimana";$("ntfora").value=String(r?r.ora:18);$("ntfdata").value=r&&r.data||"";
+  $("ntfgg").querySelectorAll("input").forEach(c=>c.checked=!!(r&&r.giorni.includes(+c.value)));
+  $("ntfti").value=r?r.titolo:"";$("ntfte").value=r?r.testo:"";$("ntfat").checked=r?r.attiva:true;$("ntfim").checked=r?!!r.img:true;$("ntfim").dataset.img=r&&r.img&&r.img!=="auto"?r.img:"";
+  ntFormTipo();if(r)$("ntfur").value=r.url||"/";$("ntfrip").onchange();$("ntform").scrollIntoView({behavior:"smooth",block:"start"});
+}
+async function ntFormSalva(){
+  const t=$("ntftipo").value,img=$("ntfim").checked?(t==="libera"?($("ntfim").dataset.img||""):"auto"):"";
+  const r={id:NTED||undefined,tipo:t,rip:$("ntfrip").value,giorni:[...$("ntfgg").querySelectorAll("input:checked")].map(c=>+c.value),data:$("ntfdata").value,ora:+$("ntfora").value,
+    titolo:$("ntfti").value.trim(),testo:$("ntfte").value.trim(),url:$("ntfur").value,img,attiva:$("ntfat").checked};
+  try{await ntApi({azione:"regola",regola:r});$("ntform").hidden=true;toast("Salvata ✓");ntCarica();}catch(e){$("ntfmsg").textContent="⚠️ "+e.message;}
+}
+async function ntCarica(){try{const o=await ntApi();NT=o.stat;NTW=o.weekend;NTANT=o.anteprime||{};ntRender();if(MTD)mRender(MTD);}catch(e){}}
 function ntPiu(){clearTimeout(NTT);NTT=setTimeout(ntCarica,800);}
 const ntN=n=>(+n||0).toLocaleString("it-IT");
 const ntV=(k,f)=>{const v=NT&&NT.voci&&NT.voci[k];return v?(f?v[f]:v):(f?0:{oggi:0,sett:0,trenta:0,tot:0,persone:0});};
@@ -1294,10 +1342,7 @@ function ntRender(){
   $("ntnum").innerHTML=h;
   $("ntme").onclick=ntMe;
   $("ntinvia").textContent="🚀 Invia a tutti ("+S.iscritti+")";
-  // automatiche
-  $("ntauto").checked=!!S.auto.weekend;$("ntora").value=String(S.auto.ora||17);
-  $("ntautol").textContent=(S.auto.weekend?"Attiva: venerdì alle "+(S.auto.ora||17)+":00 parte da sola a tutti.":"Disattivata.")+(S.auto.ultimo?" Ultimo invio automatico: "+new Date(S.auto.ultimo+"T12:00").toLocaleDateString("it-IT",{weekday:"long",day:"numeric",month:"long"})+".":"");
-  $("ntwk").innerHTML=NTW?ntAnte(NTW.titolo,NTW.testo,NTW.img,"venerdì"):'<p class="leg">Per il prossimo weekend non ci sono ancora eventi: la notifica automatica non parte se il weekend è vuoto.</p>';
+  ntRegRender();
   // storico
   const TIPO={manuale:"✉️ A mano",weekend:"🎉 Weekend",prova:"🧪 Prova"};
   $("ntinv").innerHTML=(S.invii||[]).length?S.invii.map(x=>{const pc=(a,b)=>b?" ("+Math.round(a/b*100)+"%)":"";
@@ -1342,12 +1387,17 @@ async function ntMe(){
   }catch(e){l.textContent="⚠️ Non è stato possibile: "+(e.message||e);}
 }
 (function(){
-  for(let h=8;h<=22;h++)$("ntora").insertAdjacentHTML("beforeend",'<option value="'+h+'">'+h+':00</option>');
+  for(let h=8;h<=22;h++)$("ntfora").insertAdjacentHTML("beforeend",'<option value="'+h+'">'+h+':00</option>');
+  $("ntfgg").innerHTML=NTGG.map((g,i)=>'<label><input type="checkbox" value="'+i+'"> '+g+'</label>').join("");
+  $("ntnuova").onclick=()=>ntForm(null);$("ntfannulla").onclick=()=>{$("ntform").hidden=true;};
+  $("ntftipo").onchange=ntFormTipo;$("ntfrip").onchange=()=>{const u=$("ntfrip").value==="una";$("ntfgg").hidden=u;$("ntfdl").hidden=!u;};
+  $("ntfsalva").onclick=ntFormSalva;$("ntfvia").onclick=async()=>{if(!confirm("Eliminare questa notifica automatica?"))return;try{await ntApi({azione:"regolaVia",id:NTED});$("ntform").hidden=true;ntCarica();toast("Eliminata");}catch(e){$("ntfmsg").textContent="⚠️ "+e.message;}};
+  $("ntprog").onclick=()=>{ntForm(null);$("ntftipo").value="libera";ntFormTipo();$("ntfrip").value="una";$("ntfrip").onchange();$("ntfdata").value=new Date().toLocaleDateString("sv-SE",{timeZone:"Europe/Rome"});
+    $("ntfti").value=$("ntti").value;$("ntfte").value=$("ntte").value;const u=ntUrl();if(![...$("ntfur").options].some(o=>o.value===u))$("ntfur").insertAdjacentHTML("beforeend",'<option value="'+esc(u)+'">L’evento scelto</option>');$("ntfur").value=u;$("ntfim").checked=!!ntImg();$("ntfim").dataset.img=ntImg();};
   ["ntti","ntte"].forEach(i=>$(i).addEventListener("input",ntPrev));["ntur","ntim"].forEach(i=>$(i).addEventListener("change",ntPrev));
   $("ntmod").onchange=ntModello;$("ntev").onchange=()=>{if($("ntmod").value==="evento")ntModello();else ntPrev();};
   $("ntur").addEventListener("change",()=>{if($("ntur").value==="ev"){$("ntevl").hidden=false;if(!$("ntev").options.length)ntEvSel();}});
   $("ntprova").onclick=()=>ntManda(true);$("ntinvia").onclick=()=>ntManda(false);
-  $("ntauto").onchange=$("ntora").onchange=async()=>{try{const o=await ntApi({azione:"auto",weekend:$("ntauto").checked,ora:+$("ntora").value});NT.auto=o.auto;ntRender();toast("Salvato");}catch(e){toast("⚠️ "+e.message);}};
   $("ntcp").onclick=async()=>{try{await navigator.clipboard.writeText("https://serateirpinia.it/app");toast("Link copiato");}catch(e){prompt("Copia il link:","https://serateirpinia.it/app");}};
   const NTTX="Scarica l’app di Serate Irpinia 🎉 Tutte le serate, sagre e DJ set dell’Irpinia, con le notifiche del weekend: https://serateirpinia.it/app";
   $("ntwa").href="https://wa.me/?text="+encodeURIComponent(NTTX);
