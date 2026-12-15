@@ -187,6 +187,7 @@ section.tab{display:none}section.tab.on{display:block}
 #feed li.ap .dx{display:block}
 
 .azt{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}.azt button{font:inherit;font-size:.82em;padding:5px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:transparent;color:inherit;cursor:pointer}.azt button.on{background:#f5c518;color:#111;border-color:#f5c518;font-weight:700}
+.mtot{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 10px}.mtot>div{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:8px 10px;min-width:0}.mtot b{display:block;font-size:1.9em;line-height:1.05;color:#4ade80}.mtot>div+div b{color:#f5c518}.mtot span{font-size:.82em;opacity:.85}.mtot small{opacity:.65}
 .mrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08)}.mrow span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mrow i{grid-column:1/-1;display:block;height:5px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden}.mrow i u{display:block;height:100%;background:#f5c518;border-radius:3px}.mrow.app i u{background:#4ade80}
 .azn{font-size:2.1em;font-weight:800;line-height:1;margin:2px 0 10px}.azn small{font-size:.42em;font-weight:500;opacity:.7;margin-left:6px}
 .azg{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:6px 14px}.azg div{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);min-width:0}.azg span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.azg b{flex:0 0 auto}
@@ -1212,9 +1213,9 @@ let MTK="oggi",MTD=null;
 document.querySelectorAll("#mtab button").forEach(b=>b.onclick=()=>{MTK=b.dataset.k;document.querySelectorAll("#mtab button").forEach(x=>x.classList.toggle("on",x===b));mRender(MTD);});
 function mRender(D){
   if(!D)return;MTD=D;const L=D[MTK]||[],tot=L.reduce((a,r)=>a+r.n,0),ic={"App installata":"📲","Safari":"🧭","Chrome":"🌐","Instagram (app)":"📸","Facebook (app)":"📘","TikTok (app)":"🎵","WhatsApp":"💬","Samsung Internet":"🌐","Firefox":"🦊","Edge":"🌐","Opera":"🌐"};
-  if(!tot){$("mbox").innerHTML='<p class="leg">Nessuna visita in questo periodo.</p>';return;}
-  const app=(L.find(r=>r.k==="App installata")||{n:0}).n;
-  $("mbox").innerHTML='<div class="azn">'+Math.round(app/tot*100)+'%<small>usa l’app installata ('+app+' su '+tot+' persone)</small></div>'+
+  if(!tot){$("mbox").innerHTML='<p class="leg">Nessuna visita in questo periodo.'+((D.appTot||{}).n?' In tutto '+D.appTot.n+' persone hanno l’app installata.':'')+'</p>';return;}
+  const app=(L.find(r=>r.k==="App installata")||{n:0}).n,AT=D.appTot||{n:0};
+  $("mbox").innerHTML='<div class="mtot"><div><b>'+AT.n+'</b><span>'+(AT.n===1?'persona ha':'persone hanno')+' l’app installata<br><small>in tutto'+(AT.dal?', dal '+new Date(AT.dal+"T12:00").toLocaleDateString("it-IT",{day:"numeric",month:"short"}):'')+'</small></span></div><div><b>'+app+'</b><span>l’'+(app===1?'ha usata':'hanno usata')+' '+({oggi:"oggi",sett:"negli ultimi 7 giorni",trenta:"negli ultimi 30 giorni"})[MTK]+'<br><small>'+Math.round(app/tot*100)+'% di '+tot+' persone</small></span></div></div>'+
     L.map(r=>'<div class="mrow'+(r.k==="App installata"?" app":"")+'"><span>'+(ic[r.k]||"❔")+' '+esc(r.k)+'</span><b>'+r.n+' <small style="opacity:.6;font-weight:500">'+Math.round(r.n/tot*100)+'%</small></b><i><u style="width:'+Math.max(2,r.n/tot*100)+'%"></u></i></div>').join("")+
     '<p class="leg">Persone diverse per come aprono il sito. Chi ha usato anche una sola volta l’app conta come app.</p>';
 }

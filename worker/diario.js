@@ -40,6 +40,9 @@ export class Diario extends DurableObject {
     this.sql.exec("CREATE TABLE IF NOT EXISTS vg(v TEXT, g TEXT, PRIMARY KEY(v,g))");
     this.sql.exec("CREATE TABLE IF NOT EXISTS sg(s TEXT, g TEXT, PRIMARY KEY(s,g))");
     this.sql.exec("CREATE TABLE IF NOT EXISTS vis(v TEXT PRIMARY KEY, primo TEXT)");
+    // persone che hanno aperto il sito almeno una volta dall'app installata (per sempre)
+    this.sql.exec("CREATE TABLE IF NOT EXISTS app(v TEXT PRIMARY KEY, primo TEXT)");
+    try { for (const r of this.sql.exec("SELECT v, MIN(t) t, info, fonte FROM log WHERE tipo='pagina' AND (fonte='App' OR info LIKE '%\"app\":\"1\"%') GROUP BY v").toArray()) this.sql.exec("INSERT OR IGNORE INTO app(v,primo) VALUES(?,?)", r.v, giornoRoma(r.t)); } catch (e) {}
     // quante volte ogni locandina è stata vista nella vetrina della home (una volta per visita)
     this.sql.exec("CREATE TABLE IF NOT EXISTS vetrina(im TEXT PRIMARY KEY, n INTEGER DEFAULT 0)");
     // banner pubblicitari: viste e clic per giorno, spazio e sponsor
@@ -72,6 +75,7 @@ export class Diario extends DurableObject {
       r.t, r.v, r.s, r.tipo, r.cosa, r.pag, r.dett, r.disp, r.citta, r.fonte, r.info || null, r.im || null);
       r.id = this.sql.exec("SELECT last_insert_rowid() id").one().id;
       this.conta(r);
+      if (r.tipo === "pagina" && (r.fonte === "App" || /"app":"1"/.test(r.info || ""))) { this.sql.exec("INSERT OR IGNORE INTO app(v,primo) VALUES(?,?)", r.v, giornoRoma(r.t)); this._modi = null; }
     }
     // pulizia ogni tanto
     if (Math.random() < 0.02) {
@@ -141,7 +145,7 @@ export class Diario extends DurableObject {
       for (const k in c) if (k !== "App installata") for (const v of app) c[k].delete(v);
       return Object.entries(c).map(([k, s]) => ({ k, n: s.size })).filter(x => x.n).sort((a, b) => b.n - a.n);
     };
-    const d = { oggi: q(inizio(0)), sett: q(inizio(6)), trenta: q(inizio(29)) };
+    const d = { oggi: q(inizio(0)), sett: q(inizio(6)), trenta: q(inizio(29)), appTot: this.sql.exec("SELECT COUNT(*) n, MIN(primo) dal FROM app").one() };
     this._modi = { t: ora, d };
     return d;
   }
