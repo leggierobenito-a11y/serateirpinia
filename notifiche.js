@@ -59,7 +59,7 @@
     document.body.appendChild(d);
     var bn = d.querySelector("[data-n]"), bp = d.querySelector("[data-p]"), bf = d.querySelector("[data-f]");
     function segna(b, ok, testo) { b.textContent = testo; b.className = ok ? "ok" : ""; b.disabled = ok; aggiorna(); }
-    function aggiorna() { var tutto = (!bn || bn.disabled) && bp.disabled; bf.textContent = tutto ? "Fatto ✓" : "Più tardi"; if (tutto) set("si_benv", "ok"); }
+    function aggiorna() { var tutto = (!bn || bn.disabled) && bp.disabled; bf.textContent = tutto ? "Fatto ✓" : "Più tardi"; if (tutto) { set("si_benv", "ok"); setTimeout(function () { if (d.open) { d.close(); d.remove(); } }, 1200); } }
     if (bn) {
       if (Notification.permission === "granted") segna(bn, true, "Attive ✓");
       else if (Notification.permission === "denied") { bn.outerHTML = '<small style="opacity:.75;max-width:120px">Bloccate: riattivale da Impostazioni › Notifiche</small>'; bn = null; }
