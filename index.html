@@ -144,6 +144,7 @@ h2.sec,h1.sec{font:700 2rem/1.1 var(--head);margin:34px 0 10px}
 .rail,.chips{display:flex;gap:12px;overflow-x:auto;padding:4px 18px 10px;margin:0 -18px;scrollbar-width:none;scroll-snap-type:x proximity}
 .rail::-webkit-scrollbar,.chips::-webkit-scrollbar{display:none}
 .rail .card{flex:0 0 190px;scroll-snap-align:start}
+#vic .km{display:block;font-size:.78em;font-weight:700;color:#f5c518;margin:0 0 2px}.vics{margin:-6px 0 8px;opacity:.75;font-size:.92em}
 .chips{gap:8px}
 .chip{flex:0 0 auto;font:600 .92rem var(--body);color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:99px;padding:8px 16px;cursor:pointer;white-space:nowrap}
 .chip[aria-pressed="true"]{background:var(--hot);color:var(--on-hot);border-color:var(--hot)}
@@ -501,6 +502,8 @@ html[class*=" sf"] body,html[class^="sf"] body{background:var(--bg)}
   <h2 class="sec" id="evid">Eventi in evidenza</h2>
   <div class="rail" id="rail"></div>
 
+  <section id="vic" hidden><h2 class="sec">📍 Vicino a te</h2><p class="vics" id="vics"></p><div class="rail" id="vicl"></div></section>
+
   <h1 class="sec" id="esplora">Eventi in Irpinia</h1>
   <nav class="qk2" aria-label="Altri modi per trovare eventi">
     <a class="mapc" href="/mappa"><span class="mi" aria-hidden="true">🗺️</span><span><b>Mappa degli eventi</b><small>Guarda cosa c’è nei paesi vicino a te</small></span><i aria-hidden="true">→</i></a>
@@ -847,6 +850,31 @@ function chips(){
 }
 const tops=vivi.filter(e=>e.top).sort((a,b)=>st(a)-st(b));
 $("rail").style.display="none";$("evid").style.display="none";
+/* 📍 Vicino a te: solo per chi ha dato il permesso della posizione (non si salva da nessuna parte, resta sul telefono) */
+let COORD=null;
+const kmDa=(a,b)=>{const r=Math.PI/180,dl=(b[0]-a[0])*r,dg=(b[1]-a[1])*r,x=Math.sin(dl/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin(dg/2)**2;return 6371*2*Math.atan2(Math.sqrt(x),Math.sqrt(1-x));};
+window.siVicino=async pos=>{
+  try{if(!COORD)COORD=await(await fetch("/comuni.json")).json();}catch(_){return;}
+  const io=[pos.coords.latitude,pos.coords.longitude];
+  try{sessionStorage.setItem("si_xy",JSON.stringify(io));}catch(_){}
+  const f7=new Date(oggi);f7.setDate(f7.getDate()+7);
+  const L=vivi.filter(e=>COORD[e.z]&&days(e,oggi,f7,()=>true)).map(e=>({e,d:kmDa(io,COORD[e.z])}));
+  if(!L.length)return;
+  let V=L.filter(x=>x.d<=30);if(V.length<4)V=L.slice().sort((a,b)=>a.d-b.d).slice(0,10);
+  V.sort((a,b)=>Math.floor(a.d/10)-Math.floor(b.d/10)||prox(a.e)-prox(b.e)||a.d-b.d);
+  const qui=L.slice().sort((a,b)=>a.d-b.d)[0];
+  $("vics").textContent=(qui.d>60?"Sei un po’ lontano dall’Irpinia: ecco gli eventi più vicini a te.":"Gli eventi dei prossimi 7 giorni più vicini a dove sei, dal più vicino.");
+  $("vicl").innerHTML=V.slice(0,12).map(x=>card(x.e).replace('<div class="in">','<div class="in"><span class="km">📍 '+(x.d<1.5?"Qui vicino":"a "+Math.round(x.d)+" km")+'</span>')).join("");
+  $("vic").hidden=false;vedi();
+};
+(()=>{
+  const vai=()=>{try{const xy=JSON.parse(sessionStorage.getItem("si_xy")||"null");if(xy){window.siVicino({coords:{latitude:xy[0],longitude:xy[1]}});return;}}catch(_){}
+    navigator.geolocation.getCurrentPosition(p=>window.siVicino(p),()=>{},{timeout:15000,maximumAge:6e5});};
+  if(!navigator.geolocation)return;
+  if(navigator.permissions&&navigator.permissions.query)navigator.permissions.query({name:"geolocation"}).then(s=>{if(s.state==="granted")vai();}).catch(()=>{});
+  else if(localStorage.getItem("si_pos")==="ok")vai();
+})();
+
 const COMUNI=["Aiello del Sabato", "Altavilla Irpina", "Andretta", "Aquilonia", "Ariano Irpino", "Atripalda", "Avella", "Avellino", "Bagnoli Irpino", "Baiano", "Bisaccia", "Bonito", "Cairano", "Calabritto", "Calitri", "Candida", "Caposele", "Capriglia Irpina", "Carife", "Casalbore", "Cassano Irpino", "Castel Baronia", "Castelfranci", "Castelvetere sul Calore", "Cervinara", "Cesinali", "Chianche", "Chiusano di San Domenico", "Contrada", "Conza della Campania", "Domicella", "Flumeri", "Fontanarosa", "Forino", "Frigento", "Gesualdo", "Greci", "Grottaminarda", "Grottolella", "Guardia Lombardi", "Lacedonia", "Lapio", "Lauro", "Lioni", "Luogosano", "Manocalzati", "Marzano di Nola", "Melito Irpino", "Mercogliano", "Mirabella Eclano", "Montaguto", "Montecalvo Irpino", "Montefalcione", "Monteforte Irpino", "Montefredane", "Montefusco", "Montella", "Montemarano", "Montemiletto", "Monteverde", "Montoro", "Morra De Sanctis", "Moschiano", "Mugnano del Cardinale", "Nusco", "Ospedaletto d’Alpinolo", "Pago del Vallo di Lauro", "Parolise", "Paternopoli", "Petruro Irpino", "Pietradefusi", "Pietrastornina", "Prata di Principato Ultra", "Pratola Serra", "Quadrelle", "Quindici", "Roccabascerana", "Rocca San Felice", "Rotondi", "Salza Irpina", "San Mango sul Calore", "San Martino Valle Caudina", "San Michele di Serino", "San Nicola Baronia", "San Potito Ultra", "San Sossio Baronia", "Sant’Andrea di Conza", "Sant’Angelo a Scala", "Sant’Angelo all’Esca", "Sant’Angelo dei Lombardi", "Santa Lucia di Serino", "Santa Paolina", "Santo Stefano del Sole", "Savignano Irpino", "Scampitella", "Senerchia", "Serino", "Sirignano", "Solofra", "Sorbo Serpico", "Sperone", "Sturno", "Summonte", "Taurano", "Taurasi", "Teora", "Torella dei Lombardi", "Torre Le Nocelle", "Torrioni", "Trevico", "Tufo", "Vallata", "Vallesaccarda", "Venticano", "Villamaina", "Villanova del Battista", "Volturara Irpina", "Zungoli"];
 COMUNI.sort((a,b)=>a.localeCompare(b,"it")).forEach(z=>{
   const o=document.createElement("option");o.value=o.textContent=z;$("z").appendChild(o);
@@ -1160,6 +1188,6 @@ if(/[?&]installa=/.test(location.search)){
 <!-- STATISTICHE: Cloudflare Web Analytics (senza cookie) -->
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8eddb8d7ff1e4193a5c62293e74c5583"}'></script><!-- End Cloudflare Web Analytics -->
 <script src="/traccia.js?v=6" defer></script>
-<script src="/notifiche.js?v=2" defer></script>
+<script src="/notifiche.js?v=3" defer></script>
 </body>
 </html>

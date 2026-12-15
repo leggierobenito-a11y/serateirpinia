@@ -33,10 +33,13 @@
   }
 
   if (!inst) return;
-  // finestra di benvenuto: la prima volta che si apre l'app; se si sceglie "Più tardi" torna dopo 3 giorni, al massimo 3 volte
+  // finestra di benvenuto: a ogni apertura dell'app finché notifiche e posizione non sono attive
+  // (con "Più tardi" non ricompare durante la stessa navigazione, ma alla prossima apertura dell'app sì)
   var notOk = !puoPush || Notification.permission !== "default", fatto = get("si_benv") === "ok", volte = +get("si_benv_n") || 0;
   var posOk = get("si_pos") === "ok";
-  if (fatto || volte >= 3 || Date.now() - (+get("si_benv_t") || 0) < 3 * 864e5 || (notOk && posOk)) return;
+  var sesso = function () { try { return sessionStorage.getItem("si_benv_s"); } catch (e) { return null; } };
+  var segnaSess = function () { try { sessionStorage.setItem("si_benv_s", "1"); } catch (e) {} };
+  if (fatto || sesso() || (notOk && posOk)) return;
 
   function mostra() {
     if (document.querySelector("dialog[open]")) { setTimeout(mostra, 4000); return; }
@@ -73,11 +76,12 @@
     bp.onclick = function () {
       if (!navigator.geolocation) { segna(bp, false, "Non disponibile"); return; }
       bp.textContent = "…";
-      navigator.geolocation.getCurrentPosition(function () { set("si_pos", "ok"); sl("app", "posizione attivata"); segna(bp, true, "Attiva ✓"); },
+      navigator.geolocation.getCurrentPosition(function (pos) { set("si_pos", "ok"); sl("app", "posizione attivata"); segna(bp, true, "Attiva ✓"); try { window.siVicino && window.siVicino(pos); } catch (e) {} },
         function (e) { sl("app", "posizione rifiutata"); segna(bp, false, e && e.code === 1 ? "Bloccata" : "Riprova"); }, { timeout: 15000, maximumAge: 6e5 });
     };
-    bf.onclick = function () { if (get("si_benv") !== "ok") { set("si_benv_t", String(Date.now())); set("si_benv_n", String(volte + 1)); } d.close(); d.remove(); };
-    d.addEventListener("cancel", function () { set("si_benv_t", String(Date.now())); set("si_benv_n", String(volte + 1)); });
+    bf.onclick = function () { segnaSess(); d.close(); d.remove(); };
+    d.addEventListener("cancel", segnaSess);
+    segnaSess();
     sl("app", "benvenuto mostrato");
     d.showModal();
   }
