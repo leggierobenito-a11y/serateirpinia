@@ -30,8 +30,9 @@
   // aperta da una notifica (?n=numero): compare nella diretta con il codice della persona
   try { var nn = new URLSearchParams(location.search).get("n"); if (nn && /^\d+$/.test(nn) && !sessionStorage.getItem("si_n" + nn)) { sessionStorage.setItem("si_n" + nn, "1"); setTimeout(function () { sl("notifiche", "aperta la notifica n. " + nn); }, 800); } } catch (e) {}
 
-  // chi ha già le notifiche attive: una volta al giorno si conferma l'iscrizione (se il telefono l'ha rinnovata)
-  if (puoPush && Notification.permission === "granted" && Date.now() - (+get("si_push") || 0) > 864e5) {
+    var giaSess = false; try { giaSess = !!sessionStorage.getItem("si_push_s"); sessionStorage.setItem("si_push_s", "1"); } catch (e) {}
+  // chi ha già detto sì (anche con una versione vecchia dell'app): a ogni apertura si riconferma l'iscrizione, così nessuno resta fuori
+  if (puoPush && Notification.permission === "granted" && !giaSess) {
     navigator.serviceWorker.ready.then(function (reg) { return reg.pushManager.getSubscription(); }).then(function (s) {
       if (!s) return iscrivi();
       set("si_push", String(Date.now()));
