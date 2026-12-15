@@ -86,6 +86,7 @@ export async function pushApi(request, env, p) {
     }
     const q = await corpo(request) || {};
     if (q.azione === "iscrivi") return iscrivi(env, q, ua, true);
+    if (q.azione === "provaSi") return j(await o.pushProva(q.id, !!q.on));
     if (q.azione === "auto") { const n = {}; if (typeof q.weekend === "boolean") n.weekend = q.weekend; if (q.ora >= 8 && q.ora <= 22) n.ora = +q.ora; return j({ ok: true, auto: await o.pushAuto(n) }); }
     if (q.azione === "regola") {
       const x = q.regola || {}, R = await o.pushRegole();

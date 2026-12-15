@@ -221,6 +221,7 @@ export class Diario extends DurableObject {
   }
   async pushChiavi() { let k = await this.ctx.storage.get("vapid"); if (!k) { k = await nuoveChiavi(); await this.ctx.storage.put("vapid", k); } return k; }
   async pushPub() { return (await this.pushChiavi()).pub; }
+  async pushProva(id, on) { this.sql.exec("UPDATE push SET adm=? WHERE id=?", on ? 1 : 0, String(id).slice(0, 80)); return { ok: true }; }
   async pushIscrivi(o) {
     this.pushTabelle();
     const id = await hashEp(o.ep), ora = Date.now(), c = this.sql.exec("SELECT adm FROM push WHERE id=?", id).toArray()[0];
@@ -320,6 +321,7 @@ export class Diario extends DurableObject {
       chiave: !!(await this.ctx.storage.get("vapid")),
       iscritti: uno("SELECT COUNT(*) n FROM push").n,
       prova: uno("SELECT COUNT(*) n FROM push WHERE adm=1").n,
+      ultimi: this.sql.exec("SELECT id, disp, app, adm, creato, visto FROM push ORDER BY creato DESC LIMIT 8").toArray(),
       perDisp: this.sql.exec("SELECT disp, COUNT(*) n FROM push GROUP BY disp ORDER BY n DESC").toArray(),
       daApp: uno("SELECT COUNT(*) n FROM push WHERE app=1").n,
       nuovi: { oggi: uno("SELECT COUNT(*) n FROM push WHERE creato>=?", inizio(oggi)).n, sett: uno("SELECT COUNT(*) n FROM push WHERE creato>=?", inizio(g7)).n, trenta: uno("SELECT COUNT(*) n FROM push WHERE creato>=?", inizio(g30)).n },
