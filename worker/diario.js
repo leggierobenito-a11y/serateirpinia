@@ -74,6 +74,9 @@ export class Diario extends DurableObject {
         this.sql.exec("UPDATE ore SET azioni=azioni+1, pagine=pagine+?, visite=visite+? WHERE g=? AND h=?", r.tipo === "pagina" ? 1 : 0, nuova ? 1 : 0, g, h);
       }
     }
+    // persone in tutto: contatore tenuto a mano (contarle ogni volta rileggerebbe tutta la tabella)
+    if (!this.sql.exec("SELECT 1 FROM meta WHERE k='persone_tot'").toArray().length)
+      this.sql.exec("INSERT OR REPLACE INTO meta(k,v) VALUES('persone_tot', ?)", String(this.sql.exec("SELECT COUNT(*) n FROM vis").one().n));
     this.ultRiep = 0;
   }
   async aggiungi(righe) {
@@ -149,6 +152,7 @@ export class Diario extends DurableObject {
     if (r.v && r.v !== "?") {
       this.sql.exec("INSERT OR IGNORE INTO vg(v,g) VALUES(?,?)", r.v, g); per = this.sql.exec("SELECT changes() n").one().n;
       this.sql.exec("INSERT OR IGNORE INTO vis(v,primo) VALUES(?,?)", r.v, g);
+      if (this.sql.exec("SELECT changes() n").one().n) this.sql.exec("UPDATE meta SET v = CAST(v AS INTEGER) + 1 WHERE k='persone_tot'");
     }
     this.sql.exec("UPDATE giorni SET azioni=azioni+1, pagine=pagine+?, visite=visite+?, persone=persone+? WHERE g=?", r.tipo === "pagina" ? 1 : 0, vis, per, g);
     const h = oraRoma(r.t);
@@ -176,20 +180,26 @@ export class Diario extends DurableObject {
     this._modi = { t: ora, d };
     return d;
   }
+  // tutti i numeri dei periodi: visite, pagine, azioni, tipi, grafici e persone di oggi/ieri sono sempre freschi (tabelle piccole);
+  // le persone diverse su 7/30 giorni e sul mese (conteggio pesante) e i modi si rifanno al massimo una volta l'ora
   periodi() {
     const ora = Date.now(), oggi = giornoRoma(ora), ieri = giornoRoma(ora - 864e5), g7 = giornoRoma(ora - 6 * 864e5), g30 = giornoRoma(ora - 29 * 864e5), mese = oggi.slice(0, 8) + "01";
+    const mp = giornoRoma(Date.parse(mese + "T12:00:00Z") - 864e5).slice(0, 8) + "01", mpf = giornoRoma(Date.parse(mese + "T12:00:00Z") - 864e5);
     const somma = (da, a) => this.sql.exec("SELECT COALESCE(SUM(visite),0) visite, COALESCE(SUM(pagine),0) pagine, COALESCE(SUM(azioni),0) azioni FROM giorni WHERE g >= ? AND g <= ?", da, a).one();
     const pers = (da, a) => this.sql.exec("SELECT COUNT(DISTINCT v) n FROM vg WHERE g >= ? AND g <= ?", da, a).one().n;
-    const P = (da, a) => Object.assign(somma(da, a), { persone: pers(da, a) });
+    const giorno = g => this.sql.exec("SELECT visite, pagine, azioni, persone FROM giorni WHERE g=?", g).toArray()[0] || { visite: 0, pagine: 0, azioni: 0, persone: 0 };
+    if (!this._pp || ora - this._pp.t > 3600e3 || this._pp.g !== oggi) this._pp = { t: ora, g: oggi, d: {
+      sett: pers(g7, oggi), mese: pers(mese, oggi), mesePrima: pers(mp, mpf), trenta: pers(g30, oggi),
+      nuovi30: this.sql.exec("SELECT COUNT(*) n FROM vis WHERE primo >= ?", g30).one().n, modi: this.modi(),
+    } };
+    const H = this._pp.d, P = (da, a, k) => Object.assign(somma(da, a), { persone: H[k] });
     const tot = this.sql.exec("SELECT COALESCE(SUM(visite),0) visite, COALESCE(SUM(pagine),0) pagine, COALESCE(SUM(azioni),0) azioni, MIN(g) dal FROM giorni").one();
-    tot.persone = this.sql.exec("SELECT COUNT(*) n FROM vis").one().n;
-    const mp = giornoRoma(Date.parse(mese + "T12:00:00Z") - 864e5).slice(0, 8) + "01", mpf = giornoRoma(Date.parse(mese + "T12:00:00Z") - 864e5);
-    const nuovi = this.sql.exec("SELECT COUNT(*) n FROM vis WHERE primo >= ?", g30).one().n;
+    tot.persone = +((this.sql.exec("SELECT v FROM meta WHERE k='persone_tot'").toArray()[0] || {}).v || 0);
     return {
       tipi: (() => { const q = (da) => this.sql.exec("SELECT tipo, SUM(n) n FROM tg WHERE g >= ? GROUP BY tipo ORDER BY n DESC", da).toArray();
         return { oggi: q(oggi), sett: q(g7), trenta: q(g30), tot: q("0000"), dal: (this.sql.exec("SELECT MIN(g) g FROM tg").one().g || null) }; })(),
-      modi: this.modi(),
-      oggi: P(oggi, oggi), ieri: P(ieri, ieri), sett: P(g7, oggi), mese: P(mese, oggi), mesePrima: P(mp, mpf), trenta: P(g30, oggi), tot, nuovi30: nuovi,
+      modi: H.modi,
+      oggi: giorno(oggi), ieri: giorno(ieri), sett: P(g7, oggi, "sett"), mese: P(mese, oggi, "mese"), mesePrima: P(mp, mpf, "mesePrima"), trenta: P(g30, oggi, "trenta"), tot, nuovi30: H.nuovi30,
       giorni: this.sql.exec("SELECT g, visite, persone, pagine FROM giorni WHERE g >= ? ORDER BY g", g30).toArray(),
       settimana: settimanaDa(this.sql.exec("SELECT g, visite, persone, pagine FROM giorni ORDER BY g").toArray(), oggi),
       ore: {
@@ -199,40 +209,31 @@ export class Diario extends DurableObject {
         media: this.sql.exec("SELECT h, ROUND(SUM(visite)*1.0/MAX(1,(SELECT COUNT(*) FROM giorni WHERE g >= ?)),1) visite, SUM(visite) tot FROM ore WHERE g >= ? GROUP BY h ORDER BY h", g30, g30).toArray(),
         ora: oraRoma(ora),
       },
+      agg: this._pp.t,
     };
   }
   // il riepilogo legge molte righe: si ricalcola al massimo ogni 30 secondi (il numero di chi è online invece è sempre fresco)
   riepilogo() {
-    // i conti pesanti (fonti, città, pagine, ricerche, periodi) si rifanno al massimo ogni 30 minuti;
-    // i numeri di oggi e chi è online si leggono freschi dai contatori (poche righe)
-    const adesso = Date.now(), oggi = giornoRoma(adesso), ieri = giornoRoma(adesso - 864e5);
-    if (!this._rc || adesso - this._rc.t > 30 * 60e3 || this._rc.g !== oggi) this._rc = { t: adesso, g: oggi, d: this.riepilogoPieno() };
-    const g = this.sql.exec("SELECT visite, persone, pagine, azioni FROM giorni WHERE g=?", oggi).toArray()[0] || { visite: 0, persone: 0, pagine: 0, azioni: 0 };
-    const gi = this.sql.exec("SELECT persone FROM giorni WHERE g=?", ieri).toArray()[0] || { persone: 0 };
-    const d = Object.assign({}, this._rc.d, {
+    // fonti, città, pagine e ricerche (rileggono il diario) si rifanno al massimo una volta l'ora;
+    // tutto il resto (online, numeri di oggi, tipi, periodi, grafici) è sempre fresco
+    const adesso = Date.now(), oggi = giornoRoma(adesso);
+    if (!this._rc || adesso - this._rc.t > 3600e3 || this._rc.g !== oggi) this._rc = { t: adesso, g: oggi, d: this.riepilogoPieno() };
+    const per = this.periodi(), g = per.oggi;
+    return Object.assign({}, this._rc.d, {
       online: (this.sql.exec("SELECT COUNT(DISTINCT v) n FROM log WHERE t > ?", adesso - 5 * 60e3).toArray()[0] || {}).n || 0,
-      visitatori: g.persone, visite: g.visite, azioni: g.azioni, ieri: gi.persone,
-      tipi: this.sql.exec("SELECT tipo, n FROM tg WHERE g=? ORDER BY n DESC", oggi).toArray(),
+      visitatori: g.persone, visite: g.visite, azioni: g.azioni, ieri: per.ieri.persone,
+      tipi: per.tipi.oggi, periodi: per, agg: this._rc.t,
     });
-    if (d.periodi) d.periodi = Object.assign({}, d.periodi, { oggi: Object.assign({}, g) });
-    return d;
   }
   riepilogoPieno() {
     const ora = Date.now(), rs = new Date(ora).toLocaleString("sv-SE", { timeZone: "Europe/Rome" });
     const off = Date.parse(rs.replace(" ", "T") + "Z") - ora, inizio = Date.parse(rs.slice(0, 10) + "T00:00:00Z") - off;
     const uno = (q2, ...b) => this.sql.exec(q2, ...b).toArray()[0] || {};
     return {
-      online: uno("SELECT COUNT(DISTINCT v) n FROM log WHERE t > ?", ora - 5 * 60e3).n || 0,
-      visitatori: uno("SELECT COUNT(DISTINCT v) n FROM log WHERE t > ?", inizio).n || 0,
-      visite: uno("SELECT COUNT(DISTINCT s) n FROM log WHERE t > ?", inizio).n || 0,
-      azioni: uno("SELECT COUNT(*) n FROM log WHERE t > ?", inizio).n || 0,
-      ieri: uno("SELECT COUNT(DISTINCT v) n FROM log WHERE t > ? AND t <= ?", inizio - 864e5, inizio).n || 0,
-      tipi: this.sql.exec("SELECT tipo, COUNT(*) n FROM log WHERE t > ? GROUP BY tipo ORDER BY n DESC", inizio).toArray(),
       fonti: this.sql.exec("SELECT fonte, COUNT(DISTINCT s) n FROM log WHERE t > ? AND fonte <> '' GROUP BY fonte ORDER BY n DESC LIMIT 8", inizio).toArray(),
       citta: this.sql.exec("SELECT citta, COUNT(DISTINCT v) n FROM log WHERE t > ? AND citta <> '' GROUP BY citta ORDER BY n DESC LIMIT 8", inizio).toArray(),
       ricerche: this.sql.exec("SELECT cosa, COUNT(*) n FROM log WHERE t > ? AND tipo = 'cerca' GROUP BY lower(cosa) ORDER BY n DESC LIMIT 10", ora - 7 * 864e5).toArray(),
       pagine: this.sql.exec("SELECT pag, COUNT(*) n FROM log WHERE t > ? AND tipo = 'pagina' GROUP BY pag ORDER BY n DESC LIMIT 10", inizio).toArray(),
-      periodi: this.periodi(),
     };
   }
   async leggi({ dopo = 0, prima = 0, n = 200, tipo = "" } = {}) {

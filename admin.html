@@ -1240,7 +1240,7 @@ function diarioRender(nuovi){
     $("donl").textContent=I.online+" online ora";
     $("dsum").innerHTML='Oggi: <b>'+I.visitatori+'</b> persone ('+I.visite+' visite) · <b>'+I.azioni+'</b> azioni'+(I.ieri?' · ieri '+I.ieri+' persone':'');
     const ol=(t,L,f)=>'<div><h4>'+t+'</h4>'+(L&&L.length?'<ol>'+L.map(x=>'<li>'+esc(f(x))+'</li>').join("")+'</ol>':'<span class="leg">—</span>')+'</div>';
-    $("driep").innerHTML='<div class="rgr">'+ol("Da dove arrivano",I.fonti,x=>x.fonte+": "+x.n+" visite")+ol("Città (circa)",I.citta,x=>x.citta+": "+x.n)+ol("Pagine più aperte",I.pagine,x=>(x.pag||"/")+": "+x.n)+ol("Ricerche (7 giorni)",I.ricerche,x=>x.cosa+": "+x.n)+'</div>';}
+    $("driep").innerHTML='<div class="rgr">'+ol("Da dove arrivano",I.fonti,x=>x.fonte+": "+x.n+" visite")+ol("Città (circa)",I.citta,x=>x.citta+": "+x.n)+ol("Pagine più aperte",I.pagine,x=>(x.pag||"/")+": "+x.n)+ol("Ricerche (7 giorni)",I.ricerche,x=>x.cosa+": "+x.n)+'</div>'+(I.agg?'<p class="leg" style="margin-top:6px">Aggiornato alle '+new Date(I.agg).toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"})+' · si aggiorna ogni ora</p>':"");}
   if(DCHI){const r=DR.find(x=>x.v===DCHI);$("dchi").hidden=false;$("dchi").innerHTML='Stai seguendo solo <b style="color:'+dCol(DCHI)+'">👤 '+esc(dChi(DCHI))+'</b>'+(r?' ('+esc(dRiga(r))+')':'')+'<button type="button" class="ib" id="dchix">✕ Tutti</button>';$("dchix").onclick=()=>{DCHI="";$("dchi").hidden=true;diarioRender(0);};}
   else $("dchi").hidden=true;
 }
