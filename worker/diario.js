@@ -58,12 +58,12 @@ export class Diario extends DurableObject {
     this.sql.exec("CREATE TABLE IF NOT EXISTS ore(g TEXT, h INTEGER, visite INTEGER DEFAULT 0, pagine INTEGER DEFAULT 0, azioni INTEGER DEFAULT 0, PRIMARY KEY(g,h))");
     // azioni per giorno e per tipo (non si cancellano mai): servono ai totali per tipo nel pannello
     this.sql.exec("CREATE TABLE IF NOT EXISTS tg(g TEXT, tipo TEXT, n INTEGER DEFAULT 0, PRIMARY KEY(g,tipo))");
-    if (!this.sql.exec("SELECT COUNT(*) n FROM tg").one().n) {
+    if (!this.sql.exec("SELECT 1 FROM tg LIMIT 1").toArray().length) {
       for (const r of this.sql.exec("SELECT t,tipo FROM log ORDER BY id").toArray()) this.contaTipo(r);
     }
-    const oreVuote = !this.sql.exec("SELECT COUNT(*) n FROM ore").one().n;
+    const oreVuote = !this.sql.exec("SELECT 1 FROM ore LIMIT 1").toArray().length;
     // la prima volta: ricostruisce i conteggi dalle azioni già registrate
-    if (!this.sql.exec("SELECT COUNT(*) n FROM giorni").one().n && this.sql.exec("SELECT COUNT(*) n FROM log").one().n) {
+    if (!this.sql.exec("SELECT 1 FROM giorni LIMIT 1").toArray().length && this.sql.exec("SELECT 1 FROM log LIMIT 1").toArray().length) {
       for (const r of this.sql.exec("SELECT t,v,s,tipo FROM log ORDER BY id").toArray()) this.conta(r);
     } else if (oreVuote) {
       // conteggi per giorno già fatti: ricostruisce solo quelli per ora
@@ -345,6 +345,12 @@ export class Diario extends DurableObject {
   // quando le persone aprono l'app (ultimi 30 giorni): aperture per ora e per giorno della settimana, ora italiana;
   // per confronto le visite al sito per ora, e a che ora vengono aperte le notifiche
   pushOrari() {
+    // pesante (rilegge 30 giorni di pagine): rifatto al massimo una volta l'ora
+    if (this._po && Date.now() - this._po.t < 3600e3) return this._po.d;
+    this._po = { t: Date.now(), d: this.pushOrariPieno() };
+    return this._po.d;
+  }
+  pushOrariPieno() {
     const da = Date.now() - 30 * 864e5, ore = Array(24).fill(0), gg = Array(7).fill(0), vis = Array(24).fill(0), not = Array(24).fill(0), visti = new Set();
     const dowRoma = t => (new Date(giornoRoma(t) + "T12:00:00Z").getUTCDay() + 6) % 7;
     for (const r of this.sql.exec("SELECT t, s, fonte, info FROM log WHERE tipo='pagina' AND t >= ? AND (fonte='App' OR info LIKE '%\"app\":\"1\"%')", da)) {
