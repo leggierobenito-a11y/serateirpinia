@@ -95,7 +95,7 @@ export class Diario extends DurableObject {
     const ws = this.ctx.getWebSockets();
     if (ws.length) {
       const msg = { righe: righe.slice().reverse() };
-      if (Date.now() - this.ultRiep > 2500) { this.ultRiep = Date.now(); msg.riep = this.riepilogo(); }
+      if (Date.now() - this.ultRiep > 10000) { this.ultRiep = Date.now(); msg.riep = this.riepilogo(); }
       const txt = JSON.stringify(msg);
       for (const w of ws) { try { w.send(txt); } catch (e) {} }
     }
@@ -158,7 +158,7 @@ export class Diario extends DurableObject {
   // quante persone usano l'app installata o un browser (da info delle pagine aperte), con cache di 60 s
   modi() {
     const ora = Date.now();
-    if (this._modi && ora - this._modi.t < 600e3) return this._modi.d;
+    if (this._modi && ora - this._modi.t < 3600e3) return this._modi.d;
     const inizio = (g) => Date.parse(giornoRoma(ora - g * 864e5) + "T00:00:00+01:00");
     const q = (da) => {
       const c = {};
@@ -203,12 +203,19 @@ export class Diario extends DurableObject {
   }
   // il riepilogo legge molte righe: si ricalcola al massimo ogni 30 secondi (il numero di chi è online invece è sempre fresco)
   riepilogo() {
-    const adesso = Date.now();
-    const online = (this.sql.exec("SELECT COUNT(DISTINCT v) n FROM log WHERE t > ?", adesso - 5 * 60e3).toArray()[0] || {}).n || 0;
-    if (this._rc && adesso - this._rc.t < 30e3) return Object.assign({}, this._rc.d, { online });
-    const d = this.riepilogoPieno();
-    this._rc = { t: adesso, d };
-    return Object.assign({}, d, { online });
+    // i conti pesanti (fonti, città, pagine, ricerche, periodi) si rifanno al massimo ogni 30 minuti;
+    // i numeri di oggi e chi è online si leggono freschi dai contatori (poche righe)
+    const adesso = Date.now(), oggi = giornoRoma(adesso), ieri = giornoRoma(adesso - 864e5);
+    if (!this._rc || adesso - this._rc.t > 30 * 60e3 || this._rc.g !== oggi) this._rc = { t: adesso, g: oggi, d: this.riepilogoPieno() };
+    const g = this.sql.exec("SELECT visite, persone, pagine, azioni FROM giorni WHERE g=?", oggi).toArray()[0] || { visite: 0, persone: 0, pagine: 0, azioni: 0 };
+    const gi = this.sql.exec("SELECT persone FROM giorni WHERE g=?", ieri).toArray()[0] || { persone: 0 };
+    const d = Object.assign({}, this._rc.d, {
+      online: (this.sql.exec("SELECT COUNT(DISTINCT v) n FROM log WHERE t > ?", adesso - 5 * 60e3).toArray()[0] || {}).n || 0,
+      visitatori: g.persone, visite: g.visite, azioni: g.azioni, ieri: gi.persone,
+      tipi: this.sql.exec("SELECT tipo, n FROM tg WHERE g=? ORDER BY n DESC", oggi).toArray(),
+    });
+    if (d.periodi) d.periodi = Object.assign({}, d.periodi, { oggi: Object.assign({}, g) });
+    return d;
   }
   riepilogoPieno() {
     const ora = Date.now(), rs = new Date(ora).toLocaleString("sv-SE", { timeZone: "Europe/Rome" });
