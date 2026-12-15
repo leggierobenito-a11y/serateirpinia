@@ -124,6 +124,27 @@ export class Diario extends DurableObject {
     this.sql.exec("INSERT OR IGNORE INTO ore(g,h) VALUES(?,?)", g, h);
     this.sql.exec("UPDATE ore SET azioni=azioni+1, pagine=pagine+?, visite=visite+? WHERE g=? AND h=?", r.tipo === "pagina" ? 1 : 0, vis, g, h);
   }
+  // quante persone usano l'app installata o un browser (da info delle pagine aperte), con cache di 60 s
+  modi() {
+    const ora = Date.now();
+    if (this._modi && ora - this._modi.t < 60e3) return this._modi.d;
+    const inizio = (g) => Date.parse(giornoRoma(ora - g * 864e5) + "T00:00:00+01:00");
+    const q = (da) => {
+      const c = {};
+      for (const r of this.sql.exec("SELECT v, fonte, info FROM log WHERE tipo='pagina' AND t >= ?", da)) {
+        let i = {}; try { i = JSON.parse(r.info || "{}"); } catch (e) {}
+        const k = String(i.app) === "1" || r.fonte === "App" ? "App installata" : (i.b || "Non indicato");
+        (c[k] = c[k] || new Set()).add(r.v);
+      }
+      // una persona conta una volta sola: se ha usato anche l'app, conta come app
+      const app = c["App installata"] || new Set();
+      for (const k in c) if (k !== "App installata") for (const v of app) c[k].delete(v);
+      return Object.entries(c).map(([k, s]) => ({ k, n: s.size })).filter(x => x.n).sort((a, b) => b.n - a.n);
+    };
+    const d = { oggi: q(inizio(0)), sett: q(inizio(6)), trenta: q(inizio(29)) };
+    this._modi = { t: ora, d };
+    return d;
+  }
   periodi() {
     const ora = Date.now(), oggi = giornoRoma(ora), ieri = giornoRoma(ora - 864e5), g7 = giornoRoma(ora - 6 * 864e5), g30 = giornoRoma(ora - 29 * 864e5), mese = oggi.slice(0, 8) + "01";
     const somma = (da, a) => this.sql.exec("SELECT COALESCE(SUM(visite),0) visite, COALESCE(SUM(pagine),0) pagine, COALESCE(SUM(azioni),0) azioni FROM giorni WHERE g >= ? AND g <= ?", da, a).one();
@@ -136,6 +157,7 @@ export class Diario extends DurableObject {
     return {
       tipi: (() => { const q = (da) => this.sql.exec("SELECT tipo, SUM(n) n FROM tg WHERE g >= ? GROUP BY tipo ORDER BY n DESC", da).toArray();
         return { oggi: q(oggi), sett: q(g7), trenta: q(g30), tot: q("0000"), dal: (this.sql.exec("SELECT MIN(g) g FROM tg").one().g || null) }; })(),
+      modi: this.modi(),
       oggi: P(oggi, oggi), ieri: P(ieri, ieri), sett: P(g7, oggi), mese: P(mese, oggi), mesePrima: P(mp, mpf), trenta: P(g30, oggi), tot, nuovi30: nuovi,
       giorni: this.sql.exec("SELECT g, visite, persone, pagine FROM giorni WHERE g >= ? ORDER BY g", g30).toArray(),
       settimana: settimanaDa(this.sql.exec("SELECT g, visite, persone, pagine FROM giorni ORDER BY g").toArray(), oggi),
@@ -195,7 +217,7 @@ export async function registra(request, env) {
   let info = null;
   if (q.i && typeof q.i === "object") {
     const o = {};
-    for (const k of ["b", "os", "mod", "sc", "l", "n", "d0", "r", "c", "con", "tema"]) if (q.i[k] != null) o[k] = T(q.i[k]).slice(0, 60);
+    for (const k of ["b", "os", "mod", "sc", "l", "n", "d0", "r", "c", "con", "tema", "app"]) if (q.i[k] != null) o[k] = T(q.i[k]).slice(0, 60);
     if (cf.region) o.rg = T(cf.region).slice(0, 40);
     if (cf.country) o.nz = T(cf.country).slice(0, 4);
     info = JSON.stringify(o);

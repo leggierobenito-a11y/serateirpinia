@@ -29,6 +29,7 @@
     else if ((m = ua.match(/Android (\d+(\.\d+)?)/))) I.os = "Android " + m[1];
     else if (/Windows NT 10/.test(ua)) I.os = "Windows 10/11"; else if ((m = ua.match(/Mac OS X (\d+)[_.](\d+)/))) I.os = "macOS " + m[1] + "." + m[2];
     if ((m = ua.match(/Android [^;)]*; (?:[a-z]{2}-[a-z]{2}; )?([^;)]+?)(?: Build|\))/i))) I.mod = m[1].trim();
+    if (matchMedia("(display-mode: standalone)").matches || navigator.standalone) I.app = 1;
     I.sc = screen.width + "×" + screen.height + (devicePixelRatio > 1 ? " @" + Math.round(devicePixelRatio * 10) / 10 + "x" : "");
     I.l = navigator.language || "";
     var cn = navigator.connection; if (cn && cn.effectiveType) I.con = cn.effectiveType + (cn.saveData ? " (risparmio dati)" : "");
