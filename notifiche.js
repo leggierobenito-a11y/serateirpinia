@@ -59,7 +59,7 @@
       ? '<div class="rg"><span class="e">🔔</span><div><b>Notifiche</b><small>Nuove serate e, ogni venerdì, il programma del weekend.</small></div><button type="button" data-n>Attiva</button></div>'
       : '<div class="rg"><span class="e">🔔</span><div><b>Notifiche</b><small>' + (ios ? "Per riceverle aggiorna l’iPhone a iOS 16.4 o successivo." : "Questo telefono non le supporta.") + '</small></div></div>';
     d.innerHTML = '<div class="bx"><img src="/icon-192.png" alt=""><h3>Benvenuto nell’app! 🎉</h3><p class="sub">Due tocchi e non ti perdi più una serata in Irpinia.</p>' + rigaN +
-      '<div class="rg"><span class="e">📍</span><div><b>Posizione</b><small>Sulla mappa vedi le serate vicino a te.</small></div><button type="button" data-p>Attiva</button></div>' +
+      '<div class="rg"><span class="e">📍</span><div><b>Serate vicino a te</b><small>Ti mostriamo gli eventi più vicini a dove sei, con i km.</small></div><button type="button" data-p>Attiva</button></div>' +
       '<button type="button" class="fine" data-f>Più tardi</button></div>';
     document.body.appendChild(d);
     var bn = d.querySelector("[data-n]"), bp = d.querySelector("[data-p]"), bf = d.querySelector("[data-f]");

@@ -1399,7 +1399,7 @@ async function ntMe(){
   $("ntur").addEventListener("change",()=>{if($("ntur").value==="ev"){$("ntevl").hidden=false;if(!$("ntev").options.length)ntEvSel();}});
   $("ntprova").onclick=()=>ntManda(true);$("ntinvia").onclick=()=>ntManda(false);
   $("ntcp").onclick=async()=>{try{await navigator.clipboard.writeText("https://serateirpinia.it/app");toast("Link copiato");}catch(e){prompt("Copia il link:","https://serateirpinia.it/app");}};
-  const NTTX="Scarica l’app di Serate Irpinia 🎉 Tutte le serate, sagre e DJ set dell’Irpinia, con le notifiche del weekend: https://serateirpinia.it/app";
+  const NTTX="Scarica l’app di Serate Irpinia 🎉 Tutte le serate, sagre e DJ set dell’Irpinia, quelle vicino a te e le notifiche del weekend: https://serateirpinia.it/app";
   $("ntwa").href="https://wa.me/?text="+encodeURIComponent(NTTX);
   $("ntsh").onclick=()=>{if(navigator.share)navigator.share({title:"Serate Irpinia",text:"Scarica l’app di Serate Irpinia 🎉 Tutte le serate dell’Irpinia, con le notifiche del weekend.",url:"https://serateirpinia.it/app"}).catch(()=>{});else window.open($("ntwa").href,"_blank");};
 })();
