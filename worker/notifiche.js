@@ -72,7 +72,7 @@ export async function automatiche(env) {
 export async function pushApi(request, env, p) {
   if (!env.DIARIO) return j({ errore: "Non disponibile" }, 503);
   const m = request.method, ua = request.headers.get("user-agent") || "";
-  if (p === "/api/push/chiave" && m === "GET") return j({ k: await dobj(env).pushPub() });
+  if (p === "/api/push/chiave" && m === "GET") { try { return j({ k: await dobj(env).pushPub() }); } catch (e) { return j({ errore: "diario: " + String(e && e.message || e).slice(0, 300) }, 503); } }
   if (p === "/api/push/iscrivi" && m === "POST") return iscrivi(env, await corpo(request), ua, false);
   if (p === "/api/push/togli" && m === "POST") { const q = await corpo(request); if (q && epOk(q.ep)) await dobj(env).pushTogli(q.ep, "disattivate dalla persona"); return j({ ok: true }); }
   if (p === "/api/push/evento" && m === "POST") { const q = await corpo(request); if (q) await dobj(env).pushEvento(q.n, q.tipo, epOk(q.ep) ? q.ep : ""); return j({ ok: true }); }
