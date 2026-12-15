@@ -257,6 +257,7 @@ export class Diario extends DurableObject {
     try { this.sql.exec("ALTER TABLE pushapre ADD COLUMN t INTEGER"); } catch (e) {}
     try { this.sql.exec("ALTER TABLE push ADD COLUMN stato INTEGER"); } catch (e) {}
     try { this.sql.exec("ALTER TABLE push ADD COLUMN st_t INTEGER"); } catch (e) {}
+    try { this.sql.exec("ALTER TABLE push ADD COLUMN nasc INTEGER DEFAULT 0"); } catch (e) {}
     try { this.sql.exec("ALTER TABLE pushinv ADD COLUMN err TEXT"); } catch (e) {}
     // contatori per giorno di app e notifiche (clic su Scarica l'app, installazioni, permessi…) e persone diverse per ogni voce
     this.sql.exec("CREATE TABLE IF NOT EXISTS ev(g TEXT, k TEXT, n INTEGER DEFAULT 0, PRIMARY KEY(g,k))");
@@ -264,8 +265,10 @@ export class Diario extends DurableObject {
   }
   async pushChiavi() { let k = await this.ctx.storage.get("vapid"); if (!k) { k = await nuoveChiavi(); await this.ctx.storage.put("vapid", k); } return k; }
   async pushPub() { return (await this.pushChiavi()).pub; }
-  async pushRimuovi(id) { this.sql.exec("DELETE FROM push WHERE id=?", String(id).slice(0, 80)); return { ok: true }; }
-  async pushProva(id, on) { this.sql.exec("UPDATE push SET adm=? WHERE id=?", on ? 1 : 0, String(id).slice(0, 80)); return { ok: true }; }
+  // "togli dall'elenco": il telefono smette di essere di prova e sparisce dall'elenco del pannello,
+  // ma resta iscritto e continua a ricevere le notifiche per tutti (se l'app è stata cancellata, Apple/Google lo fanno togliere da soli al primo invio)
+  async pushRimuovi(id) { this.pushTabelle(); this.sql.exec("UPDATE push SET adm=0, nasc=1 WHERE id=?", String(id).slice(0, 80)); return { ok: true }; }
+  async pushProva(id, on) { this.sql.exec("UPDATE push SET adm=?, nasc=0 WHERE id=?", on ? 1 : 0, String(id).slice(0, 80)); return { ok: true }; }
   async pushIscrivi(o) {
     this.pushTabelle();
     const id = await hashEp(o.ep), ora = Date.now(), c = this.sql.exec("SELECT adm FROM push WHERE id=?", id).toArray()[0];
@@ -373,7 +376,7 @@ export class Diario extends DurableObject {
       chiave: !!(await this.ctx.storage.get("vapid")),
       iscritti: uno("SELECT COUNT(*) n FROM push").n,
       prova: uno("SELECT COUNT(*) n FROM push WHERE adm=1").n,
-      ultimi: this.sql.exec("SELECT id, disp, app, adm, creato, visto, ok, ko, stato, st_t FROM push WHERE adm=1 OR id IN (SELECT id FROM push ORDER BY creato DESC LIMIT 8) ORDER BY adm DESC, creato DESC").toArray(),
+      ultimi: this.sql.exec("SELECT id, disp, app, adm, creato, visto, ok, ko, stato, st_t FROM push WHERE adm=1 OR id IN (SELECT id FROM push WHERE IFNULL(nasc,0)=0 ORDER BY creato DESC LIMIT 8) ORDER BY adm DESC, creato DESC").toArray(),
       perDisp: this.sql.exec("SELECT disp, COUNT(*) n FROM push GROUP BY disp ORDER BY n DESC").toArray(),
       daApp: uno("SELECT COUNT(*) n FROM push WHERE app=1").n,
       nuovi: { oggi: uno("SELECT COUNT(*) n FROM push WHERE creato>=?", inizio(oggi)).n, sett: uno("SELECT COUNT(*) n FROM push WHERE creato>=?", inizio(g7)).n, trenta: uno("SELECT COUNT(*) n FROM push WHERE creato>=?", inizio(g30)).n },
