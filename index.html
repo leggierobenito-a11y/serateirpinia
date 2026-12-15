@@ -1119,8 +1119,12 @@ addEventListener("resize",()=>{const n=innerWidth<640?2:innerWidth<980?3:4;if(n!
   else els.forEach(el=>{el.textContent=f(+el.dataset.n);});})();
 {const w=new URLSearchParams(location.search).get("w");if(w&&WD.some(x=>x[0]===w)){S.w=w;window._wapri=1;}}
 wchips();chips();lista();
-document.querySelectorAll("[data-wq]").forEach(l=>l.onclick=ev=>{ev.preventDefault();S.w=l.dataset.wq;wchips();filtra();window.siLog&&siLog("filtro",l.textContent.trim());history.replaceState(null,"","/?w="+S.w);const x=$("esplora");if(x)x.scrollIntoView({behavior:"smooth",block:"start"});});
-if(window._wapri)setTimeout(()=>{const x=$("esplora");if(x)x.scrollIntoView({behavior:"smooth",block:"start"});},400);
+document.querySelectorAll("[data-wq]").forEach(l=>l.onclick=ev=>{ev.preventDefault();S.w=l.dataset.wq;wchips();filtra();window.siLog&&siLog("filtro",l.textContent.trim());history.replaceState(null,"","/?w="+S.w);const x=$("wchips");if(x)scrollTo({top:x.getBoundingClientRect().top+scrollY-12,behavior:"smooth"});});
+if(window._wapri){try{history.scrollRestoration="manual";}catch(_){}
+  // apre direttamente sull'elenco con il filtro già scelto (anche se sopra la pagina si carica ancora qualcosa)
+  let tocc=false;["touchstart","wheel","keydown","mousedown"].forEach(t=>addEventListener(t,()=>tocc=true,{once:true,passive:true}));
+  const giu=()=>{if(tocc)return;const x=$("wchips");if(!x)return;scrollTo(0,Math.max(0,x.getBoundingClientRect().top+scrollY-12));};
+  [60,500,1200,2200,3500].forEach(t=>setTimeout(giu,t));addEventListener("load",()=>setTimeout(giu,50));}
 
 }
 </script>
@@ -1222,6 +1226,6 @@ if(/[?&]installa=/.test(location.search)){
 <!-- STATISTICHE: Cloudflare Web Analytics (senza cookie) -->
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8eddb8d7ff1e4193a5c62293e74c5583"}'></script><!-- End Cloudflare Web Analytics -->
 <script src="/traccia.js?v=6" defer></script>
-<script src="/notifiche.js?v=3" defer></script>
+<script src="/notifiche.js?v=4" defer></script>
 </body>
 </html>

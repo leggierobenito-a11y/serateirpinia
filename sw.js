@@ -33,12 +33,15 @@ self.addEventListener("push", e => {
 self.addEventListener("notificationclick", e => {
   e.notification.close();
   const D = e.notification.data || {}, u = new URL(D.u || "/", self.location.origin).href;
-  e.waitUntil((async () => {
-    if (D.id) { try { const s = await self.registration.pushManager.getSubscription(); await fetch("/api/push/evento", { method: "POST", body: JSON.stringify({ n: D.id, tipo: "aperta", ep: s ? s.endpoint : "" }) }); } catch (x) {} }
+  // su iPhone l'app va aperta SUBITO (se si aspetta, iOS apre Safari): prima si apre, poi si conta l'apertura
+  const apri = (async () => {
     const L = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
-    for (const c of L) { if ("navigate" in c && c.url.startsWith(self.location.origin)) { try { await c.focus(); await c.navigate(u); return; } catch (x) {} } }
+    const c = L.find(x => x.url.startsWith(self.location.origin));
+    if (c) { try { await c.focus(); } catch (x) {} c.postMessage({ tipo: "vai", u }); return; }
     await self.clients.openWindow(u);
-  })());
+  })();
+  const conta = D.id ? self.registration.pushManager.getSubscription().then(s => fetch("/api/push/evento", { method: "POST", body: JSON.stringify({ n: D.id, tipo: "aperta", ep: s ? s.endpoint : "" }) })).catch(() => {}) : null;
+  e.waitUntil(Promise.all([apri, conta]));
 });
 // se il telefono rinnova l'iscrizione, la si aggiorna sul server
 self.addEventListener("pushsubscriptionchange", e => {
