@@ -1,6 +1,136 @@
 {
  "rapporti": [
   {
+   "data": "2026-12-15",
+   "proposti": [
+    {
+     "n": "Berlino 84 live al Tappo Brillo",
+     "z": "Avellino",
+     "s": "2026-12-18",
+     "im": "berlino84tappobrillo",
+     "fonte": "https://lamiacampania.it/eventi/?event_slug=concerto-di-berlino-84-QTd8BSdr6"
+    },
+    {
+     "n": "Cena spettacolo con la Tombola Napoletana di Amedeo Palumbo",
+     "z": "Baiano",
+     "s": "2026-12-18",
+     "im": "tombolanapoletanapeoplescafe",
+     "fonte": "https://lamiacampania.it/eventi/?event_slug=cena-spettacolo-con-la-tombola-napoletana-kHcy4a2xC"
+    },
+    {
+     "n": "Verdi vs Pavarotti: il Sole nella voce che emozionò il mondo",
+     "z": "Avellino",
+     "s": "2026-12-19",
+     "im": "verdivspavarotti",
+     "fonte": "https://iltaccodibacco.it/campania/eventi/340789.html"
+    },
+    {
+     "n": "Afterglow: viaggio nel progressive rock",
+     "z": "Avellino",
+     "s": "2026-12-19",
+     "im": "afterglowspazioarena",
+     "fonte": "https://lamiacampania.it/eventi/?event_slug=afterglow-g0lzA1DIK"
+    },
+    {
+     "n": "Note d’inverno: voci e armonie di Natale con il Monaghan Trio",
+     "z": "Monteforte Irpino",
+     "s": "2026-12-19",
+     "im": "notedinvernomonteforte",
+     "fonte": "https://lamiacampania.it/eventi/?event_slug=note-dinverno-voci-e-armonie-di-natale-1ZWjwmqde"
+    },
+    {
+     "n": "Ghemon: La prima volta, l’ultima volta, l’unica volta (locandina creata da noi)",
+     "z": "Avellino",
+     "s": "2026-12-22",
+     "im": "ghemongesualdo",
+     "fonte": "https://iltaccodibacco.it/campania/eventi/330345.html"
+    },
+    {
+     "n": "Aperitivi Canterini con Donato Falco e Caterina Russo",
+     "z": "Mugnano del Cardinale",
+     "s": "2026-12-24",
+     "im": "aperitivicanterinimugnano",
+     "fonte": "https://lamiacampania.it/eventi/?event_slug=aperitivi-canterini-K6XMLOExP"
+    },
+    {
+     "n": "Vigilia di Natale al Tirtitù con Ricky Esse DJ set",
+     "z": "Ariano Irpino",
+     "s": "2026-12-24",
+     "im": "vigilianataletirtitu",
+     "fonte": "https://lamiacampania.it/eventi/?event_slug=vigilia-di-natale-e9rgygcpQ"
+    },
+    {
+     "n": "Christmas Groove al Monopolio con DJ Donny T",
+     "z": "Ariano Irpino",
+     "s": "2026-12-25",
+     "im": "christmasgroovemonopolio",
+     "fonte": "https://lamiacampania.it/eventi/?event_slug=christmas-party-monopolio-pwh69UQYH"
+    },
+    {
+     "n": "Festa di Natale al Time Event con Mirko Coppola DJ",
+     "z": "Monteforte Irpino",
+     "s": "2026-12-25",
+     "im": "festanataletimeevent",
+     "fonte": "https://lamiacampania.it/eventi/?event_slug=festa-di-natale-P8M6TpnC5"
+    },
+    {
+     "n": "Capodanno 2027 al Time Event: Beyond the music",
+     "z": "Monteforte Irpino",
+     "s": "2026-12-31",
+     "im": "capodanno2027timeevent",
+     "fonte": "https://lamiacampania.it/eventi/?event_slug=capodanno-2027-mF445bjgQ"
+    },
+    {
+     "n": "Il Capodanno anni ’90 al Reset: Viva gli anni ’90",
+     "z": "Ariano Irpino",
+     "s": "2026-12-31",
+     "im": "capodannoanni90reset",
+     "fonte": "https://lamiacampania.it/eventi/?event_slug=capodanno-2027-reset-dinner-club-Yj5sJg7uJ"
+    }
+   ],
+   "aggiornati": [],
+   "tolti": [],
+   "scartati": [
+    {
+     "n": "Brunch di anniversario con Raven (abBRUNCHami)",
+     "z": "Avellino",
+     "motivo": "brunch di mezzogiorno, non una serata; tenuto fuori per il limite di 12 proposte",
+     "fonte": "https://lamiacampania.it/eventi/?event_slug=brunch-di-anniversario-con-raven-fvijQDbmY"
+    },
+    {
+     "n": "Tombole & Karaoke di Natale (3 gennaio)",
+     "z": "Montemarano",
+     "motivo": "tombolata, non una serata; tenuto fuori per il limite di 12 proposte",
+     "fonte": "https://lamiacampania.it/eventi/?event_slug=tombole-karaoke-di-natale-joYSe9NdA"
+    },
+    {
+     "n": "It’s Christmas 2026, secondo appuntamento",
+     "z": "Lapio",
+     "motivo": "già sul sito dentro «Sogno a Palazzo Filangieri»; c’è solo una foto",
+     "fonte": "https://lamiacampania.it/eventi/?event_slug=its-christmas-2026-secondo-appuntamento-o0t2HapHZ"
+    },
+    {
+     "n": "Mostra «I volti dell’accoglienza»",
+     "z": "Montaguto",
+     "motivo": "mostra fotografica, non una serata",
+     "fonte": "https://iltaccodibacco.it/campania/eventi/340728.html"
+    },
+    {
+     "n": "Teatro di Lacedonia e Gesualdo (Rubini, Gigi e Ros, Subsonica, De Gregori…)",
+     "z": "Lacedonia, Avellino",
+     "motivo": "oltre i prossimi 30 giorni",
+     "fonte": "https://iltaccodibacco.it/avellino"
+    },
+    {
+     "n": "Escursioni, tombolate per bambini, laboratori, presentazioni e quiz",
+     "z": "vari",
+     "motivo": "non sono serate",
+     "fonte": "https://lamiacampania.it/eventi"
+    }
+   ],
+   "articoli": []
+  },
+  {
    "data": "2026-12-14",
    "ora": "07:50",
    "nota": "Fonti: Sistema Irpinia, brokeless.it, lamiacampania.it, iltaccodibacco.it, AvellinoToday e ricerca web con Firecrawl.",
