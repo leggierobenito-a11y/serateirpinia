@@ -17,13 +17,18 @@
   async function iscrivi() {
     var p = await Notification.requestPermission();
     if (p !== "granted") { sl("notifiche", p === "denied" ? "rifiutate" : "non scelte"); return p; }
-    var reg = await navigator.serviceWorker.ready, s = await reg.pushManager.getSubscription();
-    if (!s) { var k = (await (await fetch("/api/push/chiave")).json()).k; s = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: chiave(k) }); }
-    await fetch("/api/push/iscrivi", { method: "POST", body: JSON.stringify({ sub: s.toJSON(), v: get("si_v") || "", app: inst ? 1 : 0 }) });
+    try {
+      var reg = await navigator.serviceWorker.ready, s = await reg.pushManager.getSubscription();
+      if (!s) { var k = (await (await fetch("/api/push/chiave")).json()).k; s = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: chiave(k) }); }
+      var r = await fetch("/api/push/iscrivi", { method: "POST", body: JSON.stringify({ sub: s.toJSON(), v: get("si_v") || "", app: inst ? 1 : 0 }) });
+      if (!r.ok) { sl("notifiche", "iscrizione non riuscita (" + r.status + ")"); return "errore"; }
+    } catch (e) { sl("notifiche", "iscrizione non riuscita: " + String(e && e.message || e).slice(0, 80)); return "errore"; }
     set("si_push", String(Date.now())); sl("notifiche", "attivate");
     return "granted";
   }
   window.siNotifiche = iscrivi;
+  // aperta da una notifica (?n=numero): compare nella diretta con il codice della persona
+  try { var nn = new URLSearchParams(location.search).get("n"); if (nn && /^\d+$/.test(nn) && !sessionStorage.getItem("si_n" + nn)) { sessionStorage.setItem("si_n" + nn, "1"); setTimeout(function () { sl("notifiche", "aperta la notifica n. " + nn); }, 800); } } catch (e) {}
 
   // chi ha già le notifiche attive: una volta al giorno si conferma l'iscrizione (se il telefono l'ha rinnovata)
   if (puoPush && Notification.permission === "granted" && Date.now() - (+get("si_push") || 0) > 864e5) {
