@@ -350,6 +350,7 @@ body.fs #feed{max-height:62vh}
 .rp .zero{font-size:.82rem;opacity:.6;margin:0 0 6px}
 .rp>.acts{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0}.rp>.acts .btn{width:100%}.rp .ni.sp{height:74px}
 .sph{font-size:.95rem;margin:14px 0 8px;opacity:.85}.bsp details.sto{margin:4px 0 8px}
+.repord{display:flex;align-items:center;gap:8px;margin:0 0 12px}.repord label{color:var(--muted);font-size:.9rem;white-space:nowrap}.repord select{flex:1;max-width:280px}
 </style>
 </head>
 <body>
@@ -512,6 +513,7 @@ body.fs #feed{max-height:62vh}
       <h2 style="margin-top:0">📨 Report per gli organizzatori <span id="repn" class="leg"></span></h2>
       <p class="m">Quando un evento finisce compare qui con i suoi numeri. Copia il testo o scarica l’immagine e mandali a chi l’ha organizzato (WhatsApp, Instagram, email), poi premi <b>Segna come inviato</b>.</p>
       <div class="fil" id="repf"><button type="button" data-f="da" class="on">Da inviare</button><button type="button" data-f="ok">Inviati</button><button type="button" data-f="tutti">Tutti</button><input id="repq" type="search" placeholder="Cerca evento o paese" autocomplete="off"></div>
+      <div class="repord"><label for="repo">Ordina per</label><select id="repo"><option value="tot">🔥 Più interazioni</option><option value="ape">👀 Più aperture</option><option value="vt">🏠 Più viste in vetrina</option><option value="shr">📤 Più condivisioni</option><option value="nav">📍 Più «Portami lì»</option><option value="sv">♥ Più salvati</option><option value="dat">🗓️ Più recenti</option></select></div>
       <div id="repsp"></div>
       <div id="rep"></div>
     </section>
@@ -1050,9 +1052,13 @@ async function repCanvas(e,c){
   x.fillStyle="#ffd23f";rr(64,H-170,W-128,96,48);x.fill();x.fillStyle="#111";x.font="800 40px "+F;x.textAlign="center";x.fillText("serateirpinia.it  ·  @serateirpinia",W/2,H-108);x.textAlign="left";
   return new Promise(r=>cv.toBlob(r,"image/png"));
 }
+document.addEventListener("change",ev=>{if(ev.target&&ev.target.id==="repo"){try{localStorage.setItem("si_repo",ev.target.value);}catch(_){}report();}});
+addEventListener("DOMContentLoaded",()=>{const o=$("repo"),v=localStorage.getItem("si_repo");if(o&&v)o.value=v;});
 function report(){
   const box=$("rep");if(!box)return;const inv=repInv(),q=($("repq").value||"").trim().toLowerCase();
-  const L=ARCH.map(e=>({e,c:STAT[e.im]||{}})).sort((a,b)=>(b.e.e||b.e.s).localeCompare(a.e.e||a.e.s));
+  const ord=($("repo")&&$("repo").value)||"tot",dat=(a,b)=>(b.e.e||b.e.s).localeCompare(a.e.e||a.e.s);
+  const val=c=>ord==="tot"?repTot(c):ord==="ape"?(c.v||0)+(c.pg||0):(c[ord]||0);
+  const L=ARCH.map(e=>({e,c:STAT[e.im]||{}})).sort((a,b)=>ord==="dat"?dat(a,b):(val(b.c)-val(a.c))||dat(a,b));
   const daInv=L.filter(r=>!inv[r.e.im]&&repTot(r.c)>0);
   const SP=BSTO.filter(x=>REPF==="da"?!inv["sp:"+x.id]:REPF==="ok"?inv["sp:"+x.id]:true).filter(x=>!q||x.nome.toLowerCase().includes(q));
   const spb=$("repsp");if(spb){spb.innerHTML=SP.length?'<h3 class="sph">📣 Sponsor finiti</h3>'+SP.slice(0,30).map(x=>spCard(x,inv)).join("")+'<h3 class="sph">🎟️ Eventi finiti</h3>':"";spBind(spb);}
