@@ -1011,6 +1011,7 @@ function statistiche(S){
 }
 /* ===== Report per gli organizzatori (eventi finiti) ===== */
 let ARCH=[],REPF="da",BSTO=[];
+window.prefSalva=(k,v)=>{clearTimeout(prefSalva["t"+k]);prefSalva["t"+k]=setTimeout(()=>ntApi({azione:"pref",k,v}).catch(()=>{}),800);};
 const REPK="si_rep_inviati",repInv=()=>{try{return JSON.parse(localStorage.getItem(REPK)||"{}")}catch(_){return{}}};
 const repTot=c=>(c.v||0)+(c.pg||0)+(c.vt||0)+(c.nav||0)+(c.shr||0)+(c.cal||0)+(c.ig||0)+(c.sv||0)+(c.dl||0);
 const repData=e=>{const f=x=>new Date(x+"T12:00").toLocaleDateString("it-IT",{weekday:"short",day:"numeric",month:"short"});return e.e&&e.e!==e.s?"dal "+f(e.s)+" al "+f(e.e):f(e.s);};
@@ -1052,7 +1053,7 @@ async function repCanvas(e,c){
   x.fillStyle="#ffd23f";rr(64,H-170,W-128,96,48);x.fill();x.fillStyle="#111";x.font="800 40px "+F;x.textAlign="center";x.fillText("serateirpinia.it  ·  @serateirpinia",W/2,H-108);x.textAlign="left";
   return new Promise(r=>cv.toBlob(r,"image/png"));
 }
-document.addEventListener("change",ev=>{if(ev.target&&ev.target.id==="repo"){try{localStorage.setItem("si_repo",ev.target.value);}catch(_){}report();}});
+document.addEventListener("change",ev=>{if(ev.target&&ev.target.id==="repo"){try{localStorage.setItem("si_repo",ev.target.value);}catch(_){}prefSalva("repo",ev.target.value);report();}});
 addEventListener("DOMContentLoaded",()=>{const o=$("repo"),v=localStorage.getItem("si_repo");if(o&&v)o.value=v;});
 function report(){
   const box=$("rep");if(!box)return;const inv=repInv(),q=($("repq").value||"").trim().toLowerCase();
@@ -1079,7 +1080,7 @@ function report(){
         if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:repTesto(e,c)}).catch(()=>{});}
         else{const a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);}
       }catch(_){toast("Immagine non riuscita");}b.disabled=false;b.textContent="🖼️ Immagine";};
-    d.querySelector('[data-a="inv"]').onclick=()=>{const I=repInv();if(I[e.im])delete I[e.im];else I[e.im]=Date.now();localStorage.setItem(REPK,JSON.stringify(I));report();fare();};
+    d.querySelector('[data-a="inv"]').onclick=()=>{const I=repInv();if(I[e.im])delete I[e.im];else I[e.im]=Date.now();localStorage.setItem(REPK,JSON.stringify(I));prefSalva("rep",I);report();fare();};
   });
 }
 $("repf").querySelectorAll("button").forEach(b=>b.onclick=()=>{REPF=b.dataset.f;$("repf").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));report();});
@@ -1117,7 +1118,7 @@ function spCard(x,inv){const {v,k}=spNum(x),ok=inv&&inv["sp:"+x.id];
   return '<div class="rp'+(ok?" ok":"")+'"><div class="ni sp">📣</div><div style="min-width:0"><h4>'+esc(x.nome)+'</h4><p class="q">'+esc(BNOMI[x.s]||x.s)+' · dal '+esc(fmtG(x.dal||x.fine))+' al '+esc(fmtG(x.al||x.fine))+(ok?' · ✅ inviato':'')+'</p><div class="nn"><span>👀 <b>'+v.toLocaleString("it-IT")+'</b> viste</span><span>👆 <b>'+k+'</b> clic</span><span>'+bCTR(v,k)+'</span></div></div>'
    +'<div class="acts"><button class="btn" type="button" data-spc="'+esc(x.id)+'">📋 Copia report</button>'+(inv?'<button class="btn" type="button" data-spi="'+esc(x.id)+'">'+(ok?'↩️ Da inviare':'✓ Inviato')+'</button>':'')+'</div></div>';}
 function spBind(box){box.querySelectorAll("[data-spc]").forEach(b=>b.onclick=()=>{const x=BSTO.find(y=>y.id===b.dataset.spc);if(x)spCopia(spTesto(x,true),"Report copiato: mandalo allo sponsor");});
-  box.querySelectorAll("[data-spi]").forEach(b=>b.onclick=()=>{const I=repInv(),k="sp:"+b.dataset.spi;if(I[k])delete I[k];else I[k]=Date.now();localStorage.setItem(REPK,JSON.stringify(I));report();fare();banner();});}
+  box.querySelectorAll("[data-spi]").forEach(b=>b.onclick=()=>{const I=repInv(),k="sp:"+b.dataset.spi;if(I[k])delete I[k];else I[k]=Date.now();localStorage.setItem(REPK,JSON.stringify(I));prefSalva("rep",I);report();fare();banner();});}
 function banner(){
   const box=$("ban");if(!box)return;const aperto={};box.querySelectorAll("details").forEach(d=>aperto[d.dataset.s]=d.open);
   box.innerHTML=["vetrina","lista"].map(s=>{
@@ -1304,7 +1305,14 @@ async function ntFormSalva(){
     titolo:$("ntfti").value.trim(),testo:$("ntfte").value.trim(),url:$("ntfur").value,img,attiva:$("ntfat").checked};
   try{await ntApi({azione:"regola",regola:r});$("ntform").hidden=true;toast("Salvata ✓");ntCarica();}catch(e){$("ntfmsg").textContent="⚠️ "+e.message;}
 }
-async function ntCarica(){try{const o=await ntApi();NT=o.stat;NTW=o.weekend;NTANT=o.anteprime||{};ntRender();if(MTD)mRender(MTD);}catch(e){}}
+let PREFOK=false;
+function prefUnisci(P){if(PREFOK||!P)return;PREFOK=true;
+  try{const loc=repInv(),srv=P.rep||{};const U=Object.assign({},srv,loc);if(JSON.stringify(U)!==JSON.stringify(loc)){localStorage.setItem(REPK,JSON.stringify(U));if(typeof report==="function")report();if(typeof fare==="function")fare();}
+    if(Object.keys(loc).some(k=>!srv[k]))prefSalva("rep",U);}catch(_){}
+  try{if(P.repo&&!localStorage.getItem("si_repo")){localStorage.setItem("si_repo",P.repo);const o=$("repo");if(o)o.value=P.repo;}}catch(_){}
+  try{const KH="si_home_layout";if(P.home&&!localStorage.getItem(KH)){localStorage.setItem(KH,JSON.stringify(P.home));if(!sessionStorage.getItem("si_prefr")){sessionStorage.setItem("si_prefr","1");location.reload();}}
+    else if(!P.home&&localStorage.getItem(KH))prefSalva("home",JSON.parse(localStorage.getItem(KH)));}catch(_){}}
+async function ntCarica(){try{const o=await ntApi();prefUnisci(o.prefs);NT=o.stat;NTW=o.weekend;NTANT=o.anteprime||{};ntRender();if(MTD)mRender(MTD);}catch(e){}}
 function ntPiu(){clearTimeout(NTT);NTT=setTimeout(ntCarica,800);}
 const ntN=n=>(+n||0).toLocaleString("it-IT");
 const ntV=(k,f)=>{const v=NT&&NT.voci&&NT.voci[k];return v?(f?v[f]:v):(f?0:{oggi:0,sett:0,trenta:0,tot:0,persone:0});};
@@ -1576,7 +1584,7 @@ addEventListener("online",()=>wsConnetti());
     (L.o||[]).forEach(id=>{const x=H.querySelector(':scope>[data-p="'+id+'"]');if(x)H.appendChild(x);});P().filter(x=>!(L.o||[]).includes(x.dataset.p)).forEach(x=>H.appendChild(x));
     P().forEach(x=>{x.classList.toggle("via",L.h.includes(x.dataset.p));posiz(x);});riempi();
   }
-  function salva(){L.o=P().map(x=>x.dataset.p);L.h=P().filter(x=>x.classList.contains("via")).map(x=>x.dataset.p);localStorage.setItem(K,JSON.stringify(L));}
+  function salva(){L.o=P().map(x=>x.dataset.p);L.h=P().filter(x=>x.classList.contains("via")).map(x=>x.dataset.p);localStorage.setItem(K,JSON.stringify(L));window.prefSalva&&prefSalva("home",L);}
   function colDa(px){const r=H.getBoundingClientRect(),c=cols(),w=(r.width-gap()*(c-1))/c;return Math.max(1,Math.min(c,Math.floor((px-r.left)/(w+gap()))+1));}
   function larg(){const r=H.getBoundingClientRect(),c=cols();return (r.width-gap()*(c-1))/c;}
   // trascinamento: maniglia ⠿ oppure tenendo premuta la scheda
@@ -1640,7 +1648,7 @@ addEventListener("online",()=>wsConnetti());
   }
   function fine(){H.classList.remove("ed");H.querySelectorAll(".pctl,.rz").forEach(d=>d.remove());["hhelp","hrip","hfin"].forEach(i=>$(i).hidden=true);$("hsis").hidden=false;applica();}
   $("hsis").onclick=inizia;$("hfin").onclick=fine;
-  $("hrip").onclick=()=>{if(!confirm("Rimettere le schede della Home come all’inizio?"))return;localStorage.removeItem(K);L=null;
+  $("hrip").onclick=()=>{if(!confirm("Rimettere le schede della Home come all’inizio?"))return;localStorage.removeItem(K);window.prefSalva&&prefSalva("home",null);L=null;
     DEF.forEach(id=>H.appendChild(H.querySelector(':scope>[data-p="'+id+'"]')));fine();};
   addEventListener("resize",()=>{if(L)tutto();});
   // allunga le schede fino a coprire lo spazio vuoto sotto di loro

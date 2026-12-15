@@ -82,12 +82,18 @@ export async function pushApi(request, env, p) {
     if (m === "GET") {
       const stat = await o.pushStat(), ant = {};
       for (const r of stat.regole) ant[r.id] = await contenutoRegola(env, r).catch(() => null);
-      return j({ stat, weekend: await messaggioWeekend(env).catch(() => null), stasera: await messaggioStasera(env).catch(() => null), anteprime: ant });
+      let prefs = {}; try { prefs = JSON.parse((env.SERATE && await env.SERATE.get("admin:prefs")) || "{}"); } catch {}
+      return j({ prefs, stat, weekend: await messaggioWeekend(env).catch(() => null), stasera: await messaggioStasera(env).catch(() => null), anteprime: ant });
     }
     const q = await corpo(request) || {};
     if (q.azione === "iscrivi") return iscrivi(env, q, ua, true);
     if (q.azione === "provaSi") return j(await o.pushProva(q.id, !!q.on));
     if (q.azione === "rimuovi") return j(await o.pushRimuovi(q.id));
+    if (q.azione === "pref" && ["rep", "home", "repo"].includes(q.k) && env.SERATE) {
+      let P = {}; try { P = JSON.parse((await env.SERATE.get("admin:prefs")) || "{}"); } catch {}
+      P[q.k] = q.v; const t = JSON.stringify(P); if (t.length > 200000) return j({ errore: "Troppo grande" }, 400);
+      await env.SERATE.put("admin:prefs", t); return j({ ok: true });
+    }
     if (q.azione === "provaUno") { const m = (await messaggioWeekend(env).catch(() => null)) || { titolo: "🔔 Prova di Serate Irpinia", testo: "Se leggi questo messaggio le notifiche funzionano ✓", url: "/" }; return j(await o.pushInvia(Object.assign({}, m, { uno: String(q.id).slice(0, 80) }))); }
     if (q.azione === "auto") { const n = {}; if (typeof q.weekend === "boolean") n.weekend = q.weekend; if (q.ora >= 8 && q.ora <= 22) n.ora = +q.ora; return j({ ok: true, auto: await o.pushAuto(n) }); }
     if (q.azione === "regola") {
