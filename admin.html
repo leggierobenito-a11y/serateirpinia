@@ -98,7 +98,7 @@ tfoot td{font-weight:700;color:var(--y)}
 #ora{font:700 1rem system-ui;font-variant-numeric:tabular-nums;display:none}
 .ib{font:600 .85rem system-ui;padding:7px 12px;border-radius:99px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;min-height:38px;white-space:nowrap}
 .ib:hover{border-color:var(--y)}
-nav.tabs{display:flex;gap:2px;overflow-x:auto;margin-top:8px;scrollbar-width:none}nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs{display:flex;flex-wrap:wrap;gap:2px 0;margin-top:8px}nav.tabs::-webkit-scrollbar{display:none}
 nav.tabs button{flex:0 0 auto;font:600 .9rem system-ui;padding:10px 14px;border:0;border-bottom:3px solid transparent;background:none;color:var(--muted);cursor:pointer;white-space:nowrap}
 nav.tabs button.on{color:var(--ink);border-bottom-color:var(--y)}
 nav.tabs .bd{display:inline-block;min-width:20px;padding:0 6px;margin-left:5px;border-radius:99px;background:var(--r);color:#0B0F17;font-size:.75rem;line-height:20px;text-align:center}
@@ -373,8 +373,7 @@ body.fs #feed{max-height:62vh}
         <button type="button" data-t="prop">📥 Proposte<span class="bd" id="bdp"></span></button>
         <button type="button" data-t="eventi">📅 Eventi</button>
         <button type="button" data-t="nuovo">➕ Aggiungi</button>
-        <button type="button" data-t="rep">📨 Report per gli organizzatori</button>
-  <button type="button" data-t="stat">📊 Statistiche</button>
+        <button type="button" data-t="stat">📊 Statistiche</button>
         <button type="button" data-t="rep">📨 Report<span class="bd" id="bdrep"></span></button>
         <button type="button" data-t="social">📱 Social</button>
         <button type="button" data-t="ban">📣 Banner</button>
