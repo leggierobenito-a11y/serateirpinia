@@ -1127,9 +1127,8 @@ addEventListener("beforeinstallprompt",e=>{e.preventDefault();pr=e;});
 addEventListener("appinstalled",()=>{app.hidden=true;$("inst").close();});
 if(!installata)app.hidden=false;
 const sh='<svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v13"/><path d="m8 7 4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg>';
-const fuori=ios?"x-safari-https://serateirpinia.it/app":"intent://serateirpinia.it/app#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=https%3A%2F%2Fserateirpinia.it%2Fapp;end";
 const istr=()=>inApp
-  ?'<h3>Scarica l’app</h3><p class="lead">Dall’app di Instagram o Facebook non si può installare: apri il sito in '+(ios?'Safari':'Chrome')+' con un tocco.</p><a class="btn" href="'+fuori+'" style="margin:6px 0 4px">Apri in '+(ios?'Safari':'Chrome')+'</a><p class="lead" style="margin-top:10px">Se non si apre, fai così:</p><ol><li>Tocca i <b>tre puntini</b> in alto a destra.</li><li>Scegli <b>Apri nel browser</b> (o <b>Apri in Safari</b> / <b>Apri in Chrome</b>).</li><li>Lì tocca di nuovo <b>Scarica l’app</b>.</li></ol>'
+  ?'<h3>Scarica l’app</h3><p class="lead">Dall’app di Instagram o Facebook non si può installare. Apri prima il sito nel browser:</p><ol><li>Tocca i <b>tre puntini</b> in alto a destra.</li><li>Scegli <b>Apri nel browser</b> (o <b>Apri in Safari</b> / <b>Apri in Chrome</b>).</li><li>Lì tocca di nuovo <b>Scarica l’app</b>.</li></ol>'
   :ios?'<h3>Scarica l’app</h3><p class="lead">Su iPhone bastano tre tocchi in Safari:</p><ol><li>Tocca il pulsante <b>Condividi</b> '+sh+' nella barra in basso.</li><li>Scorri e scegli <b>Aggiungi alla schermata Home</b>.</li><li>Tocca <b>Aggiungi</b>: Serate Irpinia comparirà tra le tue app.</li></ol>'
   :'<h3>Scarica l’app</h3><p class="lead">Apri il menu del browser (i tre puntini in alto a destra) e scegli <b>Installa app</b> oppure <b>Aggiungi a schermata Home</b>.</p>';
 const sl=(t,c)=>{try{window.siLog&&window.siLog(t,c);}catch(_){}};
