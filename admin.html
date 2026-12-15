@@ -473,7 +473,7 @@ body.fs #feed{max-height:62vh}
       <p class="m">Qui vedi quante persone scaricano e usano l’app, chi ha attivato le notifiche, e mandi le notifiche (a mano o in automatico il venerdì con il programma del weekend). I numeri si aggiornano in diretta.</p>
       <div id="ntnum"><p class="leg">Carico…</p></div>
       <div class="ntc"><h3>🔗 Link per scaricare l’app</h3><p class="leg">Mettilo nella bio di Instagram, nelle storie e nei messaggi: apre il sito con le istruzioni per installare l’app (su Android c’è il pulsante «Installa ora», su iPhone i 3 passaggi in Safari).</p>
-        <div class="ntl"><b>serateirpinia.it/app</b><button type="button" class="btn o" id="ntcp">Copia</button><button type="button" class="btn o" id="ntsh" hidden>Condividi</button><a class="btn o" href="/app" target="_blank" rel="noopener">Apri</a></div></div>
+        <div class="ntl"><b>serateirpinia.it/app</b><button type="button" class="btn o" id="ntcp">Copia</button><button type="button" class="btn" id="ntsh">📤 Condividi l’app</button><a class="btn o" id="ntwa" target="_blank" rel="noopener">WhatsApp</a><a class="btn o" href="/app" target="_blank" rel="noopener">Apri</a></div></div>
       <div class="ntc"><h3>✉️ Invia una notifica</h3>
         <label>Modello<select id="ntmod"><option value="">Scrivo io</option><option value="weekend">🎉 Programma del weekend</option><option value="stasera">🌙 Stasera in Irpinia</option><option value="evento">📌 Un evento</option></select></label>
         <label id="ntevl" hidden>Evento<select id="ntev"></select></label>
@@ -1350,7 +1350,9 @@ async function ntMe(){
   $("ntprova").onclick=()=>ntManda(true);$("ntinvia").onclick=()=>ntManda(false);
   $("ntauto").onchange=$("ntora").onchange=async()=>{try{const o=await ntApi({azione:"auto",weekend:$("ntauto").checked,ora:+$("ntora").value});NT.auto=o.auto;ntRender();toast("Salvato");}catch(e){toast("⚠️ "+e.message);}};
   $("ntcp").onclick=async()=>{try{await navigator.clipboard.writeText("https://serateirpinia.it/app");toast("Link copiato");}catch(e){prompt("Copia il link:","https://serateirpinia.it/app");}};
-  if(navigator.share){$("ntsh").hidden=false;$("ntsh").onclick=()=>navigator.share({title:"Serate Irpinia",text:"Scarica l’app di Serate Irpinia: tutte le serate dell’Irpinia 🎉",url:"https://serateirpinia.it/app"}).catch(()=>{});}
+  const NTTX="Scarica l’app di Serate Irpinia 🎉 Tutte le serate, sagre e DJ set dell’Irpinia, con le notifiche del weekend: https://serateirpinia.it/app";
+  $("ntwa").href="https://wa.me/?text="+encodeURIComponent(NTTX);
+  $("ntsh").onclick=()=>{if(navigator.share)navigator.share({title:"Serate Irpinia",text:"Scarica l’app di Serate Irpinia 🎉 Tutte le serate dell’Irpinia, con le notifiche del weekend.",url:"https://serateirpinia.it/app"}).catch(()=>{});else window.open($("ntwa").href,"_blank");};
 })();
 let MTK="oggi",MTD=null;
 document.querySelectorAll("#mtab button").forEach(b=>b.onclick=()=>{MTK=b.dataset.k;document.querySelectorAll("#mtab button").forEach(x=>x.classList.toggle("on",x===b));mRender(MTD);});
@@ -1360,7 +1362,7 @@ function mRender(D){
   const app=(L.find(r=>r.k==="App installata")||{n:0}).n,AT=D.appTot||{n:0};
   $("mbox").innerHTML='<div class="mtot"><div><b>'+AT.n+'</b><span>'+(AT.n===1?'persona ha':'persone hanno')+' l’app installata<br><small>in tutto'+(AT.dal?', dal '+new Date(AT.dal+"T12:00").toLocaleDateString("it-IT",{day:"numeric",month:"short"}):'')+'</small></span></div><div><b>'+app+'</b><span>l’'+(app===1?'ha usata':'hanno usata')+' '+({oggi:"oggi",sett:"negli ultimi 7 giorni",trenta:"negli ultimi 30 giorni"})[MTK]+'<br><small>'+Math.round(app/tot*100)+'% di '+tot+' persone</small></span></div></div>'+
     L.map(r=>'<div class="mrow'+(r.k==="App installata"?" app":"")+'"><span>'+(ic[r.k]||"❔")+' '+esc(r.k)+'</span><b>'+r.n+' <small style="opacity:.6;font-weight:500">'+Math.round(r.n/tot*100)+'%</small></b><i><u style="width:'+Math.max(2,r.n/tot*100)+'%"></u></i></div>').join("")+
-    '<p class="leg">Persone diverse per come aprono il sito. Chi ha usato anche una sola volta l’app conta come app.</p>'+(NT?'<p class="leg" style="margin-top:6px">🔔 <b>'+NT.iscritti+'</b> con le notifiche attive · <a href="#" onclick="vai(\'noti\');return false">Notifiche e app ›</a></p>':'');
+    '<p class="leg">Persone diverse per come aprono il sito. Chi ha usato anche una sola volta l’app conta come app.</p>'+(NT?'<p class="leg" style="margin-top:6px">🔔 <b>'+NT.iscritti+'</b> con le notifiche attive · <a href="#" onclick="vai(\'noti\');return false">Notifiche e app ›</a> · <a href="#" onclick="document.getElementById(\'ntsh\').click();return false">📤 Condividi l’app</a></p>':'');
 }
 function azRender(T){
   if(!T)return;AZTD=T;const L=T[AZTK]||[],M={};L.forEach(r=>M[r.tipo]=+r.n);
