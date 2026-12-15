@@ -1391,6 +1391,7 @@ async function ntManda(prova){
   if(!prova&&!confirm("Mandare la notifica a "+(NT?NT.iscritti:0)+" persone?\n\n"+t))return;
   $("ntmsg").textContent="Invio…";
   try{const o=await ntApi({azione:prova?"prova":"invia",titolo:t,testo:$("ntte").value.trim(),url:ntUrl(),img:ntImg(),tipo:$("ntmod").value==="weekend"?"weekend":"manuale"});
+    if(!o.ok)throw new Error(o.errore||"Non inviata");
     $("ntmsg").textContent=prova?"🧪 Prova inviata a "+o.dest+(o.dest===1?" telefono":" telefoni")+": deve arrivare tra pochi secondi.":"🚀 Notifica in invio a "+o.dest+" persone. Sotto, in «Notifiche inviate», vedi quante arrivano e quante la aprono.";ntCarica();}
   catch(e){$("ntmsg").textContent="⚠️ "+e.message;}
 }

@@ -253,7 +253,7 @@ export class Diario extends DurableObject {
   async pushInvia(o) {
     this.pushTabelle();
     const solo = !!o.prova || !!o.uno, dest = o.uno ? this.sql.exec("SELECT id FROM push WHERE id=?", String(o.uno)).toArray() : this.sql.exec(solo ? "SELECT id FROM push WHERE adm=1" : "SELECT id FROM push").toArray();
-    if (!dest.length) return { ok: false, errore: solo ? "Nessun telefono per le prove: premi prima «Attiva le notifiche di prova su questo telefono»." : "Nessuno ha ancora attivato le notifiche." };
+    if (!dest.length) return { ok: false, errore: solo ? "Nessun telefono segnato per le prove (forse era quello dell’app del pannello che hai cancellato). In «Il tuo telefono per le prove» premi «Usa per le prove» sul tuo iPhone, oppure usa «Invia a tutti»." : "Nessun telefono iscritto alle notifiche in questo momento." };
     this.sql.exec("INSERT INTO pushinv(t,tipo,titolo,testo,url,img,dest) VALUES(?,?,?,?,?,?,?)", Date.now(), solo ? "prova" : (o.tipo || "manuale"), T(o.titolo).slice(0, 80), T(o.testo).slice(0, 220), "", T(o.img).slice(0, 300), dest.length);
     const id = this.sql.exec("SELECT last_insert_rowid() id").one().id;
     let u = T(o.url) || "/"; if (!/^\//.test(u)) u = "/";
