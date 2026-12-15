@@ -188,6 +188,16 @@ section.tab{display:none}section.tab.on{display:block}
 
 .azt{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}.azt button{font:inherit;font-size:.82em;padding:5px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:transparent;color:inherit;cursor:pointer}.azt button.on{background:#f5c518;color:#111;border-color:#f5c518;font-weight:700}
 .mtot{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 10px}.mtot>div{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:8px 10px;min-width:0}.mtot b{display:block;font-size:1.9em;line-height:1.05;color:#4ade80}.mtot>div+div b{color:#f5c518}.mtot span{font-size:.82em;opacity:.85}.mtot small{opacity:.65}
+.ntc{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px;margin:14px 0}.ntc h3{margin:0 0 8px;font-size:1.05rem}.ntc label[hidden]{display:none!important}.ntc label{display:block;margin:0 0 10px;font-weight:600}
+.ntck{display:flex!important;gap:8px;align-items:center;flex-wrap:wrap;font-weight:500!important}.ntck input[type=checkbox]{width:20px;height:20px;margin:0;flex:0 0 auto}
+.ntl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}.ntl b{font-size:1.15rem;color:var(--y);margin-right:4px}
+.ntb{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.ntprev{margin:12px 0 0;display:flex;gap:10px;align-items:flex-start;background:rgba(255,255,255,.08);border-radius:16px;padding:10px 12px;max-width:420px}.ntprev img.ic{width:38px;height:38px;border-radius:9px;flex:0 0 auto}.ntprev div{min-width:0;flex:1}.ntprev b{display:block;font-size:.92rem}.ntprev span{display:block;font-size:.86rem;opacity:.85;line-height:1.3}.ntprev small{float:right;opacity:.6;font-size:.72rem;font-weight:500}.ntprev img.big{display:block;width:100%;max-height:180px;object-fit:cover;border-radius:10px;margin-top:8px}
+.ntpr{margin-top:10px}.ntfun{display:grid;gap:6px;margin-top:6px}.ntfun div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center}.ntfun span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ntfun i{grid-column:1/-1;height:8px;border-radius:5px;background:rgba(255,255,255,.08);overflow:hidden;display:block}.ntfun i u{display:block;height:100%;background:var(--y);border-radius:5px}.ntfun .g u{background:var(--g)}
+.ntbar{display:flex;align-items:flex-end;gap:3px;height:70px;margin-top:8px}.ntbar i{flex:1;background:var(--g);border-radius:3px 3px 0 0;min-height:2px;opacity:.85}.ntbar i.z{background:rgba(255,255,255,.12)}
+.ntore{display:flex;align-items:flex-end;gap:2px;height:110px;margin-top:8px;padding-bottom:18px}.ntore i{flex:1;position:relative;background:rgba(255,255,255,.28);border-radius:3px 3px 0 0;min-height:3px}.ntore i.b{background:var(--y)}.ntore i.g{background:var(--g)}.ntore i span{white-space:nowrap;position:absolute;bottom:-17px;left:50%;transform:translateX(-50%);font-size:.66rem;color:var(--muted);font-style:normal}.ntore.gg{height:80px}.ntore.gg i{background:var(--y);opacity:.8}
+.ntinv{border-top:1px solid var(--line);padding:10px 0}.ntinv:first-child{border-top:0}.ntinv b{display:block}.ntinv .q{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:.85rem;color:var(--muted);margin-top:4px}.ntinv .q em{font-style:normal;color:var(--ink);font-weight:700}
+.ntg2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
 .mrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08)}.mrow span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mrow i{grid-column:1/-1;display:block;height:5px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden}.mrow i u{display:block;height:100%;background:#f5c518;border-radius:3px}.mrow.app i u{background:#4ade80}
 .azn{font-size:2.1em;font-weight:800;line-height:1;margin:2px 0 10px}.azn small{font-size:.42em;font-weight:500;opacity:.7;margin-left:6px}
 .azg{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:6px 14px}.azg div{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);min-width:0}.azg span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.azg b{flex:0 0 auto}
@@ -368,6 +378,7 @@ body.fs #feed{max-height:62vh}
         <button type="button" data-t="rep">📨 Report<span class="bd" id="bdrep"></span></button>
         <button type="button" data-t="social">📱 Social</button>
         <button type="button" data-t="ban">📣 Banner</button>
+        <button type="button" data-t="noti">🔔 Notifiche</button>
         <button type="button" data-t="ric">🤖 Ricerca<span class="bd" id="bdr" style="background:var(--g)"></span></button>
         <button type="button" data-t="link">🔗 Link</button>
       </nav>
@@ -384,7 +395,7 @@ body.fs #feed{max-height:62vh}
           <div class="vore"><div class="voh"><b>📅 Visite per giorno della settimana</b><span class="vot" id="vst"><button type="button" data-s="corrente" class="on">Questa settimana</button><button type="button" data-s="scorsa">Settimana scorsa</button><button type="button" data-s="media">Media</button></span></div>
           <div class="vsb" id="vsb" role="group" aria-label="Visite per giorno della settimana"></div><p class="vop" id="vsp"></p></div>
           <p class="leg" id="visl"></p></div>
-        <div class="pn" data-p="app" style="grid-area:app"><h3>📱 App o browser</h3><div class="azt" id="mtab"><button type="button" data-k="oggi" class="on">Oggi</button><button type="button" data-k="sett">7 giorni</button><button type="button" data-k="trenta">30 giorni</button></div><div id="mbox"><p class="leg">Carico…</p></div></div>
+        <div class="pn" data-p="app" style="grid-area:app"><h3>📱 App o browser<button type="button" data-vai="noti">Notifiche</button></h3><div class="azt" id="mtab"><button type="button" data-k="oggi" class="on">Oggi</button><button type="button" data-k="sett">7 giorni</button><button type="button" data-k="trenta">30 giorni</button></div><div id="mbox"><p class="leg">Carico…</p></div></div>
         <div class="pn" data-p="az" style="grid-area:az"><h3>🧮 Azioni totali<span class="topsn" id="azdal"></span></h3><div class="azt" id="aztab"><button type="button" data-k="oggi" class="on">Oggi</button><button type="button" data-k="sett">7 giorni</button><button type="button" data-k="trenta">30 giorni</button><button type="button" data-k="tot">Da sempre</button></div><div id="azbox"><p class="leg">Carico…</p></div></div>
         <div class="pn" data-p="sera" style="grid-area:sera"><h3>🌙 Stasera <span id="seran"></span><button type="button" data-vai="eventi" data-g="0">Vedi tutti</button></h3><div class="sera" id="sera"></div></div>
         <div class="pn" data-p="gg" style="grid-area:gg"><h3>📆 Prossimi 14 giorni</h3><div class="gg" id="giorni"></div>
@@ -457,6 +468,31 @@ body.fs #feed{max-height:62vh}
       <p class="m">Due spazi pubblicitari sul sito: la <b>locandina sponsor nella vetrina</b> in alto e la <b>card tra gli eventi</b>. Senza sponsor mostrano «Aggiungi il tuo banner pubblicitario» e portano ai tuoi messaggi Instagram. Una vista conta quando il banner resta sullo schermo almeno 1–1,5 secondi, una volta per visita; un clic quando qualcuno lo tocca. I numeri si aggiornano in diretta.</p>
       <div id="ban"></div>
     </section>
+    <section class="tab st" data-t="noti" id="notibox">
+      <h2 style="margin-top:0">🔔 Notifiche e app</h2>
+      <p class="m">Qui vedi quante persone scaricano e usano l’app, chi ha attivato le notifiche, e mandi le notifiche (a mano o in automatico il venerdì con il programma del weekend). I numeri si aggiornano in diretta.</p>
+      <div id="ntnum"><p class="leg">Carico…</p></div>
+      <div class="ntc"><h3>🔗 Link per scaricare l’app</h3><p class="leg">Mettilo nella bio di Instagram, nelle storie e nei messaggi: apre il sito con le istruzioni per installare l’app (su Android c’è il pulsante «Installa ora», su iPhone i 3 passaggi in Safari).</p>
+        <div class="ntl"><b>serateirpinia.it/app</b><button type="button" class="btn o" id="ntcp">Copia</button><button type="button" class="btn o" id="ntsh" hidden>Condividi</button><a class="btn o" href="/app" target="_blank" rel="noopener">Apri</a></div></div>
+      <div class="ntc"><h3>✉️ Invia una notifica</h3>
+        <label>Modello<select id="ntmod"><option value="">Scrivo io</option><option value="weekend">🎉 Programma del weekend</option><option value="stasera">🌙 Stasera in Irpinia</option><option value="evento">📌 Un evento</option></select></label>
+        <label id="ntevl" hidden>Evento<select id="ntev"></select></label>
+        <label>Titolo <span class="leg" id="ntcti"></span><input id="ntti" maxlength="80" placeholder="Es. 🎉 Il weekend in Irpinia"></label>
+        <label>Testo <span class="leg" id="ntcte"></span><textarea id="ntte" maxlength="220" style="min-height:70px" placeholder="Es. Concerti, DJ set e sagre da venerdì a domenica: tocca per vederli tutti 👉"></textarea></label>
+        <label>Quando la toccano si apre<select id="ntur"><option value="/weekend">Le serate del weekend</option><option value="/stasera">Le serate di stasera</option><option value="/">La home</option><option value="/mappa">La mappa</option><option value="ev">L’evento scelto</option></select></label>
+        <label class="ntck"><input type="checkbox" id="ntim"> Mostra la locandina nella notifica <span class="leg">(su Android; l’iPhone mostra solo l’icona)</span></label>
+        <div class="ntprev" id="ntprev"></div>
+        <div class="ntb"><button type="button" class="btn o" id="ntprova">📱 Prova solo sul mio telefono</button><button type="button" class="btn" id="ntinvia">🚀 Invia a tutti</button></div>
+        <p class="leg" id="ntmsg"></p>
+        <div class="ntpr" id="ntpr"></div>
+      </div>
+      <div class="ntc"><h3>⏰ Notifiche automatiche</h3>
+        <label class="ntck"><input type="checkbox" id="ntauto"> Ogni <b>venerdì</b> manda il programma del weekend alle <select id="ntora" style="display:inline-block;width:auto;margin:0 4px"></select></label>
+        <p class="leg" id="ntautol"></p>
+        <div class="ntprev" id="ntwk"></div>
+      </div>
+      <div class="ntc"><h3>📜 Notifiche inviate</h3><div id="ntinv"><p class="leg">Ancora nessuna.</p></div></div>
+    </section>
     <section class="tab st" data-t="rep" id="repbox">
       <h2 style="margin-top:0">📨 Report per gli organizzatori <span id="repn" class="leg"></span></h2>
       <p class="m">Quando un evento finisce compare qui con i suoi numeri. Copia il testo o scarica l’immagine e mandali a chi l’ha organizzato (WhatsApp, Instagram, email), poi premi <b>Segna come inviato</b>.</p>
@@ -496,6 +532,7 @@ body.fs #feed{max-height:62vh}
   <button type="button" data-t="stat">📊 Statistiche</button>
   <button type="button" data-t="social">📱 Social e storie</button>
   <button type="button" data-t="ban">📣 Banner sponsor</button>
+  <button type="button" data-t="noti">🔔 Notifiche e app</button>
   <button type="button" data-t="ric">🤖 Ricerca del mattino</button>
   <button type="button" data-t="link">🔗 Link utili</button>
   <button type="button" class="r" id="esci2">Esci dal pannello</button>
@@ -724,7 +761,7 @@ function vai(t){
   document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));
   const prin=["home","prop","eventi","nuovo"].includes(t)?t:"altro";document.querySelectorAll("#bnav button").forEach(b=>b.classList.toggle("on",b.dataset.t===prin));
   document.querySelectorAll("section.tab").forEach(x=>x.classList.toggle("on",x.dataset.t===t));
-  localStorage.setItem("si_tab",t);if(t==="stat")statistiche(STAT);if(t==="rep")report();
+  localStorage.setItem("si_tab",t);if(t==="stat")statistiche(STAT);if(t==="rep")report();if(t==="noti"){ntCarica();ntEvSel();}
   window.scrollTo({top:0});
 }
 $("tabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{if(b.dataset.t==="eventi"&&GIORNO!==null){GIORNO=null;giorni();lista();}vai(b.dataset.t);});
@@ -1112,7 +1149,7 @@ async function carica(){
 }
 async function entra(){
   $("lerr").textContent="";
-  try{await carica();localStorage.setItem("si_admin",PW);$("login").hidden=true;$("app").hidden=false;
+  try{await carica();ntCarica();localStorage.setItem("si_admin",PW);$("login").hidden=true;$("app").hidden=false;
     try{const prima=JSON.parse(localStorage.getItem("si_snap")||"null");if(prima)feedDiff(prima,STAT,"prima");}catch(_){}
     localStorage.setItem("si_snap",JSON.stringify(STAT));feedRender(0);diario().then(wsConnetti);ULT=Date.now();
     const t=localStorage.getItem("si_tab");if(t&&document.querySelector('section.tab[data-t="'+t+'"]'))vai(t);}
@@ -1209,6 +1246,112 @@ const AZTN={pagina:"📄 Pagine aperte",scorri:"↕️ Scorrimenti",esci:"🚪 U
 const AZTG=[["Pagine e navigazione",["pagina","scorri","esci","app"]],["Locandine",["locandina","zoom","chiudi","vetrina"]],["Azioni sugli eventi",["portami","condividi","salva","calendario","instagram","scarica"]],["Ricerche e filtri",["cerca","filtro","data","zona"]],["Pulsanti e altro",null]];
 let AZTK="oggi",AZTD=null;
 document.querySelectorAll("#aztab button").forEach(b=>b.onclick=()=>{AZTK=b.dataset.k;document.querySelectorAll("#aztab button").forEach(x=>x.classList.toggle("on",x===b));azRender(AZTD);});
+
+/* ===== Notifiche e app ===== */
+let NT=null,NTW=null,NTT=0;
+const ntApi=async(c)=>{const r=await fetch("/api/admin/push",{method:c?"POST":"GET",headers:Object.assign({authorization:"Bearer "+PW},c?{"content-type":"application/json"}:{}),body:c?JSON.stringify(c):undefined});const o=await r.json().catch(()=>({}));if(!r.ok)throw new Error(o.errore||"Errore");return o;};
+async function ntCarica(){try{const o=await ntApi();NT=o.stat;NTW=o.weekend;ntRender();if(MTD)mRender(MTD);}catch(e){}}
+function ntPiu(){clearTimeout(NTT);NTT=setTimeout(ntCarica,800);}
+const ntN=n=>(+n||0).toLocaleString("it-IT");
+const ntV=(k,f)=>{const v=NT&&NT.voci&&NT.voci[k];return v?(f?v[f]:v):(f?0:{oggi:0,sett:0,trenta:0,tot:0,persone:0});};
+function ntRender(){
+  if(!NT)return;const S=NT;
+  const scar=ntV("app:clic Scarica l’app"),istr=ntV("app:istruzioni mostrate"),link=ntV("app:link app aperto"),inst=ntV("app:app installata"),acc=ntV("app:installazione accettata");
+  const nsi=ntV("notifiche:attivate"),nno=ntV("notifiche:rifiutate"),psi=ntV("app:posizione attivata"),pno=ntV("app:posizione rifiutata"),benv=ntV("app:benvenuto mostrato");
+  const card=(t,n,sub)=>'<div class="vc"><div class="t">'+t+'</div><div class="n">'+n+'</div><small>'+sub+'</small></div>';
+  let h='<div class="visg">'+
+    card("📲 Persone con l’app",ntN(S.app.tot),"+"+S.app.oggi+" oggi · +"+S.app.sett+" in 7 giorni"+(S.app.dal?"<br>contate dal "+new Date(S.app.dal+"T12:00").toLocaleDateString("it-IT",{day:"numeric",month:"short"}):""))+
+    card("🔔 Notifiche attive",ntN(S.iscritti),"+"+S.nuovi.oggi+" oggi · +"+S.nuovi.sett+" in 7 giorni<br>"+(S.app.tot?Math.round(S.iscritti/Math.max(1,S.app.tot)*100)+"% di chi ha l’app":""))+
+    card("⬇️ Clic su «Scarica l’app»",ntN(scar.tot),scar.persone+" persone · "+scar.oggi+" oggi")+
+    card("✅ Installazioni confermate",ntN(Math.max(inst.persone,acc.persone)),"solo Android lo comunica<br>(su iPhone si conta quando aprono l’app)")+
+    card("🔗 Aperture del link /app",ntN(link.tot),link.persone+" persone · "+link.oggi+" oggi")+
+    card("🚫 Notifiche tolte",ntN(S.tolti.tot),S.tolti.sett+" in 7 giorni<br>(app cancellata o notifiche spente)")+
+    '</div>';
+  // imbuto
+  const F=[["Hanno premuto «Scarica l’app» o aperto il link",Math.max(scar.persone,0)+link.persone,""],["Hanno visto le istruzioni",istr.persone,""],["Hanno l’app e l’hanno aperta",S.app.tot,"g"],["Hanno attivato le notifiche",S.iscritti,"g"]];
+  const mx=Math.max(1,...F.map(x=>x[1]));
+  h+='<div class="ntg2"><div class="ntc"><h3>🪜 Dal clic all’app</h3><div class="ntfun">'+F.map(([t,n,c])=>'<div class="'+c+'"><span>'+t+'</span><b>'+ntN(n)+'</b><i><u style="width:'+Math.max(2,n/mx*100)+'%"></u></i></div>').join("")+'</div><p class="leg" style="margin-top:8px">Persone diverse, da quando il conteggio è attivo. Chi aveva già l’app prima viene contato la prima volta che la riapre.</p></div>';
+  // dispositivi e permessi
+  const D=S.perDisp||[],td=Math.max(1,S.iscritti);
+  h+='<div class="ntc"><h3>📱 Chi riceve le notifiche</h3><div class="ntfun">'+(D.length?D.map(r=>'<div class="g"><span>'+({iPhone:"🍏 iPhone",iPad:"🍏 iPad",Android:"🤖 Android",Mac:"💻 Mac",Windows:"💻 Windows"}[r.disp]||r.disp)+'</span><b>'+r.n+' <small class="leg">'+Math.round(r.n/td*100)+'%</small></b><i><u style="width:'+Math.max(2,r.n/td*100)+'%"></u></i></div>').join(""):'<p class="leg">Ancora nessuno.</p>')+'</div>'+
+    '<p class="leg" style="margin-top:8px">Dall’app: <b>'+S.daApp+'</b> · dal browser: <b>'+(S.iscritti-S.daApp)+'</b> · telefoni di prova: <b>'+S.prova+'</b></p></div>';
+  h+='<div class="ntc"><h3>✋ Permessi nella finestra di benvenuto</h3><div class="ntfun">'+
+    [["Finestra di benvenuto vista",benv.persone,""],["🔔 Notifiche: sì",nsi.persone,"g"],["🔔 Notifiche: no",nno.persone,""],["📍 Posizione: sì",psi.persone,"g"],["📍 Posizione: no",pno.persone,""]].map(([t,n,c])=>{const m=Math.max(1,benv.persone,nsi.persone+nno.persone,psi.persone+pno.persone);return '<div class="'+c+'"><span>'+t+'</span><b>'+ntN(n)+'</b><i><u style="width:'+Math.max(2,n/m*100)+'%"></u></i></div>';}).join("")+'</div><p class="leg" style="margin-top:8px">La finestra compare solo dentro l’app, la prima volta che la aprono (se scelgono «Più tardi» torna dopo 3 giorni, al massimo 3 volte).</p></div>';
+  // ultimi 30 giorni
+  const G={},GN={};(S.appGiorni||[]).forEach(r=>G[r.g]=r.n);(S.giorni||[]).forEach(r=>{if(r.k==="notifiche:attivate")GN[r.g]=r.n;});
+  const L=[];for(let i=29;i>=0;i--){const d=new Date(Date.now()-i*864e5).toLocaleDateString("sv-SE",{timeZone:"Europe/Rome"});L.push(d);}
+  const m1=Math.max(1,...L.map(d=>G[d]||0)),m2=Math.max(1,...L.map(d=>GN[d]||0));
+  const bar=(M,m,t)=>'<div class="ntbar">'+L.map(d=>'<i class="'+(M[d]?"":"z")+'" style="height:'+Math.max(3,(M[d]||0)/m*100)+'%" title="'+new Date(d+"T12:00").toLocaleDateString("it-IT",{day:"numeric",month:"short"})+": "+(M[d]||0)+" "+t+'"></i>').join("")+'</div>';
+  h+='<div class="ntc"><h3>📈 Ultimi 30 giorni</h3><p class="leg">Nuove persone che hanno aperto l’app</p>'+bar(G,m1,"nuove persone")+'<p class="leg" style="margin-top:10px">Notifiche attivate</p>'+bar(GN,m2,"attivate")+'</div></div>';
+  // orari
+  const O=S.orari||{ore:[],gg:[],vis:[],not:[],tot:0},src=O.tot>=5?O.ore:O.vis,mo=Math.max(1,...src),best=[...src.keys()].sort((a,b)=>src[b]-src[a]).filter(i=>src[i]).slice(0,3).sort((a,b)=>a-b);
+  const GGN=["lun","mar","mer","gio","ven","sab","dom"],mg=Math.max(1,...(O.gg||[]));
+  h+='<div class="ntc"><h3>🕒 Quando aprono l’app</h3><p class="leg">'+(O.tot>=5?'Aperture dell’app per ora del giorno, ultimi 30 giorni ('+O.tot+' aperture).':'Ci sono ancora poche aperture dall’app: per ora il grafico mostra <b>le visite al sito</b> per ora, che seguono le stesse abitudini. Si aggiorna da solo.')+'</p>'+
+    '<div class="ntore">'+src.map((n,i)=>'<i class="'+(best.includes(i)?"b":"")+'" style="height:'+Math.max(3,n/mo*100)+'%" title="'+i+':00 – '+(i+1)+':00: '+n+'"><span>'+(i%3===0?i:"")+'</span></i>').join("")+'</div>'+
+    (best.length?'<p style="margin:10px 0 0">💡 <b>Orari migliori per mandare una notifica:</b> '+best.map(i=>i+":00").join(", ")+' <span class="leg">(le barre gialle)</span>. Manda la notifica poco prima, così la vedono quando prendono il telefono.</p>':'')+
+    (O.tot>=5?'<p class="leg" style="margin-top:12px">Per giorno della settimana</p><div class="ntore gg">'+O.gg.map((n,i)=>'<i style="height:'+Math.max(3,n/mg*100)+'%" title="'+GGN[i]+': '+n+'"><span>'+GGN[i]+'</span></i>').join("")+'</div>':'')+
+    (O.not&&O.not.some(x=>x)?'<p class="leg" style="margin-top:12px">Quando toccano le notifiche</p><div class="ntore"><!--n-->'+O.not.map((n,i)=>'<i class="g" style="height:'+Math.max(3,n/Math.max(1,...O.not)*100)+'%" title="'+i+':00: '+n+' aperte"><span>'+(i%3===0?i:"")+'</span></i>').join("")+'</div>':'')+'</div>';
+  h+='<div class="ntc"><h3>🧪 Il tuo telefono per le prove</h3><p class="leg">Le prove arrivano solo ai telefoni attivati qui. Su iPhone il pannello deve essere aperto <b>dall’icona sulla schermata Home</b> (non da Safari).</p><div class="ntb"><button type="button" class="btn o" id="ntme">🔔 Attiva le notifiche di prova su questo telefono</button></div><p class="leg" id="ntmel">'+(S.prova?"Telefoni di prova attivi: "+S.prova:"Nessun telefono di prova attivo.")+'</p></div>';
+  $("ntnum").innerHTML=h;
+  $("ntme").onclick=ntMe;
+  $("ntinvia").textContent="🚀 Invia a tutti ("+S.iscritti+")";
+  // automatiche
+  $("ntauto").checked=!!S.auto.weekend;$("ntora").value=String(S.auto.ora||17);
+  $("ntautol").textContent=(S.auto.weekend?"Attiva: venerdì alle "+(S.auto.ora||17)+":00 parte da sola a tutti.":"Disattivata.")+(S.auto.ultimo?" Ultimo invio automatico: "+new Date(S.auto.ultimo+"T12:00").toLocaleDateString("it-IT",{weekday:"long",day:"numeric",month:"long"})+".":"");
+  $("ntwk").innerHTML=NTW?ntAnte(NTW.titolo,NTW.testo,NTW.img,"venerdì"):'<p class="leg">Per il prossimo weekend non ci sono ancora eventi: la notifica automatica non parte se il weekend è vuoto.</p>';
+  // storico
+  const TIPO={manuale:"✉️ A mano",weekend:"🎉 Weekend",prova:"🧪 Prova"};
+  $("ntinv").innerHTML=(S.invii||[]).length?S.invii.map(x=>{const pc=(a,b)=>b?" ("+Math.round(a/b*100)+"%)":"";
+    return '<div class="ntinv"><b>'+esc(x.titolo)+'</b><span class="leg">'+TIPO[x.tipo]+" · "+new Date(x.t).toLocaleString("it-IT",{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})+(x.fine?"":" · ⏳ in invio…")+'</span>'+(x.testo?'<div class="leg" style="margin-top:2px">'+esc(x.testo)+'</div>':'')+
+      '<div class="q"><span>👥 destinatari <em>'+x.dest+'</em></span><span>📬 consegnate <em>'+x.ok+'</em></span><span>👀 arrivate sul telefono <em>'+x.viste+'</em>'+pc(x.viste,x.ok)+'</span><span>👆 aperte <em>'+x.aperte+'</em>'+pc(x.aperte,x.ok)+'</span>'+(x.ko?'<span>⚠️ non consegnate <em>'+x.ko+'</em></span>':'')+'</div></div>';}).join(""):'<p class="leg">Ancora nessuna notifica inviata.</p>';
+  ntPrev();
+}
+const ntAnte=(t,b,img,quando)=>'<img class="ic" src="/icon-192.png" alt=""><div><b>'+esc(t||"Titolo")+'<small>'+(quando||"adesso")+'</small></b><span>'+esc(b||"")+'</span>'+(img?'<img class="big" src="'+esc(img)+'" alt="">':'')+'</div>';
+function ntEvSel(){const V=vivi().filter(e=>(e.e||e.s)>=new Date().toLocaleDateString("sv-SE",{timeZone:"Europe/Rome"})).sort((a,b)=>a.s<b.s?-1:1);
+  $("ntev").innerHTML=V.map(e=>'<option value="'+esc(e.im)+'">'+esc(new Date(e.s+"T12:00").toLocaleDateString("it-IT",{day:"numeric",month:"short"})+" · "+e.n+" ("+e.z+")")+'</option>').join("");}
+const ntEv=()=>vivi().find(e=>e.im===$("ntev").value);
+const ntLink=e=>e?(e.src?"/?e="+encodeURIComponent(e.id||e.im):"/eventi/"+e.im):"/";
+function ntUrl(){const v=$("ntur").value;return v==="ev"?ntLink(ntEv()):v;}
+function ntImg(){if(!$("ntim").checked)return "";const v=$("ntmod").value;if(v==="weekend"&&NTW)return NTW.img;const e=$("ntur").value==="ev"||v==="evento"?ntEv():null;return e?img(e):"";}
+function ntPrev(){$("ntprev").innerHTML=ntAnte($("ntti").value,$("ntte").value,ntImg());$("ntcti").textContent=$("ntti").value.length+"/80";$("ntcte").textContent=$("ntte").value.length+"/220";}
+function ntModello(){
+  const v=$("ntmod").value;$("ntevl").hidden=v!=="evento";
+  if(v==="weekend"){if(NTW){$("ntti").value=NTW.titolo;$("ntte").value=NTW.testo;$("ntim").checked=true;}else{$("ntti").value="🎉 Il weekend in Irpinia";$("ntte").value="";}$("ntur").value="/weekend";}
+  else if(v==="stasera"){const oggi=new Date().toLocaleDateString("sv-SE",{timeZone:"Europe/Rome"});const L=vivi().filter(e=>e.s<=oggi&&(e.e||e.s)>=oggi);
+    $("ntti").value="🌙 Stasera in Irpinia: "+L.length+(L.length===1?" evento":" eventi");$("ntte").value=L.slice(0,3).map(e=>e.n).join(" · ")+(L.length>3?" e altri "+(L.length-3):"")+". Tocca per vederli 👉";$("ntur").value="/stasera";$("ntim").checked=false;}
+  else if(v==="evento"){ntEvSel();const e=ntEv();if(e){$("ntti").value="📌 "+e.n;$("ntte").value=new Date(e.s+"T12:00").toLocaleDateString("it-IT",{weekday:"long",day:"numeric",month:"long"})+(e.h?" · "+e.h:"")+" · "+e.z+". Tocca per vedere la locandina 👉";}$("ntur").value="ev";$("ntim").checked=true;}
+  ntPrev();
+}
+async function ntManda(prova){
+  const t=$("ntti").value.trim();if(!t){$("ntmsg").textContent="Scrivi il titolo.";return;}
+  if(!prova&&!confirm("Mandare la notifica a "+(NT?NT.iscritti:0)+" persone?\n\n"+t))return;
+  $("ntmsg").textContent="Invio…";
+  try{const o=await ntApi({azione:prova?"prova":"invia",titolo:t,testo:$("ntte").value.trim(),url:ntUrl(),img:ntImg(),tipo:$("ntmod").value==="weekend"?"weekend":"manuale"});
+    $("ntmsg").textContent=prova?"🧪 Prova inviata a "+o.dest+(o.dest===1?" telefono":" telefoni")+": deve arrivare tra pochi secondi.":"🚀 Notifica in invio a "+o.dest+" persone. Sotto, in «Notifiche inviate», vedi quante arrivano e quante la aprono.";ntCarica();}
+  catch(e){$("ntmsg").textContent="⚠️ "+e.message;}
+}
+async function ntMe(){
+  const l=$("ntmel");
+  try{
+    if(!("serviceWorker" in navigator)||!("PushManager" in window)){l.textContent=/iPhone|iPad/.test(navigator.userAgent)?"Su iPhone apri il pannello dall’icona sulla schermata Home (Condividi › Aggiungi alla schermata Home), poi riprova da lì.":"Questo browser non supporta le notifiche.";return;}
+    const p=await Notification.requestPermission();if(p!=="granted"){l.textContent="Notifiche non permesse: riattivale dalle impostazioni del telefono.";return;}
+    const reg=await navigator.serviceWorker.register("/sw.js",{scope:"/"});await navigator.serviceWorker.ready;
+    let sub=await reg.pushManager.getSubscription();
+    if(!sub){const k=(await (await fetch("/api/push/chiave")).json()).k,r=atob(k.replace(/-/g,"+").replace(/_/g,"/")+"===".slice((k.length+3)%4)),u=new Uint8Array([...r].map(c=>c.charCodeAt(0)));sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u});}
+    await ntApi({azione:"iscrivi",sub:sub.toJSON(),app:matchMedia("(display-mode: standalone)").matches||navigator.standalone?1:0});
+    l.textContent="✅ Fatto: questo telefono riceve le prove. Premi «Prova solo sul mio telefono».";ntCarica();
+  }catch(e){l.textContent="⚠️ Non è stato possibile: "+(e.message||e);}
+}
+(function(){
+  for(let h=8;h<=22;h++)$("ntora").insertAdjacentHTML("beforeend",'<option value="'+h+'">'+h+':00</option>');
+  ["ntti","ntte"].forEach(i=>$(i).addEventListener("input",ntPrev));["ntur","ntim"].forEach(i=>$(i).addEventListener("change",ntPrev));
+  $("ntmod").onchange=ntModello;$("ntev").onchange=()=>{if($("ntmod").value==="evento")ntModello();else ntPrev();};
+  $("ntur").addEventListener("change",()=>{if($("ntur").value==="ev"){$("ntevl").hidden=false;if(!$("ntev").options.length)ntEvSel();}});
+  $("ntprova").onclick=()=>ntManda(true);$("ntinvia").onclick=()=>ntManda(false);
+  $("ntauto").onchange=$("ntora").onchange=async()=>{try{const o=await ntApi({azione:"auto",weekend:$("ntauto").checked,ora:+$("ntora").value});NT.auto=o.auto;ntRender();toast("Salvato");}catch(e){toast("⚠️ "+e.message);}};
+  $("ntcp").onclick=async()=>{try{await navigator.clipboard.writeText("https://serateirpinia.it/app");toast("Link copiato");}catch(e){prompt("Copia il link:","https://serateirpinia.it/app");}};
+  if(navigator.share){$("ntsh").hidden=false;$("ntsh").onclick=()=>navigator.share({title:"Serate Irpinia",text:"Scarica l’app di Serate Irpinia: tutte le serate dell’Irpinia 🎉",url:"https://serateirpinia.it/app"}).catch(()=>{});}
+})();
 let MTK="oggi",MTD=null;
 document.querySelectorAll("#mtab button").forEach(b=>b.onclick=()=>{MTK=b.dataset.k;document.querySelectorAll("#mtab button").forEach(x=>x.classList.toggle("on",x===b));mRender(MTD);});
 function mRender(D){
@@ -1217,7 +1360,7 @@ function mRender(D){
   const app=(L.find(r=>r.k==="App installata")||{n:0}).n,AT=D.appTot||{n:0};
   $("mbox").innerHTML='<div class="mtot"><div><b>'+AT.n+'</b><span>'+(AT.n===1?'persona ha':'persone hanno')+' l’app installata<br><small>in tutto'+(AT.dal?', dal '+new Date(AT.dal+"T12:00").toLocaleDateString("it-IT",{day:"numeric",month:"short"}):'')+'</small></span></div><div><b>'+app+'</b><span>l’'+(app===1?'ha usata':'hanno usata')+' '+({oggi:"oggi",sett:"negli ultimi 7 giorni",trenta:"negli ultimi 30 giorni"})[MTK]+'<br><small>'+Math.round(app/tot*100)+'% di '+tot+' persone</small></span></div></div>'+
     L.map(r=>'<div class="mrow'+(r.k==="App installata"?" app":"")+'"><span>'+(ic[r.k]||"❔")+' '+esc(r.k)+'</span><b>'+r.n+' <small style="opacity:.6;font-weight:500">'+Math.round(r.n/tot*100)+'%</small></b><i><u style="width:'+Math.max(2,r.n/tot*100)+'%"></u></i></div>').join("")+
-    '<p class="leg">Persone diverse per come aprono il sito. Chi ha usato anche una sola volta l’app conta come app.</p>';
+    '<p class="leg">Persone diverse per come aprono il sito. Chi ha usato anche una sola volta l’app conta come app.</p>'+(NT?'<p class="leg" style="margin-top:6px">🔔 <b>'+NT.iscritti+'</b> con le notifiche attive · <a href="#" onclick="vai(\'noti\');return false">Notifiche e app ›</a></p>':'');
 }
 function azRender(T){
   if(!T)return;AZTD=T;const L=T[AZTK]||[],M={};L.forEach(r=>M[r.tipo]=+r.n);
@@ -1337,6 +1480,7 @@ async function wsConnetti(){
       else if(m.riep&&DOK)diarioRender(0);
       if(m.avviso&&m.avviso.banner){try{bannerBump(m.avviso.banner);}catch(_){}}
       if(m.avviso&&Array.isArray(m.avviso.vt)){m.avviso.vt.forEach(im=>{(STAT[im]||(STAT[im]={})).vt=(STAT[im].vt||0)+1;});try{panoramica();tops();aggiornaMini();}catch(_){}}
+      if(m.avviso&&(m.avviso.pushstat||m.avviso.push)){if(m.avviso.push)toast(m.avviso.push);ntPiu();}
       if(m.avviso&&m.avviso.proposta){toast("📥 Nuova proposta: "+m.avviso.proposta);if(!occupato())carica();}
     };
     WS.onclose=()=>{WSOK=false;clearInterval(WSPING);WS=null;if(!$("app").hidden){setTimeout(wsConnetti,WSRIT);WSRIT=Math.min(WSRIT*2,30000);}};

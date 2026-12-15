@@ -9,7 +9,7 @@ const j = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: 
 const txt = (v, n) => String(v ?? "").replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, "").trim().slice(0, n);
 const dataOk = s => /^\d{4}-\d{2}-\d{2}$/.test(s) && !isNaN(Date.parse(s + "T00:00:00Z"));
 
-async function autorizzato(request, env) {
+export async function autorizzato(request, env) {
   const pw = env.ADMIN_PASSWORD || "";
   const dato = (request.headers.get("authorization") || "").replace(/^Bearer /, "");
   if (pw.length < 8 || !dato) return false;

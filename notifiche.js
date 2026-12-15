@@ -1,0 +1,85 @@
+/* Serate Irpinia: notifiche e posizione nell'app installata.
+   Solo dentro l'app (aperta dall'icona sulla schermata Home) compare, la prima volta, una finestra di benvenuto
+   con due pulsanti: attivare le notifiche (nuove serate e programma del weekend) e la posizione (mappa).
+   Sul sito nel browser non compare nulla. */
+(function () {
+  var inst = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+  var puoPush = "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
+  var LS = window.localStorage, ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  function sl(t, c) { try { window.siLog && window.siLog(t, c); } catch (e) {} }
+  function get(k) { try { return LS.getItem(k); } catch (e) { return null; } }
+  function set(k, v) { try { LS.setItem(k, v); } catch (e) {} }
+  function chiave(k) { var r = atob(k.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((k.length + 3) % 4)), u = new Uint8Array(r.length); for (var i = 0; i < r.length; i++) u[i] = r.charCodeAt(i); return u; }
+
+  // iscrive questo telefono alle notifiche (va chiamata dopo un tocco della persona)
+  async function iscrivi() {
+    var p = await Notification.requestPermission();
+    if (p !== "granted") { sl("notifiche", p === "denied" ? "rifiutate" : "non scelte"); return p; }
+    var reg = await navigator.serviceWorker.ready, s = await reg.pushManager.getSubscription();
+    if (!s) { var k = (await (await fetch("/api/push/chiave")).json()).k; s = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: chiave(k) }); }
+    await fetch("/api/push/iscrivi", { method: "POST", body: JSON.stringify({ sub: s.toJSON(), v: get("si_v") || "", app: inst ? 1 : 0 }) });
+    set("si_push", String(Date.now())); sl("notifiche", "attivate");
+    return "granted";
+  }
+  window.siNotifiche = iscrivi;
+
+  // chi ha già le notifiche attive: una volta al giorno si conferma l'iscrizione (se il telefono l'ha rinnovata)
+  if (puoPush && Notification.permission === "granted" && Date.now() - (+get("si_push") || 0) > 864e5) {
+    navigator.serviceWorker.ready.then(function (reg) { return reg.pushManager.getSubscription(); }).then(function (s) {
+      if (!s) return iscrivi();
+      set("si_push", String(Date.now()));
+      return fetch("/api/push/iscrivi", { method: "POST", body: JSON.stringify({ sub: s.toJSON(), v: get("si_v") || "", app: inst ? 1 : 0 }) });
+    }).catch(function () {});
+  }
+
+  if (!inst) return;
+  // finestra di benvenuto: la prima volta che si apre l'app; se si sceglie "Più tardi" torna dopo 3 giorni, al massimo 3 volte
+  var notOk = !puoPush || Notification.permission !== "default", fatto = get("si_benv") === "ok", volte = +get("si_benv_n") || 0;
+  var posOk = get("si_pos") === "ok";
+  if (fatto || volte >= 3 || Date.now() - (+get("si_benv_t") || 0) < 3 * 864e5 || (notOk && posOk)) return;
+
+  function mostra() {
+    if (document.querySelector("dialog[open]")) { setTimeout(mostra, 4000); return; }
+    var st = document.createElement("style");
+    st.textContent = "#benv{border:0;padding:0;background:transparent;max-width:min(440px,94vw);width:100%}#benv::backdrop{background:rgba(0,0,0,.75)}" +
+      "#benv .bx{background:#0B0F17;color:#fff;border:1.5px solid rgba(245,197,24,.45);border-radius:22px;padding:22px 20px 18px;font:inherit;text-align:center}" +
+      "#benv img{width:64px;height:64px;border-radius:16px}#benv h3{margin:10px 0 4px;font-size:1.35em}#benv .sub{opacity:.75;margin:0 0 14px}" +
+      "#benv .rg{display:flex;gap:12px;align-items:center;text-align:left;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:12px;margin:0 0 10px}" +
+      "#benv .rg .e{font-size:1.6em}#benv .rg div{flex:1;min-width:0}#benv .rg b{display:block}#benv .rg small{opacity:.75;line-height:1.3;display:block}" +
+      "#benv button{font:inherit;font-weight:800;border-radius:999px;border:0;cursor:pointer}#benv .rg button{background:#f5c518;color:#111;padding:9px 14px;flex:0 0 auto}" +
+      "#benv .rg button.ok{background:#4ade80}#benv .rg button:disabled{opacity:1}#benv .fine{margin-top:6px;background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.3);padding:10px 22px}";
+    document.head.appendChild(st);
+    var d = document.createElement("dialog"); d.id = "benv"; d.setAttribute("aria-label", "Benvenuto nell'app");
+    var rigaN = puoPush
+      ? '<div class="rg"><span class="e">🔔</span><div><b>Notifiche</b><small>Nuove serate e, ogni venerdì, il programma del weekend.</small></div><button type="button" data-n>Attiva</button></div>'
+      : '<div class="rg"><span class="e">🔔</span><div><b>Notifiche</b><small>' + (ios ? "Per riceverle aggiorna l’iPhone a iOS 16.4 o successivo." : "Questo telefono non le supporta.") + '</small></div></div>';
+    d.innerHTML = '<div class="bx"><img src="/icon-192.png" alt=""><h3>Benvenuto nell’app! 🎉</h3><p class="sub">Due tocchi e non ti perdi più una serata in Irpinia.</p>' + rigaN +
+      '<div class="rg"><span class="e">📍</span><div><b>Posizione</b><small>Sulla mappa vedi le serate vicino a te.</small></div><button type="button" data-p>Attiva</button></div>' +
+      '<button type="button" class="fine" data-f>Più tardi</button></div>';
+    document.body.appendChild(d);
+    var bn = d.querySelector("[data-n]"), bp = d.querySelector("[data-p]"), bf = d.querySelector("[data-f]");
+    function segna(b, ok, testo) { b.textContent = testo; b.className = ok ? "ok" : ""; b.disabled = ok; aggiorna(); }
+    function aggiorna() { var tutto = (!bn || bn.disabled) && bp.disabled; bf.textContent = tutto ? "Fatto ✓" : "Più tardi"; if (tutto) set("si_benv", "ok"); }
+    if (bn) {
+      if (Notification.permission === "granted") segna(bn, true, "Attive ✓");
+      else if (Notification.permission === "denied") { bn.outerHTML = '<small style="opacity:.75;max-width:120px">Bloccate: riattivale da Impostazioni › Notifiche</small>'; bn = null; }
+      if (bn && !bn.disabled) bn.onclick = function () {
+        bn.textContent = "…";
+        iscrivi().then(function (p) { if (p === "granted") segna(bn, true, "Attive ✓"); else segna(bn, false, p === "denied" ? "Bloccate" : "Attiva"); })
+          .catch(function () { segna(bn, false, "Riprova"); });
+      };
+    }
+    if (posOk) segna(bp, true, "Attiva ✓");
+    bp.onclick = function () {
+      if (!navigator.geolocation) { segna(bp, false, "Non disponibile"); return; }
+      bp.textContent = "…";
+      navigator.geolocation.getCurrentPosition(function () { set("si_pos", "ok"); sl("app", "posizione attivata"); segna(bp, true, "Attiva ✓"); },
+        function (e) { sl("app", "posizione rifiutata"); segna(bp, false, e && e.code === 1 ? "Bloccata" : "Riprova"); }, { timeout: 15000, maximumAge: 6e5 });
+    };
+    bf.onclick = function () { if (get("si_benv") !== "ok") { set("si_benv_t", String(Date.now())); set("si_benv_n", String(volte + 1)); } d.close(); d.remove(); };
+    d.addEventListener("cancel", function () { set("si_benv_t", String(Date.now())); set("si_benv_n", String(volte + 1)); });
+    sl("app", "benvenuto mostrato");
+    d.showModal();
+  }
+  if (document.readyState === "complete") setTimeout(mostra, 1500); else addEventListener("load", function () { setTimeout(mostra, 1500); });
+})();

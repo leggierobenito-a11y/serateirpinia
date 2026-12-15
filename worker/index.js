@@ -10,6 +10,7 @@ import { onRequest as home } from "./home.js";
 import { onRequest as dinamiche } from "./dinamiche.js";
 import { onRequestPost as stat } from "./stat.js";
 import { registra, diretta } from "./diario.js";
+import { pushApi, automatiche } from "./notifiche.js";
 export { Diario } from "./diario.js";
 
 const nonPermesso = () => new Response("Metodo non permesso", { status: 405 });
@@ -26,9 +27,14 @@ export default {
     if (p === "/api/diretta") return diretta(request, env);
     if (p === "/api/log") return m === "POST" ? registra(request, env) : nonPermesso();
     if (p === "/api/banner" || p.startsWith("/api/banner/img/")) return bannerApi(request, env, p);
+    if (p.startsWith("/api/push/") || p === "/api/admin/push") return pushApi(request, env, p);
+    // link da condividere per scaricare l'app: apre la home con le istruzioni per installarla
+    if (p === "/app" || p === "/app/" || p === "/scarica") return Response.redirect(url.origin + "/?installa=1", 302);
     if (p === "/api/stat") return m === "POST" ? stat(ctx) : nonPermesso();
     if (p === "/stasera" || p === "/weekend" || p === "/stasera/" || p === "/weekend/") return m === "GET" || m === "HEAD" ? dinamiche(ctx) : nonPermesso();
     if (p.startsWith("/api/") || p.startsWith("/dati/")) return new Response("Non trovato", { status: 404 });
     return home({ ...ctx, next: () => env.ASSETS.fetch(request) });
   },
+  // ogni ora: notifiche automatiche (programma del weekend il venerdì)
+  async scheduled(ev, env, ctx) { ctx.waitUntil(automatiche(env).catch(e => console.log("notifiche automatiche", e && e.message))); },
 };

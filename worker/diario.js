@@ -2,6 +2,7 @@
 // Anonimo: nessun IP, nessun nome; solo un codice a caso per visitatore, il tipo di dispositivo e la città approssimativa.
 // Vive in un Durable Object con SQLite (piano gratuito di Cloudflare). Si tengono gli ultimi 45 giorni.
 import { DurableObject } from "cloudflare:workers";
+import { nuoveChiavi, invia as pushInviaUno } from "./push.js";
 
 const GIORNI = 45;
 const oraRoma = t => +new Date(t).toLocaleString("en-GB", { timeZone: "Europe/Rome", hour: "2-digit", hourCycle: "h23" });
@@ -23,6 +24,7 @@ export function settimanaDa(R, oggi) {
   return { oggi: gSett(oggi), corrente, scorsa, media };
 }
 const T = s => String(s ?? "").replace(/[\u0000-\u001f]/g, " ").trim();
+const hashEp = async ep => { const h = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(String(ep)))); let o = ""; for (const x of h.slice(0, 12)) o += x.toString(16).padStart(2, "0"); return o; };
 
 export class Diario extends DurableObject {
   constructor(ctx, env) {
@@ -75,6 +77,7 @@ export class Diario extends DurableObject {
       r.t, r.v, r.s, r.tipo, r.cosa, r.pag, r.dett, r.disp, r.citta, r.fonte, r.info || null, r.im || null);
       r.id = this.sql.exec("SELECT last_insert_rowid() id").one().id;
       this.conta(r);
+      if (r.tipo === "app" || r.tipo === "notifiche") { this.pushTabelle(); this.sql.exec("INSERT INTO ev(g,k,n) VALUES(?,?,1) ON CONFLICT(g,k) DO UPDATE SET n=n+1", giornoRoma(r.t), (r.tipo + ":" + T(r.cosa)).slice(0, 60)); this.sql.exec("INSERT OR IGNORE INTO evp(k,v) VALUES(?,?)", (r.tipo + ":" + T(r.cosa)).slice(0, 60), r.v); }
       if (r.tipo === "pagina" && (r.fonte === "App" || /"app":"1"/.test(r.info || ""))) { this.sql.exec("INSERT OR IGNORE INTO app(v,primo) VALUES(?,?)", r.v, giornoRoma(r.t)); this._modi = null; }
     }
     // pulizia ogni tanto
@@ -202,10 +205,129 @@ export class Diario extends DurableObject {
     const righe = this.sql.exec(q, ...a).toArray();
     return { righe, riep: this.riepilogo(), ora: Date.now() };
   }
+  // ===== notifiche push =====
+  pushTabelle() {
+    if (this._pt) return; this._pt = 1;
+    // iscritti: un dispositivo per riga (adm = telefono della proprietaria, per le prove)
+    this.sql.exec("CREATE TABLE IF NOT EXISTS push(id TEXT PRIMARY KEY, ep TEXT, p256dh TEXT, auth TEXT, v TEXT, disp TEXT, app INTEGER DEFAULT 0, adm INTEGER DEFAULT 0, creato INTEGER, visto INTEGER, ok INTEGER DEFAULT 0, ko INTEGER DEFAULT 0)");
+    this.sql.exec("CREATE TABLE IF NOT EXISTS pushvia(id TEXT PRIMARY KEY, t INTEGER, perche TEXT, disp TEXT)");
+    this.sql.exec("CREATE TABLE IF NOT EXISTS pushinv(id INTEGER PRIMARY KEY AUTOINCREMENT, t INTEGER, tipo TEXT, titolo TEXT, testo TEXT, url TEXT, img TEXT, dest INTEGER DEFAULT 0, ok INTEGER DEFAULT 0, ko INTEGER DEFAULT 0, viste INTEGER DEFAULT 0, aperte INTEGER DEFAULT 0, fine INTEGER)");
+    this.sql.exec("CREATE TABLE IF NOT EXISTS pushcoda(inv INTEGER, id TEXT, PRIMARY KEY(inv,id))");
+    this.sql.exec("CREATE TABLE IF NOT EXISTS pushapre(inv INTEGER, id TEXT, tipo TEXT, PRIMARY KEY(inv,id,tipo))");
+    try { this.sql.exec("ALTER TABLE pushapre ADD COLUMN t INTEGER"); } catch (e) {}
+    // contatori per giorno di app e notifiche (clic su Scarica l'app, installazioni, permessi…) e persone diverse per ogni voce
+    this.sql.exec("CREATE TABLE IF NOT EXISTS ev(g TEXT, k TEXT, n INTEGER DEFAULT 0, PRIMARY KEY(g,k))");
+    this.sql.exec("CREATE TABLE IF NOT EXISTS evp(k TEXT, v TEXT, PRIMARY KEY(k,v))");
+  }
+  async pushChiavi() { let k = await this.ctx.storage.get("vapid"); if (!k) { k = await nuoveChiavi(); await this.ctx.storage.put("vapid", k); } return k; }
+  async pushPub() { return (await this.pushChiavi()).pub; }
+  async pushIscrivi(o) {
+    this.pushTabelle();
+    const id = await hashEp(o.ep), ora = Date.now(), c = this.sql.exec("SELECT adm FROM push WHERE id=?", id).toArray()[0];
+    this.sql.exec(`INSERT INTO push(id,ep,p256dh,auth,v,disp,app,adm,creato,visto) VALUES(?,?,?,?,?,?,?,?,?,?)
+      ON CONFLICT(id) DO UPDATE SET ep=excluded.ep, p256dh=excluded.p256dh, auth=excluded.auth, v=excluded.v, disp=excluded.disp, app=MAX(app,excluded.app), adm=MAX(adm,excluded.adm), visto=excluded.visto`,
+      id, o.ep, o.p256dh, o.auth, o.v, o.disp, o.app ? 1 : 0, o.adm ? 1 : 0, ora, ora);
+    this.sql.exec("DELETE FROM pushvia WHERE id=?", id);
+    if (!c) this.avvisa({ push: "🔔 Notifiche attivate da una persona (" + o.disp + (o.app ? ", app" : "") + ")" });
+    return { ok: true, nuovo: !c };
+  }
+  async pushTogli(ep, perche) {
+    this.pushTabelle();
+    const id = await hashEp(ep), r = this.sql.exec("SELECT disp FROM push WHERE id=?", id).toArray()[0];
+    if (r) { this.sql.exec("DELETE FROM push WHERE id=?", id); this.sql.exec("INSERT OR REPLACE INTO pushvia(id,t,perche,disp) VALUES(?,?,?,?)", id, Date.now(), perche || "disattivate", r.disp); }
+    return { ok: true };
+  }
+  async pushEvento(inv, tipo, ep) {
+    this.pushTabelle(); inv = +inv;
+    if (!inv || !["vista", "aperta"].includes(tipo)) return;
+    const id = ep ? await hashEp(ep) : "?" + Math.random();
+    const r = this.sql.exec("INSERT OR IGNORE INTO pushapre(inv,id,tipo,t) VALUES(?,?,?,?)", inv, id, tipo, Date.now());
+    if (r.rowsWritten) { this.sql.exec(tipo === "vista" ? "UPDATE pushinv SET viste=viste+1 WHERE id=?" : "UPDATE pushinv SET aperte=aperte+1 WHERE id=?", inv); this.avvisa({ pushstat: 1 }); }
+  }
+  // mette in coda una notifica per tutti (o solo per i dispositivi di prova); l'invio vero lo fa alarm() a gruppi di 40
+  async pushInvia(o) {
+    this.pushTabelle();
+    const solo = !!o.prova, dest = this.sql.exec(solo ? "SELECT id FROM push WHERE adm=1" : "SELECT id FROM push").toArray();
+    if (!dest.length) return { ok: false, errore: solo ? "Nessun telefono per le prove: premi prima «Attiva le notifiche di prova su questo telefono»." : "Nessuno ha ancora attivato le notifiche." };
+    this.sql.exec("INSERT INTO pushinv(t,tipo,titolo,testo,url,img,dest) VALUES(?,?,?,?,?,?,?)", Date.now(), solo ? "prova" : (o.tipo || "manuale"), T(o.titolo).slice(0, 80), T(o.testo).slice(0, 220), "", T(o.img).slice(0, 300), dest.length);
+    const id = this.sql.exec("SELECT last_insert_rowid() id").one().id;
+    let u = T(o.url) || "/"; if (!/^\//.test(u)) u = "/";
+    u += (u.includes("?") ? "&" : "?") + "n=" + id;
+    this.sql.exec("UPDATE pushinv SET url=? WHERE id=?", u, id);
+    for (const d of dest) this.sql.exec("INSERT OR IGNORE INTO pushcoda(inv,id) VALUES(?,?)", id, d.id);
+    await this.ctx.storage.setAlarm(Date.now() + 50);
+    return { ok: true, id, dest: dest.length };
+  }
+  async alarm() {
+    this.pushTabelle();
+    const k = await this.pushChiavi();
+    this.sql.exec("DELETE FROM pushcoda WHERE id NOT IN (SELECT id FROM push)");
+    const righe = this.sql.exec("SELECT c.inv, p.id, p.ep, p.p256dh, p.auth FROM pushcoda c JOIN push p ON p.id=c.id LIMIT 40").toArray();
+    const I = {}; for (const r of righe) if (!I[r.inv]) I[r.inv] = this.sql.exec("SELECT * FROM pushinv WHERE id=?", r.inv).one();
+    await Promise.all(righe.map(async r => {
+      const x = I[r.inv], res = await pushInviaUno(r, { id: x.id, t: x.titolo, b: x.testo, u: x.url, i: x.img }, k);
+      this.sql.exec("DELETE FROM pushcoda WHERE inv=? AND id=?", r.inv, r.id);
+      if (res.ok) { this.sql.exec("UPDATE pushinv SET ok=ok+1 WHERE id=?", r.inv); this.sql.exec("UPDATE push SET ok=ok+1 WHERE id=?", r.id); }
+      else {
+        this.sql.exec("UPDATE pushinv SET ko=ko+1 WHERE id=?", r.inv);
+        if (res.via) { const d = this.sql.exec("SELECT disp FROM push WHERE id=?", r.id).toArray()[0]; this.sql.exec("DELETE FROM push WHERE id=?", r.id); this.sql.exec("INSERT OR REPLACE INTO pushvia(id,t,perche,disp) VALUES(?,?,?,?)", r.id, Date.now(), "app tolta o notifiche spente dal telefono", d ? d.disp : ""); }
+        else this.sql.exec("UPDATE push SET ko=ko+1 WHERE id=?", r.id);
+      }
+    }));
+    const resto = this.sql.exec("SELECT COUNT(*) n FROM pushcoda").one().n;
+    if (resto) await this.ctx.storage.setAlarm(Date.now() + 1000);
+    this.sql.exec("UPDATE pushinv SET fine=? WHERE fine IS NULL AND id NOT IN (SELECT inv FROM pushcoda)", Date.now());
+    this.avvisa({ pushstat: 1 });
+  }
+  async pushAuto(nuove) {
+    let a = (await this.ctx.storage.get("pushauto")) || { weekend: true, ora: 17, ultimo: "" };
+    if (nuove) { a = Object.assign(a, nuove); await this.ctx.storage.put("pushauto", a); }
+    return a;
+  }
+  // quando le persone aprono l'app (ultimi 30 giorni): aperture per ora e per giorno della settimana, ora italiana;
+  // per confronto le visite al sito per ora, e a che ora vengono aperte le notifiche
+  pushOrari() {
+    const da = Date.now() - 30 * 864e5, ore = Array(24).fill(0), gg = Array(7).fill(0), vis = Array(24).fill(0), not = Array(24).fill(0), visti = new Set();
+    const dowRoma = t => (new Date(giornoRoma(t) + "T12:00:00Z").getUTCDay() + 6) % 7;
+    for (const r of this.sql.exec("SELECT t, s, fonte, info FROM log WHERE tipo='pagina' AND t >= ? AND (fonte='App' OR info LIKE '%\"app\":\"1\"%')", da)) {
+      const h = oraRoma(r.t), k = r.s + "|" + giornoRoma(r.t) + "|" + h; if (visti.has(k)) continue; visti.add(k);
+      ore[h]++; gg[dowRoma(r.t)]++;
+    }
+    for (const r of this.sql.exec("SELECT h, SUM(visite) n FROM ore WHERE g >= ? GROUP BY h", giornoRoma(da))) vis[r.h] = r.n;
+    for (const r of this.sql.exec("SELECT t FROM pushapre WHERE tipo='aperta' AND t >= ?", da)) not[oraRoma(r.t)]++;
+    return { ore, gg, vis, not, tot: visti.size };
+  }
+  async pushStat() {
+    this.pushTabelle();
+    const ora = Date.now(), uno = (q, ...b) => this.sql.exec(q, ...b).one(), oggi = giornoRoma(ora), g7 = giornoRoma(ora - 6 * 864e5), g30 = giornoRoma(ora - 29 * 864e5);
+    const inizio = g => Date.parse(g + "T00:00:00+01:00");
+    const conta = (k, da) => uno("SELECT COALESCE(SUM(n),0) n FROM ev WHERE k=? AND g>=?", k, da).n;
+    const voce = k => ({ oggi: conta(k, oggi), sett: conta(k, g7), trenta: conta(k, g30), tot: conta(k, "0000"), persone: uno("SELECT COUNT(*) n FROM evp WHERE k=?", k).n });
+    const voci = {}; for (const r of this.sql.exec("SELECT DISTINCT k FROM ev").toArray()) voci[r.k] = voce(r.k);
+    const appP = d => uno("SELECT COUNT(*) n FROM app WHERE primo>=?", d).n;
+    return {
+      chiave: !!(await this.ctx.storage.get("vapid")),
+      iscritti: uno("SELECT COUNT(*) n FROM push").n,
+      prova: uno("SELECT COUNT(*) n FROM push WHERE adm=1").n,
+      perDisp: this.sql.exec("SELECT disp, COUNT(*) n FROM push GROUP BY disp ORDER BY n DESC").toArray(),
+      daApp: uno("SELECT COUNT(*) n FROM push WHERE app=1").n,
+      nuovi: { oggi: uno("SELECT COUNT(*) n FROM push WHERE creato>=?", inizio(oggi)).n, sett: uno("SELECT COUNT(*) n FROM push WHERE creato>=?", inizio(g7)).n, trenta: uno("SELECT COUNT(*) n FROM push WHERE creato>=?", inizio(g30)).n },
+      tolti: { sett: uno("SELECT COUNT(*) n FROM pushvia WHERE t>=?", inizio(g7)).n, trenta: uno("SELECT COUNT(*) n FROM pushvia WHERE t>=?", inizio(g30)).n, tot: uno("SELECT COUNT(*) n FROM pushvia").n },
+      app: { tot: uno("SELECT COUNT(*) n FROM app").n, dal: uno("SELECT MIN(primo) g FROM app").g, oggi: appP(oggi), sett: appP(g7), trenta: appP(g30) },
+      voci,
+      giorni: this.sql.exec("SELECT g, k, n FROM ev WHERE g>=? ORDER BY g", g30).toArray(),
+      appGiorni: this.sql.exec("SELECT primo g, COUNT(*) n FROM app WHERE primo>=? GROUP BY primo ORDER BY primo", g30).toArray(),
+      invii: this.sql.exec("SELECT * FROM pushinv ORDER BY id DESC LIMIT 40").toArray(),
+      coda: uno("SELECT COUNT(*) n FROM pushcoda").n,
+      auto: await this.pushAuto(),
+      orari: this.pushOrari(),
+    };
+  }
+
 }
 
 // POST /api/log dal sito: [{tipo,cosa,pag,dett}], con v (visitatore) e s (visita) in testa
-const TIPI = ["pagina", "clic", "locandina", "cerca", "filtro", "data", "zona", "mappa", "condividi", "portami", "salva", "calendario", "instagram", "scarica", "link", "modulo", "zoom", "scorri", "app", "esci", "errore", "chiudi"];
+const TIPI = ["pagina", "clic", "locandina", "cerca", "filtro", "data", "zona", "mappa", "condividi", "portami", "salva", "calendario", "instagram", "scarica", "link", "modulo", "zoom", "scorri", "app", "esci", "errore", "chiudi", "notifiche"];
 export async function registra(request, env) {
   const ok = new Response(null, { status: 204 });
   if (!env.DIARIO) return ok;

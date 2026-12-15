@@ -36,6 +36,18 @@ const mini = e => { const s = e.src; if (!s) return "/locandine/min/" + e.im + "
 const card = e => '<a class="ev" data-im="' + esc(e.im) + '" href="' + link(e) + '"><img src="' + esc(mini(e)) + '" alt="" loading="lazy" decoding="async"' + (mini(e) === img(e) ? "" : ' onerror="this.onerror=null;this.src=\'' + esc(img(e)) + '\'"') + ' style="aspect-ratio:' + (e.ar || .75) + '">' +
   "<span><b>" + esc(e.n) + "</b><small>" + esc(quando(e)) + (e.h ? " · " + esc(e.h.length > 60 ? e.h.slice(0, 58) + "…" : e.h) : "") + "</small><small>" + esc(e.z) + " · " + esc(e.c) + "</small></span></a>";
 
+// eventi del prossimo weekend (per la notifica automatica del venerdì): {a, b, eventi} con le date in formato AAAA-MM-GG
+export async function eventiWeekend(env) {
+  const request = new Request(SITO + "/weekend");
+  const oggi = iso(new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Rome" }).format(new Date()));
+  const PRI = {"DJ set":0,"Serate e feste":0,"Sagre":0,"Concerti":1}, pri = e => PRI[e.c] ?? 2;
+  const dow = oggi.getUTCDay();
+  let a = dow === 0 ? piu(oggi, -2) : dow === 6 ? piu(oggi, -1) : piu(oggi, 5 - dow); if (a < oggi) a = oggi;
+  const b = dow === 0 ? oggi : piu(oggi, (7 - dow) % 7);
+  const L = (await tutti(request, env)).filter(e => tocca(e, a, b)).sort((x, y) => (y.top ? 1 : 0) - (x.top ? 1 : 0) || pri(x) - pri(y) || (!!(x.e && x.e !== x.s) - !!(y.e && y.e !== y.s)) || (x.s < y.s ? -1 : x.s > y.s ? 1 : 0));
+  return { a: fmt(a), b: fmt(b), eventi: L.map(e => ({ n: e.n, z: e.z, c: e.c, im: e.im, img: img(e), s: e.s, e: e.e || null })) };
+}
+
 export async function onRequest({ request, env }) {
   const url = new URL(request.url), quale = url.pathname.replace(/\/$/, "");
   const oggi = iso(new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Rome" }).format(new Date()));
