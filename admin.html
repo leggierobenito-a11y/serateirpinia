@@ -767,7 +767,7 @@ async function vivo(){
 setInterval(()=>{
   if(!ULT||$("app").hidden)return;const s=Math.round((Date.now()-ULT)/1000);
   if(!$("live").classList.contains("off"))$("livet").textContent=WSOK?"Live · in diretta":"Live · aggiornato "+(s<5?"ora":s<60?s+" s fa":Math.floor(s/60)+" min fa");
-  if(s>=60)vivo();
+  if(s>=(WSOK?300:60))vivo();
   if(document.body.classList.contains("fs"))$("ora").textContent=new Date().toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"});
 },1000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&ULT&&Date.now()-ULT>15e3)vivo();});

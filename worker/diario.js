@@ -44,7 +44,12 @@ export class Diario extends DurableObject {
     this.sql.exec("CREATE TABLE IF NOT EXISTS vis(v TEXT PRIMARY KEY, primo TEXT)");
     // persone che hanno aperto il sito almeno una volta dall'app installata (per sempre)
     this.sql.exec("CREATE TABLE IF NOT EXISTS app(v TEXT PRIMARY KEY, primo TEXT)");
-    try { for (const r of this.sql.exec("SELECT v, MIN(t) t, info, fonte FROM log WHERE tipo='pagina' AND (fonte='App' OR info LIKE '%\"app\":\"1\"%') GROUP BY v").toArray()) this.sql.exec("INSERT OR IGNORE INTO app(v,primo) VALUES(?,?)", r.v, giornoRoma(r.t)); } catch (e) {}
+    // una volta sola (non a ogni risveglio): recupera chi aveva già l'app dalle azioni registrate
+    this.sql.exec("CREATE TABLE IF NOT EXISTS meta(k TEXT PRIMARY KEY, v TEXT)");
+    if (!this.sql.exec("SELECT v FROM meta WHERE k='app_ok'").toArray().length) {
+      try { for (const r of this.sql.exec("SELECT v, MIN(t) t, info, fonte FROM log WHERE tipo='pagina' AND (fonte='App' OR info LIKE '%\"app\":\"1\"%') GROUP BY v").toArray()) this.sql.exec("INSERT OR IGNORE INTO app(v,primo) VALUES(?,?)", r.v, giornoRoma(r.t)); } catch (e) {}
+      this.sql.exec("INSERT OR REPLACE INTO meta(k,v) VALUES('app_ok','1')");
+    }
     // quante volte ogni locandina è stata vista nella vetrina della home (una volta per visita)
     this.sql.exec("CREATE TABLE IF NOT EXISTS vetrina(im TEXT PRIMARY KEY, n INTEGER DEFAULT 0)");
     // banner pubblicitari: viste e clic per giorno, spazio e sponsor
@@ -96,6 +101,25 @@ export class Diario extends DurableObject {
     }
     return righe.length;
   }
+  // statistiche delle locandine (prima stavano nel KV, che sul piano gratuito ha solo 1.000 scritture al giorno)
+  statTab() { if (this._st) return; this._st = 1; this.sql.exec("CREATE TABLE IF NOT EXISTS stat(im TEXT, a TEXT, n INTEGER DEFAULT 0, PRIMARY KEY(im,a))"); this.sql.exec("CREATE TABLE IF NOT EXISTS statu(im TEXT PRIMARY KEY, u TEXT)"); this.sql.exec("CREATE TABLE IF NOT EXISTS meta(k TEXT PRIMARY KEY, v TEXT)"); }
+  async statConta(per) {
+    this.statTab(); const u = new Date().toISOString().slice(0, 10);
+    for (const im in per) { for (const a in per[im]) this.sql.exec("INSERT INTO stat(im,a,n) VALUES(?,?,1) ON CONFLICT(im,a) DO UPDATE SET n=n+1", im, a); this.sql.exec("INSERT OR REPLACE INTO statu(im,u) VALUES(?,?)", im, u); }
+    return true;
+  }
+  async statTutte() {
+    this.statTab(); const o = {};
+    for (const r of this.sql.exec("SELECT im,a,n FROM stat").toArray()) (o[r.im] ||= {})[r.a] = r.n;
+    for (const r of this.sql.exec("SELECT im,u FROM statu").toArray()) if (o[r.im]) o[r.im].u = r.u;
+    return { stat: o, importate: !!this.sql.exec("SELECT v FROM meta WHERE k='stat_kv'").toArray().length };
+  }
+  // una volta sola: somma i numeri vecchi presi dal KV
+  async statImporta(vecchie) {
+    this.statTab(); if (this.sql.exec("SELECT v FROM meta WHERE k='stat_kv'").toArray().length) return false;
+    for (const im in vecchie) { const c = vecchie[im] || {}; for (const a in c) if (a !== "u" && a !== "vt" && Number.isFinite(+c[a])) this.sql.exec("INSERT INTO stat(im,a,n) VALUES(?,?,?) ON CONFLICT(im,a) DO UPDATE SET n=n+excluded.n", im, a, +c[a]); if (c.u) this.sql.exec("INSERT OR IGNORE INTO statu(im,u) VALUES(?,?)", im, String(c.u)); }
+    this.sql.exec("INSERT OR REPLACE INTO meta(k,v) VALUES('stat_kv','1')"); return true;
+  }
   async vetrina(ims) { for (const im of ims) this.sql.exec("INSERT INTO vetrina(im,n) VALUES(?,1) ON CONFLICT(im) DO UPDATE SET n=n+1", im); await this.avvisa({ vt: ims }); return ims.length; }
   async bannerConta(s, a, sp, g) { const col = a === "c" ? "c" : "v"; this.sql.exec("INSERT INTO banner(g,s,sp," + col + ") VALUES(?,?,?,1) ON CONFLICT(g,s,sp) DO UPDATE SET " + col + "=" + col + "+1", g, s, sp); await this.avvisa({ banner: { s, a: col, sp, g } }); }
   async bannerStat() { return this.sql.exec("SELECT g,s,sp,v,c FROM banner WHERE g >= date('now','-400 days') ORDER BY g").toArray(); }
@@ -134,7 +158,7 @@ export class Diario extends DurableObject {
   // quante persone usano l'app installata o un browser (da info delle pagine aperte), con cache di 60 s
   modi() {
     const ora = Date.now();
-    if (this._modi && ora - this._modi.t < 60e3) return this._modi.d;
+    if (this._modi && ora - this._modi.t < 600e3) return this._modi.d;
     const inizio = (g) => Date.parse(giornoRoma(ora - g * 864e5) + "T00:00:00+01:00");
     const q = (da) => {
       const c = {};
@@ -177,7 +201,16 @@ export class Diario extends DurableObject {
       },
     };
   }
+  // il riepilogo legge molte righe: si ricalcola al massimo ogni 30 secondi (il numero di chi è online invece è sempre fresco)
   riepilogo() {
+    const adesso = Date.now();
+    const online = (this.sql.exec("SELECT COUNT(DISTINCT v) n FROM log WHERE t > ?", adesso - 5 * 60e3).toArray()[0] || {}).n || 0;
+    if (this._rc && adesso - this._rc.t < 30e3) return Object.assign({}, this._rc.d, { online });
+    const d = this.riepilogoPieno();
+    this._rc = { t: adesso, d };
+    return Object.assign({}, d, { online });
+  }
+  riepilogoPieno() {
     const ora = Date.now(), rs = new Date(ora).toLocaleString("sv-SE", { timeZone: "Europe/Rome" });
     const off = Date.parse(rs.replace(" ", "T") + "Z") - ora, inizio = Date.parse(rs.slice(0, 10) + "T00:00:00Z") - off;
     const uno = (q2, ...b) => this.sql.exec(q2, ...b).toArray()[0] || {};
@@ -404,6 +437,18 @@ export async function avvisaPannello(env, o) { try { if (env.DIARIO) await env.D
 
 // viste nella vetrina della home: nel Durable Object (non nel KV, che ha poche scritture gratuite al giorno)
 export async function vetrinaConta(env, ims) { try { if (env.DIARIO && ims.length) await env.DIARIO.get(env.DIARIO.idFromName("sito")).vetrina(ims); } catch (e) {} }
+// statistiche delle locandine per il pannello: dal Diario; la prima volta importa quelle vecchie dal KV
+export async function statPannello(env) {
+  const kv = async () => { const st = {}; let cursor; do { const r = await env.SERATE.list({ prefix: "st:", cursor }); for (const k of r.keys) { if (k.metadata) st[k.name.slice(3)] = k.metadata; else { const v = await env.SERATE.get(k.name); if (v) st[k.name.slice(3)] = JSON.parse(v); } } cursor = r.list_complete ? null : r.cursor; } while (cursor); return st; };
+  if (!env.DIARIO) return kv();
+  const o = env.DIARIO.get(env.DIARIO.idFromName("sito"));
+  try {
+    let t = await o.statTutte();
+    if (!t.importate) { try { if (await o.statImporta(await kv())) t = await o.statTutte(); } catch (e) {} }
+    return t.stat;
+  } catch (e) { try { return await kv(); } catch (e2) { return {}; } }
+}
+export async function statConta(env, per) { if (!env.DIARIO) return false; try { await env.DIARIO.get(env.DIARIO.idFromName("sito")).statConta(per); return true; } catch (e) { return false; } }
 export async function vetrinaUnisci(env, stat) {
   try { if (!env.DIARIO) return; const V = await env.DIARIO.get(env.DIARIO.idFromName("sito")).vetrinaTutte(); for (const im in V) (stat[im] ||= {}).vt = V[im]; } catch (e) {}
 }

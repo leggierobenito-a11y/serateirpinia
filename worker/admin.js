@@ -1,4 +1,4 @@
-import { leggiDiario, biglietto, vetrinaUnisci } from "./diario.js";
+import { leggiDiario, biglietto, vetrinaUnisci, statPannello } from "./diario.js";
 import { leggiApprovati } from "./approvati.js";
 import { leggiLocandina } from "./leggi.js";
 import { impostazioni, bannerSalva, bannerStat, storico } from "./banner.js";
@@ -70,18 +70,7 @@ export async function onRequest({ request, env }) {
     if (new URL(request.url).searchParams.has("biglietto")) return j({ b: await biglietto(env) });
     // aggiornamento in diretta del pannello (ogni 30 secondi): solo statistiche e numero di proposte, con poche letture
     if (new URL(request.url).searchParams.has("vivo")) {
-      const stat = {};
-      let cursor;
-      do {
-        const r = await env.SERATE.list({ prefix: "st:", cursor });
-        await Promise.all(r.keys.map(async k => {
-          if (k.metadata) { stat[k.name.slice(3)] = k.metadata; return; }
-          const v = await env.SERATE.get(k.name); if (!v) return;
-          const c = JSON.parse(v); stat[k.name.slice(3)] = c;
-          await env.SERATE.put(k.name, v, { expiration: k.expiration, metadata: c }).catch(() => {}); // una volta sola: aggiunge i metadati alle statistiche vecchie
-        }));
-        cursor = r.list_complete ? null : r.cursor;
-      } while (cursor);
+      const stat = await statPannello(env);
       let np = null;
       if (new URL(request.url).searchParams.has("p")) { np = 0; let c2; do { const r = await env.SERATE.list({ prefix: "p:", cursor: c2 }); np += r.keys.length; c2 = r.list_complete ? null : r.cursor; } while (c2); }
       const nc = np == null ? null : (await candidati(env, request.url)).length;
@@ -96,13 +85,7 @@ export async function onRequest({ request, env }) {
       cursor = r.list_complete ? null : r.cursor;
     } while (cursor);
     proposte.sort((a, b) => a.creato < b.creato ? -1 : 1);
-    const stat = {};
-    cursor = undefined;
-    do {
-      const r = await env.SERATE.list({ prefix: "st:", cursor });
-      await Promise.all(r.keys.map(async k => { const v = await env.SERATE.get(k.name); if (v) stat[k.name.slice(3)] = JSON.parse(v); }));
-      cursor = r.list_complete ? null : r.cursor;
-    } while (cursor);
+    const stat = await statPannello(env);
     await vetrinaUnisci(env, stat);
     // resoconti della ricerca automatica del mattino (file dati/ricerca.json, non pubblico)
     let ricerca = null;

@@ -1,7 +1,7 @@
 // POST /api/stat: conta, per ogni locandina, quante volte viene aperta e quanti premono i pulsanti.
 // Il sito manda un solo pacchetto per visita (quando si chiude o si lascia la pagina).
 // I numeri si vedono in /admin.html e servono da mostrare ai locali che pagano la locandina fissata.
-import { vetrinaConta } from "./diario.js";
+import { vetrinaConta, statConta } from "./diario.js";
 const AZ = ["v", "pg", "nav", "shr", "cal", "ig", "sv", "dl", "vt"];
 export async function onRequestPost({ request, env }) {
   const ok = new Response(null, { status: 204 });
@@ -19,6 +19,8 @@ export async function onRequestPost({ request, env }) {
   }
   await vetrinaConta(env, [...vt].slice(0, 80));
   const ids = Object.keys(per).slice(0, 8);
+  const P = {}; for (const im of ids) P[im] = per[im];
+  if (ids.length && await statConta(env, P)) return ok;
   await Promise.all(ids.map(async im => {
     const k = "st:" + im;
     const c = JSON.parse(await env.SERATE.get(k) || "{}");
