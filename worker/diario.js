@@ -215,6 +215,9 @@ export class Diario extends DurableObject {
     this.sql.exec("CREATE TABLE IF NOT EXISTS pushcoda(inv INTEGER, id TEXT, PRIMARY KEY(inv,id))");
     this.sql.exec("CREATE TABLE IF NOT EXISTS pushapre(inv INTEGER, id TEXT, tipo TEXT, PRIMARY KEY(inv,id,tipo))");
     try { this.sql.exec("ALTER TABLE pushapre ADD COLUMN t INTEGER"); } catch (e) {}
+    try { this.sql.exec("ALTER TABLE push ADD COLUMN stato INTEGER"); } catch (e) {}
+    try { this.sql.exec("ALTER TABLE push ADD COLUMN st_t INTEGER"); } catch (e) {}
+    try { this.sql.exec("ALTER TABLE pushinv ADD COLUMN err TEXT"); } catch (e) {}
     // contatori per giorno di app e notifiche (clic su Scarica l'app, installazioni, permessi…) e persone diverse per ogni voce
     this.sql.exec("CREATE TABLE IF NOT EXISTS ev(g TEXT, k TEXT, n INTEGER DEFAULT 0, PRIMARY KEY(g,k))");
     this.sql.exec("CREATE TABLE IF NOT EXISTS evp(k TEXT, v TEXT, PRIMARY KEY(k,v))");
@@ -249,7 +252,7 @@ export class Diario extends DurableObject {
   // mette in coda una notifica per tutti (o solo per i dispositivi di prova); l'invio vero lo fa alarm() a gruppi di 40
   async pushInvia(o) {
     this.pushTabelle();
-    const solo = !!o.prova, dest = this.sql.exec(solo ? "SELECT id FROM push WHERE adm=1" : "SELECT id FROM push").toArray();
+    const solo = !!o.prova || !!o.uno, dest = o.uno ? this.sql.exec("SELECT id FROM push WHERE id=?", String(o.uno)).toArray() : this.sql.exec(solo ? "SELECT id FROM push WHERE adm=1" : "SELECT id FROM push").toArray();
     if (!dest.length) return { ok: false, errore: solo ? "Nessun telefono per le prove: premi prima «Attiva le notifiche di prova su questo telefono»." : "Nessuno ha ancora attivato le notifiche." };
     this.sql.exec("INSERT INTO pushinv(t,tipo,titolo,testo,url,img,dest) VALUES(?,?,?,?,?,?,?)", Date.now(), solo ? "prova" : (o.tipo || "manuale"), T(o.titolo).slice(0, 80), T(o.testo).slice(0, 220), "", T(o.img).slice(0, 300), dest.length);
     const id = this.sql.exec("SELECT last_insert_rowid() id").one().id;
@@ -271,6 +274,8 @@ export class Diario extends DurableObject {
     await Promise.all(righe.map(async r => {
       const x = I[r.inv], res = await pushInviaUno(r, { id: x.id, t: x.titolo, b: x.testo, u: x.url, i: x.img }, k);
       this.sql.exec("DELETE FROM pushcoda WHERE inv=? AND id=?", r.inv, r.id);
+      this.sql.exec("UPDATE push SET stato=?, st_t=? WHERE id=?", res.stato || 0, Date.now(), r.id);
+      if (!res.ok) { const e = JSON.parse(this.sql.exec("SELECT err FROM pushinv WHERE id=?", r.inv).one().err || "{}"); e[res.stato || 0] = (e[res.stato || 0] || 0) + 1; this.sql.exec("UPDATE pushinv SET err=? WHERE id=?", JSON.stringify(e), r.inv); }
       if (res.ok) { this.sql.exec("UPDATE pushinv SET ok=ok+1 WHERE id=?", r.inv); this.sql.exec("UPDATE push SET ok=ok+1 WHERE id=?", r.id); }
       else {
         this.sql.exec("UPDATE pushinv SET ko=ko+1 WHERE id=?", r.inv);
@@ -322,7 +327,7 @@ export class Diario extends DurableObject {
       chiave: !!(await this.ctx.storage.get("vapid")),
       iscritti: uno("SELECT COUNT(*) n FROM push").n,
       prova: uno("SELECT COUNT(*) n FROM push WHERE adm=1").n,
-      ultimi: this.sql.exec("SELECT id, disp, app, adm, creato, visto FROM push WHERE adm=1 OR id IN (SELECT id FROM push ORDER BY creato DESC LIMIT 8) ORDER BY adm DESC, creato DESC").toArray(),
+      ultimi: this.sql.exec("SELECT id, disp, app, adm, creato, visto, ok, ko, stato, st_t FROM push WHERE adm=1 OR id IN (SELECT id FROM push ORDER BY creato DESC LIMIT 8) ORDER BY adm DESC, creato DESC").toArray(),
       perDisp: this.sql.exec("SELECT disp, COUNT(*) n FROM push GROUP BY disp ORDER BY n DESC").toArray(),
       daApp: uno("SELECT COUNT(*) n FROM push WHERE app=1").n,
       nuovi: { oggi: uno("SELECT COUNT(*) n FROM push WHERE creato>=?", inizio(oggi)).n, sett: uno("SELECT COUNT(*) n FROM push WHERE creato>=?", inizio(g7)).n, trenta: uno("SELECT COUNT(*) n FROM push WHERE creato>=?", inizio(g30)).n },

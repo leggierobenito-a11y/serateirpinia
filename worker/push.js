@@ -54,6 +54,7 @@ export async function invia(sub, dati, chiavi) {
       headers: { Authorization: await vapid(sub.ep, chiavi), TTL: "86400", Urgency: "normal", "Content-Encoding": "aes128gcm", "Content-Type": "application/octet-stream" },
       body: corpo,
     });
+    if (r.status >= 300) console.log("push rifiutata", r.status, new URL(sub.ep).host, (await r.text().catch(() => "")).slice(0, 200));
     return { ok: r.status >= 200 && r.status < 300, via: r.status === 404 || r.status === 410, stato: r.status };
-  } catch (e) { return { ok: false, via: false, stato: 0 }; }
+  } catch (e) { console.log("push errore", e && e.message); return { ok: false, via: false, stato: 0 }; }
 }

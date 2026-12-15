@@ -88,6 +88,7 @@ export async function pushApi(request, env, p) {
     if (q.azione === "iscrivi") return iscrivi(env, q, ua, true);
     if (q.azione === "provaSi") return j(await o.pushProva(q.id, !!q.on));
     if (q.azione === "rimuovi") return j(await o.pushRimuovi(q.id));
+    if (q.azione === "provaUno") { const m = (await messaggioWeekend(env).catch(() => null)) || { titolo: "🔔 Prova di Serate Irpinia", testo: "Se leggi questo messaggio le notifiche funzionano ✓", url: "/" }; return j(await o.pushInvia(Object.assign({}, m, { uno: String(q.id).slice(0, 80) }))); }
     if (q.azione === "auto") { const n = {}; if (typeof q.weekend === "boolean") n.weekend = q.weekend; if (q.ora >= 8 && q.ora <= 22) n.ora = +q.ora; return j({ ok: true, auto: await o.pushAuto(n) }); }
     if (q.azione === "regola") {
       const x = q.regola || {}, R = await o.pushRegole();
