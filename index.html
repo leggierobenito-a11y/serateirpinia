@@ -141,6 +141,7 @@ h2.sec,h1.sec{font:700 2rem/1.1 var(--head);margin:34px 0 10px}
 .chi{margin-top:56px;padding-top:34px;border-top:1.5px solid var(--line)}
 .chi p{max-width:70ch;color:var(--muted)}
 @media (min-width:860px){.agenda{grid-template-columns:1fr 1fr}}
+.vicw{position:relative}.vicw .vfr{position:absolute;top:38%;z-index:3;width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(245,197,24,.6);background:rgba(11,15,23,.85);color:#f5c518;font:800 1.5rem/1 system-ui;cursor:pointer;display:none;align-items:center;justify-content:center}.vicw .vfr.s{left:-6px}.vicw .vfr.d{right:-6px}@media (hover:hover) and (pointer:fine){.vicw .vfr{display:flex}#vicl{cursor:grab}#vicl.drag{cursor:grabbing;scroll-snap-type:none}#vicl.drag a{pointer-events:none}}.vicw .vfr[disabled]{opacity:.25;cursor:default}
 .rail,.chips{display:flex;gap:12px;overflow-x:auto;padding:4px 18px 10px;margin:0 -18px;scrollbar-width:none;scroll-snap-type:x proximity}
 .rail::-webkit-scrollbar,.chips::-webkit-scrollbar{display:none}
 .rail .card{flex:0 0 190px;scroll-snap-align:start}
@@ -502,12 +503,12 @@ html[class*=" sf"] body,html[class^="sf"] body{background:var(--bg)}
   <h2 class="sec" id="evid">Eventi in evidenza</h2>
   <div class="rail" id="rail"></div>
 
-  <section id="vic" hidden><h2 class="sec">📍 Vicino a te</h2><p class="vics" id="vics"></p><div class="rail" id="vicl"></div></section>
+  <section id="vic" hidden><h2 class="sec">📍 Vicino a te</h2><p class="vics" id="vics"></p><div class="vicw"><button type="button" class="vfr s" aria-label="Indietro">‹</button><div class="rail" id="vicl"></div><button type="button" class="vfr d" aria-label="Avanti">›</button></div></section>
 
   <h1 class="sec" id="esplora">Eventi in Irpinia</h1>
   <nav class="qk2" aria-label="Altri modi per trovare eventi">
     <a class="mapc" href="/mappa"><span class="mi" aria-hidden="true">🗺️</span><span><b>Mappa degli eventi</b><small>Guarda cosa c’è nei paesi vicino a te</small></span><i aria-hidden="true">→</i></a>
-    <a href="/stasera"><span aria-hidden="true">🌙</span>Cosa fare stasera</a><a href="/weekend"><span aria-hidden="true">🎉</span>Questo weekend</a><a href="/paesi/"><span aria-hidden="true">📍</span>Eventi per paese</a>
+    <a href="/?w=oggi" data-wq="oggi"><span aria-hidden="true">🌙</span>Cosa fare stasera</a><a href="/?w=weekend" data-wq="weekend"><span aria-hidden="true">🎉</span>Questo weekend</a><a href="/paesi/"><span aria-hidden="true">📍</span>Eventi per paese</a>
   </nav>
   <p class="intro">Cosa fare oggi ad Avellino e in provincia: sagre, concerti, feste di piazza, DJ set, mercatini di Natale e tradizioni in tutti i paesi dell’Irpinia. Scegli il giorno, la categoria o la zona e trova la serata giusta.</p>
   <div class="chips" id="wchips" role="group" aria-label="Data"></div>
@@ -865,8 +866,32 @@ window.siVicino=async pos=>{
   const qui=L.slice().sort((a,b)=>a.d-b.d)[0];
   $("vics").textContent=(qui.d>60?"Sei un po’ lontano dall’Irpinia: ecco gli eventi più vicini a te.":"Gli eventi dei prossimi 7 giorni più vicini a dove sei, dal più vicino.");
   $("vicl").innerHTML=V.slice(0,12).map(x=>card(x.e).replace('<div class="in">','<div class="in"><span class="km">📍 '+(x.d<1.5?"Qui vicino":"a "+Math.round(x.d)+" km")+'</span>')).join("");
-  $("vic").hidden=false;vedi();
+  $("vic").hidden=false;vedi();vicVetrina();
 };
+/* Vicino a te come una vetrina: frecce e trascinamento col mouse sul pc, scorre da sola (si ferma quando la tocchi) */
+function vicVetrina(){
+  const r=$("vicl"),w=r.parentNode,[bs,bd]=w.querySelectorAll(".vfr");if(w.dataset.ok)return;w.dataset.ok=1;
+  const passo=()=>{const c=r.querySelector(".card");return c?c.getBoundingClientRect().width+12:240;};
+  const fine=()=>r.scrollLeft+r.clientWidth>=r.scrollWidth-4;
+  const agg=()=>{bs.disabled=r.scrollLeft<4;bd.disabled=fine();};
+  const vai=d=>r.scrollBy({left:d*passo(),behavior:"smooth"});
+  let ferma=0;const stop=()=>{ferma=Date.now()+12000;};
+  bs.onclick=()=>{stop();vai(-1);};bd.onclick=()=>{stop();vai(1);};
+  r.addEventListener("scroll",agg,{passive:true});addEventListener("resize",agg,{passive:true});
+  ["pointerdown","touchstart","wheel"].forEach(t=>r.addEventListener(t,stop,{passive:true}));
+  // trascinamento col mouse
+  let x0=0,s0=0,giu=false,mosso=false;
+  r.addEventListener("mousedown",e=>{giu=true;mosso=false;x0=e.pageX;s0=r.scrollLeft;e.preventDefault();});
+  addEventListener("mousemove",e=>{if(!giu)return;const dx=e.pageX-x0;if(Math.abs(dx)>5){mosso=true;r.classList.add("drag");}r.scrollLeft=s0-dx;});
+  addEventListener("mouseup",()=>{if(!giu)return;giu=false;setTimeout(()=>r.classList.remove("drag"),0);});
+  r.addEventListener("click",e=>{if(mosso){e.preventDefault();e.stopPropagation();mosso=false;}},true);
+  // rotella verticale -> scorrimento laterale (solo se c'è da scorrere)
+  r.addEventListener("wheel",e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)&&r.scrollWidth>r.clientWidth){const pr=r.scrollLeft;r.scrollLeft+=e.deltaY;if(r.scrollLeft!==pr)e.preventDefault();}},{passive:false});
+  // scorre da sola come la vetrina
+  const ridotto=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(!ridotto)setInterval(()=>{if(document.hidden||Date.now()<ferma||r.scrollWidth<=r.clientWidth+4)return;const b=r.getBoundingClientRect();if(b.bottom<0||b.top>innerHeight)return;if(fine())r.scrollTo({left:0,behavior:"smooth"});else vai(1);},3500);
+  agg();
+}
 (()=>{
   const vai=()=>{try{const xy=JSON.parse(sessionStorage.getItem("si_xy")||"null");if(xy){window.siVicino({coords:{latitude:xy[0],longitude:xy[1]}});return;}}catch(_){}
     navigator.geolocation.getCurrentPosition(p=>window.siVicino(p),()=>bottone(),{timeout:15000,maximumAge:6e5});};
@@ -1094,6 +1119,7 @@ addEventListener("resize",()=>{const n=innerWidth<640?2:innerWidth<980?3:4;if(n!
   else els.forEach(el=>{el.textContent=f(+el.dataset.n);});})();
 {const w=new URLSearchParams(location.search).get("w");if(w&&WD.some(x=>x[0]===w)){S.w=w;window._wapri=1;}}
 wchips();chips();lista();
+document.querySelectorAll("[data-wq]").forEach(l=>l.onclick=ev=>{ev.preventDefault();S.w=l.dataset.wq;wchips();filtra();window.siLog&&siLog("filtro",l.textContent.trim());history.replaceState(null,"","/?w="+S.w);const x=$("esplora");if(x)x.scrollIntoView({behavior:"smooth",block:"start"});});
 if(window._wapri)setTimeout(()=>{const x=$("esplora");if(x)x.scrollIntoView({behavior:"smooth",block:"start"});},400);
 
 }
