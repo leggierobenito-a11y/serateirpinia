@@ -61,6 +61,7 @@ th:first-child,td:first-child{text-align:left}
 th{color:var(--muted);font-weight:600}
 td button{font:600 .8rem system-ui;padding:5px 9px;border-radius:99px;border:1px solid var(--y);background:transparent;color:var(--y);cursor:pointer}
 .tw{overflow-x:auto}
+.stord{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:0 0 12px}.stord label{display:flex;align-items:center;gap:8px;font-size:.92em;white-space:nowrap}.stord select{padding:8px 10px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:inherit;font:inherit}
 .sc{border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:14px;margin:0 0 12px;background:rgba(255,255,255,.03)}.sct{border-color:rgba(245,184,46,.45);background:rgba(245,184,46,.06)}.sch{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:10px}.sch b{font-size:1.05em;line-height:1.25}.sch em{font-style:normal;color:#F5B82E;font-weight:700;white-space:nowrap;font-size:.9em}.scg{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:6px}.scn{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.05);font-size:.88em}.scn b{font-size:1.1em}.scn.z{opacity:.4}.sc .btn{margin-top:10px}
 
 .vuoto{color:var(--muted);background:var(--card);border-radius:14px;padding:16px;margin:0}
@@ -1001,7 +1002,11 @@ async function nomi(app){
   TUTTI=L.map(e=>ritocca(e,RIT.modifiche)).concat(app.map(e=>Object.assign({},e,{kv:1}))).filter(e=>e&&e.s&&e.n&&e.im&&iso(e.e||e.s)>=OGGI);
 }
 function statistiche(S){
-  const righe=Object.entries(S).map(([im,c])=>({im,n:(NOMI[im]&&NOMI[im].n)||im,c})).sort((a,b)=>(b.c.v||0)+(b.c.pg||0)+(b.c.vt||0)-(a.c.v||0)-(a.c.pg||0)-(a.c.vt||0));
+  // ordine scelto (ricordato su questo dispositivo): per interazioni o per un numero, dal più al meno o al contrario
+  let so="tot",sd="giu";try{so=localStorage.getItem("si_stord")||"tot";sd=localStorage.getItem("si_stdir")||"giu";}catch(_){}
+  const tot0=c=>(c.v||0)+(c.pg||0)+(c.vt||0)+(c.nav||0)+(c.shr||0)+(c.cal||0)+(c.ig||0)+(c.sv||0)+(c.dl||0);
+  const val=c=>so==="tot"?tot0(c):(c[so]||0);
+  const righe=Object.entries(S).map(([im,c])=>({im,n:(NOMI[im]&&NOMI[im].n)||im,c})).sort((a,b)=>(sd==="su"?val(a.c)-val(b.c):val(b.c)-val(a.c))||a.n.localeCompare(b.n,"it"));
   if(!righe.length){$("stat").innerHTML='<p class="vuoto">Ancora nessun dato: i numeri arrivano man mano che le persone aprono le locandine.</p>';return;}
   // schede leggibili su telefono e PC: ogni numero ha accanto il suo nome
   const ntN=n=>(+n||0).toLocaleString("it-IT");
@@ -1009,8 +1014,12 @@ function statistiche(S){
   const tot=c=>(c.v||0)+(c.pg||0)+(c.vt||0)+(c.nav||0)+(c.shr||0)+(c.cal||0)+(c.ig||0)+(c.sv||0)+(c.dl||0);
   const celle=c=>K.map(([k,ic,nm])=>'<div class="scn'+((c[k]||0)?'':' z')+'"><span>'+ic+' '+nm+'</span><b>'+ntN(c[k]||0)+'</b></div>').join("");
   const T={};K.forEach(([k])=>T[k]=righe.reduce((s2,r)=>s2+(r.c[k]||0),0));
-  $("stat").innerHTML='<div class="sc sct"><div class="sch"><b>Totale di tutte le locandine</b><em>'+ntN(tot(T))+' interazioni</em></div><div class="scg">'+celle(T)+'</div></div>'+
-   righe.map((r,i)=>'<div class="sc"><div class="sch"><b>'+esc(r.n)+'</b><em>'+ntN(tot(r.c))+' interazioni</em></div><div class="scg">'+celle(r.c)+'</div><button type="button" class="btn o" data-k="'+i+'">📋 Copia report</button></div>').join("");
+  const OPZ=[["tot","🔥 Interazioni in tutto"]].concat(K.map(([k,ic,nm])=>[k,ic+" "+nm]));
+  const barra='<div class="stord"><label>Ordina per <select id="stord">'+OPZ.map(([k,t])=>'<option value="'+k+'"'+(k===so?" selected":"")+'>'+t+'</option>').join("")+'</select></label><label><select id="stdir"><option value="giu"'+(sd==="giu"?" selected":"")+'>Dal più al meno</option><option value="su"'+(sd==="su"?" selected":"")+'>Dal meno al più</option></select></label></div>';
+  $("stat").innerHTML=barra+'<div class="sc sct"><div class="sch"><b>Totale di tutte le locandine</b><em>'+ntN(tot(T))+' interazioni</em></div><div class="scg">'+celle(T)+'</div></div>'+
+   righe.map((r,i)=>'<div class="sc"><div class="sch"><b>'+esc(r.n)+'</b><em>'+ntN(tot(r.c))+(tot(r.c)===1?' interazione':' interazioni')+'</em>'</div><div class="scg">'+celle(r.c)+'</div><button type="button" class="btn o" data-k="'+i+'">📋 Copia report</button></div>').join("");
+  $("stord").onchange=e=>{try{localStorage.setItem("si_stord",e.target.value);}catch(_){}statistiche(S);};
+  $("stdir").onchange=e=>{try{localStorage.setItem("si_stdir",e.target.value);}catch(_){}statistiche(S);};
   $("stat").querySelectorAll("[data-k]").forEach(b=>b.onclick=async()=>{
     const r=righe[+b.dataset.k],c=r.c;
     const t="📊 «"+r.n+"» su Serate Irpinia\n"+((c.v||0)+(c.pg||0))+" persone hanno aperto la locandina\n"+(c.vt?c.vt+" l’hanno vista nella vetrina in home\n":"")+(c.nav||0)+" hanno chiesto le indicazioni per arrivare\n"+(c.shr||0)+" l’hanno condivisa\n"+(c.cal||0)+" l’hanno salvata nel calendario\n"+(c.sv||0)+" l’hanno salvata tra i preferiti\n"+(c.dl||0)+" hanno scaricato la locandina\n\nVuoi la locandina fissata in prima posizione o nelle storie Instagram? Scrivici!";
