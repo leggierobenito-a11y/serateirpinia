@@ -51,6 +51,8 @@ label{display:block;margin:0 0 10px;font-size:.88rem;font-weight:600}
 .nc .sto{font-size:.9rem;font-weight:600;margin:0 0 8px}
 .nc .sto.y{color:var(--y)}.nc .sto.g{color:var(--g)}.nc .sto.r{color:var(--r)}
 .nc form,.nc .acts,.nc .err{grid-column:1/-1;margin:0}
+.nc .imgb{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:4px 0}.nc .imgb .btn{padding:6px 12px;font-size:.85rem}.nc .imgl{margin:4px 0 0;font-size:.8rem}
+dialog.crop{max-width:560px;width:calc(100% - 24px)}.cropw{padding:16px}.cropw h3{margin:0 0 10px}.cropv{display:flex;justify-content:center;margin:0 0 12px}.cropv canvas{max-width:100%;max-height:38vh;border-radius:8px}.cropw label{display:flex;align-items:center;gap:10px;margin:6px 0;font-size:.9rem}.cropw input[type=range]{flex:1}
 .nc .dup{background:rgba(245,184,46,.12);border:1px solid var(--y);border-radius:10px;padding:8px 10px;font-size:.85rem;margin:0 0 8px}
 .nc.fatto{grid-template-columns:56px minmax(0,1fr);opacity:.75}.nc.fatto>img{width:56px}
 .nc input.no{border-color:var(--r)}
@@ -684,7 +686,7 @@ const giornoBreve=s=>iso(s).toLocaleDateString("it-IT",{day:"numeric",month:"sho
 const leggiData=t=>{t=(t||"").trim();let m=t.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);if(m)return m[1]+"-"+m[2].padStart(2,"0")+"-"+m[3].padStart(2,"0");
   m=t.match(/^(\d{1,2})[\/.\-](\d{1,2})(?:[\/.\-](\d{2,4}))?$/);if(!m)return"";const y=m[3]?(m[3].length===2?"20"+m[3]:m[3]):String(OGGI.getFullYear());return y+"-"+m[2].padStart(2,"0")+"-"+m[1].padStart(2,"0");};
 
-let NPROP=0,RIC=null,NCAND=0;
+let NPROP=0,RIC=null,NCAND=0,PROPL=[];
 const SOMMA=S=>{const t={ap:0,nav:0,shr:0,sv:0,dl:0,cal:0,ig:0,vt:0};Object.values(S).forEach(c=>{t.ap+=(c.v||0)+(c.pg||0);t.vt+=c.vt||0;t.nav+=c.nav||0;t.shr+=c.shr||0;t.sv+=c.sv||0;t.dl+=c.dl||0;t.cal+=c.cal||0;t.ig+=c.ig||0;});return t;};
 let BASE=null; // totali all'apertura del pannello, per il "+N"
 function panoramica(proposte){
@@ -908,12 +910,57 @@ function forseDoppio(ev){
   return TUTTI.find(e=>{const fin=e.e||e.s;if(!(ev.s<=fin&&(ev.e||ev.s)>=e.s))return false;const m=norm(e.n);return n.some(w=>m.includes(w))&&(!ev.z||!e.z||norm(e.z)===norm(ev.z));})||null;
 }
 const QUEUE=[];let LEGGO=false;
-async function prepara(file){
+/* ===== immagine della locandina: ritaglio dei bordi, ritaglio a mano, «migliora», impronta per i doppioni ===== */
+// bordi tinta unita (bande nere/bianche, barre degli screenshot): righe e colonne quasi tutte dello stesso colore
+function bordi(c){
+  const W=c.width,H=c.height,k=Math.min(1,360/Math.max(W,H)),w=Math.max(1,Math.round(W*k)),h=Math.max(1,Math.round(H*k));
+  const t=document.createElement("canvas");t.width=w;t.height=h;const x=t.getContext("2d",{willReadFrequently:true});x.drawImage(c,0,0,w,h);const D=x.getImageData(0,0,w,h).data;
+  const px=(X,Y)=>{const o=(Y*w+X)*4;return [D[o],D[o+1],D[o+2]];};
+  const piatta=(n,get)=>{const m=get(Math.floor(n/2));let ok=0;for(let q=0;q<n;q++){const v=get(q);if(Math.abs(v[0]-m[0])+Math.abs(v[1]-m[1])+Math.abs(v[2]-m[2])<60)ok++;}return ok/n>.9;};
+  let T=0,B=h-1,L=0,R=w-1;
+  while(T<h*.35&&piatta(w,X=>px(X,T)))T++;
+  while(B>h*.65&&piatta(w,X=>px(X,B)))B--;
+  while(L<w*.3&&piatta(B-T+1,Y=>px(L,T+Y)))L++;
+  while(R>w*.7&&piatta(B-T+1,Y=>px(R,T+Y)))R--;
+  return {t:T/h,b:(h-1-B)/h,l:L/w,r:(w-1-R)/w};
+}
+// «migliora»: contrasto automatico leggero (1%–99%) e un po' di nitidezza
+function migliora(c){
+  const x=c.getContext("2d",{willReadFrequently:true}),W=c.width,H=c.height,im=x.getImageData(0,0,W,H),d=im.data,n=W*H;
+  const hist=new Uint32Array(256);for(let o=0;o<d.length;o+=4)hist[(d[o]*.3+d[o+1]*.59+d[o+2]*.11)|0]++;
+  let lo=0,hi=255,acc=0;for(;lo<255;lo++){acc+=hist[lo];if(acc>n*.01)break;}acc=0;for(;hi>0;hi--){acc+=hist[hi];if(acc>n*.01)break;}
+  if(hi-lo<40){lo=0;hi=255;}const f=255/Math.max(1,hi-lo),lut=new Uint8ClampedArray(256);
+  for(let v=0;v<256;v++)lut[v]=Math.round(v*.45+Math.max(0,Math.min(255,(v-lo)*f))*.55);
+  for(let o=0;o<d.length;o+=4){d[o]=lut[d[o]];d[o+1]=lut[d[o+1]];d[o+2]=lut[d[o+2]];}
+  // nitidezza (maschera di contrasto leggera)
+  const s=new Uint8ClampedArray(d),a=.35;
+  for(let y=1;y<H-1;y++)for(let X=1;X<W-1;X++){const o=(y*W+X)*4;for(let ch=0;ch<3;ch++){const v=s[o+ch],m=(s[o-4+ch]+s[o+4+ch]+s[o-W*4+ch]+s[o+W*4+ch])/4;d[o+ch]=v+(v-m)*a*2;}}
+  x.putImageData(im,0,0);return c;
+}
+// impronta 8×8 (dHash) per riconoscere la stessa locandina anche se ridimensionata
+function impronta(c){const t=document.createElement("canvas");t.width=9;t.height=8;const x=t.getContext("2d",{willReadFrequently:true});x.drawImage(c,0,0,9,8);const d=x.getImageData(0,0,9,8).data;let h="";
+  for(let y=0;y<8;y++)for(let X=0;X<8;X++){const o=(y*9+X)*4,p=o+4;h+=(d[o]+d[o+1]+d[o+2])>(d[p]+d[p+1]+d[p+2])?"1":"0";}return h;}
+const hamm=(a,b)=>{let n=0;for(let i=0;i<64;i++)if(a[i]!==b[i])n++;return n;};
+const IMPR={};
+async function improntaDi(src){if(IMPR[src]!==undefined)return IMPR[src];IMPR[src]=null;try{const im=new Image();im.src=src;await im.decode();const c=document.createElement("canvas");c.width=im.naturalWidth;c.height=im.naturalHeight;c.getContext("2d").drawImage(im,0,0);IMPR[src]=impronta(ritagliata(c,bordi(c)));}catch(_){}return IMPR[src];}
+function ritagliata(c,k){const x0=Math.round(c.width*k.l),y0=Math.round(c.height*k.t),w=Math.max(20,Math.round(c.width*(1-k.l-k.r))),h=Math.max(20,Math.round(c.height*(1-k.t-k.b)));
+  const o=document.createElement("canvas");o.width=w;o.height=h;o.getContext("2d").drawImage(c,x0,y0,w,h,0,0,w,h);return o;}
+// prepara i file da pubblicare a partire dall'originale, con ritaglio e «migliora»
+async function costruisci(S){
+  const k=S.crop,c0=ritagliata(S.orig,k),q=Math.min(1,1400/Math.max(c0.width,c0.height)),c=document.createElement("canvas");c.width=Math.round(c0.width*q);c.height=Math.round(c0.height*q);c.getContext("2d").drawImage(c0,0,0,c.width,c.height);
+  const hh=impronta(c);if(S.mig)migliora(c);
+  const blob=(cv,t,qq)=>new Promise(r=>cv.toBlob(r,t,qq));
+  let b=await blob(c,"image/webp",.85);if(!b||b.type!=="image/webp")b=await blob(c,"image/jpeg",.85);
+  const q2=Math.min(1,1100/Math.max(c.width,c.height)),l=document.createElement("canvas");l.width=Math.round(c.width*q2);l.height=Math.round(c.height*q2);l.getContext("2d").drawImage(c,0,0,l.width,l.height);
+  if(S.img&&S.img.u&&S.img.u.startsWith("blob:")&&S.img.u!==S.img.u0)URL.revokeObjectURL(S.img.u);
+  S.img={u:URL.createObjectURL(b),u0:null,b,ar:c.width/c.height,m:await faiMini(c).catch(()=>null),l:await blob(l,"image/jpeg",.82),h:hh};
+  return S.img;
+}
+async function prepara(file,S){
   const u=URL.createObjectURL(file),im=new Image();im.src=u;await im.decode();
-  const dis=(max,tipo,q)=>{const k=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement("canvas");c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);return [c,new Promise(r=>c.toBlob(r,tipo,q))];};
-  const [c,pb]=dis(1400,"image/webp",.85);let b=await pb;if(!b||b.type!=="image/webp")b=await new Promise(r=>c.toBlob(r,"image/jpeg",.85));
-  const [,pl]=dis(1100,"image/jpeg",.82);
-  return {u,b,ar:c.width/c.height,m:await faiMini(c).catch(()=>null),l:await pl};
+  const k=Math.min(1,2200/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement("canvas");c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);
+  S.orig=c;S.crop=bordi(c);S.mig=true;
+  return costruisci(S);
 }
 function campiNuovi(){
   return '<form>'
@@ -929,7 +976,7 @@ function campiNuovi(){
 }
 function nuovaScheda(file){
   const d=document.createElement("div");d.className="box nc";
-  d.innerHTML='<img alt="Locandina"><div><p class="sto y">⏳ In coda…</p><div class="dupw"></div></div>'+campiNuovi()
+  d.innerHTML='<img alt="Locandina"><div><p class="sto y">⏳ In coda…</p><div class="dupw"></div><div class="imgb"><button type="button" class="btn o" data-a="crop">✂️ Ritaglia</button><label class="chk"><input type="checkbox" data-a="mig" checked> ✨ Migliora</label></div><p class="leg imgl">Bordi tolti da soli. Se serve, ritaglia a mano.</p></div>'+campiNuovi()
    +'<div class="acts"><button class="btn ok" type="button" data-a="pub">✅ Pubblica</button><button class="btn o" type="button" data-a="rileggi">🔄 Rileggi</button><button class="btn r" type="button" data-a="via">✕ Scarta</button></div><p class="err"></p>';
   $("ncode").prepend(d);
   const S={d,file,img:null,stato:"coda"};
@@ -940,7 +987,9 @@ function nuovaScheda(file){
   d.querySelector('[data-a=pub]').onclick=()=>pubblica(S);
   d.querySelector("img").onclick=()=>S.img&&window.open(S.img.u,"_blank");
   d.querySelector('[name=z]').oninput=e=>e.target.classList.toggle("no",!!e.target.value&&!COMUNI.includes(e.target.value));
-  prepara(file).then(x=>{S.img=x;d.querySelector("img").src=x.u;QUEUE.push(S);leggiCoda();}).catch(()=>{sto("Immagine non valida","r");S.stato="errore";});
+  d.querySelector('[data-a=crop]').onclick=()=>S.orig&&ritaglioAMano(S);
+  d.querySelector('[data-a=mig]').onchange=async e=>{if(!S.orig)return;S.mig=e.target.checked;await costruisci(S);d.querySelector("img").src=S.img.u;controllaDoppi(S);};
+  prepara(file,S).then(x=>{d.querySelector("img").src=x.u;controllaDoppi(S);QUEUE.push(S);leggiCoda();}).catch(()=>{sto("Immagine non valida","r");S.stato="errore";});
   return S;
 }
 const SCHEDE=[];
@@ -949,8 +998,40 @@ function riempi(S,ev){
   ["n","s","e","h","l","p","pt","x"].forEach(k=>{if(ev[k]!=null)E[k].value=ev[k];});
   E.z.value=trovaComune(ev.z);E.z.classList.toggle("no",!!E.z.value&&!COMUNI.includes(E.z.value));
   if(CAT.includes(ev.c))E.c.value=ev.c;
-  const dp=forseDoppio({n:E.n.value,s:E.s.value,e:E.e.value,z:E.z.value});
-  S.d.querySelector(".dupw").innerHTML=dp?'<div class="dup">⚠️ Forse è già sul sito: <b>'+esc(dp.n)+'</b> ('+esc(giorno(dp.s))+'). Controlla prima di pubblicare.</div>':"";
+  controllaDoppi(S);
+  ["n","s","e","z"].forEach(k=>E[k].addEventListener("change",()=>controllaDoppi(S)));
+}
+// doppioni: stesso evento (nome, date, paese) sul sito o tra le proposte, oppure la stessa immagine
+async function controllaDoppi(S){
+  const E=S.d.querySelector("form").elements,ev={n:E.n.value,s:E.s.value,e:E.e.value,z:E.z.value},W=[];
+  const dp=forseDoppio(ev);if(dp)W.push('⚠️ Forse è già sul sito: <b>'+esc(dp.n)+'</b> ('+esc(giorno(dp.s))+', '+esc(dp.z||"")+').');
+  const n=norm(ev.n).split(" ").filter(w=>w.length>3);
+  const pr=ev.s&&(PROPL||[]).find(p=>p&&p.s&&ev.s<=(p.e||p.s)&&(ev.e||ev.s)>=p.s&&n.some(w=>norm(p.n).includes(w)));
+  if(pr)W.push('📥 C’è già tra le proposte da approvare: <b>'+esc(pr.n)+'</b> ('+esc(giorno(pr.s))+').');
+  const altre=SCHEDE.filter(x=>x!==S&&x.stato!=="via"&&x.img&&S.img&&hamm(x.img.h,S.img.h)<=12);
+  if(altre.length)W.push('🖼️ Hai caricato due volte la stessa immagine qui sotto.');
+  S.d.querySelector(".dupw").innerHTML=W.map(t=>'<div class="dup">'+t+' Controlla prima di pubblicare.</div>').join("");
+  if(S.img&&S.img.h){const h=S.img.h;
+    for(const e of TUTTI){const src=mini(e);const m=await improntaDi(src);if(m&&hamm(m,h)<=12){if(S.img.h!==h)return;
+      S.d.querySelector(".dupw").insertAdjacentHTML("beforeend",'<div class="dup">🖼️ Questa locandina è già sul sito: <b>'+esc(e.n)+'</b> ('+esc(giorno(e.s))+'). Controlla prima di pubblicare.</div>');break;}}}
+}
+// ritaglio a mano: quattro cursori (sopra, sotto, sinistra, destra) con anteprima
+function ritaglioAMano(S){
+  const dl=document.createElement("dialog");dl.className="crop";const k=Object.assign({},S.crop);
+  const rng=(id,t,v)=>'<label>'+t+' <input type="range" min="0" max="45" step="0.5" value="'+(v*100).toFixed(1)+'" data-k="'+id+'"></label>';
+  dl.innerHTML='<div class="cropw"><h3>✂️ Ritaglia la locandina</h3><div class="cropv"><canvas></canvas></div>'+rng("t","Sopra",k.t)+rng("b","Sotto",k.b)+rng("l","Sinistra",k.l)+rng("r","Destra",k.r)
+    +'<div class="acts"><button type="button" class="btn ok" data-a="ok">✓ Usa questo ritaglio</button><button type="button" class="btn o" data-a="auto">Ritaglio automatico</button><button type="button" class="btn o" data-a="zero">Immagine intera</button><button type="button" class="btn r" data-a="no">Annulla</button></div></div>';
+  document.body.appendChild(dl);const cv=dl.querySelector("canvas");
+  const disegna=()=>{const c=S.orig,q=Math.min(1,520/Math.max(c.width,c.height));cv.width=Math.round(c.width*q);cv.height=Math.round(c.height*q);const x=cv.getContext("2d");x.drawImage(c,0,0,cv.width,cv.height);
+    x.fillStyle="rgba(0,0,0,.6)";const W=cv.width,H=cv.height;x.fillRect(0,0,W,H*k.t);x.fillRect(0,H*(1-k.b),W,H*k.b);x.fillRect(0,H*k.t,W*k.l,H*(1-k.t-k.b));x.fillRect(W*(1-k.r),H*k.t,W*k.r,H*(1-k.t-k.b));
+    x.strokeStyle="#F5B82E";x.lineWidth=2;x.strokeRect(W*k.l,H*k.t,W*(1-k.l-k.r),H*(1-k.t-k.b));};
+  const sinc=()=>{dl.querySelectorAll("[data-k]").forEach(r=>r.value=(k[r.dataset.k]*100).toFixed(1));disegna();};
+  dl.querySelectorAll("[data-k]").forEach(r=>r.oninput=()=>{k[r.dataset.k]=r.value/100;disegna();});
+  dl.querySelector('[data-a=auto]').onclick=()=>{Object.assign(k,bordi(S.orig));sinc();};
+  dl.querySelector('[data-a=zero]').onclick=()=>{Object.assign(k,{t:0,b:0,l:0,r:0});sinc();};
+  dl.querySelector('[data-a=no]').onclick=()=>{dl.close();dl.remove();};
+  dl.querySelector('[data-a=ok]').onclick=async()=>{S.crop=Object.assign({},k);dl.close();dl.remove();await costruisci(S);S.d.querySelector("img").src=S.img.u;S.d.querySelector(".imgl").textContent="Ritagliata a mano.";controllaDoppi(S);};
+  dl.showModal();disegna();
 }
 async function leggiCoda(){
   if(LEGGO)return;LEGGO=true;
@@ -1180,6 +1261,7 @@ async function carica(){
   const o=await api("GET");
   RIT=Object.assign({fissati:{},nascosti:[],modifiche:{},tolti:[]},o.ritocchi||{});STAT=o.stat||{};SSERVER=JSON.parse(JSON.stringify(STAT));PEND=[];
   ARCH=o.archivio||[];await nomi(o.approvati);statistiche(STAT);report();ricerca(o.ricerca);BCONF=o.banner||{};BSTAT=o.bstat||[];BSTO=o.bstorico||[];banner();bannerHome();
+  PROPL=o.proposte||[];
   $("tp").textContent="In attesa ("+o.proposte.length+")";ULTCARICA=Date.now();
   $("prop").innerHTML=o.proposte.length?"":'<p class="vuoto">Nessuna proposta in attesa.</p>';
   o.proposte.forEach(p=>$("prop").appendChild(scheda(p)));
