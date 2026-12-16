@@ -179,6 +179,8 @@ h2.sec,h1.sec{font:700 2rem/1.1 var(--head);margin:34px 0 10px}
 .in .dt{color:var(--ink);font-weight:600;font-size:.92rem}
 dialog{border:0;padding:0;border-radius:22px;width:min(560px,calc(100% - 28px));max-height:88vh;overflow:auto;background:var(--card);color:var(--ink)}
 dialog::backdrop{background:rgba(0,0,0,.65)}
+#zdlg .zsub{margin:0 0 12px;opacity:.75;font-size:.95em}#zcerca{width:100%;box-sizing:border-box;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:inherit;font:inherit;font-size:16px;margin-bottom:10px}.zlis{display:flex;flex-direction:column;gap:6px;max-height:55vh;overflow:auto}.zlis button{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);color:inherit;font:inherit;cursor:pointer}.zlis button:hover,.zlis button:focus-visible{border-color:#F5B82E}.zlis b{color:#F5B82E;font-size:.9em;white-space:nowrap}.zlis .zvuoto{opacity:.7;padding:8px 2px}
+
 .db{padding:16px 20px 22px}
 .r{margin:6px 0}
 .r b{display:inline-block;min-width:68px;color:var(--muted);font-weight:600}
@@ -509,7 +511,7 @@ html[class*=" sf"] body,html[class^="sf"] body{background:var(--bg)}
   <h1 class="sec" id="esplora">Eventi in Irpinia</h1>
   <nav class="qk2" aria-label="Altri modi per trovare eventi">
     <a class="mapc" href="/mappa"><span class="mi" aria-hidden="true">🗺️</span><span><b>Mappa degli eventi</b><small>Guarda cosa c’è nei paesi vicino a te</small></span><i aria-hidden="true">→</i></a>
-    <a href="/?w=oggi" data-wq="oggi"><span aria-hidden="true">🌙</span>Cosa fare stasera</a><a href="/?w=weekend" data-wq="weekend"><span aria-hidden="true">🎉</span>Questo weekend</a><a href="/paesi/"><span aria-hidden="true">📍</span>Eventi per paese</a>
+    <a href="/?w=oggi" data-wq="oggi"><span aria-hidden="true">🌙</span>Cosa fare stasera</a><a href="/?w=weekend" data-wq="weekend"><span aria-hidden="true">🎉</span>Questo weekend</a><a href="/paesi/" id="zpaese"><span aria-hidden="true">📍</span>Eventi per paese</a>
   </nav>
   <p class="intro">Cosa fare oggi ad Avellino e in provincia: sagre, concerti, feste di piazza, DJ set, mercatini di Natale e tradizioni in tutti i paesi dell’Irpinia. Scegli il giorno, la categoria o la zona e trova la serata giusta.</p>
   <div class="chips" id="wchips" role="group" aria-label="Data"></div>
@@ -658,6 +660,7 @@ html[class*=" sf"] body,html[class^="sf"] body{background:var(--bg)}
   <p class="lead" style="margin:14px 0 0;font-size:.85rem">Inviando accetti l’<a href="/privacy.html">informativa privacy</a>.</p>
   <p class="spn2">✨ <b>Pubblicare è gratis.</b> Se vuoi più visibilità, puoi anche avere la locandina <b>fissata in prima posizione</b> nella vetrina o farla uscire nelle <b>storie Instagram</b> di Serate Irpinia: <a href="https://ig.me/m/serateirpinia" target="_blank" rel="noopener">chiedici info</a>.</p>
 </form></dialog>
+<dialog id="zdlg" aria-label="Scegli il paese"><button class="xb" type="button" data-chiudi aria-label="Chiudi">✕</button><div class="fm"><h3>Eventi per paese</h3><p class="zsub">Scrivi o scegli il paese: vedi subito le sue locandine.</p><input id="zcerca" type="search" placeholder="Cerca il paese…" autocomplete="off" aria-label="Cerca il paese"><div id="zlis" class="zlis"></div></div></dialog>
 <dialog id="inst" aria-label="Scarica l’app"><button class="xb" type="button" data-chiudi aria-label="Chiudi">✕</button><div class="fm inst" id="instb"></div></dialog>
 
 <!-- EVENTI_APPROVATI -->
@@ -1119,7 +1122,21 @@ addEventListener("resize",()=>{const n=innerWidth<640?2:innerWidth<980?3:4;if(n!
   if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){run(x.target);io.unobserve(x.target);}}),{threshold:.6});els.forEach(el=>{el.textContent="0";io.observe(el);});}
   else els.forEach(el=>{el.textContent=f(+el.dataset.n);});})();
 {const w=new URLSearchParams(location.search).get("w");if(w&&WD.some(x=>x[0]===w)){S.w=w;window._wapri=1;}}
+{const zq=new URLSearchParams(location.search).get("z");if(zq){const t=COMUNI.find(c=>c.toLowerCase()===zq.toLowerCase()||c.toLowerCase().replace(/[^a-z0-9]+/g,"-")===zq.toLowerCase());if(t){S.z=t;$("z").value=t;window._wapri=1;}}}
 wchips();chips();lista();
+/* Eventi per paese: si sceglie il paese e la home mostra le sue locandine (il catalogo dei paesi resta solo in fondo alla pagina) */
+(()=>{const b=$("zpaese"),d=$("zdlg");if(!b||!d)return;
+  const conta=()=>{const N={};EVENTI.filter(e=>en(e)>=oggi).forEach(e=>{N[e.z]=(N[e.z]||0)+1;});return N;};
+  const norm=x=>x.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+  const disegna=()=>{const N=conta(),q=norm($("zcerca").value.trim());
+    const L=Object.keys(N).filter(z=>!q||norm(z).includes(q)).sort((a,c)=>N[c]-N[a]||a.localeCompare(c,"it"));
+    $("zlis").innerHTML=L.length?L.map(z=>'<button type="button" data-z="'+z.replace(/"/g,"&quot;")+'"><span>📍 '+z+'</span><b>'+N[z]+(N[z]===1?" evento":" eventi")+'</b></button>').join(""):'<p class="zvuoto">Nessun evento in programma per «'+$("zcerca").value.replace(/</g,"&lt;")+'».</p>';
+    $("zlis").querySelectorAll("[data-z]").forEach(x=>x.onclick=()=>{const z=x.dataset.z;S.z=z;$("z").value=z;S.w="";wchips();filtra();d.close();
+      window.siLog&&siLog("filtro","paese: "+z);history.replaceState(null,"","/?z="+encodeURIComponent(z));
+      setTimeout(()=>{const t=$("wchips");if(t)scrollTo({top:t.getBoundingClientRect().top+scrollY-12,behavior:"smooth"});},80);});};
+  b.onclick=ev=>{ev.preventDefault();$("zcerca").value="";disegna();d.showModal();window.siLog&&siLog("pulsante","Eventi per paese");};
+  $("zcerca").oninput=disegna;
+})();
 document.querySelectorAll("[data-wq]").forEach(l=>l.onclick=ev=>{ev.preventDefault();S.w=l.dataset.wq;wchips();filtra();window.siLog&&siLog("filtro",l.textContent.trim());history.replaceState(null,"","/?w="+S.w);const x=$("wchips");if(x)scrollTo({top:x.getBoundingClientRect().top+scrollY-12,behavior:"smooth"});});
 if(window._wapri){try{history.scrollRestoration="manual";}catch(_){}
   // apre direttamente sull'elenco con il filtro già scelto (anche se sopra la pagina si carica ancora qualcosa)
