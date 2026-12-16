@@ -882,6 +882,9 @@ function vicVetrina(){
   let ferma=0;const stop=()=>{ferma=Date.now()+12000;};
   bs.onclick=()=>{stop();vai(-1);};bd.onclick=()=>{stop();vai(1);};
   r.addEventListener("scroll",agg,{passive:true});addEventListener("resize",agg,{passive:true});
+  let mano=0,tSc=0;["pointerdown","touchstart","wheel","mousedown"].forEach(t=>r.addEventListener(t,()=>{mano=Date.now();},{passive:true}));
+  r.addEventListener("scroll",()=>{if(Date.now()-mano>1500)return;clearTimeout(tSc);tSc=setTimeout(()=>{if(!window.siLog)return;const cs=[...r.querySelectorAll(".card")],i=Math.min(cs.length-1,Math.round(r.scrollLeft/passo()));const c=cs[i];
+    siLog("scorri","Vicino a te: "+(c?(c.querySelector("h3,h4,.t,b")||c).textContent.trim().slice(0,70):""),"scorsa a mano, "+(i+1)+"ª di "+cs.length);},700);},{passive:true});
   ["pointerdown","touchstart","wheel"].forEach(t=>r.addEventListener(t,stop,{passive:true}));
   // trascinamento col mouse
   let x0=0,s0=0,giu=false,mosso=false;
@@ -1095,7 +1098,8 @@ addEventListener("resize",()=>{const n=innerWidth<640?2:innerWidth<980?3:4;if(n!
     if(cap!==null){try{cf.releasePointerCapture(cap);}catch(_){}cap=null;}
     if(ev&&ev.type==="pointerup"&&moved<=8&&hit){const k=+hit.dataset.k,d=mod(k-Math.round(tgt)+N/2,N)-N/2;
       if(d===0)$("sb").click();else go(Math.round(tgt)+d);}
-    else go(Math.round(tgt-v*180/stepA));
+    else{go(Math.round(tgt-v*180/stepA));
+      if(moved>8&&window.siLog){const a2=mod(Math.round(tgt),N),e2=L[a2];siLog("scorri","Vetrina in alto: "+(e2&&e2.sp?"spazio pubblicitario":e2?e2.n+" · "+e2.z:""),"sfiorata col dito, "+(a2+1)+"ª di "+N);}}
     lastUser=Date.now();};
   cf.addEventListener("pointerup",end);cf.addEventListener("pointercancel",end);
   $("prev").onclick=()=>{lastUser=Date.now();go(Math.round(tgt)-1);};
