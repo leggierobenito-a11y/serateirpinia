@@ -61,6 +61,8 @@ th:first-child,td:first-child{text-align:left}
 th{color:var(--muted);font-weight:600}
 td button{font:600 .8rem system-ui;padding:5px 9px;border-radius:99px;border:1px solid var(--y);background:transparent;color:var(--y);cursor:pointer}
 .tw{overflow-x:auto}
+.sc{border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:14px;margin:0 0 12px;background:rgba(255,255,255,.03)}.sct{border-color:rgba(245,184,46,.45);background:rgba(245,184,46,.06)}.sch{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:10px}.sch b{font-size:1.05em;line-height:1.25}.sch em{font-style:normal;color:#F5B82E;font-weight:700;white-space:nowrap;font-size:.9em}.scg{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:6px}.scn{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.05);font-size:.88em}.scn b{font-size:1.1em}.scn.z{opacity:.4}.sc .btn{margin-top:10px}
+
 .vuoto{color:var(--muted);background:var(--card);border-radius:14px;padding:16px;margin:0}
 .gg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;padding:4px 0 8px}
 .gg button{min-width:0;border-radius:12px;border:1.5px solid var(--line);background:var(--card2);color:var(--ink);padding:6px 4px;font:600 .8rem system-ui;cursor:pointer;text-align:center}
@@ -1001,8 +1003,14 @@ async function nomi(app){
 function statistiche(S){
   const righe=Object.entries(S).map(([im,c])=>({im,n:(NOMI[im]&&NOMI[im].n)||im,c})).sort((a,b)=>(b.c.v||0)+(b.c.pg||0)+(b.c.vt||0)-(a.c.v||0)-(a.c.pg||0)-(a.c.vt||0));
   if(!righe.length){$("stat").innerHTML='<p class="vuoto">Ancora nessun dato: i numeri arrivano man mano che le persone aprono le locandine.</p>';return;}
-  $("stat").innerHTML='<div class="tw"><table><thead><tr><th>Evento</th><th>In vetrina</th><th>Aperture</th><th>Pagina</th><th>Portami lì</th><th>Condivisi</th><th>Calendario</th><th>Instagram</th><th>Salvati ♥</th><th>Scaricati</th><th></th></tr></thead><tbody>'+
-   righe.map((r,i)=>'<tr><td>'+esc(r.n)+'</td><td>'+(r.c.vt||0)+'</td><td>'+(r.c.v||0)+'</td><td>'+(r.c.pg||0)+'</td><td>'+(r.c.nav||0)+'</td><td>'+(r.c.shr||0)+'</td><td>'+(r.c.cal||0)+'</td><td>'+(r.c.ig||0)+'</td><td>'+(r.c.sv||0)+'</td><td>'+(r.c.dl||0)+'</td><td><button type="button" data-k="'+i+'">Copia report</button></td></tr>').join("")+'</tbody><tfoot><tr><td>Totale</td>'+["vt","v","pg","nav","shr","cal","ig","sv","dl"].map(k=>"<td>"+righe.reduce((s,r)=>s+(r.c[k]||0),0)+"</td>").join("")+'<td></td></tr></tfoot></table></div>';
+  // schede leggibili su telefono e PC: ogni numero ha accanto il suo nome
+  const ntN=n=>(+n||0).toLocaleString("it-IT");
+  const K=[["vt","🏠","In vetrina"],["v","👀","Aperture"],["pg","📄","Pagina"],["nav","📍","Portami lì"],["shr","📤","Condivisi"],["cal","📅","Calendario"],["ig","📸","Instagram"],["sv","♥","Salvati"],["dl","⬇️","Scaricati"]];
+  const tot=c=>(c.v||0)+(c.pg||0)+(c.vt||0)+(c.nav||0)+(c.shr||0)+(c.cal||0)+(c.ig||0)+(c.sv||0)+(c.dl||0);
+  const celle=c=>K.map(([k,ic,nm])=>'<div class="scn'+((c[k]||0)?'':' z')+'"><span>'+ic+' '+nm+'</span><b>'+ntN(c[k]||0)+'</b></div>').join("");
+  const T={};K.forEach(([k])=>T[k]=righe.reduce((s2,r)=>s2+(r.c[k]||0),0));
+  $("stat").innerHTML='<div class="sc sct"><div class="sch"><b>Totale di tutte le locandine</b><em>'+ntN(tot(T))+' interazioni</em></div><div class="scg">'+celle(T)+'</div></div>'+
+   righe.map((r,i)=>'<div class="sc"><div class="sch"><b>'+esc(r.n)+'</b><em>'+ntN(tot(r.c))+' interazioni</em></div><div class="scg">'+celle(r.c)+'</div><button type="button" class="btn o" data-k="'+i+'">📋 Copia report</button></div>').join("");
   $("stat").querySelectorAll("[data-k]").forEach(b=>b.onclick=async()=>{
     const r=righe[+b.dataset.k],c=r.c;
     const t="📊 «"+r.n+"» su Serate Irpinia\n"+((c.v||0)+(c.pg||0))+" persone hanno aperto la locandina\n"+(c.vt?c.vt+" l’hanno vista nella vetrina in home\n":"")+(c.nav||0)+" hanno chiesto le indicazioni per arrivare\n"+(c.shr||0)+" l’hanno condivisa\n"+(c.cal||0)+" l’hanno salvata nel calendario\n"+(c.sv||0)+" l’hanno salvata tra i preferiti\n"+(c.dl||0)+" hanno scaricato la locandina\n\nVuoi la locandina fissata in prima posizione o nelle storie Instagram? Scrivici!";
