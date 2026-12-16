@@ -85,7 +85,8 @@
       if (!navigator.geolocation) { segna(bp, false, "Non disponibile"); return; }
       bp.textContent = "…";
       navigator.geolocation.getCurrentPosition(function (pos) { set("si_pos", "ok"); sl("app", "posizione attivata"); segna(bp, true, "Attiva ✓"); try { window.siVicino && window.siVicino(pos); } catch (e) {} },
-        function (e) { sl("app", "posizione rifiutata"); segna(bp, false, e && e.code === 1 ? "Bloccata" : "Riprova"); }, { timeout: 15000, maximumAge: 6e5 });
+        function (e) { var c = e && e.code; sl("app", "posizione non attivata", c === 1 ? "negata o bloccata dal telefono" : c === 3 ? "tempo scaduto" : "posizione non trovata"); segna(bp, false, c === 1 ? "Bloccata" : "Riprova");
+          if (c === 1 && !d.querySelector(".posaiuto")) { var pa = document.createElement("p"); pa.className = "posaiuto"; pa.style.cssText = "font-size:.86em;opacity:.85;margin:8px 0 0;line-height:1.4"; pa.textContent = "Il telefono non ha chiesto il permesso: apri Impostazioni › Privacy (e sicurezza) › Localizzazione, controlla che sia attiva e che «Siti web Safari» sia su «Mentre usi l'app». Poi riapri l'app e premi di nuovo Attiva."; bp.parentNode.insertAdjacentElement("afterend", pa); } }, { timeout: 15000, maximumAge: 6e5 });
     };
     bf.onclick = function () { segnaSess(); d.close(); d.remove(); };
     d.addEventListener("cancel", segnaSess);

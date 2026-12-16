@@ -377,7 +377,9 @@ export class Diario extends DurableObject {
       chiave: !!(await this.ctx.storage.get("vapid")),
       iscritti: uno("SELECT COUNT(*) n FROM push").n,
       prova: uno("SELECT COUNT(*) n FROM push WHERE adm=1").n,
-      ultimi: this.sql.exec("SELECT id, disp, app, adm, creato, visto, ok, ko, stato, st_t FROM push WHERE adm=1 OR id IN (SELECT id FROM push WHERE IFNULL(nasc,0)=0 ORDER BY creato DESC LIMIT 8) ORDER BY adm DESC, creato DESC").toArray(),
+      // solo i telefoni di prova veri; gli ultimi iscritti a parte (per sceglierne uno come prova, se serve)
+      ultimi: this.sql.exec("SELECT id, disp, app, adm, creato, visto, ok, ko, stato, st_t FROM push WHERE adm=1 ORDER BY creato DESC").toArray(),
+      recenti: this.sql.exec("SELECT id, disp, app, adm, creato, visto, ok, ko, stato, st_t FROM push WHERE adm=0 AND IFNULL(nasc,0)=0 ORDER BY creato DESC LIMIT 8").toArray(),
       perDisp: this.sql.exec("SELECT disp, COUNT(*) n FROM push GROUP BY disp ORDER BY n DESC").toArray(),
       daApp: uno("SELECT COUNT(*) n FROM push WHERE app=1").n,
       nuovi: { oggi: uno("SELECT COUNT(*) n FROM push WHERE creato>=?", inizio(oggi)).n, sett: uno("SELECT COUNT(*) n FROM push WHERE creato>=?", inizio(g7)).n, trenta: uno("SELECT COUNT(*) n FROM push WHERE creato>=?", inizio(g30)).n },
