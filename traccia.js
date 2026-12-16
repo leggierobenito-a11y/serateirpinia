@@ -75,6 +75,7 @@
   var prima = true; try { prima = !sessionStorage.getItem("si_p"); sessionStorage.setItem("si_p", "1"); } catch (e) {}
   log("pagina", titolo, prima && F && F !== "Diretto" ? "arrivato da " + F : "");
 
+  var ultTocco = 0;
   var testo = function (el) {
     var t = el.getAttribute("aria-label") || el.getAttribute("title") || "";
     if (!t) { var i = el.querySelector && el.querySelector("img[alt]"); t = (el.innerText || el.textContent || "").replace(/\s+/g, " ").trim(); if (!t && i) t = i.alt; }
@@ -83,7 +84,14 @@
   };
   document.addEventListener("click", function (e) {
     var el = e.target.closest && e.target.closest("a,button,[role=button],label,summary,select,input,.chip,.card,[data-im],.leaflet-marker-icon,img");
-    if (!el) return;
+    if (!el) { // tocco su qualcosa che non è un pulsante: si registra lo stesso (al massimo uno ogni mezzo secondo)
+      var tg = e.target; if (!tg || !tg.closest || Date.now() - ultTocco < 500) return; ultTocco = Date.now();
+      if (tg.tagName === "DIALOG") return; // tocco fuori dalla finestra: la chiusura si registra già
+      var blk = tg.closest("h1,h2,h3,h4,p,li,figure,span,div") || tg, tt = (blk.innerText || blk.textContent || "").replace(/\s+/g, " ").trim().slice(0, 70);
+      var zona = tg.closest("dialog") ? (tg.closest("dialog").getAttribute("aria-label") || "finestra") : (function () { var sx = tg.closest("section[id],div[id],header,footer"); return sx ? (sx.tagName === "FOOTER" ? "fondo pagina" : sx.tagName === "HEADER" ? "in alto" : "sezione " + sx.id) : ""; })();
+      log("clic", tt ? "testo «" + tt + "»" : "spazio vuoto", zona);
+      return;
+    }
     var t0 = Date.now(), dove = "";
     var lst = el.closest(".card[data-i],[data-im]");
     if (el.closest("#cf")) dove = "carosello in alto";
@@ -131,6 +139,23 @@
     else if (el.type === "checkbox" || el.type === "radio") log("filtro", (el.closest("label") ? testo(el.closest("label")) : el.name) + (el.checked ? " ✓" : " ✗"));
   }, true);
   document.addEventListener("submit", function (e) { var f = e.target; log("modulo", (f.getAttribute("aria-label") || f.id || f.name || "modulo") + " inviato"); invia(); }, true);
+  // scorrimento laterale di file e caroselli (non quello in giù della pagina): un'azione quando ci si ferma
+  var mano = 0; ["pointerdown", "touchstart", "wheel"].forEach(function (t) { addEventListener(t, function () { mano = Date.now(); }, { capture: true, passive: true }); });
+  var latT = typeof WeakMap === "function" ? new WeakMap() : null, latX = latT ? new WeakMap() : null;
+  document.addEventListener("scroll", function (e) {
+    var el = e.target; if (!el || el === document || el.nodeType !== 1 || !latT) return;
+    if (el.id === "vicl" || Date.now() - mano > 1500) return; // «Vicino a te» si registra già dalla pagina
+    var x0 = latX.has(el) ? latX.get(el) : null; latX.set(el, el.scrollLeft);
+    if (x0 !== null && x0 === el.scrollLeft) return; // si è mosso in verticale: non conta
+    clearTimeout(latT.get(el));
+    latT.set(el, setTimeout(function () {
+      var sx = el.closest("section,dialog,div[id]"), h = sx && sx.querySelector("h2,h3"), nome = el.getAttribute("aria-label") || (h ? h.textContent.trim() : "") || (sx && sx.id) || el.id || "fila";
+      var figli = [].filter.call(el.children, function (c) { return c.offsetWidth; }), i = 0;
+      for (var k = 0; k < figli.length; k++) { if (figli[k].offsetLeft - el.offsetLeft <= el.scrollLeft + 4) i = k; }
+      var vis = figli[i] ? (figli[i].getAttribute("aria-label") || figli[i].innerText || "").replace(/\s+/g, " ").trim().slice(0, 50) : "";
+      log("scorri", "Fila: " + nome.slice(0, 50), (vis ? "fino a «" + vis + "» · " : "") + (figli.length ? (i + 1) + "ª di " + figli.length : ""));
+    }, 700));
+  }, { capture: true, passive: true });
   // quanto scorre la pagina
   var fatto = {};
   addEventListener("scroll", function () {

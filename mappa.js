@@ -18,6 +18,10 @@
   const quando = e => e.e && e.e !== e.s ? d(iso(e.s)) + " – " + d(iso(e.e)) : d(iso(e.s));
   const m = L_ => L_;
   const map = window.L.map("mappa", { scrollWheelZoom: false }).setView([40.95, 15.05], 9);
+  // spostare o ingrandire la mappa conta come azione (una sola per gesto)
+  map.on("dragend", () => { if (window.siLog) siLog("mappa", "mappa spostata", ""); });
+  let mapPronta = false; setTimeout(() => { mapPronta = true; }, 2500);
+  map.on("zoomend", e => { if (mapPronta && window.siLog && e && e.target) siLog("mappa", "zoom della mappa", "livello " + e.target.getZoom()); });
   window.L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 18, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(map);
   const strato = window.L.layerGroup().addTo(map);
   /* elenco lungo: scorre dentro il riquadro, alto quanto la mappa permette, senza trascinare la mappa */

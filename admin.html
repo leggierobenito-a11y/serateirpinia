@@ -1217,12 +1217,12 @@ function dFrase(r){const c=r.cosa||"",d=r.dett||"";switch(r.tipo){
   case"link":return "Ha premuto il link "+q(c)+(d?" → "+d:"");
   case"modulo":return "Ha inviato il modulo "+q(c.replace(/ inviato$/,""));
   case"zoom":return "Ha ingrandito la locandina";
-  case"scorri":return /^(Vetrina|Vicino)/.test(r.cosa||"")?"Ha sfogliato "+c.replace(/^Vetrina in alto/,"la vetrina in alto").replace(/^Vicino a te/,"«Vicino a te»"):"Ha scorso "+c+(r.pag?" in "+r.pag:"");
+  case"scorri":return /^(Vetrina|Vicino|Fila)/.test(r.cosa||"")?"Ha sfogliato "+c.replace(/^Vetrina in alto/,"la vetrina in alto").replace(/^Vicino a te/,"«Vicino a te»").replace(/^Fila: /,"la fila "):"Ha scorso "+c+(r.pag?" in "+r.pag:"");
   case"app":return "Ha installato l’app 📲";
   case"esci":return "Ha lasciato "+q(c)+(d?" dopo "+d.replace(" sulla pagina",""):"");
   case"errore":return "Errore sul sito: "+c+(d?" ("+d+")":"");
   case"chiudi":return "Ha chiuso "+q(c)+(d?" · "+d:"");
-  default:return "Ha premuto "+q(c)+(d?" · "+d:"");}}
+  default:if(/^testo «|^spazio vuoto$/.test(r.cosa||""))return "Ha toccato "+c.replace(/^testo /,"il testo ").replace(/^spazio vuoto$/,"uno spazio vuoto")+(d?" · "+d:"");return "Ha premuto "+q(c)+(d?" · "+d:"");}}
 const INFO={};
 function dInfo(){DR.forEach(r=>{if(r.info&&!INFO[r.v])try{INFO[r.v]=JSON.parse(r.info);}catch(_){}});}
 const nVis=n=>n?(+n===1?"1ª visita":n+"ª visita"):"";

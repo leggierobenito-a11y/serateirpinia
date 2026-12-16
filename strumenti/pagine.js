@@ -200,7 +200,7 @@ module.exports = function genera({ EVENTI, AR, oggiS, quando, prezzo }) {
   scrivi("/mappa", pagina({
     titolo: "Mappa degli eventi in Irpinia e provincia di Avellino | Serate Irpinia", url: "/mappa", nav,
     descr: "Tutti gli eventi della provincia di Avellino su una mappa: scopri sagre, concerti, serate e mercatini vicino a te.",
-    testa: '<link rel="stylesheet" href="/vendor/leaflet/leaflet.css"><script defer src="/vendor/leaflet/leaflet.js"></script><script defer src="/mappa.js?v=6"></script>',
+    testa: '<link rel="stylesheet" href="/vendor/leaflet/leaflet.css"><script defer src="/vendor/leaflet/leaflet.js"></script><script defer src="/mappa.js?v=7"></script>',
     corpo: "<h1>Mappa degli eventi</h1>" +
       '<p class="lead">Tutti gli eventi in Irpinia sulla mappa, paese per paese. Tocca un cerchio per vedere cosa c’è e farti portare lì. Più è grande il cerchio, più eventi ci sono.</p>' +
       '<div class="mf" role="group" aria-label="Quando"><button type="button" class="on" data-q="tutti">Tutti</button><button type="button" data-q="oggi">Stasera</button><button type="button" data-q="weekend">Weekend</button><button type="button" id="vicino">📍 Vicino a me</button></div>' +
@@ -260,7 +260,7 @@ ${nav || ""}
 </footer>
 <script defer src="/scheda.js?v=9"></script>
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8eddb8d7ff1e4193a5c62293e74c5583"}'></script>
-<script src="/traccia.js?v=6" defer></script>
+<script src="/traccia.js?v=7" defer></script>
 </body>
 </html>
 `;
