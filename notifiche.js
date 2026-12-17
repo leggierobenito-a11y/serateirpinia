@@ -13,13 +13,26 @@
   function set(k, v) { try { LS.setItem(k, v); } catch (e) {} }
   function chiave(k) { var r = atob(k.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((k.length + 3) % 4)), u = new Uint8Array(r.length); for (var i = 0; i < r.length; i++) u[i] = r.charCodeAt(i); return u; }
 
+  // iscrizione del telefono al servizio push, sempre con la chiave attuale del sito:
+  // se il telefono ne ha una fatta con una chiave vecchia (es. Android dopo il cambio delle chiavi), la rifà
+  async function sottoscrivi() {
+    var reg = await navigator.serviceWorker.ready, s = await reg.pushManager.getSubscription();
+    var k = (await (await fetch("/api/push/chiave", { cache: "no-store" })).json()).k, nuova = chiave(k);
+    if (s) {
+      var vec = s.options && s.options.applicationServerKey ? new Uint8Array(s.options.applicationServerKey) : null, uguale = !!vec && vec.length === nuova.length;
+      for (var i = 0; uguale && i < vec.length; i++) if (vec[i] !== nuova[i]) uguale = false;
+      if (!uguale) { try { await s.unsubscribe(); } catch (e) {} s = null; sl("notifiche", "iscrizione rifatta con la chiave nuova"); }
+    }
+    if (!s) s = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: nuova });
+    return s;
+  }
+
   // iscrive questo telefono alle notifiche (va chiamata dopo un tocco della persona)
   async function iscrivi() {
     var p = await Notification.requestPermission();
     if (p !== "granted") { sl("notifiche", p === "denied" ? "rifiutate" : "non scelte"); return p; }
     try {
-      var reg = await navigator.serviceWorker.ready, s = await reg.pushManager.getSubscription();
-      if (!s) { var k = (await (await fetch("/api/push/chiave")).json()).k; s = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: chiave(k) }); }
+      var s = await sottoscrivi();
       var r = await fetch("/api/push/iscrivi", { method: "POST", body: JSON.stringify({ sub: s.toJSON(), v: get("si_v") || "", app: inst ? 1 : 0 }) });
       if (!r.ok) { sl("notifiche", "iscrizione non riuscita (" + r.status + ")"); return "errore"; }
     } catch (e) { sl("notifiche", "iscrizione non riuscita: " + String(e && e.message || e).slice(0, 80)); return "errore"; }
@@ -33,11 +46,10 @@
     var giaSess = false; try { giaSess = !!sessionStorage.getItem("si_push_s"); sessionStorage.setItem("si_push_s", "1"); } catch (e) {}
   // chi ha già detto sì (anche con una versione vecchia dell'app): a ogni apertura si riconferma l'iscrizione, così nessuno resta fuori
   if (puoPush && Notification.permission === "granted" && !giaSess) {
-    navigator.serviceWorker.ready.then(function (reg) { return reg.pushManager.getSubscription(); }).then(function (s) {
-      if (!s) return iscrivi();
+    sottoscrivi().then(function (s) {
       set("si_push", String(Date.now()));
       return fetch("/api/push/iscrivi", { method: "POST", body: JSON.stringify({ sub: s.toJSON(), v: get("si_v") || "", app: inst ? 1 : 0 }) });
-    }).catch(function () {});
+    }).catch(function (e) { sl("notifiche", "iscrizione non riuscita: " + String(e && e.message || e).slice(0, 80)); });
   }
 
   if (!inst) return;
@@ -76,7 +88,7 @@
       else if (Notification.permission === "denied") { bn.outerHTML = '<small style="opacity:.75;max-width:120px">Bloccate: riattivale da Impostazioni › Notifiche</small>'; bn = null; }
       if (bn && !bn.disabled) bn.onclick = function () {
         bn.textContent = "…";
-        iscrivi().then(function (p) { if (p === "granted") segna(bn, true, "Attive ✓"); else segna(bn, false, p === "denied" ? "Bloccate" : "Attiva"); })
+        iscrivi().then(function (p) { if (p === "granted") segna(bn, true, "Attive ✓"); else segna(bn, false, p === "denied" ? "Bloccate" : p === "errore" ? "Riprova" : "Attiva"); })
           .catch(function () { segna(bn, false, "Riprova"); });
       };
     }

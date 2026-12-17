@@ -1504,7 +1504,9 @@ async function ntMe(){
     const p=await Notification.requestPermission();if(p!=="granted"){l.textContent="Notifiche non permesse: riattivale dalle impostazioni del telefono.";return;}
     const reg=await navigator.serviceWorker.register("/sw.js",{scope:"/"});await navigator.serviceWorker.ready;
     let sub=await reg.pushManager.getSubscription();
-    if(!sub){const k=(await (await fetch("/api/push/chiave")).json()).k,r=atob(k.replace(/-/g,"+").replace(/_/g,"/")+"===".slice((k.length+3)%4)),u=new Uint8Array([...r].map(c=>c.charCodeAt(0)));sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u});}
+    const k=(await (await fetch("/api/push/chiave",{cache:"no-store"})).json()).k,r=atob(k.replace(/-/g,"+").replace(/_/g,"/")+"===".slice((k.length+3)%4)),u=new Uint8Array([...r].map(c=>c.charCodeAt(0)));
+    if(sub){const v=sub.options&&sub.options.applicationServerKey?new Uint8Array(sub.options.applicationServerKey):null;if(!v||v.length!==u.length||v.some((x,i)=>x!==u[i])){try{await sub.unsubscribe();}catch(e){}sub=null;}}
+    if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u});
     await ntApi({azione:"iscrivi",sub:sub.toJSON(),app:matchMedia("(display-mode: standalone)").matches||navigator.standalone?1:0});
     l.textContent="✅ Fatto: questo telefono riceve le prove. Premi «Prova solo sul mio telefono».";ntCarica();
   }catch(e){l.textContent="⚠️ Non è stato possibile: "+(e.message||e);}
