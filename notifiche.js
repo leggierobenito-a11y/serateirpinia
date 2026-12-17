@@ -29,7 +29,9 @@
 
   // iscrive questo telefono alle notifiche (va chiamata dopo un tocco della persona)
   async function iscrivi() {
-    var p = await Notification.requestPermission();
+    // su alcuni Android la richiesta non compare e la risposta non arriva mai: dopo 8 secondi si smette di aspettare
+    var p = Notification.permission === "granted" ? "granted" : await Promise.race([Notification.requestPermission(), new Promise(function (r) { setTimeout(function () { r("attesa"); }, 8000); })]);
+    if (p === "attesa") { sl("notifiche", "il telefono non ha mostrato la richiesta di permesso"); return p; }
     if (p !== "granted") { sl("notifiche", p === "denied" ? "rifiutate" : "non scelte"); return p; }
     try {
       var s = await sottoscrivi();
@@ -51,6 +53,13 @@
       return fetch("/api/push/iscrivi", { method: "POST", body: JSON.stringify({ sub: s.toJSON(), v: get("si_v") || "", app: inst ? 1 : 0 }) });
     }).catch(function (e) { sl("notifiche", "iscrizione non riuscita: " + String(e && e.message || e).slice(0, 80)); });
   }
+
+  // tornando dalle impostazioni del telefono: se ora le notifiche sono permesse, iscrive subito
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState !== "visible" || !puoPush || Notification.permission !== "granted") return;
+    try { if (sessionStorage.getItem("si_push_ok")) return; } catch (e) {}
+    iscrivi().then(function (p) { if (p === "granted") { try { sessionStorage.setItem("si_push_ok", "1"); } catch (e) {} var b = document.querySelector("#benv [data-n]"); if (b) { b.textContent = "Attive ✓"; b.className = "ok"; b.disabled = true; } var a = document.querySelector("#benv .ntaiuto"); if (a) a.remove(); } });
+  });
 
   if (!inst) return;
   // finestra di benvenuto: a ogni apertura dell'app finché notifiche e posizione non sono attive
@@ -88,7 +97,16 @@
       else if (Notification.permission === "denied") { bn.outerHTML = '<small style="opacity:.75;max-width:120px">Bloccate: riattivale da Impostazioni › Notifiche</small>'; bn = null; }
       if (bn && !bn.disabled) bn.onclick = function () {
         bn.textContent = "…";
-        iscrivi().then(function (p) { if (p === "granted") segna(bn, true, "Attive ✓"); else segna(bn, false, p === "denied" ? "Bloccate" : p === "errore" ? "Riprova" : "Attiva"); })
+        iscrivi().then(function (p) {
+          if (p === "granted") { segna(bn, true, "Attive ✓"); var a0 = d.querySelector(".ntaiuto"); if (a0) a0.remove(); return; }
+          segna(bn, false, p === "denied" ? "Bloccate" : p === "errore" || p === "attesa" ? "Riprova" : "Attiva");
+          if ((p === "attesa" || p === "denied") && !d.querySelector(".ntaiuto")) {
+            var a = document.createElement("p"); a.className = "ntaiuto"; a.style.cssText = "font-size:.86em;opacity:.85;margin:0 0 10px;line-height:1.4;text-align:left";
+            a.textContent = ios ? "Il telefono non ha chiesto il permesso: apri Impostazioni › Notifiche › Serate Irpinia e attiva «Consenti notifiche», poi torna qui."
+              : "Il telefono non ha chiesto il permesso: apri Impostazioni › App › Serate Irpinia › Notifiche e attivale (se non trovi l’app, cerca Chrome › Impostazioni sito › Notifiche › serateirpinia.it › Consenti). Poi torna qui: si attivano da sole.";
+            bn.closest(".rg").insertAdjacentElement("afterend", a);
+          }
+        })
           .catch(function () { segna(bn, false, "Riprova"); });
       };
     }
