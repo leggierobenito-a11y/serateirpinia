@@ -24,7 +24,7 @@ self.addEventListener("push", e => {
   const segna = tipo => self.registration.pushManager.getSubscription().then(s => fetch("/api/push/evento", { method: "POST", body: JSON.stringify({ n: d.id, tipo, ep: s ? s.endpoint : "" }) })).catch(() => {});
   e.waitUntil(Promise.all([
     self.registration.showNotification(d.t || "Serate Irpinia", {
-      body: d.b || "", icon: "/icon-192.png", badge: "/icon-192.png", image: d.i || undefined,
+      body: d.b || "", icon: "/icon-192.png", badge: "/badge-96.png", image: d.i || undefined,
       data: { u: d.u || "/", id: d.id }, tag: d.id ? "si-" + d.id : undefined, lang: "it",
     }),
     d.id ? segna("vista") : null,
