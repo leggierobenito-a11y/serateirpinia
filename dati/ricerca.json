@@ -1,6 +1,135 @@
 {
  "rapporti": [
   {
+   "data": "2026-12-17",
+   "proposti": [
+    {
+     "n": "Karaoke Natalizio all’Aeclanum",
+     "z": "Mirabella Eclano",
+     "s": "2026-12-18",
+     "im": "karaokeaeclanum",
+     "fonte": "https://brokeless.it/passo-di-mirabella-pianopantano/events/karaoke-natalizio"
+    },
+    {
+     "n": "Babylon: vinyl set al Palazzo Forte",
+     "z": "Ariano Irpino",
+     "s": "2026-12-19",
+     "im": "babylonariano",
+     "fonte": "https://brokeless.it/ariano-irpino/events/babylon"
+    },
+    {
+     "n": "CSIC Band, Vasco Rossi Tribute al Bar Italia",
+     "z": "Montefalcione",
+     "s": "2026-12-19",
+     "im": "csicbandvasco",
+     "fonte": "https://lamiacampania.it/eventi/?event_slug=concerto-della-csic-band-tributo-a-vasco-rossi-uCKTdJZi1"
+    },
+    {
+     "n": "Natale a Montefusco: tra vigne, luci e borghi",
+     "z": "Montefusco",
+     "s": "2026-12-19",
+     "im": "natalemontefusco",
+     "fonte": "https://lamiacampania.it/eventi/?event_slug=natale-a-montefusco-l6YElhaDS"
+    },
+    {
+     "n": "Natale con la Banda Città di San Potito Ultra",
+     "z": "San Potito Ultra",
+     "s": "2026-12-20",
+     "im": "nataleconbandasanpotito",
+     "fonte": "https://lamiacampania.it/eventi/?event_slug=natale-con-la-banda-citta-di-san-potito-ultra-WId7WZWRT"
+    },
+    {
+     "n": "Concerto di Natale a Passo di Mirabella",
+     "z": "Mirabella Eclano",
+     "s": "2026-12-20",
+     "im": "concertonatalemirabella",
+     "fonte": "https://lamiacampania.it/eventi/?event_slug=concerto-di-natale-0zqWVst14"
+    },
+    {
+     "n": "Domingo Latino: Red Party al Time Event con DJ Marmy",
+     "z": "Monteforte Irpino",
+     "s": "2026-12-20",
+     "im": "redpartytimeevent",
+     "fonte": "https://lamiacampania.it/eventi/?event_slug=red-party-padl6aq25"
+    },
+    {
+     "n": "Mercatini di Natale a Casalbore",
+     "z": "Casalbore",
+     "s": "2026-12-23",
+     "im": "mercatinicasalbore",
+     "fonte": "https://lamiacampania.it/eventi/?event_slug=mercatini-di-natale-KigkQqcuI"
+    },
+    {
+     "n": "Focalenzia di comunità",
+     "z": "Castelfranci",
+     "s": "2026-12-24",
+     "im": "focalenziacastelfranci",
+     "fonte": "https://lamiacampania.it/eventi/?event_slug=focalenzia-di-comunita-bSEezP13U"
+    },
+    {
+     "n": "Christmas Night al Mood con DJ Nicola Coppola",
+     "z": "Flumeri",
+     "s": "2026-12-24",
+     "im": "christmasnightmood",
+     "fonte": "https://brokeless.it/flumeri/events/christmas-night"
+    },
+    {
+     "n": "Xmas Party, 5ª edizione, a San Nicola Baronia",
+     "z": "San Nicola Baronia",
+     "s": "2026-12-26",
+     "im": "xmaspartysannicola",
+     "fonte": "https://brokeless.it/san-nicola-baronia/events/xmas-party-5a-edizione"
+    }
+   ],
+   "aggiornati": [],
+   "tolti": [],
+   "scartati": [
+    {
+     "n": "NYE 2K27, Xmas Party w/Nadamas e Born2Night al 35MM",
+     "z": "Mercogliano",
+     "motivo": "c’è solo il calendario di Natale del locale, non la locandina della singola serata",
+     "fonte": "https://lamiacampania.it/eventi/?event_slug=nye-2k27-1RRjRLphG"
+    },
+    {
+     "n": "Palio dei Catuozzi 2026 (17 dicembre)",
+     "z": "San Martino Valle Caudina",
+     "motivo": "è oggi e non c’è la locandina (solo un’immagine segnaposto)",
+     "fonte": "https://lamiacampania.it/eventi/?event_slug=palio-dei-catuozzi-2026-fv3ZGMvRU"
+    },
+    {
+     "n": "Eventi di Natale al Bar Italia (tombolate e Mario Carbone DJ il 29)",
+     "z": "Castelfranci",
+     "motivo": "locandina con più date, soprattutto tombolate; tenuto fuori per il limite di 12 proposte",
+     "fonte": "https://lamiacampania.it/eventi/?event_slug=eventi-di-natale-a-castelfranci-gZEkU5puG"
+    },
+    {
+     "n": "Magia tra le pagine",
+     "z": "Frigento",
+     "motivo": "lettura di fiabe per bambini con 20 posti, non una serata",
+     "fonte": "https://sistemairpinia.provincia.avellino.it/it/eventi/frigento-storie-e-fiabe-di-natale-palazzo-de-leo"
+    },
+    {
+     "n": "Accensione delle luminarie, Mercatino delle eccellenze, Gusto popolare",
+     "z": "Mirabella Eclano, Senerchia, Castelfranci",
+     "motivo": "c’è solo una foto o un banner, non la locandina",
+     "fonte": "https://lamiacampania.it/eventi/?event_slug=accensione-delle-luminarie-natalizie-qQrbgMuJH"
+    },
+    {
+     "n": "Tombolata Show, Tombola Cantata, Babbo Natale consegna i regali, Circo gonfiabile, laboratori, escursioni e pranzi di Capodanno",
+     "z": "vari",
+     "motivo": "non sono serate",
+     "fonte": "https://lamiacampania.it/eventi/?event_slug=tombolata-show-Ke1FS8Owb"
+    },
+    {
+     "n": "Brunori Sas e Citofonare casa Imbarazzi (eventicampania.it)",
+     "z": "Avellino",
+     "motivo": "già passati (31 ottobre e 28 novembre)",
+     "fonte": "https://www.eventicampania.it/category/avellino/"
+    }
+   ],
+   "articoli": []
+  },
+  {
    "data": "2026-12-15",
    "proposti": [
     {
