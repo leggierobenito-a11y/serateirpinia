@@ -31,7 +31,7 @@
   async function iscrivi() {
     // su alcuni Android la richiesta non compare e la risposta non arriva mai: dopo 8 secondi si smette di aspettare
     var p = Notification.permission === "granted" ? "granted" : await Promise.race([Notification.requestPermission(), new Promise(function (r) { setTimeout(function () { r("attesa"); }, 8000); })]);
-    if (p === "attesa") { sl("notifiche", "il telefono non ha mostrato la richiesta di permesso"); return p; }
+    if (p === "attesa") { sl("notifiche", "il telefono non ha mostrato la richiesta di permesso (" + (/SamsungBrowser/.test(navigator.userAgent) ? "Samsung Internet" : /Android/.test(navigator.userAgent) ? "Android" : ios ? "iPhone" : "altro") + ")"); return p; }
     if (p !== "granted") { sl("notifiche", p === "denied" ? "rifiutate" : "non scelte"); return p; }
     try {
       var s = await sottoscrivi();
@@ -102,9 +102,17 @@
           segna(bn, false, p === "denied" ? "Bloccate" : p === "errore" || p === "attesa" ? "Riprova" : "Attiva");
           if ((p === "attesa" || p === "denied") && !d.querySelector(".ntaiuto")) {
             var a = document.createElement("p"); a.className = "ntaiuto"; a.style.cssText = "font-size:.86em;opacity:.85;margin:0 0 10px;line-height:1.4;text-align:left";
+            var sam = /SamsungBrowser/.test(navigator.userAgent), andr = /Android/.test(navigator.userAgent);
             a.textContent = ios ? "Il telefono non ha chiesto il permesso: apri Impostazioni › Notifiche › Serate Irpinia e attiva «Consenti notifiche», poi torna qui."
-              : "Il telefono non ha chiesto il permesso: apri Impostazioni › App › Serate Irpinia › Notifiche e attivale (se non trovi l’app, cerca Chrome › Impostazioni sito › Notifiche › serateirpinia.it › Consenti). Poi torna qui: si attivano da sole.";
+              : sam ? "L’app è aperta con Samsung Internet, che ha bloccato la richiesta. Apri Samsung Internet › menu ≡ › Impostazioni › Siti e download › Notifiche: attiva «Consenti richieste di notifica» e metti serateirpinia.it su «Consentito». Poi torna qui: si attivano da sole. Oppure usa l’app con Chrome:"
+              : "Il telefono non ha chiesto il permesso: apri Chrome › menu ⋮ › Impostazioni › Impostazioni sito › Notifiche: attivale e metti serateirpinia.it su «Consenti» (controlla anche Impostazioni › App › Chrome › Notifiche). Poi torna qui: si attivano da sole.";
             bn.closest(".rg").insertAdjacentElement("afterend", a);
+            if (sam || (andr && !/Chrome\//.test(navigator.userAgent))) {
+              var ac = document.createElement("a"); ac.href = "intent://serateirpinia.it/app#Intent;scheme=https;package=com.android.chrome;end";
+              ac.textContent = "Apri in Chrome"; ac.style.cssText = "display:inline-block;margin:8px 0 0;background:#f5c518;color:#111;font-weight:800;border-radius:999px;padding:8px 16px;text-decoration:none";
+              ac.onclick = function () { sl("notifiche", "aperta l’app in Chrome dal benvenuto"); };
+              a.appendChild(document.createElement("br")); a.appendChild(ac);
+            }
           }
         })
           .catch(function () { segna(bn, false, "Riprova"); });
