@@ -1,6 +1,108 @@
 {
  "rapporti": [
   {
+   "data": "2026-12-18",
+   "proposti": [
+    {
+     "n": "Bandaragia, New Orleans Jazz per le strade di Sant’Andrea di Conza",
+     "z": "Sant’Andrea di Conza",
+     "s": "2026-12-18",
+     "im": "bandaragiasantandrea",
+     "fonte": "https://lamiacampania.it/eventi/?event_slug=concerto-di-bandaragia-new-orleans-jazz-xnUDS2AgS"
+    },
+    {
+     "n": "Tombola Scostumata alle Masserie Piano",
+     "z": "Cesinali",
+     "s": "2026-12-19",
+     "im": "tombolascostumatacesinali",
+     "fonte": "https://lamiacampania.it/eventi/?event_slug=tombola-scostumata-VqG7zEYSd"
+    },
+    {
+     "n": "Rassegna corale di Natale «Verrai Signore»",
+     "z": "Sperone",
+     "s": "2026-12-20",
+     "im": "coralesperone",
+     "fonte": "https://lamiacampania.it/eventi/?event_slug=rassegna-corale-di-natale-OI7Dnjyw3"
+    },
+    {
+     "n": "Tombolata musicata al Porta Riva",
+     "z": "Avella",
+     "s": "2026-12-22",
+     "im": "tombolataportariva",
+     "fonte": "https://lamiacampania.it/eventi/?event_slug=tombolata-musicale-8JpvzOWkl"
+    },
+    {
+     "n": "Gusto popolare: il terroir delle stagioni a Castelfranci",
+     "z": "Castelfranci",
+     "s": "2026-12-22",
+     "im": "gustopopolarecastelfranci",
+     "fonte": "https://lamiacampania.it/eventi/?event_slug=gusto-popolare-tradizione-culturale-il-terrior-delle-stagioni-yMqomlV0U"
+    },
+    {
+     "n": "Xmas Party con Nadamas al 35MM",
+     "z": "Mercogliano",
+     "s": "2026-12-25",
+     "im": "xmasparty35mmnadamas",
+     "fonte": "https://lamiacampania.it/eventi/?event_slug=xmas-party-wnadamas-SwIsFS6zn"
+    },
+    {
+     "n": "Prima Tombolata Atripaldese (locandina creata da noi)",
+     "z": "Atripalda",
+     "s": "2026-12-30",
+     "im": "tombolataatripaldese",
+     "fonte": "https://lamiacampania.it/eventi/?event_slug=prima-tombolata-atripaldese-lHVVEX2gt"
+    },
+    {
+     "n": "Aperitivo di Natale con DJ set al The Ship",
+     "z": "Castelfranci",
+     "s": "2026-12-25",
+     "im": "aperitivonataletheship",
+     "fonte": "https://brokeless.it/castelfranci/events/aperitivo-di-natale-con-dj-set"
+    }
+   ],
+   "aggiornati": [],
+   "tolti": [],
+   "scartati": [
+    {
+     "n": "Presepe vivente di Montenero di Bisaccia",
+     "z": "Montenero di Bisaccia",
+     "motivo": "fuori provincia (Molise)",
+     "fonte": "https://lamiacampania.it/eventi/?event_slug=presepe-vivente-lDbg9NgLw"
+    },
+    {
+     "n": "Il Paesino delle Meraviglie: Umberto Galimberti",
+     "z": "Sant’Andrea di Conza",
+     "motivo": "incontro/conferenza, non una serata",
+     "fonte": "https://lamiacampania.it/eventi/?event_slug=il-paesino-delle-meraviglie-KqLi23bqn"
+    },
+    {
+     "n": "Final Dance 2026 al 35MM",
+     "z": "Mercogliano",
+     "motivo": "è il calendario del club: le serate sono già sul sito o proposte",
+     "fonte": "https://lamiacampania.it/eventi/?event_slug=final-dance-2026-dOpuLIqkB"
+    },
+    {
+     "n": "Sunday Affaire / Xmas Brunch",
+     "z": "Avellino",
+     "motivo": "già sul sito (Xmas Brunch al Bar Cappuccini)",
+     "fonte": "https://lamiacampania.it/eventi/?event_slug="
+    },
+    {
+     "n": "Paolo Apolito presenta «Il Natale cominciava con il presepe»",
+     "z": "Avellino",
+     "motivo": "presentazione di un libro",
+     "fonte": "https://iltaccodibacco.it/campania/eventi/340829.html"
+    },
+    {
+     "n": "Escursioni, laboratori, conferenze e tour (Rotondi, Serino, Rocca San Felice, Montella, Museo Irpino)",
+     "z": "varie",
+     "motivo": "non sono serate",
+     "fonte": "https://lamiacampania.it"
+    }
+   ],
+   "articoli": []
+  },
+  {
    "data": "2026-12-17",
    "proposti": [
     {
