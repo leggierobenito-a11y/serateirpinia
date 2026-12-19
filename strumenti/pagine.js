@@ -77,7 +77,7 @@ module.exports = function genera({ EVENTI, AR, oggiS, quando, prezzo }) {
     const stessaCat = L.filter(x => x !== e && x.c === e.c && x.z !== e.z).slice(0, 6);
     const pr = prezzo(e);
     const righe = [["Quando", quando(e)], ["Orari", e.h], ["Dove", e.l + (e.l === e.z ? "" : ", " + e.z) + " (AV)"], ["Categoria", e.c], ["Ingresso", pr]]
-      .filter(r => r[1]).map(([k, v]) => "<dt>" + k + "</dt><dd>" + esc(v) + "</dd>").join("");
+      .filter(r => r[1]).map(([k, v]) => "<dt>" + k + "</dt><dd>" + esc(v) + (k === "Dove" ? '<i class="mt" data-mz="' + esc(e.z) + '"></i>' : "") + "</dd>").join("");
     const ld = {
       "@context": "https://schema.org", "@type": "Event", name: e.n, startDate: inizio(e), endDate: fine(e),
       eventStatus: "https://schema.org/EventScheduled", eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
@@ -256,9 +256,10 @@ ${corpo}
 <footer class="wrap">
 ${nav || ""}
 <nav class="nv" aria-label="Informazioni"><a href="/chi-siamo">Chi siamo</a><a href="/come-pubblicare">Come pubblicare un evento</a><a href="/pubblicizza">Pubblicizza il tuo evento</a><a href="/contatti">Contatti</a><a href="/privacy">Privacy e cookie</a></nav>
-<p>© Serate Irpinia · Tutti gli eventi, le sagre, i concerti e le serate in provincia di Avellino. Orari e prezzi possono cambiare: conferma sempre con l’organizzatore.</p>
+<p>© Serate Irpinia · Tutti gli eventi, le sagre, i concerti e le serate in provincia di Avellino. Orari e prezzi possono cambiare: conferma sempre con l’organizzatore. Meteo: <a href="https://www.met.no/" target="_blank" rel="noopener">MET Norway</a>.</p>
 </footer>
-<script defer src="/scheda.js?v=9"></script>
+<script defer src="/scheda.js?v=10"></script>
+<script defer src="/meteo.js?v=1"></script>
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8eddb8d7ff1e4193a5c62293e74c5583"}'></script>
 <script src="/traccia.js?v=7" defer></script>
 </body>
