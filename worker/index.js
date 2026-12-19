@@ -38,7 +38,7 @@ export default {
     if (p === "/strade/img") {
       const t = url.searchParams.get("s") || "", id = url.searchParams.get("id") || "";
       let fonti = [];
-      if (t === "s" && /^\d{1,6}$/.test(id)) fonti = [`https://cdn.skylinewebcams.com/_${id}.webp`, `https://embed.skylinewebcams.com/img/${id}.jpg`];
+      if (t === "s" && /^\d{1,6}$/.test(id)) fonti = [`https://embed.skylinewebcams.com/img/${id}.jpg`];
       else if (t === "w" && /^\d{6,12}$/.test(id)) fonti = [`https://imgproxy.windy.com/_/${url.searchParams.get("big") ? "full" : "normal"}/plain/current/${id}/original.jpg`];
       else if (t === "c" && /^[A-Za-z0-9_\/-]{3,80}\.jpg$/.test(id) && !id.includes("..")) fonti = [`https://www.campanialive.it/webcam/${id}`];
       for (const f of fonti) {

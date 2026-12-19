@@ -10,7 +10,6 @@
     ["av", "Avellino e dintorni"],
     ["au", "Ariano e Ufita"],
     ["ai", "Alta Irpinia"],
-    ["a16", "Autostrada A16"],
   ];
   // [tipo, id o percorso, titolo, paese, zona]  tipo: s = SkylineWebcams, w = Windy, c = Campanialive
   const C = [
@@ -44,40 +43,27 @@
     ["c", "montetavola/montevallatrone.jpg|tavolavallatrone", "Monte Vallatrone, 1524 m", "Partenio", "pm"],
     ["c", "montetavola/montetavolanivometro.jpg|montetavolanivometro", "Neve a Monte Tavola", "Partenio", "pm"],
     ["c", "montetavola/monteparteniopanoramica.jpg|monteparteniopanoramica", "Panorama", "Partenio", "pm"],
-    ["c", "cervinara/cervinara.jpg|cervinara", "Parco del Partenio", "Cervinara", "pm"],
     ["c", "summonte/summonte.jpg|summonte", "Paese", "Summonte", "pm"],
-    ["c", "ospedaletto/ospedaletto.jpg|ospedaletto", "Paese", "Ospedaletto d’Alpinolo", "pm"],
     ["c", "ospedaletto/ospedaletto2.jpg|ospedaletto2", "Panorama", "Ospedaletto d’Alpinolo", "pm"],
     ["c", "capriglia/caprigliapartenio.jpg|capriglia", "Vista sul Partenio", "Capriglia Irpina", "pm"],
     ["w", "1793912127", "Vista su Montevergine", "Monteforte Irpino", "pm"],
-    ["w", "1550492988", "Monte Partenio", "Avellino", "pm"],
     ["c", "avellino/avellinocentronw.jpg|avellinocentronordovest", "Centro città", "Avellino", "av"],
-    ["c", "monteforte/avellino-panorama.jpg|avellinopanorama", "Panorama dal Monte Esca", "Avellino", "av"],
     ["c", "mercogliano/paese/mercogliano.jpg|mercoglianocentroantico", "Centro antico", "Mercogliano", "av"],
     ["c", "mercogliano/panorama/mercoglianopanorama.jpg|mercoglianopanorama", "Panorama", "Mercogliano", "av"],
     ["c", "monteforte/monteforteirpino.jpg|monteforteirpino", "Paese", "Monteforte Irpino", "av"],
     ["c", "monteforte/pizzoneovest.jpg|montepizzone", "Monte Pizzone", "Monteforte Irpino", "av"],
     ["c", "forino/forino.jpg|forino", "Paese, 440 m", "Forino", "av"],
     ["s", "6107|atripalda", "Fiume Sabato", "Atripalda", "av"],
-    ["c", "atripalda/atripalda.jpg|atripalda", "Paese", "Atripalda", "av"],
     ["w", "1287334600", "Atripalda Live", "Atripalda", "av"],
     ["c", "candida/candida.jpg|candida", "Monte Tuoro", "Candida", "av"],
     ["c", "paternopoli/paternopoli.jpg|paternopoli", "Paese", "Paternopoli", "av"],
-    ["c", "mirabellaeclano/mirabellaeclano.jpg|mirabellaeclano", "Paese", "Mirabella Eclano", "au"],
     ["c", "arianoirpino/arianoirpino.jpg|arianoirpino", "Panorama", "Ariano Irpino", "au"],
     ["c", "arianoirpino/cardito/arianoirpinocardito.jpg|Arianoirpinocardito", "Cardito", "Ariano Irpino", "au"],
     ["w", "1378470737", "Centro", "Ariano Irpino", "au"],
     ["w", "1734978270", "Paese", "Savignano Irpino", "au"],
-    ["w", "1757581971", "Vista nord-est", "Savignano Irpino", "au"],
     ["c", "montaguto/montaguto.jpg|montaguto", "Paese", "Montaguto", "au"],
-    ["c", "montaguto/montaguto2.jpg|montaguto2", "Panorama", "Montaguto", "au"],
     ["c", "calitri/calitri.jpg|calitri", "Paese", "Calitri", "ai"],
     ["w", "1392979462", "Panorama", "Calitri", "ai"],
-    ["w", "1668204306", "Manocalzati, km 50,9 verso Napoli", "A16", "a16"],
-    ["w", "1793909951", "Avellino Pianodardine, km 48,1 verso Bari", "A16", "a16"],
-    ["w", "1668209930", "Avellino Ponticelli, km 42,5 verso Napoli", "A16", "a16"],
-    ["w", "1669980146", "Vallata Calaggio, km 106,5 verso Napoli", "A16", "a16"],
-    ["w", "1668165477", "Lacedonia, km 111 verso Bari", "A16", "a16"],
   ];
   const t = () => Math.floor(Date.now() / 30e3);
   const src = (c, big) => {
@@ -116,7 +102,7 @@
     const c = lista[cur];
     ferma();
     V.classList.remove("ko");
-    $("vwv").hidden = !video(c);
+    $("vwv").hidden = true;
     $("vwv").textContent = c[0] === "w" ? "▶ Video di oggi" : "▶ Video in diretta";
     VI.onerror = () => { const r = riserva(c); if (r && VI.src !== r) VI.src = r; else V.classList.add("ko"); };
     VI.src = src(c, true);
@@ -167,4 +153,6 @@
     if (!V.hidden) { if (!V.classList.contains("vid")) VI.src = src(lista[cur], true); return; }
     $("cm").querySelectorAll("img").forEach((im, i) => { if (!im.closest(".ko")) im.src = src(lista[i]); });
   }, 30e3);
+  // a schermo intero la foto si aggiorna più spesso
+  setInterval(() => { if (!V.hidden && !document.hidden) VI.src = src(lista[cur], true); }, 10e3);
 }
