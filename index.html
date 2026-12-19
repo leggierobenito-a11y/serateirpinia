@@ -1107,7 +1107,7 @@ addEventListener("resize",()=>{const n=innerWidth<640?2:innerWidth<980?3:4;if(n!
       if(e.sp){const B=BAN.vetrina;$("ct").textContent=B?"Sponsor":"Spazio pubblicitario";$("sn").textContent=B?B.nome:"Il tuo banner qui";$("sd").textContent=B?(B.testo||"In collaborazione con Serate Irpinia"):"Avellino e provincia";$("sb").textContent=B?"Scopri di più":"Scrivici su Instagram";$("sb").setAttribute("data-sp","1");$("sb").removeAttribute("data-i");dt.forEach((d,i)=>d.classList.toggle("on",i===a));carica(a);setCol("#3a2a08");return;}
       $("sb").textContent="Vedi i dettagli";$("sb").removeAttribute("data-sp");
       $("ct").textContent=("0"+(a+1)).slice(-2)+" / "+("0"+N).slice(-2)+" · "+(e.org?"organizzato da "+e.org:tag);
-      $("sn").textContent=e.n;$("sd").textContent=lab(e)+", "+e.z;
+      $("sn").textContent=e.n;$("sd").innerHTML=esc(lab(e)+", "+e.z)+'<i class="mt mtv" data-mz="'+esc(e.z)+'"></i>';
       $("sb").setAttribute("data-i",EVENTI.indexOf(e));
       dt.forEach((d,i)=>d.classList.toggle("on",i===a));
       carica(a);setCol(e.col||"#2a1a3a");colore(a);}
@@ -1277,6 +1277,6 @@ if(/[?&]installa=/.test(location.search)){
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8eddb8d7ff1e4193a5c62293e74c5583"}'></script><!-- End Cloudflare Web Analytics -->
 <script src="/traccia.js?v=7" defer></script>
 <script src="/notifiche.js?v=11" defer></script>
-<script src="/meteo.js?v=1" defer></script>
+<script src="/meteo.js?v=2" defer></script>
 </body>
 </html>
