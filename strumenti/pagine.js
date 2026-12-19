@@ -259,7 +259,7 @@ ${nav || ""}
 <p>© Serate Irpinia · Tutti gli eventi, le sagre, i concerti e le serate in provincia di Avellino. Orari e prezzi possono cambiare: conferma sempre con l’organizzatore. Meteo: <a href="https://www.met.no/" target="_blank" rel="noopener">MET Norway</a>.</p>
 </footer>
 <script defer src="/scheda.js?v=10"></script>
-<script defer src="/meteo.js?v=2"></script>
+<script defer src="/meteo.js?v=3"></script>
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8eddb8d7ff1e4193a5c62293e74c5583"}'></script>
 <script src="/traccia.js?v=7" defer></script>
 </body>

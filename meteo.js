@@ -4,9 +4,8 @@
   var M = null, fermo = false;
   var st = document.createElement("style");
   st.textContent = ".mt{font-style:normal;white-space:nowrap}.mt:not(:empty)::before{content:' · '}"
-    + ".mtv:not(:empty)::before{content:''}.mtv:not(:empty){margin-left:.45em}.mtv svg{width:1.05em;height:1.05em;vertical-align:-.16em;margin-right:.18em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}";
+    + ".mtv:not(:empty)::before{content:''}.mtv:not(:empty){margin-left:.45em}.mt svg{width:1.05em;height:1.05em;vertical-align:-.16em;margin-right:.18em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}";
   document.head.appendChild(st);
-  function txt(z) { var v = M && M[z]; return v ? (v[1] ? v[1] + " " : "") + v[0] + "°" : ""; }
   // icone disegnate a tratto, dello stesso colore del testo (per la vetrina)
   var NUV = '<path d="M7 18h10a4 4 0 0 0 .4-8A5.5 5.5 0 0 0 7 9.5 4.3 4.3 0 0 0 7 18z"/>';
   var NUVA = '<path d="M7 15h10a4 4 0 0 0 .4-8A5.5 5.5 0 0 0 7 6.5 4.3 4.3 0 0 0 7 15z"/>';
@@ -32,13 +31,8 @@
     var L = document.querySelectorAll("[data-mz]");
     for (var i = 0; i < L.length; i++) {
       var z = L[i].getAttribute("data-mz");
-      if (L[i].classList.contains("mtv")) {
-        var h = html(z);
-        if (L[i].getAttribute("data-v") !== h) { L[i].setAttribute("data-v", h); L[i].innerHTML = h; L[i].title = h ? "Meteo adesso a " + z : ""; }
-        continue;
-      }
-      var t = txt(z);
-      if (L[i].textContent !== t) { L[i].textContent = t; L[i].title = t ? "Meteo adesso a " + L[i].getAttribute("data-mz") : ""; }
+      var h = html(z);
+      if (L[i].getAttribute("data-v") !== h) { L[i].setAttribute("data-v", h); L[i].innerHTML = h; L[i].title = h ? "Meteo adesso a " + z : ""; }
     }
   }
   function carica() {
