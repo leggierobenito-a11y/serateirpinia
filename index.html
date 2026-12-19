@@ -839,8 +839,8 @@ const PRI={"DJ set":0,"Serate e feste":0,"Sagre":0,"Concerti":1},pri=e=>PRI[e.c]
 /* ===== banner pubblicitari: «vetrina» (nel carosello) e «lista» (tra gli eventi). Senza sponsor: «Aggiungi il tuo banner» ===== */
 const IGDM="https://ig.me/m/serateirpinia",SPV={sp:1,im:"__sp",n:"Spazio pubblicitario",col:"#3a2a08",s:"2000-01-01"};let BAN={};
 const banLink=s=>(BAN[s]&&BAN[s].link)||IGDM;
-const BANF=new Set();
-function banConta(s,a){const k=s+a;if(BANF.has(k))return;BANF.add(k);const b=JSON.stringify({s,a});try{if(navigator.sendBeacon)navigator.sendBeacon("/api/banner",b);else fetch("/api/banner",{method:"POST",body:b,keepalive:true}).catch(()=>{});}catch(_){}
+const BANT={};
+function banConta(s,a){const k=s+a,now=Date.now();if(now-(BANT[k]||0)<4000)return;BANT[k]=now;const b=JSON.stringify({s,a});try{if(navigator.sendBeacon)navigator.sendBeacon("/api/banner",b);else fetch("/api/banner",{method:"POST",body:b,keepalive:true}).catch(()=>{});}catch(_){}
   if(window.siLog)siLog("banner",(s==="vetrina"?"Banner nella vetrina":"Banner tra gli eventi")+(BAN[s]?" · "+BAN[s].nome:" · spazio libero"),a==="c"?"premuto":"visto");}
 function banApri(s){banConta(s,"c");const w=window.open(banLink(s),"_blank","noopener");if(!w)location.href=banLink(s);}
 function spvHtml(){const B=BAN.vetrina;return B&&B.img?'<img src="'+esc(B.img)+'" alt="'+esc(B.nome)+'" draggable="false">':'<div class="spi"><small>SPAZIO PUBBLICITARIO</small><img src="/logo.webp" alt=""><b>'+(B?esc(B.nome):'Il tuo banner<br>pubblicitario')+'</b><span>'+(B?esc(B.testo||"Scopri di più"):'Lo vede chi cerca una serata in Irpinia')+'</span><em>'+(B?"Scopri di più":"Scrivici su Instagram")+'</em></div>';}
