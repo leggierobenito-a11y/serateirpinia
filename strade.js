@@ -87,7 +87,7 @@
   const err = (im, c) => { const r = riserva(c); if (r && im.src !== r) im.src = r; else im.closest(".im").classList.add("ko"); };
   function disegna() {
     lista = zona === "tutte" ? C : C.filter((c) => c[4] === zona);
-    $("cm").innerHTML = lista.map((c, i) => `<button type="button" class="cam" data-i="${i}"><div class="im"><img loading="lazy" alt="Webcam ${esc(c[3])}: ${esc(c[2])}" src="${src(c)}"><span class="live">LIVE</span><span class="ko">Immagine non disponibile ora</span></div><div class="tx"><b>${esc(c[3])}</b><small>${esc(c[2])}</small></div></button>`).join("");
+    $("cm").innerHTML = lista.map((c, i) => `<button type="button" class="cam" data-i="${i}"><div class="im"><img loading="lazy" alt="Webcam ${esc(c[3])}: ${esc(c[2])}" src="${src(c)}"><span class="live">LIVE</span>${c[0] === "s" ? '<span class="np"></span>' : ""}<span class="ko">Immagine non disponibile ora</span></div><div class="tx"><b>${esc(c[3])}</b><small>${esc(c[2])}</small></div></button>`).join("");
     $("cm").querySelectorAll("img").forEach((im, i) => { im.onerror = () => err(im, lista[i]); });
     document.querySelectorAll("#zn button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.z === zona));
   }
@@ -106,6 +106,7 @@
     $("vwv").textContent = c[0] === "w" ? "▶ Video di oggi" : "▶ Video in diretta";
     VI.onerror = () => { const r = riserva(c); if (r && VI.src !== r) VI.src = r; else V.classList.add("ko"); };
     VI.src = src(c, true);
+    V.classList.toggle("sky", c[0] === "s");
     VI.alt = `Webcam ${c[3]}: ${c[2]}`;
     $("vwt").textContent = c[3];
     $("vws").textContent = `${c[2]} · ${cur + 1} di ${lista.length}`;
