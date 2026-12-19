@@ -1,6 +1,172 @@
 {
  "rapporti": [
   {
+   "data": "2026-12-19",
+   "proposti": [
+    {
+     "n": "Villaggio di Babbo Natale a Quindici",
+     "z": "Quindici",
+     "s": "2026-12-19",
+     "im": "villaggiobabbonatalequindici",
+     "fonte": "https://sistemairpinia.provincia.avellino.it/index.php/it/eventi/quindici-un-pomeriggio-tra-magia-giochi-e-atmosfera-natalizia"
+    },
+    {
+     "n": "Mo vene Natale a Monteforte Irpino",
+     "z": "Monteforte Irpino",
+     "s": "2026-12-20",
+     "im": "natalemonteforte2026",
+     "fonte": "https://www.irpinia24.it/wp/blog/2026/12/12/monteforte-irpino-av-oltre-30-eventi-per-il-natale-20262027/"
+    },
+    {
+     "n": "Calici di Natale a La Veduta (locandina creata da noi)",
+     "z": "Sant’Angelo all’Esca",
+     "s": "2026-12-19",
+     "im": "calicinatalelaveduta",
+     "fonte": "https://www.instagram.com/p/DhFMi9loCeQ/"
+    },
+    {
+     "n": "Genetik House: cena cantata al Tappo Brillo (locandina creata da noi)",
+     "z": "Avellino",
+     "s": "2026-12-19",
+     "im": "genetikhousetappobrillo",
+     "fonte": "https://www.instagram.com/p/Dg7ofMwN6JO/"
+    },
+    {
+     "n": "Stand-up comedy con Paco Pogo ed Enzo Stella (locandina creata da noi)",
+     "z": "Avellino",
+     "s": "2026-12-19",
+     "im": "standuppacopogo",
+     "fonte": "https://www.instagram.com/p/DgxBfcdGeIs/"
+    },
+    {
+     "n": "Aspettando il Natale con il Forum dei Giovani (locandina creata da noi)",
+     "z": "Cervinara",
+     "s": "2026-12-19",
+     "im": "aspettandonatalecervinara",
+     "fonte": "https://www.instagram.com/p/Dg7d_IUtdkE/"
+    },
+    {
+     "n": "Apericena Latino: Christmas Edition (locandina creata da noi)",
+     "z": "Ariano Irpino",
+     "s": "2026-12-20",
+     "im": "apericenalatinoeclipse",
+     "fonte": "https://www.instagram.com/reel/DhBN5CZobt6/"
+    },
+    {
+     "n": "Chitarre al Cimarosa: Giovanni Masi e Antonio Pugliese (locandina creata da noi)",
+     "z": "Avellino",
+     "s": "2026-12-22",
+     "im": "chitarrecimarosa",
+     "fonte": "https://chiaramagazine.it/en/articoli/cosa-fare-avellino-22-dicembre-2026/"
+    },
+    {
+     "n": "Three of the Pop live al GiòBistrot (locandina creata da noi)",
+     "z": "Sant’Andrea di Conza",
+     "s": "2026-12-23",
+     "im": "threeofthepopgiobistrot",
+     "fonte": "https://www.instagram.com/p/DhC3R6voECv/"
+    },
+    {
+     "n": "Il mio primo Eduardo (locandina creata da noi)",
+     "z": "Ariano Irpino",
+     "s": "2026-12-27",
+     "im": "primoeduardoariano",
+     "fonte": "https://www.instagram.com/p/Dg9ts6DhYIr/"
+    },
+    {
+     "n": "Il Capodanno d’Irpinia a Torre in Pietra (locandina creata da noi)",
+     "z": "Pietradefusi",
+     "s": "2026-12-31",
+     "im": "capodannotorreinpietra",
+     "fonte": "https://www.instagram.com/p/DgnQMhXIXfw/"
+    },
+    {
+     "n": "Capodanno al Tappo Brillo con Daniele Damaso e Luca Frisetti (locandina creata da noi)",
+     "z": "Avellino",
+     "s": "2026-12-31",
+     "im": "capodannotappobrillo",
+     "fonte": "https://www.instagram.com/reel/Dg5Ow3Ntrc0/"
+    }
+   ],
+   "aggiornati": [
+    {
+     "n": "Natale a Montemiletto",
+     "z": "Montemiletto",
+     "im": "montemilettonatale",
+     "cosa": "La Maraviglia a Montaperto (19-20 dic) segnata come annullata per maltempo",
+     "fonte": "https://www.instagram.com/p/DhF6Gyftm8p/"
+    },
+    {
+     "n": "Avellino Christmas Village",
+     "z": "Avellino",
+     "im": "christmasvillageavellino",
+     "cosa": "aggiunti gli spettacoli del 25, 26, 27 dicembre e 2 gennaio",
+     "fonte": "https://www.gazzettadellirpinia.it/2026/12/11/la-magia-del-natale-illumina-avellino-con-la-terza-edizione-del-christmas-village/"
+    },
+    {
+     "n": "La Maraviglia: vivere attraverso una fiaba",
+     "z": "Montemiletto",
+     "im": "maravigliamontaperto",
+     "cosa": "DA CORREGGERE DAL PANNELLO: annullata per maltempo (evento del pannello, toglilo)",
+     "fonte": "https://www.instagram.com/p/DhF6Gyftm8p/"
+    },
+    {
+     "n": "Presepe Vivente di Mirabella Eclano",
+     "z": "Mirabella Eclano",
+     "im": "presepemirabella",
+     "cosa": "DA CORREGGERE DAL PANNELLO: rinviato a lunedì 28 dicembre dalle 18:30, Largo San Francesco",
+     "fonte": "https://www.instagram.com/p/DhFz7gPNR14/"
+    },
+    {
+     "n": "Ghemon al Teatro Gesualdo",
+     "z": "Avellino",
+     "im": "ghemongesualdo",
+     "cosa": "DA CORREGGERE DAL PANNELLO: posticipato al 15 aprile 2027, biglietti validi",
+     "fonte": "https://www.ticketone.it/artist/ghemon/ghemon-la-prima-volta-lultima-volta-lunica-volta-4055674/"
+    }
+   ],
+   "tolti": [],
+   "scartati": [
+    {
+     "n": "Presentazioni di libri (Il contrappeso a Cervinara, Maria Cafasso a Summonte, Sette e Quarantacinque a Grottaminarda)",
+     "z": "vari",
+     "motivo": "presentazione di un libro",
+     "fonte": "Controllo Muse"
+    },
+    {
+     "n": "Cinema & Magia Polar Express (Montoro), cineforum Calitri e Frigento",
+     "z": "vari",
+     "motivo": "cinema",
+     "fonte": "Controllo Muse"
+    },
+    {
+     "n": "Laboratori, letture e Winter Camp per bambini (Rocca San Felice, Frigento, Natale al MuBi, Libero Spazio d’Arte)",
+     "z": "vari",
+     "motivo": "laboratori/corsi, non serate",
+     "fonte": "Controllo Muse"
+    },
+    {
+     "n": "Torneo Memorial Castagno, torneo di briscola, Risonanze Future, visita guidata Museo Irpino",
+     "z": "vari",
+     "motivo": "sport, mostra o visita guidata",
+     "fonte": "Controllo Muse"
+    },
+    {
+     "n": "Altri eventi della sezione A del Controllo Muse (aperitivi della Vigilia, tombolate, Capodanni con ora non comunicata)",
+     "z": "vari",
+     "motivo": "oltre il limite di 12 al giorno: li riprendo nei prossimi giorni",
+     "fonte": "Controllo Muse"
+    },
+    {
+     "n": "Sezioni B e D del Controllo Muse",
+     "z": "vari",
+     "motivo": "da verificare: fonti solo social o in contrasto",
+     "fonte": "Controllo Muse"
+    }
+   ],
+   "articoli": []
+  },
+  {
    "data": "2026-12-18",
    "proposti": [
     {
