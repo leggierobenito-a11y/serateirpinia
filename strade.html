@@ -40,7 +40,13 @@ section{margin:18px 0 30px}
 .vw.ko img{display:none}.vw.ko .msg{display:block}
 .vw .live{top:12px;left:12px}
 .vw .nav{display:flex;align-items:center;gap:14px;margin-top:14px;padding-bottom:env(safe-area-inset-bottom)}
-.vw .nav a{color:var(--muted);font-size:.9rem}
+.vw .nav a{color:var(--muted);font-size:.85rem}
+.vw .mid{display:flex;flex-direction:column;align-items:center;gap:8px}
+.vw button.vv{width:auto;height:auto;font:700 1rem inherit;background:var(--hot);color:#0B0F17;padding:11px 18px}
+.vw button.vv[hidden]{display:none}
+.vw iframe{width:100%;aspect-ratio:16/9;max-height:78vh;border:0;border-radius:12px;background:#000;display:block}
+.vw iframe[hidden]{display:none}
+.vw.vid .live{display:none}
 </style>
 </head>
 <body>
@@ -55,9 +61,9 @@ section{margin:18px 0 30px}
 </main>
 <div class="vw" id="vw" hidden role="dialog" aria-modal="true" aria-labelledby="vwt">
  <div class="bar"><div><b id="vwt"></b><small id="vws"></small></div><button type="button" id="vwx" aria-label="Chiudi">✕</button></div>
- <div class="fr"><img id="vwi" alt=""><span class="live">LIVE</span><p class="msg">Questa webcam ora non trasmette. Riprova tra poco.</p></div>
- <div class="nav"><button type="button" id="vwp" aria-label="Webcam precedente">‹</button><a id="vwo" href="#" target="_blank" rel="noopener"></a><button type="button" id="vwn" aria-label="Webcam successiva">›</button></div>
+ <div class="fr"><img id="vwi" alt=""><iframe id="vwf" hidden title="Video in diretta" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe><span class="live">LIVE</span><p class="msg">Questa webcam ora non trasmette. Riprova tra poco.</p></div>
+ <div class="nav"><button type="button" id="vwp" aria-label="Webcam precedente">‹</button><span class="mid"><button type="button" id="vwv" class="vv"></button><a id="vwo" href="#" target="_blank" rel="noopener"></a></span><button type="button" id="vwn" aria-label="Webcam successiva">›</button></div>
 </div>
-<script defer src="/strade.js?v=2"></script>
+<script defer src="/strade.js?v=3"></script>
 </body>
 </html>

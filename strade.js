@@ -112,9 +112,14 @@
 
   // visore a schermo intero
   const V = $("vw"), VI = $("vwi");
+  const video = (c) => (c[0] === "s" ? pagina(c) : c[0] === "w" ? `https://webcams.windy.com/webcams/public/embed/player/${c[1]}/day` : "");
+  function ferma() { const f = $("vwf"); f.removeAttribute("src"); f.hidden = true; VI.hidden = false; V.classList.remove("vid"); }
   function mostra() {
     const c = lista[cur];
+    ferma();
     V.classList.remove("ko");
+    $("vwv").hidden = !video(c);
+    $("vwv").textContent = c[0] === "w" ? "▶ Video di oggi" : "▶ Video in diretta";
     VI.onerror = () => { const r = riserva(c); if (r && VI.src !== r) VI.src = r; else V.classList.add("ko"); };
     VI.src = src(c, true);
     VI.alt = `Webcam ${c[3]}: ${c[2]}`;
@@ -130,11 +135,17 @@
   }
   function chiudi(daStoria) {
     if (V.hidden) return;
-    V.hidden = true; document.body.style.overflow = ""; VI.removeAttribute("src");
+    V.hidden = true; document.body.style.overflow = ""; VI.removeAttribute("src"); ferma();
     if (!daStoria && history.state && history.state.cam) history.back();
   }
   const vai = (d) => { cur = (cur + d + lista.length) % lista.length; mostra(); };
   $("vwx").onclick = () => chiudi();
+  $("vwv").onclick = () => {
+    const f = $("vwf");
+    if (!f.hidden) { ferma(); return; }
+    f.src = video(lista[cur]); f.hidden = false; VI.hidden = true; V.classList.add("vid"); V.classList.remove("ko");
+    $("vwv").textContent = "🖼 Torna alla foto";
+  };
   $("vwp").onclick = () => vai(-1);
   $("vwn").onclick = () => vai(1);
   V.addEventListener("click", (e) => { if (e.target === V) chiudi(); });
@@ -155,7 +166,7 @@
   // aggiorna le immagini ogni 30 secondi (solo se la pagina è visibile)
   setInterval(() => {
     if (document.hidden) return;
-    if (!V.hidden) { VI.src = src(lista[cur], true); return; }
+    if (!V.hidden) { if (!V.classList.contains("vid")) VI.src = src(lista[cur], true); return; }
     $("cm").querySelectorAll("img").forEach((im, i) => { if (!im.closest(".ko")) im.src = src(lista[i]); });
   }, 30e3);
 }
