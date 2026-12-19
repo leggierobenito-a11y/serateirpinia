@@ -301,7 +301,8 @@ dialog{width:min(560px,calc(100% - 20px));max-height:92vh;max-height:var(--h92,9
 .nv{position:absolute;z-index:6;top:50%;width:46px;height:46px;margin-top:-23px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(8,12,20,.55);color:#fff;font-size:26px;line-height:1;display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .nv.p{left:8px}.nv.n{right:8px}
 .stick .info{position:relative;left:auto;right:auto;bottom:auto;margin-top:16px}
-.dots{display:flex;justify-content:center;gap:7px;margin-top:12px}
+.dots{display:flex;gap:7px;margin:12px auto 0;max-width:172px;overflow:hidden;padding:4px 10px;-webkit-mask:linear-gradient(90deg,transparent,#000 12px,#000 calc(100% - 12px),transparent);mask:linear-gradient(90deg,transparent,#000 12px,#000 calc(100% - 12px),transparent)}
+.dots i{flex:none}.dots i:first-child{margin-left:auto}.dots i:last-child{margin-right:auto}
 .dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.3);transition:width .25s,background .25s}
 .dots i.on{width:22px;border-radius:4px;background:var(--y);box-shadow:0 0 10px var(--y)}
 .go2{position:relative;z-index:3;align-self:center;margin-top:10px;padding:8px 14px;font-size:.88rem;color:#F4F1E8;opacity:.85;text-decoration:none;animation:bob 2.2s ease-in-out infinite}
@@ -1102,12 +1103,12 @@ addEventListener("resize",()=>{const n=innerWidth<640?2:innerWidth<980?3:4;if(n!
 (()=>{
   const show=$("show"),stick=show.firstElementChild,cf=$("cf"),mq=$("mq"),dots=$("dots");
   const big=stick.querySelector(".big"),flo=stick.querySelector(".floor i"),bgs=[...stick.querySelectorAll(".bgc")];
-  /* solo gli eventi dei prossimi 10 giorni (oggi compreso), in ordine di prossima data */
-  const f10=new Date(oggi);f10.setDate(f10.getDate()+9);
+  /* solo gli eventi di oggi e dei 3 giorni dopo, in ordine di prossima data, al massimo 25 (più le fissate) */
+  const f10=new Date(oggi);f10.setDate(f10.getDate()+3);
   const byDate=(a,b)=>prox(a)-prox(b)||durata(a)-durata(b)||oraN(a)-oraN(b);
   const vic=vivi.filter(e=>days(e,oggi,f10,()=>true));
-  const pin=vivi.filter(e=>e.top).sort(byDate); /* le fissate restano in vetrina anche se sono più in là dei 10 giorni */
-  let L=vic.filter(e=>!e.top).sort(byDate),tag="prossimi 10 giorni";
+  const pin=vivi.filter(e=>e.top).sort(byDate); /* le fissate restano in vetrina anche se sono più in là */
+  let L=vic.filter(e=>!e.top).sort(byDate).slice(0,Math.max(0,25-pin.length)),tag="prossimi giorni";
   if(L.length+pin.length<3){L=L.concat(vivi.filter(e=>!e.top&&!L.includes(e)).sort(byDate)).slice(0,Math.max(0,3-pin.length));tag="in evidenza";}
   L=pin.concat(L);if(L.length>=3)L.splice(Math.min(2,L.length),0,SPV);const N=L.length;
   if(N<3){show.style.display="none";mq.style.display="none";return;}
@@ -1147,12 +1148,12 @@ addEventListener("resize",()=>{const n=innerWidth<640?2:innerWidth<980?3:4;if(n!
     flo.style.transform="translate3d(0,"+(mod(pos*44,44)).toFixed(1)+"px,0)";
     const a=mod(Math.round(tgt),N);
     if(a!==act){act=a;const e=L[a];clearTimeout(vtT);vtT=setTimeout(()=>{if(act===a&&vis&&!document.hidden&&L[a]){if(L[a].sp)banConta("vetrina","v");else if(L[a].im)traccia(L[a].im,"vt");}},1500);
-      if(e.sp){const B=BAN.vetrina;$("ct").textContent=B?"Sponsor":"Spazio pubblicitario";$("sn").textContent=B?B.nome:"Il tuo banner qui";$("sd").textContent=B?(B.testo||"In collaborazione con Serate Irpinia"):"Avellino e provincia";$("sb").textContent=B?"Scopri di più":"Scrivici su Instagram";$("sb").setAttribute("data-sp","1");$("sb").removeAttribute("data-i");dt.forEach((d,i)=>d.classList.toggle("on",i===a));carica(a);setCol("#3a2a08");return;}
+      if(e.sp){const B=BAN.vetrina;$("ct").textContent=B?"Sponsor":"Spazio pubblicitario";$("sn").textContent=B?B.nome:"Il tuo banner qui";$("sd").textContent=B?(B.testo||"In collaborazione con Serate Irpinia"):"Avellino e provincia";$("sb").textContent=B?"Scopri di più":"Scrivici su Instagram";$("sb").setAttribute("data-sp","1");$("sb").removeAttribute("data-i");dt.forEach((d,i)=>d.classList.toggle("on",i===a));if(dt[a])dots.scrollTo({left:dots.scrollLeft+dt[a].getBoundingClientRect().left-dots.getBoundingClientRect().left-dots.clientWidth/2+11,behavior:"smooth"});carica(a);setCol("#3a2a08");return;}
       $("sb").textContent="Vedi i dettagli";$("sb").removeAttribute("data-sp");
       $("ct").textContent=("0"+(a+1)).slice(-2)+" / "+("0"+N).slice(-2)+" · "+(e.org?"organizzato da "+e.org:tag);
       $("sn").textContent=e.n;$("sd").innerHTML=esc(lab(e)+", "+e.z)+'<i class="mt mtv" data-mz="'+esc(e.z)+'"></i>';
       $("sb").setAttribute("data-i",EVENTI.indexOf(e));
-      dt.forEach((d,i)=>d.classList.toggle("on",i===a));
+      dt.forEach((d,i)=>d.classList.toggle("on",i===a));if(dt[a])dots.scrollTo({left:dots.scrollLeft+dt[a].getBoundingClientRect().left-dots.getBoundingClientRect().left-dots.clientWidth/2+11,behavior:"smooth"});
       carica(a);setCol(e.col||"#2a1a3a");colore(a);}
   };
   const frame=()=>{raf=0;const k=ridotto?1:(down?.4:.16);pos+=(tgt-pos)*k;if(Math.abs(tgt-pos)<.002)pos=tgt;paint();if(pos!==tgt)raf=requestAnimationFrame(frame);};
