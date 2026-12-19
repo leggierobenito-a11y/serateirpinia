@@ -34,6 +34,22 @@ export default {
     if (p === "/api/banner" || p.startsWith("/api/banner/img/")) return bannerApi(request, env, p);
     if (p.startsWith("/api/push/") || p === "/api/admin/push") return pushApi(request, env, p);
     // link da condividere per scaricare l'app: apre la home con le istruzioni per installarla
+    // webcam: le immagini passano dal nostro server (alcuni siti bloccano le foto mostrate su altre pagine)
+    if (p === "/strade/img") {
+      const t = url.searchParams.get("s") || "", id = url.searchParams.get("id") || "";
+      let fonti = [];
+      if (t === "s" && /^\d{1,6}$/.test(id)) fonti = [`https://cdn.skylinewebcams.com/_${id}.webp`, `https://embed.skylinewebcams.com/img/${id}.jpg`];
+      else if (t === "w" && /^\d{6,12}$/.test(id)) fonti = [`https://imgproxy.windy.com/_/${url.searchParams.get("big") ? "full" : "normal"}/plain/current/${id}/original.jpg`];
+      else if (t === "c" && /^[A-Za-z0-9_\/-]{3,80}\.jpg$/.test(id) && !id.includes("..")) fonti = [`https://www.campanialive.it/webcam/${id}`];
+      for (const f of fonti) {
+        try {
+          const r = await fetch(f, { headers: { "user-agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1", accept: "image/*" }, cf: { cacheTtl: 20 } });
+          const ct = r.headers.get("content-type") || "";
+          if (r.ok && ct.startsWith("image/")) return new Response(r.body, { headers: { "content-type": ct, "cache-control": "private, max-age=20", "x-robots-tag": "noindex" } });
+        } catch (e) {}
+      }
+      return new Response("Immagine non disponibile", { status: 502, headers: { "cache-control": "no-store" } });
+    }
     // webcam: pagina privata, chiede la password dell'admin
     if (p === "/strade" || p === "/strade/" || p === "/strade.html" || p === "/strade.js") {
       const h = request.headers.get("authorization") || "";

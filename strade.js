@@ -82,11 +82,9 @@
   const t = () => Math.floor(Date.now() / 30e3);
   const src = (c, big) => {
     const [id] = c[1].split("|");
-    if (c[0] === "s") return `https://embed.skylinewebcams.com/img/${id}.jpg?t=${t()}`;
-    if (c[0] === "w") return `https://imgproxy.windy.com/_/${big ? "full" : "normal"}/plain/current/${id}/original.jpg?t=${t()}`;
-    return `https://www.campanialive.it/webcam/${id}?t=${t()}`;
+    return `/strade/img?s=${c[0]}&id=${encodeURIComponent(id)}${big ? "&big=1" : ""}&t=${t()}`;
   };
-  const riserva = (c) => (c[0] === "s" ? `https://cdn.skylinewebcams.com/social${c[1].split("|")[0]}.jpg` : "");
+  const riserva = () => "";
   const pagina = (c) => {
     const [id, x] = c[1].split("|");
     if (c[0] === "s") return `https://www.skylinewebcams.com/it/webcam/italia/campania/avellino/${x}.html`;
