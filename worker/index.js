@@ -25,7 +25,12 @@ export default {
     if (p === "/api/admin") return admin(ctx);
     if (p === "/api/ritocchi") return m === "GET" ? new Response(JSON.stringify(env.SERATE ? await ritocchi(env) : {}), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=60" } }) : nonPermesso();
     if (p === "/api/diretta") return diretta(request, env);
-    if (p === "/api/log") return m === "POST" ? registra(request, env) : nonPermesso();
+    if (p === "/api/log") {
+      // la pagina privata delle webcam non deve mai finire nelle statistiche del pannello
+      let da = ""; try { da = new URL(request.headers.get("referer") || "").pathname; } catch (e) {}
+      if (/^\/strade/.test(da)) return new Response(null, { status: 204 });
+      return m === "POST" ? registra(request, env) : nonPermesso();
+    }
     if (p === "/api/banner" || p.startsWith("/api/banner/img/")) return bannerApi(request, env, p);
     if (p.startsWith("/api/push/") || p === "/api/admin/push") return pushApi(request, env, p);
     // link da condividere per scaricare l'app: apre la home con le istruzioni per installarla
