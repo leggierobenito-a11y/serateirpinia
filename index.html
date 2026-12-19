@@ -850,6 +850,7 @@ vivi.forEach(e=>{SRC[e.im]=e.src||"/locandine/"+encodeURIComponent(e.im)+".webp"
 const CATEGORIE=["DJ set","Sagre","Concerti","Serate e feste","Natale e mercatini","Tradizioni e cultura"];
 /* sezioni speciali: si calcolano da titolo, testo e date (non sono categorie vere) */
 const SPEC={"🎟️ Tombolate":e=>/tombol/i.test(e.n+" "+(e.x||"")+" "+(e.h||"")),"🥂 Capodanno":e=>/capodanno|san silvestro|new year|veglione/i.test(e.n)||((/-12-31$/.test(e.s)||/-12-31$/.test(e.e||"")||/-01-01$/.test(e.s))&&durata(e)<=2*864e5&&!/natale|mercatin|presep/i.test(e.c+" "+e.n))};
+const CEMO={"Sagre":"🍝 ","Concerti":"🎤 ","Serate e feste":"🎉 ","Natale e mercatini":"🎄 ","Tradizioni e cultura":"🏛️ "};
 const catOk=(e,c)=>SPEC[c]?SPEC[c](e):e.c===c;
 const S={q:"",c:"",w:"",z:"",d:""};
 /* eventi salvati con il cuore: restano nel telefono */
@@ -913,7 +914,7 @@ const VIO="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEa
 function vedi(){document.querySelectorAll(".grid .card,.rail .card,.chips,.qk2,.sec").forEach(el=>{if(el.dataset.v2)return;el.dataset.v2="1";if(VIO)VIO.observe(el);else el.classList.add("vis");});}
 function chips(){
   const box=$("chips");box.innerHTML="";
-  [["","Tutti gli eventi"]].concat(Object.keys(SPEC).filter(k=>vivi.some(SPEC[k])).map(c=>[c,c]),CATEGORIE.map(c=>[c,c])).forEach(([v,t])=>{
+  [["","✨ Tutti gli eventi"],["DJ set","🎧 DJ set"]].concat(Object.keys(SPEC).filter(k=>vivi.some(SPEC[k])).map(c=>[c,c]),CATEGORIE.filter(c=>c!=="DJ set").map(c=>[c,(CEMO[c]||"")+c])).forEach(([v,t])=>{
     const b=document.createElement("button");
     b.className="chip";b.type="button";b.textContent=t;
     b.setAttribute("aria-pressed",String(S.c===v));
