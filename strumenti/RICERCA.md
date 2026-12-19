@@ -6,6 +6,13 @@ Istruzioni per la sessione automatica che ogni mattina cerca in rete gli eventi 
 
 **Regola fissa: SOLO eventi di Avellino e provincia.** Il luogo dell'evento deve essere uno dei 118 comuni di `comuni.json` (frazioni comprese, segnate col loro Comune). Eventi a Benevento, Napoli (es. Nola), Salerno, Molise, Puglia o Basilicata non si aggiungono mai, anche se li organizza una Pro Loco irpina: vanno nel rapporto tra i «non aggiunti» con motivo «fuori provincia».
 
+
+## 0. Controllo Muse (prima di tutto)
+- Gli eventi della sezione A del «Controllo Muse» vanno messi TUTTI in attesa in `dati/candidati.json` (senza il limite di 12 al giorno), anche presentazioni, cinema, laboratori e aperitivi: decide la proprietaria dal pannello.
+- Ogni locandina allegata da Muse va abbinata al suo evento. Se l’evento non ha la locandina, crea SEMPRE la locandina Serate Irpinia (punto 5) e mettilo in attesa: la proprietaria approva.
+- Salta solo i doppioni (già sul sito, nel pannello o in attesa) e gli eventi senza comune o fuori provincia.
+- Le correzioni (sezione C) agli eventi del pannello non si possono fare da qui: scrivile nel rapporto tra gli «aggiornati» con «DA CORREGGERE DAL PANNELLO».
+
 ## 1. Preparazione
 - `git pull -q origin main` (l'Action notturna fa commit su main).
 - Oggi = data di oggi (`date +%F`, ora italiana).
