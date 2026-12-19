@@ -692,7 +692,7 @@ let BASE=null; // totali all'apertura del pannello, per il "+N"
 function panoramica(proposte){
   if(proposte!=null)NPROP=proposte;
   const V=vivi(),n=(a,b)=>V.filter(e=>tocca(e,a,b)).length,T=SOMMA(STAT);if(!BASE)BASE=T;
-  const C=[["ap",T.ap,"aperture delle locandine"],["nav",T.nav,"“Portami lì” premuti"],["shr",T.shr,"condivisioni"],["sv",T.sv,"salvati tra i preferiti ♥"],["dl",T.dl,"locandine scaricate ⬇"],["vt",T.vt,"viste nella vetrina 🎠"],["",V.length,"eventi sul sito"],["",n(OGGI,OGGI),"eventi stasera"],["",n(WE[0],WE[1]),"eventi questo weekend"],["p",NPROP,"proposte da approvare"]];
+  const C=[["ap",T.ap,"aperture delle locandine"],["nav",T.nav,"“Portami lì” premuti"],["shr",T.shr,"condivisioni"],["sv",T.sv,"salvati tra i preferiti ♥"],["dl",T.dl,"locandine scaricate ⬇"],["ig",T.ig,"Instagram aperti 📸"],["cal",T.cal,"messi in calendario 📅"],["vt",T.vt,"viste nella vetrina 🎠"],["",V.length,"eventi sul sito"],["",n(OGGI,OGGI),"eventi stasera"],["",n(WE[0],WE[1]),"eventi questo weekend"],["p",NPROP,"proposte da approvare"]];
   const box=$("pano"),old=box.children.length===C.length;
   C.forEach(([k,v,t],i)=>{
     const d=T[k]!=null&&BASE[k]!=null?T[k]-BASE[k]:0;
@@ -747,7 +747,7 @@ function feedDiff(prima,dopoS,via){
   for(const im in dopoS){const a=prima[im]||{},b=dopoS[im],n=(NOMI[im]&&NOMI[im].n)||im;
     for(const k in AZN){const d=(b[k]||0)-(a[k]||0);if(d>0)items.push({t:Date.now(),s:AZN[k][0]+" "+n+" · "+AZN[k][1]+(d>1?" ×"+d:"")});}}
   if(!items.length)return 0;
-  if(via){const T1=SOMMA(prima),T2=SOMMA(dopoS);items.length=0;items.push({t:Date.now(),s:"🌙 Mentre eri via: +"+(T2.ap-T1.ap)+" aperture, +"+(T2.nav-T1.nav)+" Portami lì, +"+(T2.shr-T1.shr)+" condivisioni, +"+(T2.sv-T1.sv)+" salvati"});}
+  if(via){const T1=SOMMA(prima),T2=SOMMA(dopoS);items.length=0;items.push({t:Date.now(),s:"🌙 Mentre eri via: +"+(T2.ap-T1.ap)+" aperture, +"+(T2.nav-T1.nav)+" Portami lì, +"+(T2.shr-T1.shr)+" condivisioni, +"+(T2.sv-T1.sv)+" salvati"+", +"+(T2.ig-T1.ig)+" Instagram"});}
   FEED=items.concat(FEED).slice(0,60);localStorage.setItem("si_feed",JSON.stringify(FEED));return items.length;
 }
 function aggiornaMini(){document.querySelectorAll("#tutti .mini[data-im]").forEach(m=>{const c=STAT[m.dataset.im]||{};m.textContent="👁 "+((c.v||0)+(c.pg||0))+" aperture · 🎠 "+(c.vt||0)+" in vetrina · 📍 "+(c.nav||0)+" Portami lì · ↗ "+(c.shr||0)+" condivisi · ♥ "+(c.sv||0)+" · ⬇ "+(c.dl||0);});}
