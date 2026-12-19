@@ -8,8 +8,9 @@ Istruzioni per la sessione automatica che ogni mattina cerca in rete gli eventi 
 
 
 ## 0. Controllo Muse (prima di tutto)
-- Gli eventi della sezione A del «Controllo Muse» vanno messi TUTTI in attesa in `dati/candidati.json` (senza il limite di 12 al giorno), anche presentazioni, cinema, laboratori e aperitivi: decide la proprietaria dal pannello.
-- Ogni locandina allegata da Muse va abbinata al suo evento. Se l’evento non ha la locandina, crea SEMPRE la locandina Serate Irpinia (punto 5) e mettilo in attesa: la proprietaria approva.
+- Gli eventi della sezione A del «Controllo Muse» che hanno la locandina vanno messi TUTTI in attesa in `dati/candidati.json` (senza il limite di 12 al giorno), anche presentazioni, cinema, laboratori e aperitivi: decide la proprietaria dal pannello.
+- Ogni locandina allegata da Muse va abbinata al suo evento (controlla che sia davvero il manifesto di QUELL’evento: niente copertine di reel con persone, niente locandine di altri eventi).
+- **Regola fissa della proprietaria: niente grafiche nostre senza una locandina o una foto ufficiale.** Se un evento non ha né locandina né foto ufficiale, NON metterlo in attesa: scrivilo nel rapporto tra gli «scartati» con motivo «senza locandina».
 - Salta solo i doppioni (già sul sito, nel pannello o in attesa) e gli eventi senza comune o fuori provincia.
 - Le correzioni (sezione C) agli eventi del pannello non si possono fare da qui: scrivile nel rapporto tra gli «aggiornati» con «DA CORREGGERE DAL PANNELLO».
 
@@ -79,8 +80,9 @@ Massimo 12 eventi per mattina, i più rilevanti.
 
 ## 5. Locandina
 - Prima scelta, sempre: la locandina ufficiale, cioè il manifesto dell'evento pubblicato dall'organizzatore, dal Comune o dalla Pro Loco (anche ripreso da un giornale).
+- **Regola fissa della proprietaria: senza una foto vera dell’evento o degli artisti (da fonte ufficiale) la locandina NON si crea e l’evento non si aggiunge.**
 - **Se la locandina ufficiale non c'è, ma l'evento è ufficiale** (annunciato su una fonte ufficiale: portale della Provincia, sito o pagina del Comune/Pro Loco/organizzatore, biglietteria ufficiale come TicketOne, giornale locale che riporta il comunicato), **crea tu la locandina** in stile Serate Irpinia:
-  1. trova una foto vera dell'evento o degli artisti (dalla stessa fonte ufficiale, dalla biglietteria o dalla pagina dell'organizzatore); se non c'è, vai senza foto;
+  1. trova una foto vera dell'evento o degli artisti (dalla stessa fonte ufficiale, dalla biglietteria o dalla pagina dell'organizzatore); se non c'è, NON creare la locandina e lascia fuori l'evento;
   2. `python3 strumenti/locandina.py --out locandine/<im>.webp --titolo "…" --data "Sabato 9 gennaio · ore 21:00" --luogo "Luogo · Paese" [--foto foto.jpg] [--riga "Artisti · Ingresso 20 €"]` (foto grande e verticale = sfondo pieno; foto piccola o orizzontale = riquadro in alto; senza foto = sfondo scuro con luce gialla). Ha già la scritta «Grafica Serate Irpinia»: non copiare loghi o grafica dell'organizzatore e non spacciarla per il manifesto ufficiale;
   3. `ar` = 0.8; nel candidato aggiungi `"locandina_sr":true` e chiudi la descrizione con «(Locandina realizzata da Serate Irpinia: l'evento non ha un manifesto ufficiale.)»;
   4. nel rapporto scrivilo tra i proposti con «locandina creata da noi».
