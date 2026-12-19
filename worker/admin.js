@@ -9,6 +9,7 @@ const j = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: 
 const txt = (v, n) => String(v ?? "").replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, "").trim().slice(0, n);
 const dataOk = s => /^\d{4}-\d{2}-\d{2}$/.test(s) && !isNaN(Date.parse(s + "T00:00:00Z"));
 
+import { datiIG } from "./instagram.js";
 export async function autorizzato(request, env) {
   const pw = env.ADMIN_PASSWORD || "";
   const dato = (request.headers.get("authorization") || "").replace(/^Bearer /, "");
@@ -90,7 +91,7 @@ export async function onRequest({ request, env }) {
     // resoconti della ricerca automatica del mattino (file dati/ricerca.json, non pubblico)
     let ricerca = null;
     try { const r = await env.ASSETS.fetch(new Request(new URL("/dati/ricerca.json", request.url))); if (r.ok) ricerca = await r.json(); } catch {}
-    return j({ proposte, approvati: await leggiApprovati(env, request.url), stat, ritocchi: await ritocchi(env), ricerca, candidati: await candidati(env, request.url), bstorico: await storico(env), banner: await impostazioni(env), bstat: await bannerStat(env), archivio: await archivio(env, request.url) });
+    return j({ proposte, approvati: await leggiApprovati(env, request.url), stat, ritocchi: await ritocchi(env), ricerca, candidati: await candidati(env, request.url), bstorico: await storico(env), banner: await impostazioni(env), bstat: await bannerStat(env), ig: await datiIG(env), archivio: await archivio(env, request.url) });
   }
   if (request.method !== "POST") return j({ errore: "Metodo non permesso." }, 405);
 

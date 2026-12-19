@@ -110,6 +110,7 @@ nav.tabs button.on{color:var(--ink);border-bottom-color:var(--y)}
 nav.tabs .bd{display:inline-block;min-width:20px;padding:0 6px;margin-left:5px;border-radius:99px;background:var(--r);color:#0B0F17;font-size:.75rem;line-height:20px;text-align:center}
 nav.tabs .bd:empty{display:none}
 section.tab{display:none}section.tab.on{display:block}
+.igg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}@media(min-width:700px){.igg{grid-template-columns:repeat(4,minmax(0,1fr))}}.igt{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px}.igt b{display:block;font-size:1.35rem}.igt span{color:var(--muted);font-size:.85rem}.igt em{display:block;color:var(--g);font-style:normal;font-size:.8rem;margin-top:2px}.igs{margin:14px 0 0}.igs svg{width:100%;height:60px;display:block}.igs small{color:var(--muted)}.igl{display:grid;gap:8px}.igm{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;align-items:center;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:8px;color:var(--ink);text-decoration:none}.igm img,.igm .igi{width:64px;height:64px;object-fit:cover;border-radius:8px;display:flex;align-items:center;justify-content:center;background:#0B0F17;font-size:1.6rem}.igm b{display:block;font-size:.9rem}.igm small{display:block;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.igm span{font-size:.85rem}
 /* home */
 .home{display:grid;gap:16px;grid-template-columns:minmax(0,1fr);grid-template-areas:"fare" "kpi" "vis" "az" "sera" "gg" "top" "ban" "app" "feed" "ric"}
 .home>div{min-width:0}
@@ -461,6 +462,7 @@ body.fs #feed{max-height:62vh}
 
     <section class="tab st" data-t="social" id="capbox">
       <h2 style="margin-top:0">📱 Social</h2>
+      <div class="box" id="igbox"><h3 style="margin:0 0 6px">📸 Instagram @serateirpinia</h3><p class="m">Carico le statistiche…</p></div>
       <div class="stbtn"><a class="btn" href="/storia.html" target="_blank" rel="noopener">📱 Crea la storia di oggi</a><a class="btn o" href="/storia.html?sp=" target="_blank" rel="noopener">⭐ Storia sponsor</a></div>
       <div class="box">
         <h3 style="margin:0 0 6px">✍️ Didascalie pronte per Instagram</h3>
@@ -686,13 +688,13 @@ const giornoBreve=s=>iso(s).toLocaleDateString("it-IT",{day:"numeric",month:"sho
 const leggiData=t=>{t=(t||"").trim();let m=t.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);if(m)return m[1]+"-"+m[2].padStart(2,"0")+"-"+m[3].padStart(2,"0");
   m=t.match(/^(\d{1,2})[\/.\-](\d{1,2})(?:[\/.\-](\d{2,4}))?$/);if(!m)return"";const y=m[3]?(m[3].length===2?"20"+m[3]:m[3]):String(OGGI.getFullYear());return y+"-"+m[2].padStart(2,"0")+"-"+m[1].padStart(2,"0");};
 
-let NPROP=0,RIC=null,NCAND=0,PROPL=[];
+let NPROP=0,RIC=null,NCAND=0,PROPL=[],IG=null;
 const SOMMA=S=>{const t={ap:0,nav:0,shr:0,sv:0,dl:0,cal:0,ig:0,vt:0};Object.values(S).forEach(c=>{t.ap+=(c.v||0)+(c.pg||0);t.vt+=c.vt||0;t.nav+=c.nav||0;t.shr+=c.shr||0;t.sv+=c.sv||0;t.dl+=c.dl||0;t.cal+=c.cal||0;t.ig+=c.ig||0;});return t;};
 let BASE=null; // totali all'apertura del pannello, per il "+N"
 function panoramica(proposte){
   if(proposte!=null)NPROP=proposte;
   const V=vivi(),n=(a,b)=>V.filter(e=>tocca(e,a,b)).length,T=SOMMA(STAT);if(!BASE)BASE=T;
-  const C=[["ap",T.ap,"aperture delle locandine"],["nav",T.nav,"“Portami lì” premuti"],["shr",T.shr,"condivisioni"],["sv",T.sv,"salvati tra i preferiti ♥"],["dl",T.dl,"locandine scaricate ⬇"],["ig",T.ig,"Instagram aperti 📸"],["cal",T.cal,"messi in calendario 📅"],["vt",T.vt,"viste nella vetrina 🎠"],["",V.length,"eventi sul sito"],["",n(OGGI,OGGI),"eventi stasera"],["",n(WE[0],WE[1]),"eventi questo weekend"],["p",NPROP,"proposte da approvare"]];
+  const C=[["ap",T.ap,"aperture delle locandine"],["nav",T.nav,"“Portami lì” premuti"],["shr",T.shr,"condivisioni"],["sv",T.sv,"salvati tra i preferiti ♥"],["dl",T.dl,"locandine scaricate ⬇"],["ig",T.ig,"Instagram aperti 📸"],["cal",T.cal,"messi in calendario 📅"],["",IG&&IG.dati&&IG.dati.ok?IG.dati.follower||0:"–","follower Instagram 👥"],["",IG&&IG.dati&&IG.dati.ok&&IG.dati.g7&&IG.dati.g7.reach!=null?IG.dati.g7.reach:"–","persone raggiunte su IG in 7 giorni"],["vt",T.vt,"viste nella vetrina 🎠"],["",V.length,"eventi sul sito"],["",n(OGGI,OGGI),"eventi stasera"],["",n(WE[0],WE[1]),"eventi questo weekend"],["p",NPROP,"proposte da approvare"]];
   const box=$("pano"),old=box.children.length===C.length;
   C.forEach(([k,v,t],i)=>{
     const d=T[k]!=null&&BASE[k]!=null?T[k]-BASE[k]:0;
@@ -789,6 +791,27 @@ function vai(t){
 }
 $("tabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{if(b.dataset.t==="eventi"&&GIORNO!==null){GIORNO=null;giorni();lista();}vai(b.dataset.t);});
 document.querySelectorAll("[data-vai]").forEach(b=>b.onclick=()=>{if(b.dataset.g!=null){GIORNO=+b.dataset.g;giorni();lista();}vai(b.dataset.vai);});
+/* ---- statistiche Instagram (dati presi dal server una volta all'ora) ---- */
+function igBox(){
+  const B=$("igbox");if(!B)return;const n=v=>v==null?"–":Number(v).toLocaleString("it-IT");
+  const tit='<h3 style="margin:0 0 6px">📸 Instagram @serateirpinia</h3>';
+  if(!IG||!IG.chiave){B.innerHTML=tit+'<p class="m">Manca la chiave di Instagram. Mettila su Cloudflare come segreto <b>IG_TOKEN</b> (Workers e Pages → serateirpinia → Impostazioni → Variabili e segreti). Non scriverla mai in chat.</p>';return;}
+  const d=IG.dati;
+  if(!d||!d.ok){const e=(IG.errore&&IG.errore.errore)||(d&&d.errore)||"";B.innerHTML=tit+'<p class="m">'+(e?"Instagram non risponde: "+esc(e):"La chiave c’è: i primi numeri arrivano entro un’ora.")+'</p>';return;}
+  const st=IG.storia||{},gg=Object.keys(st).sort(),ieri=gg.length>1?st[gg[gg.length-2]]:null,diff=ieri!=null&&d.follower!=null?d.follower-ieri:null;
+  const k7=d.g7||{},k28=d.g28||{},k1=d.g1||{};
+  const tile=(v,t,s)=>'<div class="igt"><b>'+n(v)+'</b><span>'+t+'</span>'+(s?'<em>'+s+'</em>':'')+'</div>';
+  let spark="";
+  if(gg.length>1){const v=gg.slice(-60).map(x=>st[x]),mn=Math.min(...v),mx=Math.max(...v),W=300,H=60,dx=W/(v.length-1||1);
+    const pts=v.map((y,i)=>(i*dx).toFixed(1)+","+(H-4-(mx===mn?.5:(y-mn)/(mx-mn))*(H-8)).toFixed(1)).join(" ");
+    spark='<div class="igs"><svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" role="img" aria-label="Follower negli ultimi giorni"><polyline points="'+pts+'" fill="none" stroke="var(--y)" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><small>Follower dal '+new Date(gg.slice(-60)[0]).toLocaleDateString("it-IT",{day:"numeric",month:"short"})+' a oggi: da '+n(v[0])+' a '+n(v[v.length-1])+'</small></div>';}
+  const med=(d.media||[]).map(x=>'<a class="igm" href="'+esc(x.url||"#")+'" target="_blank" rel="noopener">'+(x.img?'<img loading="lazy" referrerpolicy="no-referrer" src="'+esc(x.img)+'" alt="">':'<span class="igi">'+(x.tipo==="reel"?"🎬":"🖼")+'</span>')+'<div><b>'+(x.tipo==="reel"?"🎬 Reel":x.tipo==="carosello"?"🗂 Carosello":"🖼 Post")+' · '+new Date(x.t).toLocaleDateString("it-IT",{day:"numeric",month:"short"})+'</b><small>'+esc(x.testo||"")+'</small><span>'+(x.views!=null?'👁 '+n(x.views)+' ':'')+(x.reach!=null?'👥 '+n(x.reach)+' ':'')+'♥ '+n(x.like)+' 💬 '+n(x.com)+(x.saved!=null?' 🔖 '+n(x.saved):'')+(x.shares!=null?' ↗️ '+n(x.shares):'')+'</span></div></a>').join("");
+  B.innerHTML=tit+'<p class="m">Aggiornato alle '+new Date(d.t).toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"})+' · si aggiorna da solo ogni ora</p>'
+   +'<div class="igg">'+tile(d.follower,"follower",diff!=null&&diff!==0?(diff>0?"+":"")+diff+" da ieri":"")+tile(d.post,"post pubblicati")+tile(k1.reach,"raggiunti oggi")+tile(k1.views,"visualizzazioni oggi")+'</div>'
+   +'<h4 style="margin:12px 0 6px">Ultimi 7 giorni</h4><div class="igg">'+tile(k7.reach,"persone raggiunte")+tile(k7.views,"visualizzazioni")+tile(k7.profile_views,"visite al profilo")+tile(k7.total_interactions,"interazioni")+'</div>'
+   +'<h4 style="margin:12px 0 6px">Ultimi 28 giorni</h4><div class="igg">'+tile(k28.reach,"persone raggiunte")+tile(k28.views,"visualizzazioni")+tile(k28.profile_views,"visite al profilo")+tile(k28.accounts_engaged,"account che hanno interagito")+'</div>'
+   +spark+(med?'<h4 style="margin:14px 0 6px">Ultimi post e reel</h4><div class="igl">'+med+'</div>':'');
+}
 /* ---- schermo intero (orizzontale e verticale) ---- */
 let WL=null;
 const FSOK=!!(document.fullscreenEnabled||document.webkitFullscreenEnabled);
@@ -1260,7 +1283,7 @@ function bannerBump(m){const g=m.g||gRoma();let r=BSTAT.find(x=>x.g===g&&x.s===m
 async function carica(){
   const o=await api("GET");
   RIT=Object.assign({fissati:{},nascosti:[],modifiche:{},tolti:[]},o.ritocchi||{});STAT=o.stat||{};SSERVER=JSON.parse(JSON.stringify(STAT));PEND=[];
-  ARCH=o.archivio||[];await nomi(o.approvati);statistiche(STAT);report();ricerca(o.ricerca);BCONF=o.banner||{};BSTAT=o.bstat||[];BSTO=o.bstorico||[];banner();bannerHome();
+  ARCH=o.archivio||[];await nomi(o.approvati);statistiche(STAT);report();ricerca(o.ricerca);BCONF=o.banner||{};BSTAT=o.bstat||[];BSTO=o.bstorico||[];banner();bannerHome();IG=o.ig||null;igBox();panoramica();
   PROPL=o.proposte||[];
   $("tp").textContent="In attesa ("+o.proposte.length+")";ULTCARICA=Date.now();
   $("prop").innerHTML=o.proposte.length?"":'<p class="vuoto">Nessuna proposta in attesa.</p>';

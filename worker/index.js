@@ -11,6 +11,7 @@ import { onRequest as dinamiche } from "./dinamiche.js";
 import { onRequestPost as stat } from "./stat.js";
 import { registra, diretta } from "./diario.js";
 import { meteoApi } from "./meteo.js";
+import { statoIG, raccogliIG } from "./instagram.js";
 import { pushApi, automatiche } from "./notifiche.js";
 export { Diario } from "./diario.js";
 
@@ -21,6 +22,7 @@ export default {
     const url = new URL(request.url), p = url.pathname, m = request.method;
     const ctx = { request, env };
     if (p === "/api/proposte") return m === "POST" ? proposte(ctx) : nonPermesso();
+    if (p === "/api/ig/stato") return m === "GET" ? statoIG(env, url.searchParams.has("ora")) : nonPermesso();
     if (p === "/api/meteo") return m === "GET" ? meteoApi(request, env, ectx) : nonPermesso();
     if (p === "/api/eventi") return m === "GET" ? eventi(ctx) : nonPermesso();
     if (p.startsWith("/api/locandina/")) return m === "GET" ? locandina({ ...ctx, params: { id: p.slice(15) } }) : nonPermesso();
@@ -77,5 +79,8 @@ export default {
     return r;
   },
   // ogni ora: notifiche automatiche (programma del weekend il venerdì)
-  async scheduled(ev, env, ctx) { ctx.waitUntil(automatiche(env).catch(e => console.log("notifiche automatiche", e && e.message))); },
+  async scheduled(ev, env, ctx) {
+    ctx.waitUntil(automatiche(env).catch(e => console.log("notifiche automatiche", e && e.message)));
+    ctx.waitUntil(raccogliIG(env).catch(e => console.log("instagram", e && e.message)));
+  },
 };
