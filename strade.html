@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Irpinia Live: webcam, strade e meteo in diretta | Serate Irpinia</title>
+<meta name="description" content="Webcam in diretta dell’Irpinia, traffico sull’Ofantina e sulle strade della provincia di Avellino, meteo, neve e ghiaccio paese per paese.">
+<link rel="canonical" href="https://serateirpinia.it/strade">
+<meta name="theme-color" content="#0B0F17">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Serate Irpinia">
+<meta property="og:locale" content="it_IT">
+<meta property="og:title" content="Irpinia Live: webcam, strade e meteo in diretta">
+<meta property="og:description" content="Webcam del Laceno, di Bagnoli, Montella e Atripalda, traffico sull’Ofantina e meteo paese per paese.">
+<meta property="og:url" content="https://serateirpinia.it/strade">
+<meta property="og:image" content="https://serateirpinia.it/og.jpg">
+<link rel="icon" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/pagine.css?v=8">
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px;align-items:stretch;margin:8px 0 22px}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+.now{background:linear-gradient(160deg,#1d2a44,#121826);border:1px solid var(--line);border-radius:20px;padding:20px;position:relative;overflow:hidden}
+.now .pa{font:600 .95rem inherit;color:var(--muted);margin:0}
+.now .t{font-size:clamp(3.4rem,11vw,5.2rem);font-weight:800;line-height:1;margin:6px 0 2px;letter-spacing:-.02em}
+.now .c{font-size:1.15rem;margin:0 0 12px}
+.now .dx{display:flex;flex-wrap:wrap;gap:8px 16px;color:#D9D6CD;font-size:.95rem}
+.now select{font:600 1rem inherit;background:#0B0F17;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:44px;max-width:100%}
+.av{margin-top:14px;padding:10px 12px;border-radius:12px;font-weight:700;display:none}
+.av.on{display:block}.av.g{background:#3a2a06;color:#FFD47A;border:1px solid #6b4d0c}.av.n{background:#13314d;color:#BFE3FF;border:1px solid #2a5f8c}.av.ok{background:#0f2b1d;color:#9BE6B8;border:1px solid #1f5a3a}
+.ore{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px 0 2px}
+.ore div{flex:none;scroll-snap-align:start;background:#0B0F17;border:1px solid var(--line);border-radius:12px;padding:8px 10px;text-align:center;min-width:64px;font-size:.85rem}
+.ore b{display:block;font-size:1.05rem;margin:2px 0}
+.side{display:grid;gap:10px;align-content:start}
+.side h2{margin:0 0 4px}
+.paesi{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.paesi button{display:flex;justify-content:space-between;align-items:center;gap:6px;text-align:left;font:600 .92rem inherit;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:46px;cursor:pointer}
+.paesi button.on{border-color:var(--hot)}
+.paesi button span:last-child{white-space:nowrap}
+.paesi .gh{color:#FFD47A}.paesi .ne{color:#BFE3FF}
+section{margin:30px 0}
+section>h2{font-size:1.5rem;margin:0 0 6px}
+.mapw{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#121826;height:min(70vh,560px)}
+.mapw iframe{width:100%;height:100%;border:0;display:block}
+.cams{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.cam{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none;color:var(--ink);display:flex;flex-direction:column}
+.cam .im{aspect-ratio:16/9;background:#0B0F17 center/cover;position:relative}
+.cam img{width:100%;height:100%;object-fit:cover;display:block}
+.cam .live{position:absolute;top:10px;left:10px;background:#E5484D;color:#fff;font:700 .75rem inherit;padding:3px 8px;border-radius:999px}
+.cam .tx{padding:10px 12px 12px}
+.cam .tx b{display:block}
+.cam .tx small{color:var(--muted)}
+.lk{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.lk a{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;color:var(--ink);text-decoration:none}
+.lk a b{display:block;color:var(--hot)}
+.lk a small{color:#D9D6CD}
+.nota{color:var(--muted);font-size:.88rem}
+.tel{font-size:1.05rem}
+.tel b{color:var(--hot)}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="logo" href="/"><img src="/icon-192.png" alt="" width="36" height="36"><span>Serate Irpinia</span></a><a class="btn sm" href="/">Eventi</a></div></header>
+<main class="wrap">
+<h1>Irpinia Live</h1>
+<p class="lead">Webcam, strade e meteo in diretta, paese per paese. Prima di metterti in macchina guarda com’è il tempo, se c’è ghiaccio e come scorre il traffico sull’Ofantina.</p>
+
+<div class="hero">
+ <div class="now" id="now">
+  <label class="pa" for="pa">Meteo adesso a</label><br>
+  <select id="pa"></select>
+  <p class="t" id="nt">--°</p>
+  <p class="c" id="nc">Carico il meteo…</p>
+  <div class="dx" id="nd"></div>
+  <div class="av" id="nav"></div>
+  <div class="ore" id="no" aria-label="Prossime ore"></div>
+ </div>
+ <div class="side">
+  <h2>Tutta l’Irpinia adesso</h2>
+  <p class="nota" style="margin:0">Tocca un paese per vederne il meteo. ❄ neve, ⚠ possibile ghiaccio.</p>
+  <div class="paesi" id="ps"></div>
+ </div>
+</div>
+
+<section id="strade">
+ <h2>Strade e traffico in diretta</h2>
+ <p class="nota">Mappa del traffico in tempo reale con incidenti, code, lavori e strade chiuse segnalati dagli automobilisti.</p>
+ <div class="mf" role="group" aria-label="Zona" id="zn"></div>
+ <div class="mapw"><iframe id="wz" title="Traffico in diretta" loading="lazy" allowfullscreen></iframe></div>
+ <p><a class="btn" id="gm" href="#" target="_blank" rel="noopener">Percorso con traffico da Castelvetere</a><a class="btn alt" href="https://www.stradeanas.it/it/vai-traffico-in-tempo-reale" target="_blank" rel="noopener">Traffico ANAS (VAI)</a></p>
+</section>
+
+<section id="webcam">
+ <h2>Webcam in diretta</h2>
+ <p class="nota">Le immagini si aggiornano da sole ogni minuto. Tocca una webcam per vederla in video. Webcam di SkylineWebcams.</p>
+ <div class="cams" id="cm"></div>
+</section>
+
+<section id="info">
+ <h2>Avvisi e numeri utili</h2>
+ <div class="lk">
+  <a href="https://www.stradeanas.it/it/infotraffico" target="_blank" rel="noopener"><b>ANAS: notizie sulla viabilità</b><small>Chiusure, lavori e neve sulle strade statali, Ofantina compresa</small></a>
+  <a href="https://viabilita.autostrade.it/" target="_blank" rel="noopener"><b>Autostrada A16 Napoli–Canosa</b><small>Traffico in tempo reale e webcam di Autostrade per l’Italia</small></a>
+  <a href="https://www.autostrade.it/it/webcam" target="_blank" rel="noopener"><b>Webcam delle autostrade</b><small>Caselli di Avellino Ovest, Avellino Est, Benevento, Grottaminarda, Vallata</small></a>
+  <a href="https://centrofunzionale.regione.campania.it/" target="_blank" rel="noopener"><b>Allerta meteo Campania</b><small>Bollettini ufficiali della Protezione Civile regionale</small></a>
+  <a href="https://www.campanialive.it/dati-meteo.asp?stazione=castelvetere" target="_blank" rel="noopener"><b>Stazione meteo di Castelvetere</b><small>Dati misurati in paese: temperatura, pioggia, vento</small></a>
+  <a href="https://terremoti.ingv.it/" target="_blank" rel="noopener"><b>Terremoti in tempo reale</b><small>Ultime scosse registrate dall’INGV</small></a>
+ </div>
+ <p class="tel">Viabilità: <b>1518</b> (CCISS, gratuito) · ANAS <b>800 841 148</b> · Emergenze <b>112</b></p>
+ <p class="nota">Meteo da Open-Meteo, aggiornato ogni 15 minuti. Il “possibile ghiaccio” è una stima calcolata dalla temperatura e dalle precipitazioni: in strada guida sempre con prudenza.</p>
+</section>
+</main>
+<footer class="wrap">
+<nav class="nv" aria-label="Sezioni"><a href="/">Eventi</a><a href="/stasera">Stasera</a><a href="/weekend">Weekend</a><a href="/mappa">Mappa</a><a href="/strade">Webcam e strade</a></nav>
+<p>© Serate Irpinia · Webcam, strade e meteo dell’Irpinia.</p>
+</footer>
+<script defer src="/strade.js?v=1"></script>
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8eddb8d7ff1e4193a5c62293e74c5583"}'></script>
+<script src="/traccia.js?v=7" defer></script>
+</body>
+</html>

@@ -65,10 +65,10 @@ module.exports = function genera({ EVENTI, AR, oggiS, quando, prezzo }) {
 
   const paesi = [...new Set(L.map(e => e.z))].sort((a, b) => a.localeCompare(b, "it"));
   const cats = Object.keys(CAT).filter(c => L.some(e => e.c === c));
-  const nav = '<nav class="nv" aria-label="Sezioni"><a href="/stasera">Stasera</a><a href="/weekend">Weekend</a><a href="/eventi/">Tutti gli eventi</a><a href="/paesi/">Paesi</a><a href="/mappa">Mappa</a>' +
+  const nav = '<nav class="nv" aria-label="Sezioni"><a href="/stasera">Stasera</a><a href="/weekend">Weekend</a><a href="/eventi/">Tutti gli eventi</a><a href="/paesi/">Paesi</a><a href="/mappa">Mappa</a><a href="/strade">Webcam e strade</a>' +
     cats.map(c => '<a href="' + urlC(c) + '">' + esc(c) + "</a>").join("") + "</nav>";
 
-  const urls = [["/", "daily"], ["/stasera", "daily"], ["/weekend", "daily"], ["/eventi/", "daily"], ["/paesi/", "daily"], ["/mappa", "daily"]];
+  const urls = [["/", "daily"], ["/stasera", "daily"], ["/weekend", "daily"], ["/eventi/", "daily"], ["/paesi/", "daily"], ["/mappa", "daily"], ["/strade", "daily"]];
     for (const s of ["chi-siamo", "come-pubblicare", "pubblicizza", "contatti", "privacy"]) urls.push(["/" + s, "monthly"]);
 
   /* ---------- pagine dei singoli eventi ---------- */
