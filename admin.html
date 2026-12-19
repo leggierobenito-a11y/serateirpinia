@@ -558,7 +558,7 @@ body.fs #feed{max-height:62vh}
   <button type="button" data-t="social">📱 Social e storie</button>
   <button type="button" data-t="ban">📣 Banner sponsor</button>
   <button type="button" data-t="noti">🔔 Notifiche e app</button>
-  <button type="button" data-t="ric">🤖 Ricerca del mattino</button>
+  <button type="button" data-t="ric">🤖 Ricerca del mattino<i id="sbdr" style="margin-left:auto;min-width:20px;padding:0 6px;border-radius:99px;background:var(--g);color:#0B0F17;font:700 .75rem/20px system-ui;font-style:normal;text-align:center"></i></button>
   <button type="button" data-t="link">🔗 Link utili</button>
   <button type="button" class="r" id="esci2">Esci dal pannello</button>
 </div></div>
@@ -1214,8 +1214,8 @@ function ricerca(R){
   const lista=(tit,L,fn)=>L&&L.length?'<div class="t">'+tit+' ('+L.length+')</div><ul>'+L.map(fn).join("")+'</ul>':"";
   const ult=R.rapporti[0];
   $("ricn").textContent=ult?"· ultima: "+gg(ult.data)+" · "+(ult.aggiunti||[]).length+" nuovi, "+(ult.aggiornati||[]).length+" aggiornati":"";
-  const nov=ult&&ult.data===new Date().toLocaleDateString("sv-SE")?(ult.aggiunti||[]).length+(ult.aggiornati||[]).length+(ult.tolti||[]).length:0;
-  $("bdr").textContent=nov||"";$("bbdr").textContent=nov||"";
+  const nov=ult&&ult.data===new Date().toLocaleDateString("sv-SE")?(ult.aggiunti||[]).length+(ult.proposti||[]).length+(ult.aggiornati||[]).length+(ult.tolti||[]).length:0;
+  ["bdr","bbdr","sbdr"].forEach(i=>{const b=$(i);if(b){b.textContent=nov||"";b.style.display=nov?"":"none";}});
   $("ricH").innerHTML=ult?'<div class="rr"><b>'+esc(cap(gg(ult.data)))+(ult.ora?" · "+esc(ult.ora):"")+'</b><p class="leg">'+["✅ "+(ult.aggiunti||[]).length+" aggiunti","✏️ "+(ult.aggiornati||[]).length+" aggiornati","🗑️ "+(ult.tolti||[]).length+" tolti","⏭️ "+(ult.scartati||[]).length+" non aggiunti"].join(" · ")+'</p>'+((ult.aggiunti||[]).length?'<ul>'+ult.aggiunti.slice(0,5).map(x=>'<li><b>'+esc(x.n)+'</b> · '+esc(x.z)+'</li>').join("")+((ult.aggiunti.length>5)?'<li class="leg">e altri '+(ult.aggiunti.length-5)+'…</li>':"")+'</ul>':"")+'</div>'+(R.sospesi&&R.sospesi.length?'<p class="leg">⏳ In sospeso: '+R.sospesi.map(x=>esc(x.n)).join(", ")+'</p>':""):'<p class="leg">Il primo rapporto arriva domani mattina.</p>';
   box.innerHTML=(R.sospesi&&R.sospesi.length?'<div class="rr"><h3>⏳ In sospeso</h3><ul>'+R.sospesi.map(x=>'<li><b>'+esc(x.n)+'</b> · '+esc(x.z)+' — '+esc(x.motivo)+f(x.fonte)+'</li>').join("")+'</ul></div>':"")+
    R.rapporti.slice(0,10).map(r=>{const v=!(r.articoli||[]).length&&!(r.proposti||[]).length&&!(r.aggiunti||[]).length&&!(r.aggiornati||[]).length&&!(r.tolti||[]).length;
