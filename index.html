@@ -183,7 +183,7 @@ dialog::backdrop{background:rgba(0,0,0,.65)}
 
 .db{padding:16px 20px 22px}
 .r{margin:6px 0}
-.r b{display:inline-block;min-width:68px;color:var(--muted);font-weight:600}
+.r{display:grid;grid-template-columns:76px minmax(0,1fr);gap:0 10px;align-items:baseline}.r>b{color:var(--muted);font-weight:600}.tx p{margin:0 0 10px}.tx .pt{margin:0 0 10px;padding-left:1.15em}.tx .pt li{margin:0 0 4px}
 .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 .locali{margin-top:56px;padding-top:34px;border-top:1.5px solid var(--line)}
 .locali h2{font:800 clamp(2rem,7vw,3rem)/1 var(--head);font-style:italic;text-transform:uppercase;margin:0 0 10px}
@@ -768,6 +768,7 @@ EXTRA.forEach(e=>{if(e&&e.im&&e.s&&e.n){EVENTI.push(e);AR[e.im]=e.ar||.75;}});
 {const R=window.SI_RIT||{},N=R.nascosti||[],F=R.fissati||{};const ritocca=(e,M)=>{const m=M&&M[e.im];if(!m)return e;const o=Object.assign({},e,{mod:1});if(m.s&&(m.s!==e.s||(m.e||null)!==(e.e||null)))delete o.r;for(const k in m)if(m[k]===null)delete o[k];else o[k]=m[k];return o;};for(let i=0;i<EVENTI.length;i++)EVENTI[i]=ritocca(EVENTI[i],R.modifiche);for(let i=EVENTI.length-1;i>=0;i--)if(N.includes(EVENTI[i].im))EVENTI.splice(i,1);EVENTI.forEach(e=>{if(F[e.im]){e.top=1;e.tf=F[e.im];}});}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+const testo=x=>{const L=String(x||"").split(/\n+/).map(s=>s.trim()).filter(Boolean);let h="",ul=[];const fl=()=>{if(ul.length){h+='<ul class="pt">'+ul.map(t=>'<li>'+esc(t)+'</li>').join("")+'</ul>';ul=[];}};for(const l of L){if(/^[•·▪-]\s+/.test(l))ul.push(l.replace(/^[•·▪-]\s+/,""));else{fl();h+='<p>'+esc(l)+'</p>';}}fl();return h;};
 const oggi=new Date();oggi.setHours(0,0,0,0);
 /* tf = ultimo giorno in cui la locandina resta fissata in evidenza (facoltativo) */
 EVENTI.forEach(e=>{if(e.top&&e.tf){const[y,m,d]=e.tf.split("-").map(Number);if(oggi>new Date(y,m-1,d))e.top=0;}});
@@ -1001,7 +1002,7 @@ async function conLogo(e){
 }
 function apri(i){
   const e=EVENTI[i];
-  $("dbody").innerHTML='<button class="xb" type="button" id="cl0" aria-label="Chiudi">✕</button>'+po(e,1)+'<div class="db"><button type="button" class="sv" id="sv" aria-pressed="'+SAV.includes(e.im)+'">'+(SAV.includes(e.im)?"♥ Salvato":"♡ Salva")+'</button><h3 class="dh">'+esc(e.n)+'</h3><p class="r"><b>Quando</b> '+lab(e)+(e.h?'<br>'+esc(e.h):'')+'</p><p class="r"><b>Dove</b> '+esc(e.l)+', '+esc(e.z)+'<i class="mt" data-mz="'+esc(e.z)+'"></i></p>'+(e.pt||e.p>=0?'<p class="r"><b>Prezzo</b> '+prz(e)+'</p>':'')+'<p>'+esc(e.x||"")+'</p><div class="acts"><a class="btn go" href="https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(e.z+", AV, Italia")+'" target="_blank" rel="noopener">'+IC.nav+'Portami a '+esc(e.z)+'</a><button class="btn alt" type="button" id="shr">'+IC.shr+'<span>Condividi</span></button><button class="btn alt" type="button" id="dl">'+IC.dl+'<span>Scarica</span></button><a class="btn alt" href="https://www.instagram.com/serateirpinia/" target="_blank" rel="noopener">'+IC.ig+'Instagram</a></div></div>';
+  $("dbody").innerHTML='<button class="xb" type="button" id="cl0" aria-label="Chiudi">✕</button>'+po(e,1)+'<div class="db"><button type="button" class="sv" id="sv" aria-pressed="'+SAV.includes(e.im)+'">'+(SAV.includes(e.im)?"♥ Salvato":"♡ Salva")+'</button><h3 class="dh">'+esc(e.n)+'</h3><p class="r"><b>Quando</b><span>'+lab(e)+(e.h?'<br>'+esc(e.h):'')+'</span></p><p class="r"><b>Dove</b><span>'+esc(e.l)+', '+esc(e.z)+'<i class="mt" data-mz="'+esc(e.z)+'"></i></span></p>'+(e.pt||e.p>=0?'<p class="r"><b>Prezzo</b><span>'+prz(e)+'</span></p>':'')+'<div class="tx">'+testo(e.x)+'</div><div class="acts"><a class="btn go" href="https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(e.z+", AV, Italia")+'" target="_blank" rel="noopener">'+IC.nav+'Portami a '+esc(e.z)+'</a><button class="btn alt" type="button" id="shr">'+IC.shr+'<span>Condividi</span></button><button class="btn alt" type="button" id="dl">'+IC.dl+'<span>Scarica</span></button><a class="btn alt" href="https://www.instagram.com/serateirpinia/" target="_blank" rel="noopener">'+IC.ig+'Instagram</a></div></div>';
   $("dlg").showModal();$("dlg").scrollTop=0;traccia(e.im,"v");
   $("dbody").querySelector(".go").addEventListener("click",()=>traccia(e.im,"nav"));
   $("dbody").querySelector('.acts a[href*="instagram.com"]').addEventListener("click",()=>traccia(e.im,"ig"));const pf=$("dbody").querySelector(".po.full");$("cl0").onclick=()=>$("dlg").close();

@@ -11,6 +11,14 @@ const root = path.join(__dirname, ".."), SITO = "https://serateirpinia.it";
 
 const a_ = z => (/^[AaÀà]/.test(z) ? "ad " : "a ") + z;
 const esc = s => String(s).replace(/[&<>"]/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[m]));
+// descrizione in paragrafi: ogni riga un paragrafo, le righe che iniziano con • diventano un elenco
+const testo = x => {
+  const L = String(x || "").split(/\n+/).map(s => s.trim()).filter(Boolean);
+  let h = "", ul = [];
+  const fl = () => { if (ul.length) { h += '<ul class="pt">' + ul.map(t => "<li>" + esc(t) + "</li>").join("") + "</ul>"; ul = []; } };
+  for (const l of L) { if (/^[•·▪-]\s+/.test(l)) ul.push(l.replace(/^[•·▪-]\s+/, "")); else { fl(); h += "<p>" + esc(l) + "</p>"; } }
+  fl(); return h;
+};
 const slug = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[’']/g, "-").toLowerCase()
   .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
@@ -92,7 +100,7 @@ module.exports = function genera({ EVENTI, AR, oggiS, quando, prezzo }) {
       '<p class="sub">' + esc(quando(e)) + " · " + esc(e.z) + "</p>" +
       '<div class="ev1"><img class="loc" data-im="' + e.im + '" src="/locandine/' + e.im + '.webp" alt="Locandina di ' + esc(e.n) + '" style="aspect-ratio:' + (AR[e.im] || .75) + '">' +
       '<div><dl class="info">' + righe + "</dl>" +
-      "<h2>Di cosa si tratta</h2><p>" + esc(e.x) + "</p>" +
+      "<h2>Di cosa si tratta</h2>" + testo(e.x) +
       '<p class="nota">Informazioni prese dalla locandina ufficiale dell’evento. Orari, prezzi e programma possono cambiare: prima di partire conferma sempre con chi organizza.</p>' +
       '<p><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=' + encodeURIComponent(e.z + ", AV, Italia") + '" target="_blank" rel="noopener">📍 Portami a ' + esc(e.z) + '</a></p>' +
       '<p><a class="btn alt" href="' + urlP(e.z) + '">Tutti gli eventi ' + esc(a_(e.z)) + '</a> <a class="btn alt" href="' + urlC(e.c) + '">' + esc(e.c) + " in Irpinia</a></p></div></div>" +
@@ -258,7 +266,7 @@ ${nav || ""}
 <nav class="nv" aria-label="Informazioni"><a href="/chi-siamo">Chi siamo</a><a href="/come-pubblicare">Come pubblicare un evento</a><a href="/pubblicizza">Pubblicizza il tuo evento</a><a href="/contatti">Contatti</a><a href="/privacy">Privacy e cookie</a></nav>
 <p>© Serate Irpinia · Tutti gli eventi, le sagre, i concerti e le serate in provincia di Avellino. Orari e prezzi possono cambiare: conferma sempre con l’organizzatore. Meteo: <a href="https://www.met.no/" target="_blank" rel="noopener">MET Norway</a>.</p>
 </footer>
-<script defer src="/scheda.js?v=10"></script>
+<script defer src="/scheda.js?v=11"></script>
 <script defer src="/meteo.js?v=3"></script>
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8eddb8d7ff1e4193a5c62293e74c5583"}'></script>
 <script src="/traccia.js?v=7" defer></script>

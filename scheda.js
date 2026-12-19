@@ -18,7 +18,7 @@ dialog.si[open]{animation:si-su .35s cubic-bezier(.2,.8,.2,1)}
 @keyframes si-str{from{transform:translateX(105%)}}@keyframes si-rot{from{transform:translateX(120px) rotate(360deg)}}@keyframes si-ent{from{opacity:0;transform:translateX(18px)}}
 .si .db{padding:16px 20px 0}
 .si h3.dh{font:italic 800 1.8rem/1.02 "Barlow Condensed","Arial Narrow",sans-serif;text-transform:uppercase;margin:4px 0 12px}
-.si .r{margin:0 0 8px}.si .r b{display:inline-block;min-width:76px;color:var(--muted);font-weight:600}
+.si .r{margin:0 0 8px;display:grid;grid-template-columns:76px minmax(0,1fr);gap:0 10px;align-items:baseline}.si .r>b{color:var(--muted);font-weight:600}.si .tx p{margin:0 0 10px}.si .tx .pt{margin:0 0 10px;padding-left:1.15em}.si .tx .pt li{margin:0 0 4px}
 .si .acts{position:sticky;bottom:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px -20px 0;padding:10px 16px calc(12px + env(safe-area-inset-bottom,0px));background:#0C111B;z-index:3}
 .si .acts::before{content:"";position:absolute;left:0;right:0;top:-22px;height:22px;background:linear-gradient(rgba(12,17,27,0),#0C111B);pointer-events:none}
 .si .acts .b{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font:600 .76rem/1.1 "Barlow",sans-serif;padding:7px 2px;min-height:40px;border-radius:99px;border:1.5px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:var(--ink);text-decoration:none;cursor:pointer;transition:transform .15s;animation:si-sali .45s cubic-bezier(.2,.8,.2,1) both}
@@ -34,7 +34,7 @@ dialog.si[open]{animation:si-su .35s cubic-bezier(.2,.8,.2,1)}
 .si .sv{float:right;margin:2px 0 8px 10px;font:700 .9rem "Barlow",sans-serif;padding:7px 13px;border-radius:999px;border:1.5px solid #F5B82E;background:transparent;color:#F5B82E;cursor:pointer;min-height:38px}
 .si .sv[aria-pressed="true"]{background:#F5B82E;color:#0B0F17}
 .si h3.dh{font:italic 800 1.9rem/1 "Barlow Condensed","Arial Narrow",sans-serif;margin:0 0 10px}
-.si .r b{min-width:68px}
+.si .r{grid-template-columns:68px minmax(0,1fr)}
 @media (max-width:640px){dialog.si{margin:auto 0 0 0;width:100%;max-width:100%;max-height:94vh;max-height:94svh;border-radius:22px 22px 0 0}}
 .si .pag{display:block;text-align:center;margin:10px 0 4px;font-size:.88rem;color:var(--muted)}
 dialog.siz{margin:0;padding:0;width:100vw;max-width:100vw;height:100vh;height:100dvh;max-height:none;border:0;background:#000}
@@ -74,6 +74,7 @@ if(!document.querySelector('link[href*="Barlow+Condensed"]')){const f=document.c
 const st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+const testo=x=>{const L=String(x||"").split(/\n+/).map(s=>s.trim()).filter(Boolean);let h="",ul=[];const fl=()=>{if(ul.length){h+='<ul class="pt">'+ul.map(t=>'<li>'+esc(t)+'</li>').join("")+'</ul>';ul=[];}};for(const l of L){if(/^[•·▪-]\s+/.test(l))ul.push(l.replace(/^[•·▪-]\s+/,""));else{fl();h+='<p>'+esc(l)+'</p>';}}fl();return h;};
 const IC={nav:'<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M21.7 2.3a1 1 0 0 0-1.1-.2l-18 8a1 1 0 0 0 .1 1.9l7.4 2 2 7.4a1 1 0 0 0 1.9.1l8-18a1 1 0 0 0-.3-1.2z"/></svg>',
  shr:'<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>',
  dl:'<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>',
@@ -131,7 +132,7 @@ async function apri(im){
   dialoghi();SIN[e.im]=e.n+" · "+e.z;tr(e.im,"v");
   const url=location.origin+"/?e="+encodeURIComponent(e.im);
   $("si-b").innerHTML='<button class="xb" type="button" aria-label="Chiudi">✕</button><div class="po"><img src="'+esc(MIN(e))+'" alt="Locandina di '+esc(e.n)+'" style="aspect-ratio:'+(e.ar||.75)+'">'+tags(e)+'<div class="band"><img src="/logo.webp" alt=""><span><b>SERATE IRPINIA</b><small>serateirpinia.it · tutti gli eventi in Irpinia</small></span></div></div>'
-   +'<div class="db"><button type="button" class="sv" aria-pressed="'+SAV.includes(e.im)+'">'+(SAV.includes(e.im)?"♥ Salvato":"♡ Salva")+'</button><h3 class="dh">'+esc(e.n)+'</h3><p class="r"><b>Quando</b> '+esc(lab(e))+(e.h?'<br>'+esc(e.h):'')+'</p><p class="r"><b>Dove</b> '+esc(e.l)+', '+esc(e.z)+'<i class="mt" data-mz="'+esc(e.z)+'"></i></p>'+(e.pt||e.p>=0?'<p class="r"><b>Prezzo</b> '+prz(e)+'</p>':'')+'<p>'+esc(e.x||"")+'</p>'
+   +'<div class="db"><button type="button" class="sv" aria-pressed="'+SAV.includes(e.im)+'">'+(SAV.includes(e.im)?"♥ Salvato":"♡ Salva")+'</button><h3 class="dh">'+esc(e.n)+'</h3><p class="r"><b>Quando</b><span>'+esc(lab(e))+(e.h?'<br>'+esc(e.h):'')+'</span></p><p class="r"><b>Dove</b><span>'+esc(e.l)+', '+esc(e.z)+'<i class="mt" data-mz="'+esc(e.z)+'"></i></span></p>'+(e.pt||e.p>=0?'<p class="r"><b>Prezzo</b><span>'+prz(e)+'</span></p>':'')+'<div class="tx">'+testo(e.x)+'</div>'
    +(e.src||location.pathname.startsWith("/mappa")?'':'<a class="pag" href="/eventi/'+esc(e.im)+'">Apri la pagina dell’evento</a>')
    +'<div class="acts"><a class="b go" href="https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(e.z+", AV, Italia")+'" target="_blank" rel="noopener">'+IC.nav+'Portami a '+esc(e.z)+'</a><button class="b" type="button" data-a="shr">'+IC.shr+'<span>Condividi</span></button><button class="b" type="button" data-a="dl">'+IC.dl+'<span>Scarica</span></button><a class="b" href="https://www.instagram.com/serateirpinia/" target="_blank" rel="noopener">'+IC.ig+'Instagram</a></div></div>';
   const B=$("si-b"),pi=B.querySelector(".po>img");
