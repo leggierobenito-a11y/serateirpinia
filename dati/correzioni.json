@@ -1,0 +1,42 @@
+{
+ "_nota": "Correzioni agli eventi approvati dal pannello, fatte dal repository: 'togli' li nasconde ovunque, 'modifiche' cambia i campi indicati.",
+ "togli": [
+  "maravigliamontaperto",
+  "capodannoambaaradam",
+  "nducciofargettachiusano",
+  "fiammefuocopatate",
+  "galapanettoneaiello",
+  "villaggionataleandretta",
+  "concertonatalefrigento",
+  "christmassmds"
+ ],
+ "modifiche": {
+  "presepemirabella": {
+   "s": "2026-12-28",
+   "h": "Dalle 18:30, Natività alle 20:00",
+   "ar": 0.75,
+   "x": "Rinviato per il maltempo: il presepe non si fa sabato 19 ma lunedì 28 dicembre.\nTorna il Presepe Vivente di Mirabella Eclano, alla sesta edizione: oltre 100 figuranti e 30 scene tipiche del presepe napoletano, da Largo San Francesco a partire dalle 18:30, con la Natività alle 20:00. Lungo il percorso i Sapori del Presepe: prodotti gastronomici della tradizione nelle postazioni animate dai figuranti."
+  },
+  "ghemongesualdo": {
+   "s": "2027-04-15",
+   "x": "Posticipato: lo spettacolo del 22 dicembre si sposta a giovedì 15 aprile 2027, i biglietti già comprati restano validi.\nGiovedì 15 aprile 2027 alle 21:00 Ghemon porta al Teatro Gesualdo di Avellino «La prima volta, l’ultima volta, l’unica volta», il suo secondo spettacolo di stand-up comedy dopo «Una Cosetta Così».\nUn monologo tra comicità e racconto autobiografico: scelte, paure, cambiamenti e quei momenti in cui la vita obbliga a decidere se restare fermi o provare qualcosa di nuovo.\nBiglietti 25 €. Info: 0825 771620.",
+   "fonte": "https://www.ticketone.it/artist/ghemon/ghemon-la-prima-volta-lultima-volta-lunica-volta-4055674/"
+  },
+  "calicinatalelaveduta": {
+   "x": "Serata di Natale a La Veduta della Tenuta Cavalier Pepe: apericena, musica dal vivo e DJ set con Joe Clemente.",
+   "ar": 1.0
+  },
+  "genetikhousetappobrillo": {
+   "x": "Cena cantata con i Genetik House al Tappo Brillo di Avellino.",
+   "ar": 0.8
+  },
+  "aspettandonatalecervinara": {
+   "x": "Il Forum dei Giovani di Cervinara aspetta il Natale con una serata in piazza Trescine, dalle 22:30.",
+   "ar": 0.9268
+  },
+  "threeofthepopgiobistrot": {
+   "x": "Musica dal vivo con i Three of the Pop al GiòBistrot di Sant’Andrea di Conza.",
+   "ar": 0.7998
+  }
+ }
+}
