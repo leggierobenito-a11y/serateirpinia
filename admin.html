@@ -693,7 +693,7 @@ let BASE=null; // totali all'apertura del pannello, per il "+N"
 function panoramica(proposte){
   if(proposte!=null)NPROP=proposte;
   const V=vivi(),n=(a,b)=>V.filter(e=>tocca(e,a,b)).length,T=SOMMA(STAT);if(!BASE)BASE=T;
-  const C=[["ap",T.ap,"aperture delle locandine"],["nav",T.nav,"“Portami lì” premuti"],["shr",T.shr,"condivisioni"],["sv",T.sv,"salvati tra i preferiti ♥"],["dl",T.dl,"locandine scaricate ⬇"],["ig",T.ig,"Instagram aperti 📸"],["cal",T.cal,"messi in calendario 📅"],["",IG&&IG.dati&&IG.dati.ok?IG.dati.follower||0:"–","follower Instagram 👥"],["",IG&&IG.dati&&IG.dati.ok&&IG.dati.g7&&IG.dati.g7.reach!=null?IG.dati.g7.reach:"–","persone raggiunte su IG in 7 giorni"],["vt",T.vt,"viste nella vetrina 🎠"],["",V.length,"eventi sul sito"],["",n(OGGI,OGGI),"eventi stasera"],["",n(WE[0],WE[1]),"eventi questo weekend"],["p",NPROP,"proposte da approvare"]];
+  const C=[["ap",T.ap,"aperture delle locandine"],["nav",T.nav,"“Portami lì” premuti"],["shr",T.shr,"condivisioni"],["sv",T.sv,"salvati tra i preferiti ♥"],["dl",T.dl,"locandine scaricate ⬇"],["ig",T.ig,"Instagram aperti 📸"],["cal",T.cal,"messi in calendario 📅"],["vt",T.vt,"viste nella vetrina 🎠"],["",V.length,"eventi sul sito"],["",n(OGGI,OGGI),"eventi stasera"],["",n(WE[0],WE[1]),"eventi questo weekend"],["p",NPROP,"proposte da approvare"]];
   const box=$("pano"),old=box.children.length===C.length;
   C.forEach(([k,v,t],i)=>{
     const d=T[k]!=null&&BASE[k]!=null?T[k]-BASE[k]:0;
