@@ -97,7 +97,8 @@ export async function onRequest({ request, env }) {
     // resoconti della ricerca automatica del mattino (file dati/ricerca.json, non pubblico)
     let ricerca = null;
     try { const r = await env.ASSETS.fetch(new Request(new URL("/dati/ricerca.json", request.url))); if (r.ok) ricerca = await r.json(); } catch {}
-    return j({ proposte, approvati: await leggiApprovati(env, request.url), stat, ritocchi: await ritocchi(env), ricerca, candidati: await candidati(env, request.url), bstorico: await storico(env), banner: await impostazioni(env), bstat: await bannerStat(env), ig: await datiIG(env), archivio: await archivio(env, request.url) });
+    let igm = null; try { const r = await env.ASSETS.fetch(new Request(new URL("/dati/instagram.json", request.url))); if (r.ok) igm = await r.json(); } catch {}
+    return j({ igm, proposte, approvati: await leggiApprovati(env, request.url), stat, ritocchi: await ritocchi(env), ricerca, candidati: await candidati(env, request.url), bstorico: await storico(env), banner: await impostazioni(env), bstat: await bannerStat(env), ig: await datiIG(env), archivio: await archivio(env, request.url) });
   }
   if (request.method !== "POST") return j({ errore: "Metodo non permesso." }, 405);
 

@@ -462,6 +462,7 @@ body.fs #feed{max-height:62vh}
 
     <section class="tab st" data-t="social" id="capbox">
       <h2 style="margin-top:0">📱 Social</h2>
+      <div class="box" id="igbox"><h3 style="margin:0 0 6px">📸 Instagram @serateirpinia</h3><p class="m">Carico le statistiche…</p></div>
       <div class="stbtn"><a class="btn" href="/storia.html" target="_blank" rel="noopener">📱 Crea la storia di oggi</a><a class="btn o" href="/storia.html?sp=" target="_blank" rel="noopener">⭐ Storia sponsor</a></div>
       <div class="box">
         <h3 style="margin:0 0 6px">✍️ Didascalie pronte per Instagram</h3>
@@ -687,13 +688,13 @@ const giornoBreve=s=>iso(s).toLocaleDateString("it-IT",{day:"numeric",month:"sho
 const leggiData=t=>{t=(t||"").trim();let m=t.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);if(m)return m[1]+"-"+m[2].padStart(2,"0")+"-"+m[3].padStart(2,"0");
   m=t.match(/^(\d{1,2})[\/.\-](\d{1,2})(?:[\/.\-](\d{2,4}))?$/);if(!m)return"";const y=m[3]?(m[3].length===2?"20"+m[3]:m[3]):String(OGGI.getFullYear());return y+"-"+m[2].padStart(2,"0")+"-"+m[1].padStart(2,"0");};
 
-let NPROP=0,RIC=null,NCAND=0,PROPL=[],IG=null;
+let NPROP=0,RIC=null,NCAND=0,PROPL=[],IG=null,IGM=null;
 const SOMMA=S=>{const t={ap:0,nav:0,shr:0,sv:0,dl:0,cal:0,ig:0,vt:0};Object.values(S).forEach(c=>{t.ap+=(c.v||0)+(c.pg||0);t.vt+=c.vt||0;t.nav+=c.nav||0;t.shr+=c.shr||0;t.sv+=c.sv||0;t.dl+=c.dl||0;t.cal+=c.cal||0;t.ig+=c.ig||0;});return t;};
 let BASE=null; // totali all'apertura del pannello, per il "+N"
 function panoramica(proposte){
   if(proposte!=null)NPROP=proposte;
   const V=vivi(),n=(a,b)=>V.filter(e=>tocca(e,a,b)).length,T=SOMMA(STAT);if(!BASE)BASE=T;
-  const C=[["ap",T.ap,"aperture delle locandine"],["nav",T.nav,"“Portami lì” premuti"],["shr",T.shr,"condivisioni"],["sv",T.sv,"salvati tra i preferiti ♥"],["dl",T.dl,"locandine scaricate ⬇"],["ig",T.ig,"Instagram aperti 📸"],["cal",T.cal,"messi in calendario 📅"],["vt",T.vt,"viste nella vetrina 🎠"],["",V.length,"eventi sul sito"],["",n(OGGI,OGGI),"eventi stasera"],["",n(WE[0],WE[1]),"eventi questo weekend"],["p",NPROP,"proposte da approvare"]];
+  const C=[["ap",T.ap,"aperture delle locandine"],["nav",T.nav,"“Portami lì” premuti"],["shr",T.shr,"condivisioni"],["sv",T.sv,"salvati tra i preferiti ♥"],["dl",T.dl,"locandine scaricate ⬇"],["ig",T.ig,"Instagram aperti 📸"],["cal",T.cal,"messi in calendario 📅"],["vt",T.vt,"viste nella vetrina 🎠"],["",V.length,"eventi sul sito"],["",n(OGGI,OGGI),"eventi stasera"],["",n(WE[0],WE[1]),"eventi questo weekend"],["p",NPROP,"proposte da approvare"],["",IGM&&IGM.follower!=null?IGM.follower:"–","follower Instagram 👥"],["",IGM&&IGM.views!=null?IGM.views:"–","visualizzazioni su IG in 30 giorni"]];
   const box=$("pano"),old=box.children.length===C.length;
   C.forEach(([k,v,t],i)=>{
     const d=T[k]!=null&&BASE[k]!=null?T[k]-BASE[k]:0;
@@ -790,9 +791,21 @@ function vai(t){
 }
 $("tabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{if(b.dataset.t==="eventi"&&GIORNO!==null){GIORNO=null;giorni();lista();}vai(b.dataset.t);});
 document.querySelectorAll("[data-vai]").forEach(b=>b.onclick=()=>{if(b.dataset.g!=null){GIORNO=+b.dataset.g;giorni();lista();}vai(b.dataset.vai);});
+/* ---- statistiche Instagram mandate da Muse ogni mattina (dati/instagram.json) ---- */
+function igMuse(B){const d=IGM,n=v=>v==null?"–":Number(v).toLocaleString("it-IT");
+  const tile=(v,t,s)=>'<div class="igt"><b>'+n(v)+'</b><span>'+t+'</span>'+(s?'<em'+(/^[-−]/.test(s)?' style="color:#ff7a7a"':'')+'>'+esc(s)+'</em>':'')+'</div>';
+  const st=d.storico||{},gg=Object.keys(st).sort();let spark="";
+  if(gg.length>1){const v=gg.slice(-60).map(x=>st[x]),mn=Math.min(...v),mx=Math.max(...v),W=300,H=60,dx=W/(v.length-1||1);
+    spark='<div class="igs"><svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" role="img" aria-label="Follower giorno per giorno"><polyline points="'+v.map((y,i)=>(i*dx).toFixed(1)+","+(H-4-(mx===mn?.5:(y-mn)/(mx-mn))*(H-8)).toFixed(1)).join(" ")+'" fill="none" stroke="var(--y)" stroke-width="2"/></svg><p class="m">Follower giorno per giorno ('+gg.length+' giorni)</p></div>';}
+  const ag=d.aggiornato?new Date(d.aggiornato).toLocaleString("it-IT",{day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"}):"";
+  B.innerHTML='<h3 style="margin:0 0 6px">📸 Instagram @serateirpinia</h3><p class="m">Dati di Muse del '+esc(ag)+' · ultimi 30 giorni ('+esc(d.periodo||"")+'), tra parentesi il confronto con i 30 giorni prima. Si aggiornano ogni mattina.</p>'
+   +'<div class="igg">'+tile(d.follower,"follower",d.follower_var)+tile(d.follower_netti,"follower netti","+"+n(d.nuovi_follower)+" nuovi, −"+n(d.unfollow)+" unfollow")+tile(d.visite_profilo,"visite al profilo",d.visite_profilo_var)+tile(d.click_link,"click sul link in bio",d.click_link_var)+'</div>'
+   +'<h4 style="margin:12px 0 6px">Visualizzazioni</h4><div class="igg">'+tile(d.views,"visualizzazioni",d.views_var)+tile(d.viewers,"persone diverse",d.viewers_var)+tile(d.views_storie,"dalle storie")+tile(d.views_reel,"dai reel")+'</div>'
+   +'<h4 style="margin:12px 0 6px">Interazioni</h4><div class="igg">'+tile(d.interazioni,"interazioni",d.interazioni_var)+tile(d.like,"mi piace")+tile(d.repost,"repost")+tile(d.commenti,"commenti")+'</div>'
+   +(d.pubblicati?'<p class="m" style="margin-top:10px">Pubblicati nel periodo: '+esc(d.pubblicati)+'</p>':'')+spark;}
 /* ---- statistiche Instagram (dati presi dal server una volta all'ora) ---- */
 function igBox(){
-  const B=$("igbox");if(!B)return;const n=v=>v==null?"–":Number(v).toLocaleString("it-IT");
+  const B=$("igbox");if(!B)return;if(IGM&&IGM.follower!=null&&!(IG&&IG.dati&&IG.dati.ok))return igMuse(B);const n=v=>v==null?"–":Number(v).toLocaleString("it-IT");
   const tit='<h3 style="margin:0 0 6px">📸 Instagram @serateirpinia</h3>';
   if(!IG||!IG.chiave){B.innerHTML=tit+'<p class="m">Manca la chiave di Instagram. Mettila su Cloudflare come segreto <b>IG_TOKEN</b> (Workers e Pages → serateirpinia → Impostazioni → Variabili e segreti). Non scriverla mai in chat.</p>';return;}
   const d=IG.dati;
@@ -1282,7 +1295,7 @@ function bannerBump(m){const g=m.g||gRoma();let r=BSTAT.find(x=>x.g===g&&x.s===m
 async function carica(){
   const o=await api("GET");
   RIT=Object.assign({fissati:{},nascosti:[],modifiche:{},tolti:[]},o.ritocchi||{});STAT=o.stat||{};SSERVER=JSON.parse(JSON.stringify(STAT));PEND=[];
-  ARCH=o.archivio||[];await nomi(o.approvati);statistiche(STAT);report();ricerca(o.ricerca);BCONF=o.banner||{};BSTAT=o.bstat||[];BSTO=o.bstorico||[];banner();bannerHome();IG=o.ig||null;igBox();panoramica();
+  ARCH=o.archivio||[];await nomi(o.approvati);statistiche(STAT);report();ricerca(o.ricerca);BCONF=o.banner||{};BSTAT=o.bstat||[];BSTO=o.bstorico||[];banner();bannerHome();IG=o.ig||null;IGM=o.igm||null;igBox();panoramica();
   PROPL=o.proposte||[];
   $("tp").textContent="In attesa ("+o.proposte.length+")";ULTCARICA=Date.now();
   $("prop").innerHTML=o.proposte.length?"":'<p class="vuoto">Nessuna proposta in attesa.</p>';
