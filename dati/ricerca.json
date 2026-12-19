@@ -86,6 +86,27 @@
      "s": "2026-12-31",
      "im": "capodannotappobrillo",
      "fonte": "https://www.instagram.com/reel/Dg5Ow3Ntrc0/"
+    },
+    {
+     "n": "Noi, voi e la magia del Natale a Preturo",
+     "z": "Montoro",
+     "s": "2026-12-19",
+     "im": "magianatalemontoro",
+     "fonte": "https://www.instagram.com/p/DgxGpGQADFG/"
+    },
+    {
+     "n": "Il contrappeso di Antonio Zullo",
+     "z": "Cervinara",
+     "s": "2026-12-19",
+     "im": "contrappesocervinara",
+     "fonte": "https://www.instagram.com/p/DhDep6-gmr2/"
+    },
+    {
+     "n": "Christmas Lab a Rocca San Felice",
+     "z": "Rocca San Felice",
+     "s": "2026-12-20",
+     "im": "christmaslabrocca",
+     "fonte": "https://www.instagram.com/p/Dg5gzwXo1rk/"
     }
    ],
    "aggiornati": [
@@ -123,28 +144,17 @@
      "im": "ghemongesualdo",
      "cosa": "DA CORREGGERE DAL PANNELLO: posticipato al 15 aprile 2027, biglietti validi",
      "fonte": "https://www.ticketone.it/artist/ghemon/ghemon-la-prima-volta-lultima-volta-lunica-volta-4055674/"
+    },
+    {
+     "n": "Le Botteghe di Natale, Natale a Calitri, Natale a Summonte",
+     "z": "Montella, Calitri, Summonte",
+     "im": "",
+     "cosa": "DA INTEGRARE DAL PANNELLO: Muse ha mandato il programma aggiornato (eventi del pannello)",
+     "fonte": "Controllo Muse"
     }
    ],
    "tolti": [],
    "scartati": [
-    {
-     "n": "Presentazioni di libri (Il contrappeso a Cervinara, Maria Cafasso a Summonte, Sette e Quarantacinque a Grottaminarda)",
-     "z": "vari",
-     "motivo": "presentazione di un libro",
-     "fonte": "Controllo Muse"
-    },
-    {
-     "n": "Cinema & Magia Polar Express (Montoro), cineforum Calitri e Frigento",
-     "z": "vari",
-     "motivo": "cinema",
-     "fonte": "Controllo Muse"
-    },
-    {
-     "n": "Laboratori, letture e Winter Camp per bambini (Rocca San Felice, Frigento, Natale al MuBi, Libero Spazio d’Arte)",
-     "z": "vari",
-     "motivo": "laboratori/corsi, non serate",
-     "fonte": "Controllo Muse"
-    },
     {
      "n": "Torneo Memorial Castagno, torneo di briscola, Risonanze Future, visita guidata Museo Irpino",
      "z": "vari",
