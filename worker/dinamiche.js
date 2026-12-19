@@ -1,5 +1,5 @@
 import { leggiApprovati } from "./approvati.js";
-import { ritocchi } from "./admin.js";
+import { ritocchiSito as ritocchi } from "./admin.js";
 // /stasera e /weekend: pagine costruite al momento, così sono sempre aggiornate al giorno giusto (ora italiana).
 // Usano eventi.json (gli eventi scritti nel sito) più gli eventi approvati da /admin.html.
 const SITO = "https://serateirpinia.it";

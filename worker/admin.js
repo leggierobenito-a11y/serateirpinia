@@ -24,6 +24,12 @@ const approvati = async env => JSON.parse(await env.SERATE.get("approvati") || "
 // ritocchi: locandine fissate in evidenza fino a una data (anche quelle scritte nel sito), eventi nascosti (annullati)
 // ed eventi scritti nel sito tolti dal pannello ("tolti": sono anche tra i nascosti, così spariscono ovunque;
 // la ricerca del mattino li cancella poi dal sito).
+// per il sito: i ritocchi del pannello più le locandine fissate dal repository (dati/correzioni.json, campo "fissati")
+export const ritocchiSito = async env => {
+  const r = await ritocchi(env);
+  try { const x = await env.ASSETS.fetch(new Request("https://serateirpinia.it/dati/correzioni.json")); if (x.ok) { const K = await x.json(); const oggi = new Date().toISOString().slice(0, 10); for (const [im, tf] of Object.entries(K.fissati || {})) if (tf >= oggi && !r.tolti.includes(im)) r.fissati[im] = r.fissati[im] && r.fissati[im] > tf ? r.fissati[im] : tf; } } catch {}
+  return r;
+};
 export const ritocchi = async env => { try { const r = JSON.parse(await env.SERATE.get("ritocchi") || "{}"); return { fissati: r.fissati || {}, nascosti: r.nascosti || [], modifiche: r.modifiche || {}, tolti: r.tolti || [] }; } catch { return { fissati: {}, nascosti: [], modifiche: {}, tolti: [] }; } };
 const imOk = s => /^[\w-]{1,80}$/.test(s);
 // Eventi trovati dalla ricerca del mattino (file dati/candidati.json, non pubblico): restano in attesa finché

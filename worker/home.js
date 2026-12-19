@@ -1,5 +1,5 @@
 import { leggiApprovati } from "./approvati.js";
-import { ritocchi } from "./admin.js";
+import { ritocchiSito as ritocchi } from "./admin.js";
 // Quando qualcuno apre la home, aggiunge gli eventi approvati da /admin.html:
 // - nel "Calendario eventi in Irpinia" (testo letto anche da Google), in ordine di data;
 // - nella pagina, così il sito li mostra subito senza un'altra richiesta.
