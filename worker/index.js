@@ -9,7 +9,7 @@ import { onRequest as admin, ritocchi, ritocchiSito } from "./admin.js";
 import { onRequest as home } from "./home.js";
 import { onRequest as dinamiche } from "./dinamiche.js";
 import { onRequestPost as stat } from "./stat.js";
-import { registra, diretta } from "./diario.js";
+import { registra, diretta, totali } from "./diario.js";
 import { meteoApi } from "./meteo.js";
 import { statoIG, raccogliIG } from "./instagram.js";
 import { pushApi, automatiche } from "./notifiche.js";
@@ -29,6 +29,7 @@ export default {
     if (p === "/api/admin") return admin(ctx);
     if (p === "/api/ritocchi") return m === "GET" ? new Response(JSON.stringify(env.SERATE ? await ritocchiSito(env) : {}), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=60" } }) : nonPermesso();
     if (p === "/api/diretta") return diretta(request, env);
+    if (p === "/api/totali") return m === "GET" ? totali(env, request, ectx) : nonPermesso();
     if (p === "/api/log") {
       // la pagina privata delle webcam non deve mai finire nelle statistiche del pannello
       let da = ""; try { da = new URL(request.headers.get("referer") || "").pathname; } catch (e) {}

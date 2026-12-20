@@ -365,6 +365,30 @@ export class Diario extends DurableObject {
     for (const r of this.sql.exec("SELECT t FROM pushapre WHERE tipo='aperta' AND t >= ?", da)) not[oraRoma(r.t)]++;
     return { ore, gg, vis, not, tot: visti.size };
   }
+  // solo numeri totali, senza dettagli sulle persone: per il widget del telefono (/api/totali). Si ricalcola al massimo ogni 5 minuti
+  totali() {
+    const ora = Date.now();
+    if (this._tot && ora - this._tot.t < 300e3) return this._tot.d;
+    this.pushTabelle();
+    const oggi = giornoRoma(ora), ieri = giornoRoma(ora - 864e5), g7 = giornoRoma(ora - 6 * 864e5);
+    const uno = (q, ...b) => this.sql.exec(q, ...b).toArray()[0] || {};
+    const giorno = g => uno("SELECT visite, azioni, persone FROM giorni WHERE g=?", g);
+    const o = giorno(oggi), y = giorno(ieri);
+    const d = {
+      online: uno("SELECT COUNT(DISTINCT v) n FROM log WHERE t > ?", ora - 5 * 60e3).n || 0,
+      oggi: { persone: o.persone || 0, visite: o.visite || 0, azioni: o.azioni || 0 },
+      ieri: { persone: y.persone || 0, visite: y.visite || 0, azioni: y.azioni || 0 },
+      sett: uno("SELECT COUNT(DISTINCT v) n FROM vg WHERE g >= ? AND g <= ?", g7, oggi).n || 0,
+      persone: +(uno("SELECT v FROM meta WHERE k='persone_tot'").v || 0),
+      app: uno("SELECT COUNT(*) n FROM app").n || 0,
+      appOggi: uno("SELECT COUNT(*) n FROM app WHERE primo>=?", oggi).n || 0,
+      notifiche: uno("SELECT COUNT(*) n FROM push").n || 0,
+      giorni: this.sql.exec("SELECT g, persone FROM giorni WHERE g >= ? ORDER BY g", g7).toArray(),
+      t: ora,
+    };
+    this._tot = { t: ora, d };
+    return d;
+  }
   async pushStat() {
     this.pushTabelle();
     const ora = Date.now(), uno = (q, ...b) => this.sql.exec(q, ...b).one(), oggi = giornoRoma(ora), g7 = giornoRoma(ora - 6 * 864e5), g30 = giornoRoma(ora - 29 * 864e5);
@@ -451,6 +475,17 @@ export async function diretta(request, env) {
   const b = new URL(request.url).searchParams.get("b") || "", [scad, f] = b.split(".");
   if (!scad || +scad < Date.now() || !f || f !== await firma(env, scad)) return new Response("Biglietto non valido", { status: 401 });
   return env.DIARIO.get(env.DIARIO.idFromName("sito")).fetch(request);
+}
+export async function totali(env, request, ectx) {
+  const h = { "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=300", "access-control-allow-origin": "*" };
+  const cache = caches.default, chiave = new Request(new URL("/api/totali", request.url).toString());
+  const c = await cache.match(chiave); if (c) return c;
+  let d = { online: 0, oggi: {}, ieri: {}, giorni: [] };
+  try { if (env.DIARIO) d = await env.DIARIO.get(env.DIARIO.idFromName("sito")).totali(); } catch (e) {}
+  try { const r = await env.ASSETS.fetch(new Request(new URL("/dati/instagram.json", request.url))); if (r.ok) { const ig = await r.json(); d = { ...d, ig: { follower: ig.follower ?? null, views: ig.views ?? null, aggiornato: ig.aggiornato || null } }; } } catch (e) {}
+  const res = new Response(JSON.stringify(d), { headers: h });
+  ectx?.waitUntil?.(cache.put(chiave, res.clone()));
+  return res;
 }
 export async function avvisaPannello(env, o) { try { if (env.DIARIO) await env.DIARIO.get(env.DIARIO.idFromName("sito")).avvisa(o); } catch (e) {} }
 
