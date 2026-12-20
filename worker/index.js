@@ -71,6 +71,7 @@ export default {
     }
     if (p === "/app" || p === "/app/" || p === "/scarica") return Response.redirect(url.origin + "/?installa=1", 302);
     if (p === "/api/stat") return m === "POST" ? stat(ctx) : nonPermesso();
+    if (/^\/(capodanno|tombolate)\/?$/.test(p)) return Response.redirect(new URL("/?c=" + p.replace(/\//g, ""), request.url).toString(), 302);
     if (p === "/stasera" || p === "/weekend" || p === "/stasera/" || p === "/weekend/") return m === "GET" || m === "HEAD" ? dinamiche(ctx) : nonPermesso();
     if (p.startsWith("/api/") || p.startsWith("/dati/")) return new Response("Non trovato", { status: 404 });
     const r = await home({ ...ctx, next: () => env.ASSETS.fetch(request) });

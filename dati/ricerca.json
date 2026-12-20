@@ -1,6 +1,211 @@
 {
  "rapporti": [
   {
+   "data": "2026-12-20",
+   "nota": "📸 Instagram (Muse, ultimi 30 giorni al 18/12): 8.431 follower, +338 netti (476 nuovi, 138 unfollow), 41.627 visualizzazioni, 2.125 visite al profilo, 530 click sul link in bio.",
+   "proposti": [
+    {
+     "im": "ciclocrossgesualdo",
+     "n": "Ciclocross CX del Sud a Gesualdo",
+     "z": "Gesualdo",
+     "s": "2026-12-20",
+     "fonte": "Controllo Muse"
+    },
+    {
+     "im": "natalerocca",
+     "n": "Natale a Rocca San Felice",
+     "z": "Rocca San Felice",
+     "s": "2026-12-24",
+     "fonte": "Controllo Muse"
+    },
+    {
+     "im": "buccellasantalucia",
+     "n": "Giangiacomo Buccella in concerto",
+     "z": "Santa Lucia di Serino",
+     "s": "2026-12-22",
+     "fonte": "Controllo Muse"
+    },
+    {
+     "im": "cassavetesmirabella",
+     "n": "Minnie and Moskowitz al Cinema Carmen",
+     "z": "Mirabella Eclano",
+     "s": "2026-12-23",
+     "fonte": "Controllo Muse"
+    },
+    {
+     "im": "santapartydivino",
+     "n": "Santa Party al Café Divino",
+     "z": "Solofra",
+     "s": "2026-12-24",
+     "fonte": "Controllo Muse"
+    },
+    {
+     "im": "tombolatasalza",
+     "n": "Tombolata tradizionale del Forum Giovani",
+     "z": "Salza Irpina",
+     "s": "2026-12-26",
+     "fonte": "Controllo Muse"
+    },
+    {
+     "im": "flumentilive",
+     "n": "FluMenti Live, Festival d’Inverno",
+     "z": "Flumeri",
+     "s": "2026-12-27",
+     "fonte": "Controllo Muse"
+    },
+    {
+     "im": "cinemoiubik",
+     "n": "CineMoi alla Libreria Ubik",
+     "z": "Avellino",
+     "s": "2026-12-29",
+     "fonte": "Controllo Muse"
+    },
+    {
+     "im": "cantagiocavinci",
+     "n": "Canta, Gioca e Vinci",
+     "z": "Sperone",
+     "s": "2026-12-29",
+     "fonte": "Controllo Muse"
+    },
+    {
+     "im": "cinemoimondadori",
+     "n": "CineMoi, il gran finale",
+     "z": "Avellino",
+     "s": "2026-12-30",
+     "fonte": "Controllo Muse"
+    },
+    {
+     "im": "maxitombolasantangelo",
+     "n": "Maxi Tombola della Protezione Civile",
+     "z": "Sant’Angelo dei Lombardi",
+     "s": "2027-01-03",
+     "fonte": "Controllo Muse"
+    },
+    {
+     "im": "nataleartemagiaserino",
+     "n": "Natale Arte e Magia",
+     "z": "Serino",
+     "s": "2026-12-20",
+     "fonte": "https://lamiacampania.it/eventi/?event_slug=natale-arte-e-magia-WWx0Hp3Ct"
+    },
+    {
+     "im": "frateventosolofra",
+     "n": "FrateVento Christmas: la Banda di Babbo Natale in bici",
+     "z": "Solofra",
+     "s": "2026-12-20",
+     "fonte": "https://lamiacampania.it/eventi/?event_slug=fratevento-christmas-69CBFNCEC"
+    },
+    {
+     "im": "magiapaginefrigento",
+     "n": "Magia tra le pagine: storie e fiabe di Natale",
+     "z": "Frigento",
+     "s": "2026-12-20",
+     "fonte": "https://sistemairpinia.provincia.avellino.it/it/eventi/frigento-storie-e-fiabe-di-natale-palazzo-de-leo"
+    },
+    {
+     "im": "tombolatabambiniatripalda",
+     "n": "Ambo, Terno e… Merenda: la tombolata dei bambini",
+     "z": "Atripalda",
+     "s": "2026-12-22",
+     "fonte": "https://lamiacampania.it/eventi/?event_slug=la-tombolata-dei-bambini-rg9M65F8R"
+    },
+    {
+     "im": "casababbonatalecapriglia",
+     "n": "La Casa di Babbo Natale",
+     "z": "Capriglia Irpina",
+     "s": "2026-12-23",
+     "fonte": "https://lamiacampania.it/eventi/?event_slug=la-casa-di-babbo-natale-JohG7yGs8"
+    },
+    {
+     "im": "concertonataletorrioni",
+     "n": "Concerto di Natale con l’Attilio’s Band",
+     "z": "Torrioni",
+     "s": "2026-12-23",
+     "fonte": "https://lamiacampania.it/eventi/?event_slug=concerto-di-natale-xdOKLVYsj"
+    },
+    {
+     "im": "babbonatalecastelfranci",
+     "n": "Babbo Natale consegna i regali",
+     "z": "Castelfranci",
+     "s": "2026-12-24",
+     "fonte": "https://lamiacampania.it/eventi/?event_slug=babbo-natale-consegna-i-regali-9OIbglZjX"
+    },
+    {
+     "im": "tombolacantatadomicella",
+     "n": "Tombola Cantata con Angelo De Stefano",
+     "z": "Domicella",
+     "s": "2026-12-27",
+     "fonte": "https://lamiacampania.it/eventi/?event_slug=tombola-cantata-kFaq4ovht"
+    }
+   ],
+   "aggiornati": [
+    {
+     "n": "Il Paesino delle Meraviglie",
+     "z": "Sant’Andrea di Conza",
+     "cosa": "20/12 ore 19:00: Michela Ponzani presenta «Piombo nero» con Domenico Sottile, al Centro Polifunzionale G. Giorgio (fonte: locandina del Comune, Controllo Muse)"
+    },
+    {
+     "n": "Cervinara e l’incanto del Natale",
+     "z": "Cervinara",
+     "cosa": "Il Villaggio di Babbo Natale del 21/12 è spostato a domenica 27 alle 10:30 per la pioggia (avviso del Comune, Controllo Muse)"
+    },
+    {
+     "n": "/capodanno e /tombolate",
+     "z": "",
+     "cosa": "I link serateirpinia.it/capodanno e /tombolate ora aprono le sezioni in home"
+    }
+   ],
+   "tolti": [],
+   "scartati": [
+    {
+     "n": "Apericena Latino all’Éclipse Noir",
+     "z": "Ariano Irpino",
+     "motivo": "già in attesa nel pannello da ieri (accettalo tu)"
+    },
+    {
+     "n": "Una lettera lungo il cammino e Francesco Caggiano",
+     "z": "Lacedonia",
+     "motivo": "già nel cartellone Lacedonia… A Christmas Tale"
+    },
+    {
+     "n": "Giochi natalizi del Forum Giovani",
+     "z": "Serino",
+     "motivo": "c’è solo una foto, non la locandina"
+    },
+    {
+     "n": "Gufo Relax",
+     "z": "Avellino",
+     "motivo": "apertura di un locale, solo copertina del reel"
+    },
+    {
+     "n": "C’era una volta",
+     "z": "Solofra",
+     "motivo": "solo un fotogramma del reel, non la locandina"
+    },
+    {
+     "n": "Sezione B del Controllo Muse (Crazy Head, Enocentrica, eventi di Chiara Magazine, Christmas Village)",
+     "z": "vari",
+     "motivo": "senza locandina ufficiale"
+    },
+    {
+     "n": "Nusco: Villaggio di Babbo Natale oggi",
+     "z": "Nusco",
+     "motivo": "DA CONTROLLARE: il cartellone e la scheda singola danno orari/luoghi diversi (Muse); non ho la locandina per decidere"
+    },
+    {
+     "n": "Red Party, Karaoke Night, concerti di Mirabella e Luogosano, tombolate di Nusco e Montemarano",
+     "z": "vari",
+     "motivo": "già sul sito o in attesa"
+    },
+    {
+     "n": "Lo Schiaccianoci di La Fermata",
+     "z": "Ariano Irpino",
+     "motivo": "già nel cartellone del Natale Arianese"
+    }
+   ],
+   "articoli": []
+  },
+  {
    "data": "2026-12-19",
    "proposti": [
     {
