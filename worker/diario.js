@@ -370,7 +370,7 @@ export class Diario extends DurableObject {
     const ora = Date.now();
     if (this._tot && ora - this._tot.t < 300e3) return this._tot.d;
     this.pushTabelle();
-    const oggi = giornoRoma(ora), ieri = giornoRoma(ora - 864e5), g7 = giornoRoma(ora - 6 * 864e5);
+    const oggi = giornoRoma(ora), ieri = giornoRoma(ora - 864e5), g7 = giornoRoma(ora - 6 * 864e5), g30 = giornoRoma(ora - 29 * 864e5);
     const uno = (q, ...b) => this.sql.exec(q, ...b).toArray()[0] || {};
     const giorno = g => uno("SELECT visite, azioni, persone FROM giorni WHERE g=?", g);
     const o = giorno(oggi), y = giorno(ieri);
@@ -384,6 +384,14 @@ export class Diario extends DurableObject {
       appOggi: uno("SELECT COUNT(*) n FROM app WHERE primo>=?", oggi).n || 0,
       notifiche: uno("SELECT COUNT(*) n FROM push").n || 0,
       giorni: this.sql.exec("SELECT g, persone FROM giorni WHERE g >= ? ORDER BY g", g7).toArray(),
+      mese: uno("SELECT COUNT(DISTINCT v) n FROM vg WHERE g >= ? AND g <= ?", oggi.slice(0, 8) + "01", oggi).n || 0,
+      trenta: uno("SELECT COUNT(DISTINCT v) n FROM vg WHERE g >= ? AND g <= ?", g30, oggi).n || 0,
+      visite7: uno("SELECT COALESCE(SUM(visite),0) n FROM giorni WHERE g >= ?", g7).n || 0,
+      azioni7: uno("SELECT COALESCE(SUM(azioni),0) n FROM giorni WHERE g >= ?", g7).n || 0,
+      nuovi30: uno("SELECT COUNT(*) n FROM vis WHERE primo >= ?", g30).n || 0,
+      nuoviOggi: uno("SELECT COUNT(*) n FROM vis WHERE primo >= ?", oggi).n || 0,
+      // da dove arrivano oggi (solo il nome della fonte e quante visite)
+      fonti: this.sql.exec("SELECT fonte, COUNT(DISTINCT s) n FROM log WHERE t > ? AND fonte <> '' GROUP BY fonte ORDER BY n DESC LIMIT 5", Date.parse(oggi + "T00:00:00+01:00")).toArray(),
       t: ora,
     };
     this._tot = { t: ora, d };
