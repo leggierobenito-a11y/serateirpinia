@@ -142,7 +142,7 @@ ${corpo}
 <footer class="wrap">
 ${nav}
 <nav class="nv" aria-label="Informazioni"><a href="/chi-siamo">Chi siamo</a><a href="/come-pubblicare">Come pubblicare un evento</a><a href="/pubblicizza">Pubblicizza il tuo evento</a><a href="/contatti">Contatti</a><a href="/privacy">Privacy e cookie</a></nav>
-<p>© Serate Irpinia · Tutti gli eventi, le sagre, i concerti e le serate in provincia di Avellino. Orari e prezzi possono cambiare: conferma sempre con l’organizzatore.</p>
+<p>© Serate Irpinia · Tutti gli eventi, le sagre, i concerti e le serate in provincia di Avellino. Orari e prezzi possono cambiare: conferma sempre con l’organizzatore. Le locandine appartengono ai rispettivi organizzatori e autori: per farne togliere una scrivi a <a href="mailto:serateirpinia@gmail.com">serateirpinia@gmail.com</a>.</p>
 </footer>
 <script defer src="/scheda.js?v=9"></script>
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8eddb8d7ff1e4193a5c62293e74c5583"}'></script>
