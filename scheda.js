@@ -98,7 +98,11 @@ const fmt=d=>d.toLocaleDateString("it-IT",{day:"numeric",month:"short"}).replace
 const dal=d=>([1,8,11].includes(d.getDate())?"dall’":"dal ");
 const fmt2=(a,b)=>a-b===0?fmt(a):dal(a)+(a.getMonth()===b.getMonth()?a.getDate():fmt(a))+" al "+fmt(b);
 const ranges=e=>(e.r||[[e.s,e.e||e.s]]).map(r=>[iso(r[0]),iso(r[1])]);
-const lab=e=>{const s=ranges(e).map(r=>fmt2(r[0],r[1])).join(", ");return s.charAt(0).toUpperCase()+s.slice(1);};
+const fmtG=d=>d.toLocaleDateString("it-IT",{weekday:"short",day:"numeric",month:"short"}).replace(/\./g,"");
+const lab=e=>{let R=ranges(e);const F=R.filter(r=>r[1]>=oggi);if(e.r&&F.length)R=F.map(r=>[r[0]<oggi?new Date(oggi):r[0],r[1]]);if(R.length===1&&Math.round((R[0][1]-R[0][0])/864e5)!==1){const s=R[0][0]-R[0][1]===0?fmtG(R[0][0]):fmt2(R[0][0],R[0][1]);return s.charAt(0).toUpperCase()+s.slice(1);}
+const T=[];R.forEach(([a,b])=>{const n=Math.round((b-a)/864e5);if(n<=1){for(let x=new Date(a);x<=b;x.setDate(x.getDate()+1))T.push({m:fmt(x).split(" ")[1],t:x.getDate()});}else T.push({t:fmt2(a,b),m:a.getMonth()===b.getMonth()?null:"-"});});
+const G=[];T.forEach(k=>{const u=G[G.length-1];if(u&&k.m&&k.m!=="-"&&u.m===k.m)u.d.push(k.t);else G.push(k.m&&k.m!=="-"?{m:k.m,d:[k.t]}:{t:k.t});});
+const s=G.map(g=>g.d?(g.d.length>1?g.d.slice(0,-1).join(", ")+" e "+g.d[g.d.length-1]:g.d[0])+" "+g.m:g.t).join(", ");return s.charAt(0).toUpperCase()+s.slice(1);};
 const inCorso=e=>ranges(e).some(r=>oggi>=r[0]&&oggi<=r[1]);
 const tags=e=>'<span class="tgs">'+(e.org?'<span class="tg y">Organizza '+esc(e.org)+'</span>':e.top?'<span class="tg y">In evidenza</span>':'')+(inCorso(e)?'<span class="tg y">In corso</span>':'')+(e.c?'<span class="tg">'+esc(e.c)+'</span>':'')+'</span>';
 let SAV=[];try{SAV=JSON.parse(localStorage.getItem("si_salvati")||"[]");}catch(_){}

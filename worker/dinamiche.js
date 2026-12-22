@@ -33,7 +33,16 @@ async function tutti(request, env) {
 
 const img = e => e.src || "/locandine/" + e.im + ".webp";
 const link = e => e.src ? "/?e=" + encodeURIComponent(e.im) : "/eventi/" + e.im;
-const quando = e => e.e && e.e !== e.s ? "Da " + g(iso(e.s)) + " a " + g(iso(e.e)) : g(iso(e.s));
+// con giorni precisi (e.r) elenca solo quelli da oggi in poi, non "da ... a ..."
+const quando = e => {
+  const oggi = iso(new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Rome" }).format(new Date(Date.now() - NOTTE)));
+  if (e.r) {
+    const F = periodi(e).filter(([, y]) => y >= oggi), R = F.length ? F : periodi(e);
+    const t = R.map(([x, y]) => (x < oggi ? oggi : x).getTime() === y.getTime() ? g(y) : "da " + g(x < oggi ? oggi : x) + " a " + g(y)).join(", ");
+    return t[0].toUpperCase() + t.slice(1);
+  }
+  return e.e && e.e !== e.s ? "Da " + g(iso(e.s)) + " a " + g(iso(e.e)) : g(iso(e.s));
+};
 const mini = e => { const s = e.src; if (!s) return "/locandine/min/" + e.im + ".webp"; const m = s.match(/^\/locandine\/([a-z0-9]+)\.webp$/); if (m) return "/locandine/min/" + m[1] + ".webp"; return e.mini && s.startsWith("/api/locandina/") ? s + "?min=1" : s; };
 const card = e => '<a class="ev" data-im="' + esc(e.im) + '" href="' + link(e) + '"><img src="' + esc(mini(e)) + '" alt="" loading="lazy" decoding="async"' + (mini(e) === img(e) ? "" : ' onerror="this.onerror=null;this.src=\'' + esc(img(e)) + '\'"') + ' style="aspect-ratio:' + (e.ar || .75) + '">' +
   "<span><b>" + esc(e.n) + "</b><small>" + esc(quando(e)) + (e.h ? " · " + esc(e.h.length > 60 ? e.h.slice(0, 58) + "…" : e.h) : "") + "</small><small>" + esc(e.z) + " · " + esc(e.c) + "</small></span></a>";
@@ -146,7 +155,7 @@ ${nav}
 <nav class="nv" aria-label="Informazioni"><a href="/chi-siamo">Chi siamo</a><a href="/come-pubblicare">Come pubblicare un evento</a><a href="/pubblicizza">Pubblicizza il tuo evento</a><a href="/contatti">Contatti</a><a href="/privacy">Privacy e cookie</a></nav>
 <p>© Serate Irpinia · Tutti gli eventi, le sagre, i concerti e le serate in provincia di Avellino. Orari e prezzi possono cambiare: conferma sempre con l’organizzatore. Le locandine appartengono ai rispettivi organizzatori e autori: per farne togliere una scrivi a <a href="mailto:serateirpinia@gmail.com">serateirpinia@gmail.com</a>.</p>
 </footer>
-<script defer src="/scheda.js?v=12"></script>
+<script defer src="/scheda.js?v=13"></script>
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8eddb8d7ff1e4193a5c62293e74c5583"}'></script>
 <script src="/traccia.js?v=7" defer></script>
 </body>

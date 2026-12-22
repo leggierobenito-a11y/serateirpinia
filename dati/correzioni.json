@@ -39,7 +39,393 @@
    "ar": 0.7998
   },
   "incantonatalecervinara": {
-   "x": "Il programma natalizio del Comune di Cervinara con la Pro Loco e le associazioni.\n• Dom 20 ore 17:00: Mercatini di Natale nel rione San Pietro (Comitato San Pio)\n• Lun 21 ore 17:30: Gran Galà dello Sport e della Cultura (Teatro De Vito). Il Villaggio di Babbo Natale in Villa Comunale, per la pioggia, è spostato a domenica 27 alle 10:30 (avviso del Comune)\n• Sab 26 ore 22:00: Dischetti Music (Villa Comunale)\n• Dom 27 ore 10:30: Secret Santa (Villa Comunale)\n• Lun 28 ore 20:00: Frank Iron Rock Band live (Piazza Trescine)\n• Mar 29 ore 16:00: Il Villaggio di Marzapane; ore 20:30 The Nasty Habits (Villa Comunale)\n• Sab 2 gennaio ore 22:00: Dischetti Music; dom 3 ore 16:00 Villaggio Happyfania\n• Sab 16 gennaio ore 19:00: Aspettando il falò di Sant’Antuono con Gigi Band live (Piazza Regina Elena)"
+   "x": "Il programma natalizio del Comune di Cervinara con la Pro Loco e le associazioni.\n• Dom 20 ore 17:00: Mercatini di Natale nel rione San Pietro (Comitato San Pio)\n• Lun 21 ore 17:30: Gran Galà dello Sport e della Cultura (Teatro De Vito). Il Villaggio di Babbo Natale in Villa Comunale, per la pioggia, è spostato a domenica 27 alle 10:30 (avviso del Comune)\n• Sab 26 ore 22:00: Dischetti Music (Villa Comunale)\n• Dom 27 ore 10:30: Secret Santa (Villa Comunale)\n• Lun 28 ore 20:00: Frank Iron Rock Band live (Piazza Trescine)\n• Mar 29 ore 16:00: Il Villaggio di Marzapane; ore 20:30 The Nasty Habits (Villa Comunale)\n• Sab 2 gennaio ore 22:00: Dischetti Music; dom 3 ore 16:00 Villaggio Happyfania\n• Sab 16 gennaio ore 19:00: Aspettando il falò di Sant’Antuono con Gigi Band live (Piazza Regina Elena)",
+   "r": [
+    [
+     "2026-12-20",
+     "2026-12-21"
+    ],
+    [
+     "2026-12-26",
+     "2026-12-29"
+    ],
+    [
+     "2027-01-02",
+     "2027-01-03"
+    ],
+    [
+     "2027-01-16",
+     "2027-01-16"
+    ]
+   ]
+  },
+  "cimarosaxmas": {
+   "r": [
+    [
+     "2026-12-11",
+     "2026-12-11"
+    ],
+    [
+     "2026-12-17",
+     "2026-12-19"
+    ],
+    [
+     "2026-12-29",
+     "2026-12-30"
+    ]
+   ]
+  },
+  "christmastitoff": {
+   "r": [
+    [
+     "2026-12-11",
+     "2026-12-11"
+    ],
+    [
+     "2026-12-23",
+     "2026-12-24"
+    ],
+    [
+     "2026-12-26",
+     "2026-12-26"
+    ],
+    [
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    [
+     "2027-01-02",
+     "2027-01-02"
+    ],
+    [
+     "2027-01-05",
+     "2027-01-05"
+    ]
+   ]
+  },
+  "xmasneverback": {
+   "r": [
+    [
+     "2026-12-12",
+     "2026-12-12"
+    ],
+    [
+     "2026-12-23",
+     "2026-12-23"
+    ],
+    [
+     "2026-12-25",
+     "2026-12-25"
+    ],
+    [
+     "2026-12-27",
+     "2026-12-27"
+    ],
+    [
+     "2027-01-01",
+     "2027-01-01"
+    ],
+    [
+     "2027-01-03",
+     "2027-01-03"
+    ],
+    [
+     "2027-01-05",
+     "2027-01-05"
+    ]
+   ]
+  },
+  "sognopalazzofilangieri": {
+   "r": [
+    [
+     "2026-12-13",
+     "2026-12-13"
+    ],
+    [
+     "2026-12-20",
+     "2026-12-20"
+    ],
+    [
+     "2026-12-28",
+     "2026-12-28"
+    ]
+   ]
+  },
+  "presepeserino": {
+   "r": [
+    [
+     "2026-12-27",
+     "2026-12-28"
+    ],
+    [
+     "2027-01-02",
+     "2027-01-04"
+    ]
+   ]
+  },
+  "nataleavella": {
+   "r": [
+    [
+     "2026-12-06",
+     "2026-12-06"
+    ],
+    [
+     "2026-12-15",
+     "2026-12-15"
+    ],
+    [
+     "2026-12-18",
+     "2026-12-18"
+    ],
+    [
+     "2026-12-20",
+     "2026-12-21"
+    ],
+    [
+     "2026-12-23",
+     "2026-12-23"
+    ],
+    [
+     "2026-12-28",
+     "2026-12-28"
+    ],
+    [
+     "2027-01-05",
+     "2027-01-08"
+    ]
+   ]
+  },
+  "aperitivicanterinimugnano": {
+   "r": [
+    [
+     "2026-12-24",
+     "2026-12-24"
+    ],
+    [
+     "2026-12-31",
+     "2026-12-31"
+    ]
+   ]
+  },
+  "magicchristmasgesualdo": {
+   "r": [
+    [
+     "2026-12-19",
+     "2026-12-20"
+    ],
+    [
+     "2026-12-26",
+     "2026-12-27"
+    ]
+   ]
+  },
+  "nataleateora": {
+   "r": [
+    [
+     "2026-12-19",
+     "2026-12-20"
+    ],
+    [
+     "2026-12-22",
+     "2026-12-22"
+    ],
+    [
+     "2026-12-24",
+     "2027-01-06"
+    ]
+   ]
+  },
+  "magianatalemontefalcione": {
+   "r": [
+    [
+     "2026-12-19",
+     "2026-12-21"
+    ],
+    [
+     "2026-12-27",
+     "2026-12-27"
+    ],
+    [
+     "2026-12-29",
+     "2026-12-29"
+    ],
+    [
+     "2027-01-02",
+     "2027-01-03"
+    ],
+    [
+     "2027-01-06",
+     "2027-01-06"
+    ]
+   ]
+  },
+  "lacedoniachristmastale": {
+   "r": [
+    [
+     "2026-12-19",
+     "2026-12-20"
+    ],
+    [
+     "2026-12-22",
+     "2026-12-23"
+    ],
+    [
+     "2026-12-25",
+     "2027-01-06"
+    ]
+   ]
+  },
+  "nataleacalitri": {
+   "r": [
+    [
+     "2026-12-20",
+     "2026-12-20"
+    ],
+    [
+     "2026-12-26",
+     "2026-12-30"
+    ],
+    [
+     "2027-01-03",
+     "2027-01-03"
+    ],
+    [
+     "2027-01-05",
+     "2027-01-06"
+    ]
+   ]
+  },
+  "natalemonteforte2026": {
+   "r": [
+    [
+     "2026-12-20",
+     "2026-12-20"
+    ],
+    [
+     "2026-12-22",
+     "2026-12-23"
+    ],
+    [
+     "2026-12-27",
+     "2026-12-28"
+    ],
+    [
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    [
+     "2027-01-03",
+     "2027-01-03"
+    ],
+    [
+     "2027-01-08",
+     "2027-01-09"
+    ]
+   ]
+  },
+  "magianatalemontoro": {
+   "r": [
+    [
+     "2026-12-19",
+     "2026-12-19"
+    ],
+    [
+     "2026-12-27",
+     "2026-12-27"
+    ],
+    [
+     "2027-01-03",
+     "2027-01-03"
+    ]
+   ]
+  },
+  "cinemanatalefrigento": {
+   "r": [
+    [
+     "2026-12-23",
+     "2026-12-23"
+    ],
+    [
+     "2026-12-30",
+     "2026-12-30"
+    ]
+   ]
+  },
+  "natalealmubi": {
+   "r": [
+    [
+     "2026-12-21",
+     "2026-12-23"
+    ],
+    [
+     "2026-12-28",
+     "2026-12-30"
+    ],
+    [
+     "2027-01-02",
+     "2027-01-02"
+    ]
+   ]
+  },
+  "traluccioleestellechianche": {
+   "r": [
+    [
+     "2026-12-25",
+     "2026-12-25"
+    ],
+    [
+     "2027-01-02",
+     "2027-01-02"
+    ],
+    [
+     "2027-01-06",
+     "2027-01-06"
+    ]
+   ]
+  },
+  "natalerocca": {
+   "r": [
+    [
+     "2026-12-24",
+     "2026-12-24"
+    ],
+    [
+     "2026-12-27",
+     "2026-12-27"
+    ],
+    [
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    [
+     "2027-01-03",
+     "2027-01-03"
+    ],
+    [
+     "2027-01-05",
+     "2027-01-05"
+    ]
+   ]
+  },
+  "flumentilive": {
+   "r": [
+    [
+     "2026-12-27",
+     "2026-12-27"
+    ],
+    [
+     "2026-12-29",
+     "2026-12-29"
+    ],
+    [
+     "2027-01-02",
+     "2027-01-02"
+    ],
+    [
+     "2027-01-05",
+     "2027-01-05"
+    ]
+   ]
   }
  },
  "fissati": {
