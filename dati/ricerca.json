@@ -100,6 +100,20 @@
      "s": "2027-01-09",
      "im": "shakespearenapolisolofra",
      "fonte": "https://lamiacampania.it/eventi/?event_slug=shakespeare-e-nato-a-napoli-c7ek5JqT"
+    },
+    {
+     "n": "The Cranberries Tribute & TopPopRock al Bacio della Buonanotte",
+     "z": "Lioni",
+     "s": "2026-12-22",
+     "im": "cranberriesbaciolioni",
+     "fonte": "https://www.instagram.com/ilbacio_della_buonanotte/ (fonte: Controllo Muse, DM del 22/12)"
+    },
+    {
+     "n": "Pinguini Tattici Nucleari Tribute con i Fuori dall’Hype",
+     "z": "Lioni",
+     "s": "2026-12-29",
+     "im": "pinguinibaciolioni",
+     "fonte": "https://www.instagram.com/ilbacio_della_buonanotte/ (fonte: Controllo Muse, DM del 22/12)"
     }
    ],
    "aggiornati": [
@@ -192,12 +206,6 @@
      "fonte": "lamiacampania.it"
     },
     {
-     "n": "The Cranberries Tribute + TopPopRock",
-     "z": "Lioni",
-     "motivo": "senza locandina (solo foto della band, fonte non ufficiale)",
-     "fonte": "lamiacampania.it"
-    },
-    {
      "n": "Mercatini artistici",
      "z": "Montefalcione",
      "motivo": "locandina senza data",
@@ -225,6 +233,18 @@
      "n": "Altri eventi del Controllo Muse sezione B (Montella, Pratola Serra, Cervinara, Calitri, Aiello, Venticano…)",
      "z": "",
      "motivo": "senza locandina ufficiale",
+     "fonte": "Controllo Muse"
+    },
+    {
+     "n": "Santa Party Café Divino",
+     "z": "Solofra",
+     "motivo": "già sul sito",
+     "fonte": "Controllo Muse"
+    },
+    {
+     "n": "Barcollo DJ Greta",
+     "z": "Tufo",
+     "motivo": "senza locandina e senza data",
      "fonte": "Controllo Muse"
     }
    ],
