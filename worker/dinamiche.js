@@ -302,7 +302,8 @@ export async function sitemap({ request, env }) {
   let x = await r.text();
   try {
     const oggi = oggiR(), d = fmt(oggi);
-    const extra = (await tutti(request, env)).filter(e => e.src && iso(e.e || e.s) >= oggi)
+    const visti = new Set();
+    const extra = (await tutti(request, env)).filter(e => e.src && iso(e.e || e.s) >= oggi && !x.includes("<loc>" + SITO + link(e) + "</loc>") && !visti.has(e.im) && visti.add(e.im))
       .map(e => "  <url><loc>" + SITO + link(e) + "</loc><lastmod>" + d + "</lastmod><changefreq>weekly</changefreq></url>").join("\n");
     if (extra) x = x.replace("</urlset>", extra + "\n</urlset>");
   } catch {}
