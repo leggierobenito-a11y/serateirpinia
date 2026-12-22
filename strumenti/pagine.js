@@ -22,14 +22,7 @@ const testo = x => {
 const slug = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[’']/g, "-").toLowerCase()
   .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
-const CAT = {
-  "Sagre": "Le sagre dell’Irpinia sono il modo migliore per conoscere la cucina di ogni paese: piatti della tradizione, vino del territorio, musica e stand in piazza, quasi sempre organizzati dalle Pro Loco e dalle associazioni locali.",
-  "Natale e mercatini": "Mercatini, villaggi di Babbo Natale, presepi viventi e luminarie: il periodo delle feste in Irpinia è pieno di appuntamenti nei centri storici, spesso a ingresso libero e adatti alle famiglie.",
-  "Tradizioni e cultura": "Riti del fuoco, carnevali storici, feste patronali, presepi e rievocazioni: gli appuntamenti che tengono vive le tradizioni dei paesi irpini, insieme a mostre, teatro e incontri culturali.",
-  "Serate e feste": "Feste in cantina, serate a tema, cene spettacolo e tombolate: gli appuntamenti per passare una serata in compagnia nei locali e nelle piazze della provincia di Avellino.",
-  "Concerti": "Concerti dal vivo in Irpinia: band, cantautori, musica popolare e tributi, nei locali, nei teatri e nelle piazze della provincia.",
-  "DJ set": "DJ set e serate nei club e nei locali dell’Irpinia: house, techno, reggaeton, commerciale e musica anni ’90, con le line-up di ogni serata."
-};
+const CAT = require("./categorie.json");
 
 module.exports = function genera({ EVENTI, AR, oggiS, quando, prezzo }) {
   const iso = s => { const [y, m, d] = s.split("-").map(Number); return new Date(Date.UTC(y, m - 1, d)); };
@@ -93,7 +86,8 @@ module.exports = function genera({ EVENTI, AR, oggiS, quando, prezzo }) {
       image: [SITO + "/locandine/" + e.im + ".webp"], description: e.x, url: SITO + urlE(e)
     };
     if (e.p >= 0 && e.p !== undefined) ld.offers = { "@type": "Offer", price: String(e.p), priceCurrency: "EUR", url: SITO + urlE(e) };
-    const descr = corto(quando(e) + ", " + e.z + ". " + e.x, 158);
+    // con tanti giorni precisi la descrizione per Google dice solo "da ... a ..." (la lista completa è nella pagina)
+    const descr = corto(quando(e.r && e.r.length > 1 ? Object.assign({}, e, { r: undefined }) : e) + ", " + e.z + ". " + e.x, 158);
     const corpo =
       '<p class="crumb"><a href="/">Serate Irpinia</a> › <a href="' + urlP(e.z) + '">Eventi ' + esc(a_(e.z)) + "</a></p>" +
       "<h1>" + esc(e.n) + "</h1>" +
@@ -113,55 +107,13 @@ module.exports = function genera({ EVENTI, AR, oggiS, quando, prezzo }) {
     urls.push([urlE(e), "weekly"]);
   }
 
-  /* ---------- elenco di tutti gli eventi ---------- */
-  scrivi("/eventi/", pagina({
-    titolo: "Eventi in Irpinia " + anno + ": calendario di sagre, concerti e feste | Serate Irpinia",
-    descr: "Il calendario di tutti gli eventi in Irpinia e in provincia di Avellino: sagre, concerti, DJ set, feste, mercatini di Natale e tradizioni.",
-    url: "/eventi/", nav,
-    corpo: "<h1>Eventi in Irpinia e ad Avellino: il calendario completo</h1>" +
-      "<p class=\"lead\">Il calendario completo dei prossimi appuntamenti in provincia di Avellino, in ordine di data: " + L.length +
-      " eventi tra sagre, concerti, DJ set, feste e tradizioni in " + paesi.length + " paesi. Aggiornato al " + oggiTxt +
-      ". Apri un evento per vedere la locandina, gli orari, il luogo e la descrizione completa.</p>" + lista(L)
-  }));
-
-  /* ---------- paesi ---------- */
-  for (const z of paesi) {
-    const es = L.filter(e => e.z === z);
-    const cz = [...new Set(es.map(e => e.c.toLowerCase()))];
-    const altri = paesi.filter(p => p !== z);
-    scrivi(urlP(z), pagina({
-      titolo: "Eventi " + a_(z) + " oggi e nei prossimi giorni | Serate Irpinia",
-      descr: corto("Cosa fare " + a_(z) + " (AV): " + es.map(e => e.n).join(", ") + ". Date, orari, luoghi e locandine.", 158),
-      url: urlP(z), nav,
-      corpo: '<p class="crumb"><a href="/">Serate Irpinia</a> › <a href="/paesi/">Paesi</a></p>' +
-        "<h1>Eventi " + esc(a_(z)) + ": cosa fare oggi e nei prossimi giorni</h1>" +
-        '<p class="lead">' + (es.length === 1 ? "C’è un evento in programma" : "Ci sono " + es.length + " eventi in programma") + " " + esc(a_(z)) +
-        ", in provincia di Avellino (" + cz.join(", ") + "). Qui trovi le date, gli orari, il luogo esatto e la locandina originale di ogni appuntamento. Elenco aggiornato al " + oggiTxt + ".</p>" +
-        lista(es) +
-        "<h2>Eventi negli altri paesi dell’Irpinia</h2><p class=\"tags\">" + altri.map(p => '<a href="' + urlP(p) + '">' + esc(p) + "</a>").join("") + "</p>"
-    }));
-    urls.push([urlP(z), "daily"]);
-  }
-  scrivi("/paesi/", pagina({
-    titolo: "Eventi per paese in Irpinia | Serate Irpinia",
-    descr: "Scegli un paese della provincia di Avellino e scopri sagre, concerti, feste e serate in programma.",
-    url: "/paesi/", nav,
-    corpo: "<h1>Eventi per paese</h1><p class=\"lead\">Scegli un paese dell’Irpinia per vedere tutti gli eventi in programma lì. Sono elencati solo i paesi che hanno almeno un evento nei prossimi giorni o settimane.</p>" +
-      '<ul class="pz">' + paesi.map(z => { const n = L.filter(e => e.z === z).length; return '<li><a href="' + urlP(z) + '">' + esc(z) + "</a> <span>" + n + (n === 1 ? " evento" : " eventi") + "</span></li>"; }).join("") + "</ul>"
-  }));
-
-  /* ---------- categorie ---------- */
-  for (const c of cats) {
-    const es = L.filter(e => e.c === c);
-    scrivi(urlC(c), pagina({
-      titolo: (c === "Serate e feste" ? "Feste e serate" : c) + " in Irpinia " + anno + ": date e programma | Serate Irpinia",
-      descr: corto(CAT[c], 158),
-      url: urlC(c), nav,
-      corpo: '<p class="crumb"><a href="/">Serate Irpinia</a> › <a href="/eventi/">Eventi</a></p>' +
-        "<h1>" + esc(c === "Serate e feste" ? "Feste e serate" : c) + " in Irpinia e ad Avellino</h1><p class=\"lead\">" + esc(CAT[c]) + " Al momento ne abbiamo in calendario " + es.length + ", aggiornati al " + oggiTxt + ".</p>" + lista(es)
-    }));
-    urls.push([urlC(c), "daily"]);
-  }
+  /* ---------- elenco eventi, paesi e categorie ----------
+     Le pagine /eventi/, /paesi/, /paesi/<paese> e /categorie/<cat> le costruisce il Worker al momento
+     (worker/dinamiche.js), così contengono anche gli eventi approvati dal pannello e ci sono tutti i 118 comuni.
+     Qui le mettiamo solo nella sitemap. */
+  const COMUNI = Object.keys(require("../comuni.json")).sort((a, b) => a.localeCompare(b, "it"));
+  for (const z of COMUNI) urls.push([urlP(z), "daily"]);
+  for (const c of Object.keys(CAT)) urls.push([urlC(c), "daily"]);
 
   /* ---------- pagine fisse ---------- */
   const IG = '<a href="https://instagram.com/serateirpinia" target="_blank" rel="noopener">@serateirpinia</a>';
