@@ -45,7 +45,7 @@ export async function onRequest({ request, next, env }) {
   if (!(res.headers.get("content-type") || "").includes("text/html") || res.status !== 200) return res;
   let L;
   try { L = await leggiApprovati(env, request.url); } catch { return res; }
-  const oggi = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Rome" }).format(new Date());
+  const oggi = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Rome" }).format(new Date(Date.now() - 6 * 36e5)); // fino alle 6 restano le serate di ieri
   const R = await ritocchi(env);
   L = L.filter(e => e && e.s && e.n && (e.e || e.s) >= oggi && !R.nascosti.includes(e.im));
 

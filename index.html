@@ -794,7 +794,7 @@ EXTRA.forEach(e=>{if(e&&e.im&&e.s&&e.n){EVENTI.push(e);AR[e.im]=e.ar||.75;}});
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
 const testo=x=>{const L=String(x||"").split(/\n+/).map(s=>s.trim()).filter(Boolean);let h="",ul=[];const fl=()=>{if(ul.length){h+='<ul class="pt">'+ul.map(t=>'<li>'+esc(t)+'</li>').join("")+'</ul>';ul=[];}};for(const l of L){if(/^[•·▪-]\s+/.test(l))ul.push(l.replace(/^[•·▪-]\s+/,""));else{fl();h+='<p>'+esc(l)+'</p>';}}fl();return h;};
-const oggi=new Date();oggi.setHours(0,0,0,0);
+const oggi=new Date(Date.now()-216e5);oggi.setHours(0,0,0,0);/* fino alle 6 del mattino restano le serate di ieri */
 /* tf = ultimo giorno in cui la locandina resta fissata in evidenza (facoltativo) */
 EVENTI.forEach(e=>{if(e.top&&e.tf){const[y,m,d]=e.tf.split("-").map(Number);if(oggi>new Date(y,m-1,d))e.top=0;}});
 const fine=new Date(oggi);fine.setDate(fine.getDate()+6);

@@ -7,7 +7,7 @@
   const N = (R && R.nascosti) || [];
   const ritocca=(e,M)=>{const m=M&&M[e.im];if(!m)return e;const o=Object.assign({},e,{mod:1});if(m.s&&(m.s!==e.s||(m.e||null)!==(e.e||null)))delete o.r;for(const k in m)if(m[k]===null)delete o[k];else o[k]=m[k];return o;};
   const iso = s => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
-  const oggi = new Date(); oggi.setHours(0, 0, 0, 0);
+  const oggi = new Date(Date.now() - 216e5); oggi.setHours(0, 0, 0, 0); // fino alle 6 restano le serate di ieri
   const per = e => e.r ? e.r.map(([a, b]) => [iso(a), iso(b)]) : [[iso(e.s), iso(e.e || e.s)]];
   const tocca = (e, a, b) => per(e).some(([x, y]) => x <= b && y >= a);
   const L = E1.concat(Array.isArray(E2) ? E2 : []).map(e => ritocca(e, R && R.modifiche)).filter(e => e && e.s && e.n && e.im && !N.includes(e.im) && iso(e.e || e.s) >= oggi);

@@ -93,7 +93,7 @@ const MM=["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agos
 const iso=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d);};
 const gg=d=>d.toLocaleDateString("it-IT",{weekday:"long",day:"numeric",month:"long"});
 const quando=e=>e.e&&e.e!==e.s?"Dal "+iso(e.s).getDate()+" "+MM[iso(e.s).getMonth()]+" al "+iso(e.e).getDate()+" "+MM[iso(e.e).getMonth()]:gg(iso(e.s)).replace(/^./,c=>c.toUpperCase());
-const oggi=new Date();oggi.setHours(0,0,0,0);
+const oggi=new Date(Date.now()-216e5);oggi.setHours(0,0,0,0);
 const fmt=d=>d.toLocaleDateString("it-IT",{day:"numeric",month:"short"}).replace(".","");
 const dal=d=>([1,8,11].includes(d.getDate())?"dall’":"dal ");
 const fmt2=(a,b)=>a-b===0?fmt(a):dal(a)+(a.getMonth()===b.getMonth()?a.getDate():fmt(a))+" al "+fmt(b);

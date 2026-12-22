@@ -2,7 +2,7 @@
 name: Aggiorna il sito ogni notte
 on:
   schedule:
-    - cron: "17 0 * * *"   # circa l'1:17 di notte in Italia
+    - cron: "17 5 * * *"   # circa le 6:17 del mattino in Italia: fino alle 6 restano le serate della notte
   workflow_dispatch: {}
 permissions:
   contents: write

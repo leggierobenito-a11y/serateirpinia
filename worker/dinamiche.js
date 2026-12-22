@@ -1,5 +1,7 @@
 import { leggiApprovati } from "./approvati.js";
 import { ritocchiSito as ritocchi } from "./admin.js";
+// le serate del giorno prima restano visibili fino alle 6 del mattino (chi è fuori la notte le trova ancora)
+const NOTTE = 6 * 36e5;
 // /stasera e /weekend: pagine costruite al momento, così sono sempre aggiornate al giorno giusto (ora italiana).
 // Usano eventi.json (gli eventi scritti nel sito) più gli eventi approvati da /admin.html.
 const SITO = "https://serateirpinia.it";
@@ -20,7 +22,7 @@ async function tutti(request, env) {
   try { L = await (await env.ASSETS.fetch(new URL("/eventi.json", request.url))).json(); } catch {}
   if (env.SERATE) try { L = L.concat(await leggiApprovati(env, request.url)); } catch {}
   const R = env.SERATE ? await ritocchi(env) : { fissati: {}, nascosti: [] };
-  const oggi = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Rome" }).format(new Date());
+  const oggi = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Rome" }).format(new Date(Date.now() - NOTTE));
   const ritocca=(e,M)=>{const m=M&&M[e.im];if(!m)return e;const o=Object.assign({},e,{mod:1});if(m.s&&(m.s!==e.s||(m.e||null)!==(e.e||null)))delete o.r;for(const k in m)if(m[k]===null)delete o[k];else o[k]=m[k];return o;};
   return L.filter(e => e && e.s && e.n && e.im && !R.nascosti.includes(e.im)).map(e => ritocca(e, R.modifiche)).map(e => {
     const tf = R.fissati[e.im];
@@ -39,7 +41,7 @@ const card = e => '<a class="ev" data-im="' + esc(e.im) + '" href="' + link(e) +
 // eventi del prossimo weekend (per la notifica automatica del venerdì): {a, b, eventi} con le date in formato AAAA-MM-GG
 export async function eventiWeekend(env) {
   const request = new Request(SITO + "/weekend");
-  const oggi = iso(new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Rome" }).format(new Date()));
+  const oggi = iso(new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Rome" }).format(new Date(Date.now() - NOTTE)));
   const PRI = {"DJ set":0,"Serate e feste":0,"Sagre":0,"Concerti":1}, pri = e => PRI[e.c] ?? 2;
   const dow = oggi.getUTCDay();
   let a = dow === 0 ? piu(oggi, -2) : dow === 6 ? piu(oggi, -1) : piu(oggi, 5 - dow); if (a < oggi) a = oggi;
@@ -50,7 +52,7 @@ export async function eventiWeekend(env) {
 
 export async function eventiOggi(env) {
   const request = new Request(SITO + "/stasera");
-  const oggi = iso(new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Rome" }).format(new Date()));
+  const oggi = iso(new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Rome" }).format(new Date(Date.now() - NOTTE)));
   const PRI = {"DJ set":0,"Serate e feste":0,"Sagre":0,"Concerti":1}, pri = e => PRI[e.c] ?? 2;
   const L = (await tutti(request, env)).filter(e => tocca(e, oggi, oggi)).sort((x, y) => (y.top ? 1 : 0) - (x.top ? 1 : 0) || pri(x) - pri(y) || (!!(x.e && x.e !== x.s) - !!(y.e && y.e !== y.s)));
   return { eventi: L.map(e => ({ n: e.n, z: e.z, c: e.c, im: e.im, img: img(e) })) };
@@ -58,7 +60,7 @@ export async function eventiOggi(env) {
 
 export async function onRequest({ request, env }) {
   const url = new URL(request.url), quale = url.pathname.replace(/\/$/, "");
-  const oggi = iso(new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Rome" }).format(new Date()));
+  const oggi = iso(new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Rome" }).format(new Date(Date.now() - NOTTE)));
   const PRI = {"DJ set":0,"Serate e feste":0,"Sagre":0,"Concerti":1}, pri = e => PRI[e.c] ?? 2;
   // in ordine di data; a parità di giorno prima DJ set, serate e sagre, poi concerti, poi il resto
   const L = (await tutti(request, env)).sort((a, b) => (a.s < b.s ? -1 : a.s > b.s ? 1 : 0) || pri(a) - pri(b));
@@ -144,7 +146,7 @@ ${nav}
 <nav class="nv" aria-label="Informazioni"><a href="/chi-siamo">Chi siamo</a><a href="/come-pubblicare">Come pubblicare un evento</a><a href="/pubblicizza">Pubblicizza il tuo evento</a><a href="/contatti">Contatti</a><a href="/privacy">Privacy e cookie</a></nav>
 <p>© Serate Irpinia · Tutti gli eventi, le sagre, i concerti e le serate in provincia di Avellino. Orari e prezzi possono cambiare: conferma sempre con l’organizzatore. Le locandine appartengono ai rispettivi organizzatori e autori: per farne togliere una scrivi a <a href="mailto:serateirpinia@gmail.com">serateirpinia@gmail.com</a>.</p>
 </footer>
-<script defer src="/scheda.js?v=9"></script>
+<script defer src="/scheda.js?v=12"></script>
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8eddb8d7ff1e4193a5c62293e74c5583"}'></script>
 <script src="/traccia.js?v=7" defer></script>
 </body>
