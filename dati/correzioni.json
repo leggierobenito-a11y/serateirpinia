@@ -8,7 +8,9 @@
   "galapanettoneaiello",
   "villaggionataleandretta",
   "concertonatalefrigento",
-  "christmassmds"
+  "christmassmds",
+  "cenonecapodannomasseriepiano",
+  "xmasparty35mmnadamas"
  ],
  "modifiche": {
   "presepemirabella": {
@@ -152,16 +154,7 @@
    ]
   },
   "presepeserino": {
-   "r": [
-    [
-     "2026-12-27",
-     "2026-12-28"
-    ],
-    [
-     "2027-01-02",
-     "2027-01-04"
-    ]
-   ]
+   "h": "Dalle 17:00 alle 21:00: 27 e 28 dicembre, 2, 3 e 4 gennaio"
   },
   "nataleavella": {
    "r": [
@@ -296,32 +289,7 @@
    ]
   },
   "natalemonteforte2026": {
-   "r": [
-    [
-     "2026-12-20",
-     "2026-12-20"
-    ],
-    [
-     "2026-12-22",
-     "2026-12-23"
-    ],
-    [
-     "2026-12-27",
-     "2026-12-28"
-    ],
-    [
-     "2026-12-30",
-     "2026-12-30"
-    ],
-    [
-     "2027-01-03",
-     "2027-01-03"
-    ],
-    [
-     "2027-01-08",
-     "2027-01-09"
-    ]
-   ]
+   "x": "Il cartellone di Natale del Comune di Monteforte Irpino, con oltre trenta appuntamenti.\n• Dom 20: Vinyl con Gianpy alle 12:00 a Palazzo Loffredo, pranzo sociale alle 13:00, Max e Very Dance per Telethon alle 17:30 al Palazzetto, Hirpini Cantores alle 18:30 nella chiesa dei SS. Martino e Nicola\n• Mar 22: Bottega creativa alle 17:00 in Biblioteca, incontro con i giovani alle 18:00 in Sala Consiliare\n• Mer 23: concerto di Natale della Corale Polifonica Monteforte alle 19:30 nella parrocchia dei SS. Martino e Nicola, piazza Umberto I\n• Dom 27: aperitivo alle 12:00 al Parco Loffredo\n• Lun 28: mostra, libro e scherma alle 18:00, tombolata alle 19:00, cortometraggio «Lento» alle 20:00\n• Mer 30: Candlelight alle 19:30 nella chiesa di San Nicola di Bari\n• Dom 3 gennaio: Lo Schiaccianoci alle 17:00 e Orchestra Syntonie alle 19:30\n• Ven 8 gennaio: Maurizio Merolla; sab 9 gennaio: teatro"
   },
   "magianatalemontoro": {
    "r": [
@@ -614,6 +582,11 @@
      "2027-01-06"
     ]
    ]
+  },
+  "rockin1000powerdrums": {
+   "h": "Ore 19:00",
+   "l": "Corso Vittorio Emanuele",
+   "x": "Mercoledì 23 dicembre alle 19:00 Rockin’1000, la più grande rock band del mondo, arriva ad Avellino con «Power Drums»: cento batteristi suonano tutti insieme per un’ora in corso Vittorio Emanuele, in un evento pre-natalizio pensato apposta per la città, nel cartellone di Natale del Comune.\nChi suona la batteria può partecipare gratis iscrivendosi sul sito di Rockin’1000."
   }
  },
  "fissati": {
