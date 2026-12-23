@@ -388,6 +388,7 @@ body.fs #feed{max-height:62vh}
         <button type="button" data-t="social">📱 Social</button>
         <button type="button" data-t="ban">📣 Banner</button>
         <button type="button" data-t="noti">🔔 Notifiche</button>
+        <button type="button" data-t="rub">📇 Contatti</button>
         <button type="button" data-t="ric">🤖 Ricerca<span class="bd" id="bdr" style="background:var(--g)"></span></button>
         <button type="button" data-t="link">🔗 Link</button>
       </nav>
@@ -525,6 +526,12 @@ body.fs #feed{max-height:62vh}
       <div id="repsp"></div>
       <div id="rep"></div>
     </section>
+    <section class="tab st" data-t="rub" id="rubbox">
+      <h2 style="margin-top:0">📇 Contatti degli organizzatori <span id="rubn" class="leg"></span></h2>
+      <p class="m">Il contatto che lasciano quando pubblicano un evento dal sito (telefono o Instagram), con il locale e i loro eventi. Lo vedi solo tu: sul sito non compare mai.</p>
+      <div class="fil"><input id="rubq" type="search" placeholder="Cerca nome, locale, paese o numero" autocomplete="off"></div>
+      <div id="rub"></div>
+    </section>
     <section class="tab st" data-t="ric" id="ricbox">
       <h2 style="margin-top:0">🤖 Ricerca del mattino <span id="ricn" class="leg"></span></h2>
       <p class="m">Ogni mattina alle 7:37 la ricerca automatica controlla il portale della Provincia e i giornali locali: aggiunge gli eventi nuovi con la locandina ufficiale, aggiorna quelli cambiati e toglie quelli annullati. Qui trovi cosa ha fatto, giorno per giorno.</p>
@@ -558,6 +565,7 @@ body.fs #feed{max-height:62vh}
   <button type="button" data-t="social">📱 Social e storie</button>
   <button type="button" data-t="ban">📣 Banner sponsor</button>
   <button type="button" data-t="noti">🔔 Notifiche e app</button>
+  <button type="button" data-t="rub">📇 Contatti degli organizzatori</button>
   <button type="button" data-t="ric">🤖 Ricerca del mattino<i id="sbdr" style="margin-left:auto;min-width:20px;padding:0 6px;border-radius:99px;background:var(--g);color:#0B0F17;font:700 .75rem/20px system-ui;font-style:normal;text-align:center"></i></button>
   <button type="button" data-t="link">🔗 Link utili</button>
   <button type="button" class="r" id="esci2">Esci dal pannello</button>
@@ -1292,11 +1300,37 @@ function bannerHome(){const h=$("banH");if(!h)return;const o=gRoma();
 function bannerBump(m){const g=m.g||gRoma();let r=BSTAT.find(x=>x.g===g&&x.s===m.s&&x.sp===m.sp);if(!r){r={g,s:m.s,sp:m.sp,v:0,c:0};BSTAT.push(r);}r[m.a]++;
   bannerHome();const hk=document.querySelector('#banH [data-k="h'+m.s+'"]');if(hk){hk.classList.remove("fl");void hk.offsetWidth;hk.classList.add("fl");}
   if($("banbox").classList.contains("on")&&!document.activeElement.closest?.("#ban form")){banner();const el=document.querySelector('#ban [data-k="'+m.s+'viste oggi"]');if(el)el.classList.add("fl");}}
+/* ===== Rubrica degli organizzatori ===== */
+var RUB=[];
+function rubrica(){
+  const q=($("rubq").value||"").trim().toLowerCase(),L=RUB.filter(r=>!q||JSON.stringify(r).toLowerCase().includes(q));
+  $("rubn").textContent=RUB.length?"("+RUB.length+")":"";
+  if(!RUB.length){$("rub").innerHTML='<p class="vuoto">Ancora nessun contatto. Compariranno qui da soli quando qualcuno pubblica un evento dal sito.</p>';return;}
+  if(!L.length){$("rub").innerHTML='<p class="vuoto">Nessun contatto trovato.</p>';return;}
+  const btn='display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:10px;font-weight:700;text-decoration:none;font-size:.9rem;';
+  $("rub").innerHTML=L.map((r,i)=>{const e=r.eventi||[],loc=[...new Set(e.map(x=>x.l).filter(Boolean))].slice(0,3).join(" · "),z=[...new Set(e.map(x=>x.z).filter(Boolean))].join(", "),
+    wa=r.tel?r.tel.replace(/\D/g,""):"";
+    return '<div class="box" style="margin:0 0 10px"><div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><div style="min-width:0">'+
+      '<b style="font-size:1.05rem">'+esc(r.nome||loc||r.contatto)+'</b><div class="m" style="margin:2px 0 0">'+esc(r.nome&&loc?loc+" · ":"")+esc(z)+'</div>'+
+      '<div style="margin-top:4px">'+esc(r.contatto)+'</div></div>'+
+      '<button type="button" class="r" data-rt="'+i+'" title="Togli dalla rubrica" style="background:none;border:0;color:var(--r);font-size:1.1rem">🗑</button></div>'+
+      '<div style="display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 6px">'+
+      (r.tel?'<a href="tel:'+esc(r.tel)+'" style="'+btn+'background:var(--g);color:#0B0F17">📞 Chiama</a><a href="https://wa.me/'+wa+'" target="_blank" rel="noopener" style="'+btn+'background:#25D366;color:#0B0F17">💬 WhatsApp</a>':'')+
+      (r.ig?'<a href="https://instagram.com/'+encodeURIComponent(r.ig)+'" target="_blank" rel="noopener" style="'+btn+'background:#E1306C;color:#fff">📸 @'+esc(r.ig)+'</a>':'')+
+      '<button type="button" data-rn="'+i+'" style="'+btn+'background:var(--card2);color:inherit;border:1px solid var(--line)">✏️ Nome</button></div>'+
+      '<details><summary class="m">'+e.length+(e.length===1?" evento mandato":" eventi mandati")+'</summary><ul style="margin:6px 0 0;padding-left:18px">'+
+      e.map(x=>'<li>'+esc(x.n)+' <span class="m">· '+esc([x.l,x.z].filter(Boolean).join(", "))+(x.s?' · '+esc(new Date(x.s+"T12:00").toLocaleDateString("it-IT",{day:"numeric",month:"short",year:"numeric"})):"")+'</span></li>').join("")+'</ul></details></div>';}).join("");
+  $("rub").querySelectorAll("[data-rt]").forEach(b=>b.onclick=async()=>{const r=L[+b.dataset.rt];if(!confirm("Togliere "+(r.nome||r.contatto)+" dalla rubrica?"))return;
+    try{await api("POST",{azione:"rubricaTogli",k:r.k});RUB=RUB.filter(x=>x!==r);rubrica();}catch(x){alert(x.message);}});
+  $("rub").querySelectorAll("[data-rn]").forEach(b=>b.onclick=async()=>{const r=L[+b.dataset.rn],nome=prompt("Nome della persona o del locale:",r.nome||"");if(nome==null)return;
+    try{await api("POST",{azione:"rubricaNota",k:r.k,nome});r.nome=nome.trim();rubrica();}catch(x){alert(x.message);}});
+}
+$("rubq").oninput=rubrica;
 async function carica(){
   const o=await api("GET");
   RIT=Object.assign({fissati:{},nascosti:[],modifiche:{},tolti:[]},o.ritocchi||{});STAT=o.stat||{};SSERVER=JSON.parse(JSON.stringify(STAT));PEND=[];
   ARCH=o.archivio||[];await nomi(o.approvati);statistiche(STAT);report();ricerca(o.ricerca);BCONF=o.banner||{};BSTAT=o.bstat||[];BSTO=o.bstorico||[];banner();bannerHome();IG=o.ig||null;IGM=o.igm||null;igBox();panoramica();
-  PROPL=o.proposte||[];
+  PROPL=o.proposte||[];RUB=o.rubrica||[];rubrica();
   $("tp").textContent="In attesa ("+o.proposte.length+")";ULTCARICA=Date.now();
   $("prop").innerHTML=o.proposte.length?"":'<p class="vuoto">Nessuna proposta in attesa.</p>';
   o.proposte.forEach(p=>$("prop").appendChild(scheda(p)));

@@ -1,3 +1,4 @@
+import { leggiRubrica, unisci, salvaRubrica } from "./rubrica.js";
 import { leggiDiario, biglietto, vetrinaUnisci, statPannello } from "./diario.js";
 import { leggiApprovati } from "./approvati.js";
 import { leggiLocandina } from "./leggi.js";
@@ -92,13 +93,17 @@ export async function onRequest({ request, env }) {
       cursor = r.list_complete ? null : r.cursor;
     } while (cursor);
     proposte.sort((a, b) => a.creato < b.creato ? -1 : 1);
+    // rubrica degli organizzatori: ci entrano anche i contatti delle proposte ancora in attesa
+    const rubrica = await leggiRubrica(env); let rcambio = false;
+    for (const p of proposte) if (unisci(rubrica, p)) rcambio = true;
+    if (rcambio) await salvaRubrica(env, rubrica);
     const stat = await statPannello(env);
     await vetrinaUnisci(env, stat);
     // resoconti della ricerca automatica del mattino (file dati/ricerca.json, non pubblico)
     let ricerca = null;
     try { const r = await env.ASSETS.fetch(new Request(new URL("/dati/ricerca.json", request.url))); if (r.ok) ricerca = await r.json(); } catch {}
     let igm = null; try { const r = await env.ASSETS.fetch(new Request(new URL("/dati/instagram.json", request.url))); if (r.ok) igm = await r.json(); } catch {}
-    return j({ igm, proposte, approvati: await leggiApprovati(env, request.url), stat, ritocchi: await ritocchi(env), ricerca, candidati: await candidati(env, request.url), bstorico: await storico(env), banner: await impostazioni(env), bstat: await bannerStat(env), ig: await datiIG(env), archivio: await archivio(env, request.url) });
+    return j({ igm, rubrica, proposte, approvati: await leggiApprovati(env, request.url), stat, ritocchi: await ritocchi(env), ricerca, candidati: await candidati(env, request.url), bstorico: await storico(env), banner: await impostazioni(env), bstat: await bannerStat(env), ig: await datiIG(env), archivio: await archivio(env, request.url) });
   }
   if (request.method !== "POST") return j({ errore: "Metodo non permesso." }, 405);
 
@@ -140,6 +145,13 @@ export async function onRequest({ request, env }) {
     r.nascosti = r.nascosti.slice(-400);
     r.tolti = r.tolti.slice(-300);
     await env.SERATE.put("ritocchi", JSON.stringify(r));
+    return j({ ok: true });
+  }
+  if (q.azione === "rubricaTogli" || q.azione === "rubricaNota") {
+    const R = await leggiRubrica(env), r = R.find(x => x.k === String(q.k || ""));
+    if (!r) return j({ errore: "Contatto non trovato." }, 404);
+    if (q.azione === "rubricaTogli") R.splice(R.indexOf(r), 1); else r.nome = String(q.nome || "").trim().slice(0, 80);
+    await salvaRubrica(env, R);
     return j({ ok: true });
   }
   const id = txt(q.id, 40);
