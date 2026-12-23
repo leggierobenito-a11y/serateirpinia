@@ -392,6 +392,11 @@ export class Diario extends DurableObject {
       nuoviOggi: uno("SELECT COUNT(*) n FROM vis WHERE primo >= ?", oggi).n || 0,
       // da dove arrivano oggi (solo il nome della fonte e quante visite)
       fonti: this.sql.exec("SELECT fonte, COUNT(DISTINCT s) n FROM log WHERE t > ? AND fonte <> '' GROUP BY fonte ORDER BY n DESC LIMIT 5", Date.parse(oggi + "T00:00:00+01:00")).toArray(),
+      // in più per il widget: azioni di oggi per tipo, visite per ora, locandine più aperte oggi (solo il titolo pubblico), banner
+      tipiOggi: Object.fromEntries(this.sql.exec("SELECT tipo, n FROM tg WHERE g=?", oggi).toArray().map(r => [r.tipo, r.n])),
+      ore: this.sql.exec("SELECT h, visite FROM ore WHERE g=? ORDER BY h", oggi).toArray(),
+      top: this.sql.exec("SELECT cosa, COUNT(*) n FROM log WHERE t > ? AND tipo='locandina' AND cosa <> '' GROUP BY cosa ORDER BY n DESC LIMIT 5", Date.parse(oggi + "T00:00:00+01:00")).toArray(),
+      banner: uno("SELECT COALESCE(SUM(v),0) v, COALESCE(SUM(c),0) c FROM banner WHERE g=?", oggi),
       t: ora,
     };
     this._tot = { t: ora, d };
