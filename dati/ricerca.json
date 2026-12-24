@@ -1,6 +1,302 @@
 {
  "rapporti": [
   {
+   "data": "2026-12-24",
+   "ora": "08:45",
+   "proposti": [
+    {
+     "n": "Aperitivo della Vigilia al Mood",
+     "z": "Flumeri",
+     "s": "2026-12-24",
+     "im": "aperitivovigiliamood",
+     "fonte": "https://www.instagram.com/reel/DhS40FHIOba/ (fonte: Controllo Muse)"
+    },
+    {
+     "n": "Inaugurazione del Parchetto Comunale",
+     "z": "Castelfranci",
+     "s": "2026-12-24",
+     "im": "parchettocastelfranci",
+     "fonte": "https://www.instagram.com/p/DhTPS2KQtKy/ (fonte: Controllo Muse)"
+    },
+    {
+     "n": "Prësepi i gjahtë, il presepe vivente arbëreshë",
+     "z": "Greci",
+     "s": "2026-12-24",
+     "im": "presepigjahtegreci",
+     "fonte": "https://sistemairpinia.provincia.avellino.it/it/la-tradizione-con-presepi-i-gjahte (fonte: Controllo Muse)"
+    },
+    {
+     "n": "Forino… la Gioia del Natale",
+     "z": "Forino",
+     "s": "2026-12-24",
+     "im": "gioianataleforino",
+     "fonte": "https://sistemairpinia.provincia.avellino.it/it/forino-la-gioia-del-natale (fonte: Controllo Muse)"
+    },
+    {
+     "n": "Aniello Montella & Ermes Bello live allo Chalet Primavera",
+     "z": "San Martino Valle Caudina",
+     "s": "2026-12-24",
+     "im": "vigiliachaletprimavera",
+     "fonte": "https://www.instagram.com/reel/DhSR7EJgt2S/ (fonte: Controllo Muse)"
+    },
+    {
+     "n": "Buon Natale con il coro dei bimbi del catechismo",
+     "z": "Tufo",
+     "s": "2026-12-25",
+     "im": "corobimbitufo",
+     "fonte": "https://www.instagram.com/p/DhSKGxNAKoj/ (fonte: Controllo Muse)"
+    },
+    {
+     "n": "Concerto di Natale dell’Orchestra e del Coro Santa Maria Maggiore",
+     "z": "Mirabella Eclano",
+     "s": "2026-12-26",
+     "im": "concertonatalesantamariamaggiore",
+     "fonte": "https://www.instagram.com/p/DhTFYnfACRt/ (fonte: Controllo Muse)"
+    },
+    {
+     "n": "Tombolata Solidale",
+     "z": "Grottaminarda",
+     "s": "2026-12-26",
+     "im": "tombolatasolidalegrotta",
+     "fonte": "https://www.instagram.com/reel/DhTlEdtN58u/ (fonte: Controllo Muse)"
+    },
+    {
+     "n": "Natale a Carpignano: il Presepe Vivente",
+     "z": "Grottaminarda",
+     "s": "2026-12-27",
+     "im": "presepecarpignano",
+     "fonte": "https://www.instagram.com/p/DhSqQwyokAw/ (fonte: Controllo Muse)"
+    },
+    {
+     "n": "1° Torneo di Burraco a Borgo Ferrovia",
+     "z": "Avellino",
+     "s": "2026-12-27",
+     "im": "burracoborgoferrovia",
+     "fonte": "https://www.instagram.com/p/DhTD7IxA2lT/ (fonte: Controllo Muse)"
+    },
+    {
+     "n": "Serata giochi da tavolo ad Aiello del Sabato",
+     "z": "Aiello del Sabato",
+     "s": "2026-12-28",
+     "im": "gameonaiello",
+     "fonte": "https://www.instagram.com/p/DhSJ2UiIiWj/ (fonte: Controllo Muse)"
+    },
+    {
+     "n": "Sona-Mò, Pino Daniele Tribute Band",
+     "z": "Grottaminarda",
+     "s": "2026-12-30",
+     "im": "sonamofreakout",
+     "fonte": "https://www.instagram.com/reel/DhTMEpRjtv-/ (fonte: Controllo Muse)"
+    },
+    {
+     "n": "Tombola Show con Enzo & Mario",
+     "z": "Aquilonia",
+     "s": "2027-01-01",
+     "im": "tombolashowaquilonia",
+     "fonte": "https://www.instagram.com/p/DhS1YzZhRRA/ (fonte: Controllo Muse)"
+    },
+    {
+     "n": "Aperitivo della Vigilia al Reset Pubistrot",
+     "z": "Aiello del Sabato",
+     "s": "2026-12-24",
+     "im": "vigiliaresetaiello",
+     "fonte": "https://lamiacampania.it/eventi/?event_slug=aperitivo-della-vigilia-ve60aOftn"
+    },
+    {
+     "n": "Aperitivo della Vigilia a Casa Gufo",
+     "z": "Avellino",
+     "s": "2026-12-24",
+     "im": "vigiliacasagufo",
+     "fonte": "https://lamiacampania.it/eventi/?event_slug=aperitivo-della-vigilia-Z9PO1MSsu"
+    },
+    {
+     "n": "Auguri di Natale al Venti Wine Bar",
+     "z": "Avellino",
+     "s": "2026-12-24",
+     "im": "natalealventi",
+     "fonte": "https://lamiacampania.it/eventi/?event_slug=auguri-di-natale-al-venti-wine-bar-cHEMp5qtT"
+    },
+    {
+     "n": "Concerto di Natale «Odissea Sonora»",
+     "z": "Petruro Irpino",
+     "s": "2026-12-27",
+     "im": "odisseasonorapetruro",
+     "fonte": "https://lamiacampania.it/eventi/?event_slug=concerto-di-natale-odissea-sonora-Jd0aKvBb1"
+    },
+    {
+     "n": "Karaoke Night all’LSD",
+     "z": "Avellino",
+     "s": "2026-12-27",
+     "im": "karaokenightlsd",
+     "fonte": "https://lamiacampania.it/eventi/?event_slug=karaoke-night-OVLXh8E1K"
+    },
+    {
+     "n": "«Hirpus Samnites», monologo comico di Angelo Sateriale",
+     "z": "Torre Le Nocelle",
+     "s": "2026-12-28",
+     "im": "hirpussamnites",
+     "fonte": "https://sistemairpinia.provincia.avellino.it/it/eventi/torre-le-nocelle-hirpus-samnites"
+    },
+    {
+     "n": "Across the Beatles Universe",
+     "z": "Grottaminarda",
+     "s": "2026-12-30",
+     "im": "beatlesuniversegrotta",
+     "fonte": "https://lamiacampania.it/eventi/?event_slug=across-the-beatles-universe-rzSPl7yv2"
+    },
+    {
+     "n": "Tombole & Karaoke di Natale",
+     "z": "Montemarano",
+     "s": "2027-01-03",
+     "im": "tombolekaraokemontemarano",
+     "fonte": "https://lamiacampania.it/eventi/?event_slug=tombole-karaoke-di-natale-joYSe9NdA"
+    },
+    {
+     "n": "L’Arena Glaciale: pista di pattinaggio in piazza",
+     "z": "Lioni",
+     "s": "2026-12-05",
+     "im": "arenaglacialelioni",
+     "fonte": "https://www.avellinotoday.it/eventi/arena-glaciale-lioni-pattinaggio-piazza-vittoria.html"
+    },
+    {
+     "n": "Concerto Popolare di Natale e lotteria in piazza",
+     "z": "Zungoli",
+     "s": "2026-12-27",
+     "im": "concertopopolarezungoli",
+     "fonte": "https://www.avellinotoday.it/eventi/concerto-popolare-natale-zungoli-chiesa.html"
+    },
+    {
+     "n": "GenerAZIONI GenZ: Leo Ferrucci in concerto e Il Paese dei Balocchi",
+     "z": "Sant’Angelo a Scala",
+     "s": "2026-12-27",
+     "im": "generazionigenzscala",
+     "fonte": "https://www.avellinotoday.it/eventi/generazioni-genz-sant-angelo-a-scala-natale.html"
+    },
+    {
+     "n": "Natale Grottolellese",
+     "z": "Grottolella",
+     "s": "2026-12-27",
+     "im": "natalegrottolellese",
+     "fonte": "https://www.avellinotoday.it/eventi/natale-grottolellese-dicembre-gennaio-eventi.html"
+    }
+   ],
+   "aggiornati": [
+    {
+     "n": "Natale a Calitri 2026/2027",
+     "z": "Calitri",
+     "im": "nataleacalitri",
+     "cosa": "giorni corretti come sulla locandina ufficiale: Calici in grotta, zampognari e A Cunvrsazion sono sabato 26; La Baracca dei Buffoni, Corale Canteuterpe e Rota Rossa sono mercoledì 30 (nella scheda erano finiti sotto il 27 e il 28)",
+     "fonte": "https://www.avellinotoday.it/eventi/calitri-natale-presepe-vivente-eventi-dicembre.html"
+    },
+    {
+     "n": "Avellino Brilla: Natale 2026",
+     "z": "Avellino",
+     "im": "avellinobrilla",
+     "cosa": "programma aggiornato: BrindAvellino con 19 DJ su tre palchi, Corri con Babbo Natale il 24 alle 15, mostra in Dogana, Pianosoul e Mario Nappi il 27, tombolata a Picarelli e i tre concerti di Arte in Luce (28, 29 e 30 dicembre) con le chiese",
+     "fonte": "https://www.avellinotoday.it/eventi/ensemble-noel-san-tommaso-arte-in-luce.html"
+    },
+    {
+     "n": "Il Natale ad Aquilonia",
+     "z": "Aquilonia",
+     "im": "nataleaquilonia",
+     "cosa": "aggiunti il brindisi del 24 alle 17:15 alle Palazzine del 1930 e il Tombola Show del 1° gennaio alle 21",
+     "fonte": "https://www.instagram.com/p/DhS1YzZhRRA/ (fonte: Controllo Muse)"
+    },
+    {
+     "n": "Mo’ vene Natale",
+     "z": "Grottaminarda",
+     "im": "movenatale",
+     "cosa": "programma giorno per giorno riscritto dalla locandina del Comune",
+     "fonte": "https://www.avellinotoday.it/eventi/mo-vene-natale-grottaminarda-programma-eventi.html"
+    },
+    {
+     "n": "Natale a Montemarano",
+     "z": "Montemarano",
+     "im": "montemaranonatale",
+     "cosa": "tolte le date passate, tombola e karaoke del 3 gennaio alle 20",
+     "fonte": "https://lamiacampania.it/eventi/?event_slug=tombole-karaoke-di-natale-joYSe9NdA"
+    },
+    {
+     "n": "La magia e i sapori del Natale",
+     "z": "Morra De Sanctis",
+     "im": "morra",
+     "cosa": "oggi è l’ultimo giorno, 10:30-13:00",
+     "fonte": "https://sistemairpinia.provincia.avellino.it/"
+    },
+    {
+     "n": "Giochi Senza Frontiere natalizi",
+     "z": "Cervinara",
+     "im": "giochisenzafrontierecervinara",
+     "cosa": "ancora in attesa: messa la locandina ufficiale, dalle 20:30, squadre da 5",
+     "fonte": "https://www.instagram.com/p/DhSpxGBgGfw/ (fonte: Controllo Muse)"
+    }
+   ],
+   "tolti": [],
+   "scartati": [
+    {
+     "n": "Simone Schettino Show e coro gospel a Borgo Ferrovia (3 e 6 gennaio)",
+     "z": "Avellino",
+     "motivo": "trovato oggi con la locandina ufficiale, ma oltre i 12 nuovi al giorno: lo metto in attesa domattina (le due serate sono già nella scheda di Avellino Brilla)",
+     "fonte": "https://www.avellinotoday.it/eventi/natale-borgo-ferrovia-2026.html"
+    },
+    {
+     "n": "Candlelight, Quel che resta acceso (5 gennaio)",
+     "z": "Ariano Irpino",
+     "motivo": "trovato oggi con la locandina ufficiale, ma oltre i 12 nuovi al giorno: lo metto in attesa domattina",
+     "fonte": "https://www.avellinotoday.it/eventi/quel-che-resta-acceso-candlelight-futura-irpinia.html"
+    },
+    {
+     "n": "Natale a Tufo: Monaghan Duo (27 dicembre), Befana e tombolata (5 gennaio)",
+     "z": "Tufo",
+     "motivo": "nessuna locandina ufficiale: il giornale mostra solo la foto di un albero",
+     "fonte": "https://www.avellinotoday.it/eventi/natale-tufo-2026-eventi-dicembre-gennaio.html"
+    },
+    {
+     "n": "Mostra «La valle che vide l’elefante»",
+     "z": "Avellino",
+     "motivo": "mostra senza serata: è già nella scheda di Avellino Brilla",
+     "fonte": "https://www.avellinotoday.it/"
+    },
+    {
+     "n": "BrindAvellino, scheda a parte",
+     "z": "Avellino",
+     "motivo": "nessuna locandina ufficiale trovata: resta nella scheda di Avellino Brilla",
+     "fonte": "https://www.comune.avellino.it/"
+    },
+    {
+     "n": "Avionica, 24 dicembre",
+     "z": "Avellino",
+     "motivo": "immagine troppo piccola, fotogramma di un film: nessuna locandina utilizzabile",
+     "fonte": "https://lamiacampania.it/"
+    },
+    {
+     "n": "«Lento», 27 dicembre",
+     "z": "Candida",
+     "motivo": "è un film",
+     "fonte": "https://lamiacampania.it/"
+    },
+    {
+     "n": "Tombolata di Parolise",
+     "z": "Parolise",
+     "motivo": "riservata agli anziani",
+     "fonte": "https://lamiacampania.it/"
+    },
+    {
+     "n": "Eventi senza locandina della lista di Muse (Pratola Serra, Avellino Scalo, Ariano 26/12, Villanova del Battista, Vallesaccarda 5/1, Gesualdo 26 e 27/12)",
+     "z": "Irpinia",
+     "motivo": "senza locandina o foto ufficiale: per la regola non si aggiungono",
+     "fonte": "Controllo Muse"
+    },
+    {
+     "n": "Bingo del Forum dei Giovani, 10 gennaio",
+     "z": "Melito Irpino",
+     "motivo": "l’organizzazione chiede di non pubblicarlo ancora",
+     "fonte": "Controllo Muse"
+    }
+   ],
+   "articoli": []
+  },
+  {
    "data": "2026-12-23",
    "proposti": [
     {

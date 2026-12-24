@@ -1275,7 +1275,7 @@
   {
    "s": "2026-12-20",
    "e": "2027-01-06",
-   "h": "Dom 20 ore 17:30 Show Pulce Clown",
+   "h": "Sab 26 dalle 17:00 · mer 30 dalle 18:00",
    "n": "Natale a Calitri 2026/2027",
    "l": "Centro storico, Casa ex-ECA e grotte",
    "z": "Calitri",
@@ -1283,7 +1283,7 @@
    "im": "nataleacalitri",
    "fonte": "https://www.ecampania.it/evento/eventi/551761/natale-a-calitri-tra-calici-e-mandolini-nelle-grotte-del-borgo-irpino.html",
    "ar": 0.75,
-   "x": "Il cartellone di Natale del Comune di Calitri.\n• Dom 20 ore 17:30: Show Pulce Clown, bolle di sapone (Casa ex-ECA)\n• Sab 26: Luci, suoni e profumi nel presepe dell’800; XXVIII Presepe Vivente nei vicoli del centro storico, 17:00-21:00\n• Dom 27: Presepiando, l’arte presepiale nei vicoli; La Baracca dei Buffoni (18:00 e 20:00); Corale Canteuterpe (19:00); Rota Rossa (21:30); Calici in grotta, Mandolini in grotta e zampognari per le vie del borgo\n• Lun 28 ore 21:30: A Cunvrsazion, musica folk (Piazza Scoca)\n• Mar 29 ore 18:30: Concerto di Natale; ore 21:00 «Questi fantasmi!» di Eduardo De Filippo\n• Mer 30: Presepiando e La Baracca dei Buffoni\n• Dom 3 gennaio ore 19:00 «Questi fantasmi!»; mar 5 Tombolata; mer 6 Il Villaggio della Befana\nPresepiando (grotte di Corso Matteotti, Chiesa dell’Annunziata e Ufficio Turistico) fino al 10 gennaio.",
+   "x": "Il cartellone di Natale del Comune di Calitri, giorno per giorno.\n• Sab 26: XXVIII Presepe Vivente e «Luci, suoni e profumi nel presepe dell’800» nei vicoli del centro storico, 17:00-21:00; Presepiando 17:00-21:30; Sapori d’inverno nel borgo, Calici in grotta, Mandolini in grotta e zampognari per le vie; ore 21:30 A Cunvrsazion, musica folk (piazza Scoca)\n• Dom 27 ore 19:00: «Questi fantasmi!» di Eduardo De Filippo (Salone Parrocchiale)\n• Lun 28: «Oltre il racconto» di Francesco Ziccardi, corto teatrale e presentazione del romanzo «La Cattedrale» (Casa della Musica)\n• Mar 29 ore 18:30: Concerto di Natale del gran concerto bandistico «Giovanni Rinaldi» (Casa ex-ECA); ore 21:00 «Questi fantasmi!» (Salone Parrocchiale)\n• Mer 30: La Baracca dei Buffoni, teatro di strada (18:00 e 20:00, piazza Scoca); Corale Canteuterpe (19:00, Casa ex-ECA); Rota Rossa con I Briganti d’Alta Irpinia (21:30, piazza Scoca); Presepiando nei vicoli\n• Sab 2 gennaio: Quaderni Calitrani vol. II (Casa ex-ECA)\n• Dom 3 gennaio ore 19:00: «Questi fantasmi!» (Salone Parrocchiale)\n• Mar 5: Tombolata (Salone Parrocchiale); mer 6: Il Villaggio della Befana (Palestra San Berardino)\nPresepiando (grotte di corso Matteotti, chiesa dell’Annunziata e Ufficio Turistico) fino al 10 gennaio.",
    "via": "Controllo Muse"
   },
   {
@@ -3293,6 +3293,82 @@
    "fonte": "https://lamiacampania.it/eventi/?event_slug=tombole-karaoke-di-natale-joYSe9NdA",
    "x": "Domenica 3 gennaio all’Auditorium di Montemarano, la serata della Promontemarano:\n• Ore 20:00 prima tombola dedicata ai bambini, offerta dalla Promontemarano\n• A seguire tombola, karaoke e accompagnamento musicale a cura di Tony Gambale\nAngolo bar per tutta la serata.",
    "ar": 0.7514
+  },
+  {
+   "s": "2026-12-05",
+   "e": "2027-01-10",
+   "h": "Fino al 10 gennaio",
+   "n": "L’Arena Glaciale: pista di pattinaggio in piazza",
+   "l": "Piazza della Vittoria",
+   "z": "Lioni",
+   "c": "Natale e mercatini",
+   "im": "arenaglacialelioni",
+   "x": "Seconda edizione dell’Arena Glaciale: la pista di pattinaggio su ghiaccio sintetico nel centro di Lioni, con food & drink, musica, eventi e spettacoli per tutte le feste, fino al 10 gennaio.\nOrganizzano Loving Lioni, Forum dei Giovani e Itinerari Irpini con il Comune di Lioni. Orari e info ai numeri sulla locandina.",
+   "fonte": "https://www.avellinotoday.it/eventi/arena-glaciale-lioni-pattinaggio-piazza-vittoria.html",
+   "ar": 0.8
+  },
+  {
+   "s": "2026-12-27",
+   "h": "Ore 17:30",
+   "n": "Concerto Popolare di Natale e lotteria in piazza",
+   "l": "Chiesa Madre Santa Maria Assunta, poi piazza Castello",
+   "z": "Zungoli",
+   "c": "Concerti",
+   "p": 0,
+   "im": "concertopopolarezungoli",
+   "x": "Canzoni natalizie della tradizione popolare campana e del Sud Italia, con le novene alla Madonna e al Bambinello. Con Aniello Tancredi, Raffaella Coppola, Tommaso Sollazzo, Martino Brucale e Pietro Pisano. Ingresso gratuito.\nA seguire, alle 19:00 in piazza Castello, l’estrazione della Lotteria di Natale con castagne, vino e cioccolata calda. Organizza la Pro Loco Zungoli.",
+   "fonte": "https://www.avellinotoday.it/eventi/concerto-popolare-natale-zungoli-chiesa.html",
+   "ar": 0.8
+  },
+  {
+   "s": "2026-12-27",
+   "e": "2027-01-03",
+   "r": [
+    [
+     "2026-12-27",
+     "2026-12-27"
+    ],
+    [
+     "2027-01-03",
+     "2027-01-03"
+    ]
+   ],
+   "h": "Dom 27 ore 21:30 · dom 3 gennaio ore 17:30",
+   "n": "GenerAZIONI GenZ: Leo Ferrucci in concerto e Il Paese dei Balocchi",
+   "l": "Piazza San Giacomo e località Toppa",
+   "z": "Sant’Angelo a Scala",
+   "c": "Concerti",
+   "im": "generazionigenzscala",
+   "x": "La prima edizione di GenerAZIONI GenZ a Sant’Angelo a Scala.\n• Dom 27 dicembre ore 21:30, piazza San Giacomo: Leo Ferrucci in concerto\n• Dom 3 gennaio ore 17:30, località Toppa: Il Paese dei Balocchi, prima edizione, con dolciumi, artisti di strada e laboratori del croccante e del cioccolato",
+   "fonte": "https://www.avellinotoday.it/eventi/generazioni-genz-sant-angelo-a-scala-natale.html",
+   "ar": 0.8008
+  },
+  {
+   "s": "2026-12-27",
+   "e": "2027-01-06",
+   "r": [
+    [
+     "2026-12-27",
+     "2026-12-29"
+    ],
+    [
+     "2027-01-02",
+     "2027-01-02"
+    ],
+    [
+     "2027-01-04",
+     "2027-01-06"
+    ]
+   ],
+   "h": "Orari da confermare",
+   "n": "Natale Grottolellese",
+   "l": "Centro storico, rione S. Egidio e piazza Municipio",
+   "z": "Grottolella",
+   "c": "Natale e mercatini",
+   "im": "natalegrottolellese",
+   "x": "Il cartellone di Natale del Comune di Grottolella e della Parrocchia S. Egidio Abate. I prossimi appuntamenti:\n• Dom 27 dicembre: La Calata dei pastori (via Umberto I e rione S. Egidio)\n• Lun 28: Guglielmo in cammino, aperitivo d’inverno (piazza Municipio)\n• Mar 29: Tombolata di comunità (centro parrocchiale)\n• Sab 2 gennaio: presentazione del libro «L’audacia della bouganville» (sala consiliare)\n• Lun 4 e mar 5: Prima c’era la Befana, viaggiando verso casa (centro storico)\n• Mer 6: Lotteria dell’Epifania (chiesa Madre)\nLa locandina non riporta gli orari: conviene chiederli al Comune.",
+   "fonte": "https://www.avellinotoday.it/eventi/natale-grottolellese-dicembre-gennaio-eventi.html",
+   "ar": 0.7067
   }
  ]
 }
