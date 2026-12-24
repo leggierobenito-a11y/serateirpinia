@@ -30,46 +30,10 @@ export default {
     if (p === "/api/ritocchi") return m === "GET" ? new Response(JSON.stringify(env.SERATE ? await ritocchiSito(env) : {}), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=60" } }) : nonPermesso();
     if (p === "/api/diretta") return diretta(request, env);
     if (p === "/api/totali") return m === "GET" ? totali(env, request, ectx) : nonPermesso();
-    if (p === "/api/log") {
-      // la pagina privata delle webcam non deve mai finire nelle statistiche del pannello
-      let da = ""; try { da = new URL(request.headers.get("referer") || "").pathname; } catch (e) {}
-      if (/^\/strade/.test(da)) return new Response(null, { status: 204 });
-      return m === "POST" ? registra(request, env) : nonPermesso();
-    }
+    if (p === "/api/log") return m === "POST" ? registra(request, env) : nonPermesso();
     if (p === "/api/banner" || p.startsWith("/api/banner/img/")) return bannerApi(request, env, p);
     if (p.startsWith("/api/push/") || p === "/api/admin/push") return pushApi(request, env, p);
     // link da condividere per scaricare l'app: apre la home con le istruzioni per installarla
-    // webcam: le immagini passano dal nostro server (alcuni siti bloccano le foto mostrate su altre pagine)
-    if (p === "/strade/img") {
-      const t = url.searchParams.get("s") || "", id = url.searchParams.get("id") || "";
-      let fonti = [];
-      if (t === "s" && /^\d{1,6}$/.test(id)) fonti = [`https://embed.skylinewebcams.com/img/${id}.jpg`];
-      else if (t === "w" && /^\d{6,12}$/.test(id)) fonti = [`https://imgproxy.windy.com/_/${url.searchParams.get("big") ? "full" : "normal"}/plain/current/${id}/original.jpg`];
-      else if (t === "c" && /^[A-Za-z0-9_\/-]{3,80}\.jpg$/.test(id) && !id.includes("..")) fonti = [`https://www.campanialive.it/webcam/${id}`];
-      for (const f of fonti) {
-        try {
-          const r = await fetch(f, { headers: { "user-agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1", accept: "image/*" }, cf: { cacheTtl: 20 } });
-          const ct = r.headers.get("content-type") || "";
-          if (r.ok && ct.startsWith("image/")) return new Response(r.body, { headers: { "content-type": ct, "cache-control": "private, max-age=20", "x-robots-tag": "noindex" } });
-        } catch (e) {}
-      }
-      return new Response("Immagine non disponibile", { status: 502, headers: { "cache-control": "no-store" } });
-    }
-    // webcam: pagina privata, chiede la password dell'admin
-    if (p === "/strade" || p === "/strade/" || p === "/strade.html" || p === "/strade.js") {
-      const h = request.headers.get("authorization") || "";
-      let pw = "";
-      try { if (h.startsWith("Basic ")) pw = atob(h.slice(6)).split(":").slice(1).join(":"); } catch (e) {}
-      const giusta = env.ADMIN_PASSWORD || "";
-      let ok = giusta.length > 0 && pw.length === giusta.length;
-      if (ok) { let d = 0; for (let i = 0; i < pw.length; i++) d |= pw.charCodeAt(i) ^ giusta.charCodeAt(i); ok = d === 0; }
-      if (!ok) return new Response("Pagina privata: serve la password.", { status: 401, headers: { "www-authenticate": 'Basic realm="Webcam Serate Irpinia", charset="UTF-8"', "content-type": "text/plain; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex" } });
-      const r = await env.ASSETS.fetch(new Request(new URL(p === "/strade.js" ? "/strade.js" : "/strade", url.origin), request));
-      const out = new Response(r.body, r);
-      out.headers.set("cache-control", "private, no-store");
-      out.headers.set("x-robots-tag", "noindex, nofollow");
-      return out;
-    }
     if (p === "/app" || p === "/app/" || p === "/scarica") return Response.redirect(url.origin + "/?installa=1", 302);
     if (p === "/api/stat") return m === "POST" ? stat(ctx) : nonPermesso();
     if (/^\/(capodanno|tombolate)\/?$/.test(p)) return Response.redirect(new URL("/?c=" + p.replace(/\//g, ""), request.url).toString(), 302);
