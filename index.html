@@ -142,7 +142,7 @@ h2.sec,h1.sec{font:700 2rem/1.1 var(--head);margin:34px 0 10px}
 .chi{margin-top:56px;padding-top:34px;border-top:1.5px solid var(--line)}
 .chi p{max-width:70ch;color:var(--muted)}
 @media (min-width:860px){.agenda{grid-template-columns:1fr 1fr}}
-.vicw{position:relative}.vicw .vfr{position:absolute;top:38%;z-index:3;width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(245,197,24,.6);background:rgba(11,15,23,.85);color:#f5c518;font:800 1.5rem/1 system-ui;cursor:pointer;display:none;align-items:center;justify-content:center}.vicw .vfr.s{left:-6px}.vicw .vfr.d{right:-6px}@media (hover:hover) and (pointer:fine){.vicw .vfr{display:flex}#vicl{cursor:grab}#vicl.drag{cursor:grabbing;scroll-snap-type:none}#vicl.drag a{pointer-events:none}}.vicw .vfr[disabled]{opacity:.25;cursor:default}
+.vicw{position:relative}.vicw .vfr{position:absolute;top:38%;z-index:3;width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(245,197,24,.6);background:rgba(11,15,23,.85);color:#f5c518;font:800 1.5rem/1 system-ui;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.5);-webkit-tap-highlight-color:transparent}.vicw .vfr.s{left:-4px}.vicw .vfr.d{right:-4px;animation:vfrp 1.6s ease-in-out 3}@keyframes vfrp{0%,100%{transform:translateX(0)}50%{transform:translateX(5px);box-shadow:0 0 0 6px rgba(245,197,24,.18),0 4px 14px rgba(0,0,0,.5)}}.vicw .vfr[disabled]{opacity:0;pointer-events:none}.vich{display:inline-flex;align-items:center;gap:6px;margin:0 0 10px;padding:5px 12px;border-radius:99px;background:rgba(245,197,24,.12);border:1px solid rgba(245,197,24,.35);color:#f5c518;font-weight:700;font-size:.85em}.vich i{font-style:normal;display:inline-block;animation:vichi 1.2s ease-in-out infinite}@keyframes vichi{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}@media (prefers-reduced-motion:reduce){.vicw .vfr.d,.vich i{animation:none}}@media (hover:hover) and (pointer:fine){#vicl{cursor:grab}#vicl.drag{cursor:grabbing;scroll-snap-type:none}#vicl.drag a{pointer-events:none}}
 .rail,.chips{display:flex;gap:12px;overflow-x:auto;padding:4px 18px 10px;margin:0 -18px;scrollbar-width:none;scroll-snap-type:x proximity}
 .rail::-webkit-scrollbar,.chips::-webkit-scrollbar{display:none}
 .rail .card{flex:0 0 190px;scroll-snap-align:start}
@@ -507,7 +507,7 @@ html[class*=" sf"] body,html[class^="sf"] body{background:var(--bg)}
   <h2 class="sec" id="evid">Eventi in evidenza</h2>
   <div class="rail" id="rail"></div>
 
-  <section id="vic" hidden><h2 class="sec">📍 Vicino a te</h2><p class="vics" id="vics"></p><div class="vicw"><button type="button" class="vfr s" aria-label="Indietro">‹</button><div class="rail" id="vicl"></div><button type="button" class="vfr d" aria-label="Avanti">›</button></div></section>
+  <section id="vic" hidden><h2 class="sec">📍 Vicino a te</h2><p class="vics" id="vics"></p><span class="vich" id="vich" hidden></span><div class="vicw"><button type="button" class="vfr s" aria-label="Indietro">‹</button><div class="rail" id="vicl"></div><button type="button" class="vfr d" aria-label="Avanti">›</button></div></section>
 
   <h1 class="sec" id="esplora">Eventi in Irpinia</h1>
   <nav class="qk2" aria-label="Altri modi per trovare eventi">
@@ -905,6 +905,7 @@ window.siVicino=async pos=>{
   const qui=L.slice().sort((a,b)=>a.d-b.d)[0];
   $("vics").textContent=(qui.d>60?"Sei un po’ lontano dall’Irpinia: ecco gli eventi più vicini a te.":"Gli eventi dei prossimi 7 giorni più vicini a dove sei, dal più vicino.");
   $("vicl").innerHTML=V.slice(0,12).map(x=>card(x.e).replace('<div class="in">','<div class="in"><span class="km">📍 '+(x.d<1.5?"Qui vicino":"a "+Math.round(x.d)+" km")+'</span>')).join("");
+  const nv=Math.min(12,V.length);$("vich").innerHTML=nv>1?nv+" serate vicino a te · scorri <i>👉</i>":"";$("vich").hidden=nv<2;
   $("vic").hidden=false;vedi();vicVetrina();
 };
 /* Vicino a te come una vetrina: frecce e trascinamento col mouse sul pc, scorre da sola (si ferma quando la tocchi) */
