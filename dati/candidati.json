@@ -2001,15 +2001,15 @@
   },
   {
    "s": "2026-12-29",
-   "h": "Ore 20:30",
+   "h": "Dalle 20:30",
    "n": "Giochi Senza Frontiere natalizi",
    "l": "Palacaudium",
    "z": "Cervinara",
    "c": "Serate e feste",
    "im": "giochisenzafrontierecervinara",
-   "fonte": "https://www.instagram.com/p/Dguuf9JsTxa/",
-   "x": "Giochi Senza Frontiere, edizione di Natale, al Palacaudium di Cervinara: staffetta di Babbo Natale, corsa delle renne, piramide di bicchieri e altri giochi a squadre.",
-   "ar": 0.8085,
+   "fonte": "https://www.instagram.com/p/DhSpxGBgGfw/ (fonte: Controllo Muse)",
+   "x": "Giochi Senza Frontiere, edizione natalizia, martedì 29 dicembre dalle 20:30 al Palacaudium di Cervinara, con il Forum dei Giovani: staffetta di Babbo Natale, corsa delle renne, piramide di bicchieri, mangia panettone e tris umano.\nSquadre da 5 componenti, con almeno una donna.",
+   "ar": 0.807,
    "via": "Controllo Muse"
   },
   {
@@ -2975,6 +2975,324 @@
    "fonte": "https://lamiacampania.it/eventi/?event_slug=pranzo-di-capodanno-in-famiglia-BkN1OKkEh",
    "x": "Venerdì 1° gennaio l’azienda agricola Le Masserie Piano di Cesinali organizza il pranzo di Capodanno in famiglia, con menù fisso per adulti e bambini e attività di intrattenimento per i più piccoli.",
    "ar": 0.8
+  },
+  {
+   "s": "2026-12-24",
+   "h": "Dalle 11:00 alle 13:30",
+   "n": "Aperitivo della Vigilia al Mood",
+   "l": "Mood Experience Bar, via Giardino 1",
+   "z": "Flumeri",
+   "c": "Serate e feste",
+   "im": "aperitivovigiliamood",
+   "fonte": "https://www.instagram.com/reel/DhS40FHIOba/ (fonte: Controllo Muse)",
+   "x": "«La sveglia suona solo per l’aperitivo»: la mattina della Vigilia, dalle 11:00 alle 13:30, il Mood Experience Bar di Flumeri aspetta tutti con musica, cocktail e stuzzicheria.",
+   "via": "Controllo Muse",
+   "ar": 0.801
+  },
+  {
+   "s": "2026-12-24",
+   "h": "Dalle 11:00 alle 18:30",
+   "n": "Aperitivo della Vigilia al Reset Pubistrot",
+   "l": "Reset Pubistrot, viale Unità d’Italia",
+   "z": "Aiello del Sabato",
+   "c": "DJ set",
+   "im": "vigiliaresetaiello",
+   "fonte": "https://lamiacampania.it/eventi/?event_slug=aperitivo-della-vigilia-ve60aOftn",
+   "x": "Giovedì 24 dicembre, dalle 11:00 alle 18:30, il Reset Pubistrot di Aiello del Sabato festeggia la Vigilia con drink, musica e aperitivo.\nDJ set e intrattenimento a cura di GioEsab Eventi.",
+   "ar": 0.9139
+  },
+  {
+   "s": "2026-12-24",
+   "h": "Dalle 10:00 alle 19:00",
+   "n": "Aperitivo della Vigilia a Casa Gufo",
+   "l": "Casa Gufo, corso Vittorio Emanuele 22",
+   "z": "Avellino",
+   "c": "Serate e feste",
+   "im": "vigiliacasagufo",
+   "fonte": "https://lamiacampania.it/eventi/?event_slug=aperitivo-della-vigilia-Z9PO1MSsu",
+   "x": "«Coprimi le spalle che fuori fa freddo»: giovedì 24 dicembre, dalle 10:00 alle 19:00, la Vigilia si passa da Casa Gufo, la nuova sede del Gufo in corso Vittorio Emanuele ad Avellino.",
+   "ar": 0.8
+  },
+  {
+   "s": "2026-12-24",
+   "h": "Dalle 12:00 alle 17:00",
+   "n": "Auguri di Natale al Venti Wine Bar",
+   "l": "Venti Wine Bar",
+   "z": "Avellino",
+   "c": "Serate e feste",
+   "im": "natalealventi",
+   "fonte": "https://lamiacampania.it/eventi/?event_slug=auguri-di-natale-al-venti-wine-bar-cHEMp5qtT",
+   "x": "«Santa was here»: giovedì 24 dicembre, dalle 12:00 alle 17:00, il Venti Wine Bar di Avellino aspetta tutti per gli auguri di Natale e l’aperitivo della Vigilia.",
+   "ar": 0.7542
+  },
+  {
+   "s": "2026-12-24",
+   "h": "Ore 16:00",
+   "n": "Inaugurazione del Parchetto Comunale",
+   "l": "Piazza Municipio",
+   "z": "Castelfranci",
+   "c": "Tradizioni e cultura",
+   "im": "parchettocastelfranci",
+   "fonte": "https://www.instagram.com/p/DhTPS2KQtKy/ (fonte: Controllo Muse)",
+   "x": "Giovedì 24 dicembre alle 16:00, in piazza Municipio, il Comune di Castelfranci inaugura il Parchetto Comunale. La cittadinanza è invitata a partecipare.",
+   "via": "Controllo Muse",
+   "ar": 1.0
+  },
+  {
+   "s": "2026-12-24",
+   "e": "2026-12-26",
+   "h": "Dalle 18:00 alle 24:00",
+   "n": "Prësepi i gjahtë, il presepe vivente arbëreshë",
+   "l": "Borgo di Greci",
+   "z": "Greci",
+   "c": "Natale e mercatini",
+   "im": "presepigjahtegreci",
+   "fonte": "https://sistemairpinia.provincia.avellino.it/it/la-tradizione-con-presepi-i-gjahte (fonte: Controllo Muse)",
+   "x": "A Greci torna il presepe vivente nella lingua e nella tradizione arbëreshë: il borgo rivive la Natività insieme alla sua storia e alle sue usanze.\nAperto giovedì 24, venerdì 25 e sabato 26 dicembre, dalle 18:00 alle 24:00.\nLo slogan è «Eni e shini gjithë bashkë», un invito a ritrovarsi tutti insieme.",
+   "via": "Controllo Muse",
+   "ar": 0.8006
+  },
+  {
+   "s": "2026-12-24",
+   "e": "2027-01-06",
+   "r": [
+    [
+     "2026-12-24",
+     "2026-12-24"
+    ],
+    [
+     "2026-12-26",
+     "2026-12-27"
+    ],
+    [
+     "2026-12-29",
+     "2026-12-29"
+    ],
+    [
+     "2027-01-01",
+     "2027-01-02"
+    ],
+    [
+     "2027-01-04",
+     "2027-01-06"
+    ]
+   ],
+   "h": "Fino al 6 gennaio, programma giorno per giorno",
+   "n": "Forino… la Gioia del Natale",
+   "l": "Forino, Petruro e Celzi",
+   "z": "Forino",
+   "c": "Natale e mercatini",
+   "im": "gioianataleforino",
+   "fonte": "https://sistemairpinia.provincia.avellino.it/it/forino-la-gioia-del-natale (fonte: Controllo Muse)",
+   "x": "Il Natale del Comune di Forino con le associazioni del paese, tra il centro e le frazioni Petruro e Celzi. Il programma da oggi:\n• Gio 24 dicembre: ore 10:00 I negozi accendono il Natale, via Roma; ore 15:00 Vigilia di Natale in musica, piazza Tigli, via Roma e piazza Municipio; prima della Messa di Natale il Focarone davanti alla chiesa di San Felicissimo a Petruro\n• Sab 26: Trenino di Natale tra Forino, Petruro e Celzi, ore 10:00-13:00 e 15:00-18:00; ore 18:30 «Il cuore dà il La» e «Note in cammino», chiesa di Santo Stefano\n• Dom 27: ore 18:00 Lo Zecchino di Natale, chiesa di Santa Maria della Misericordia a Celzi; ore 19:30 «Cani e gatti», commedia di Scarpetta, Teatro San Biagio\n• Mar 29: ore 13:00 Pranziamo insieme, ristorante La Carabina\n• Ven 1 gennaio: ore 18:30 «Note in cammino», chiesa di Santa Maria della Misericordia a Celzi\n• Sab 2: ore 18:30 «Note in cammino», chiesa di San Felicissimo a Petruro; ore 21:00 Tombolata, palestra della scuola Botto Picella\n• Lun 4: ore 17:00 Aspettando la Befana, Palazzo Rossi; ore 18:30 Befana 2027, casa canonica di Petruro\n• Mar 5: ore 20:00 Charity Dinner per Telethon, ristorante La Carabina\n• Mer 6: ore 17:30 Vola la Befana, piazza Tigli e Torre Civica\nLa raccolta fondi Telethon accompagna tutti gli appuntamenti.",
+   "via": "Controllo Muse",
+   "ar": 0.7076
+  },
+  {
+   "s": "2026-12-24",
+   "h": "Dalle 23:30",
+   "n": "Aniello Montella & Ermes Bello live allo Chalet Primavera",
+   "l": "Chalet Primavera",
+   "z": "San Martino Valle Caudina",
+   "c": "Concerti",
+   "im": "vigiliachaletprimavera",
+   "fonte": "https://www.instagram.com/reel/DhSR7EJgt2S/ (fonte: Controllo Muse)",
+   "x": "La notte della Vigilia, dopo il cenone, si va allo Chalet Primavera: giovedì 24 dicembre, dalle 23:30, Aniello Montella & Ermes Bello dal vivo.",
+   "via": "Controllo Muse",
+   "ar": 0.5625
+  },
+  {
+   "s": "2026-12-25",
+   "h": "Dopo la Messa delle 11:00",
+   "n": "Buon Natale con il coro dei bimbi del catechismo",
+   "l": "Chiesa Madre",
+   "z": "Tufo",
+   "c": "Natale e mercatini",
+   "im": "corobimbitufo",
+   "fonte": "https://www.instagram.com/p/DhSKGxNAKoj/ (fonte: Controllo Muse)",
+   "x": "La mattina di Natale, dopo la Messa delle 11:00, nella Chiesa Madre di Tufo i bimbi del catechismo fanno gli auguri a tutti con poesie e canti natalizi.\nA cura di Loredana Barbaruolo e Luana Oliviero.",
+   "via": "Controllo Muse",
+   "ar": 1.0
+  },
+  {
+   "s": "2026-12-26",
+   "h": "Ore 19:30",
+   "n": "Concerto di Natale dell’Orchestra e del Coro Santa Maria Maggiore",
+   "l": "Chiesa di Santa Maria Maggiore",
+   "z": "Mirabella Eclano",
+   "c": "Concerti",
+   "im": "concertonatalesantamariamaggiore",
+   "fonte": "https://www.instagram.com/p/DhTFYnfACRt/ (fonte: Controllo Muse)",
+   "x": "Sabato 26 dicembre alle 19:30, nella chiesa di Santa Maria Maggiore a Mirabella Eclano, il concerto di Natale dell’Orchestra da camera e del Coro polifonico «S. Maria Maggiore», con il coro di voci bianche «Pueri Cantores».\nSoprano Nicoletta Gaglione, tenore Saverio Mollica Graziano, dirige Rosanna Minichiello, presenta Lea Benedetta Faustini.\nLa cittadinanza è invitata a partecipare.",
+   "via": "Controllo Muse",
+   "ar": 0.5337
+  },
+  {
+   "s": "2026-12-26",
+   "h": "Ore 20:30",
+   "n": "Tombolata Solidale",
+   "l": "Auditorium comunale",
+   "z": "Grottaminarda",
+   "c": "Serate e feste",
+   "im": "tombolatasolidalegrotta",
+   "fonte": "https://www.instagram.com/reel/DhTlEdtN58u/ (fonte: Controllo Muse)",
+   "x": "«La tombola la facciamo insieme. La solidarietà pure»: sabato 26 dicembre alle 20:30, all’Auditorium comunale di Grottaminarda, la Tombolata Solidale di Pubblica Assistenza e Comitato Festone 2027.\nNel programma del Comune è segnata alle 20:00.",
+   "via": "Controllo Muse",
+   "ar": 0.5626
+  },
+  {
+   "s": "2026-12-27",
+   "h": "Ore 18:00 · 27 dicembre e 3 gennaio",
+   "n": "Natale a Carpignano: il Presepe Vivente",
+   "l": "Santuario di Maria SS. di Carpignano",
+   "z": "Grottaminarda",
+   "c": "Natale e mercatini",
+   "im": "presepecarpignano",
+   "fonte": "https://www.instagram.com/p/DhSqQwyokAw/ (fonte: Controllo Muse)",
+   "x": "Domenica 27 dicembre, dalle 18:00, a Carpignano, frazione di Grottaminarda, un percorso tra storia sacra, Natività e tradizioni:\n• In chiesa: percorso biblico guidato e presepe settecentesco\n• Nel giardino: Gerusalemme e Betlemme con figuranti, antichi mestieri, canti natalizi e animali\n• In piazza: area food, musica dal vivo con i ragazzi del Polo Artistico Heart di Grottaminarda e la casetta della Befana, che prepara le calze per i bambini\nNel programma del Comune il presepe si ripete domenica 3 gennaio alle 18:00, e mercoledì 6 gennaio alle 18:00 arriva la Befana.",
+   "via": "Controllo Muse",
+   "ar": 0.8005,
+   "e": "2027-01-03",
+   "r": [
+    [
+     "2026-12-27",
+     "2026-12-27"
+    ],
+    [
+     "2027-01-03",
+     "2027-01-03"
+    ]
+   ]
+  },
+  {
+   "s": "2026-12-27",
+   "h": "Ore 17:00",
+   "n": "1° Torneo di Burraco a Borgo Ferrovia",
+   "l": "Via Francesco Tedesco 363",
+   "z": "Avellino",
+   "c": "Serate e feste",
+   "im": "burracoborgoferrovia",
+   "fonte": "https://www.instagram.com/p/DhTD7IxA2lT/ (fonte: Controllo Muse)",
+   "x": "«Il gioco che unisce e fa stare bene»: per il Natale a Borgo Ferrovia, l’associazione del quartiere organizza il 1° Torneo di Burraco.\n• Ore 17:00 inizio del torneo, tre turni da tre smazzate\n• Ore 19:30 aperitivo offerto dall’associazione\n• Ore 20:30 premiazione dei primi tre classificati e sorteggio premi\nLe iscrizioni si sono chiuse il 23 dicembre.",
+   "via": "Controllo Muse",
+   "ar": 0.7495
+  },
+  {
+   "s": "2026-12-27",
+   "h": "Ore 18:30",
+   "n": "Concerto di Natale «Odissea Sonora»",
+   "l": "Sala Consiliare, via Ettore Capozzi 9",
+   "z": "Petruro Irpino",
+   "c": "Concerti",
+   "p": 0,
+   "im": "odisseasonorapetruro",
+   "fonte": "https://lamiacampania.it/eventi/?event_slug=concerto-di-natale-odissea-sonora-Jd0aKvBb1",
+   "x": "Domenica 27 dicembre alle 18:30, nella Sala Consiliare di Petruro Irpino, il concerto di Natale «Odissea Sonora»: al pianoforte Massimo Buonavita, con la partecipazione dell’attrice Sonia Aquino.\nIngresso libero fino a esaurimento posti. Il Sindaco e l’Amministrazione comunale invitano la cittadinanza.",
+   "ar": 0.7069
+  },
+  {
+   "s": "2026-12-27",
+   "e": "2027-03-05",
+   "r": [
+    [
+     "2026-12-27",
+     "2026-12-27"
+    ],
+    [
+     "2027-01-29",
+     "2027-01-29"
+    ],
+    [
+     "2027-03-05",
+     "2027-03-05"
+    ]
+   ],
+   "h": "Ore 20:00 · 27 dicembre, 29 gennaio, 5 marzo",
+   "n": "Karaoke Night all’LSD",
+   "l": "LSD – Libero Spazio d’Arte, via Partenio 27-29",
+   "z": "Avellino",
+   "c": "Serate e feste",
+   "im": "karaokenightlsd",
+   "fonte": "https://lamiacampania.it/eventi/?event_slug=karaoke-night-OVLXh8E1K",
+   "x": "Karaoke Night all’LSD – Libero Spazio d’Arte, in via Partenio 27-29 ad Avellino: domenica 27 dicembre alle 20:00, poi venerdì 29 gennaio e venerdì 5 marzo.\nIngresso gratuito con consumazione obbligatoria. Info: 376 133 0392.",
+   "ar": 0.8
+  },
+  {
+   "s": "2026-12-28",
+   "h": "Ore 20:30",
+   "n": "Serata giochi da tavolo ad Aiello del Sabato",
+   "l": "Biblioteca Comunale",
+   "z": "Aiello del Sabato",
+   "c": "Serate e feste",
+   "im": "gameonaiello",
+   "fonte": "https://www.instagram.com/p/DhSJ2UiIiWj/ (fonte: Controllo Muse)",
+   "x": "Pizza, games, fun: lunedì 28 dicembre alle 20:30 il Forum Comunale dei Giovani di Aiello del Sabato organizza una serata di giochi da tavolo alla Biblioteca Comunale, con Per un pugno di dadi.",
+   "via": "Controllo Muse",
+   "ar": 0.75
+  },
+  {
+   "s": "2026-12-28",
+   "h": "Ore 21:00",
+   "n": "«Hirpus Samnites», monologo comico di Angelo Sateriale",
+   "l": "Auditorium comunale Clemente Penna, via Beniamino Rotondi 50",
+   "z": "Torre Le Nocelle",
+   "c": "Tradizioni e cultura",
+   "im": "hirpussamnites",
+   "fonte": "https://sistemairpinia.provincia.avellino.it/it/eventi/torre-le-nocelle-hirpus-samnites",
+   "x": "Irpinia e Sannio, un’unione improbabile e una somiglianza inevitabile: lunedì 28 dicembre alle 21:00, all’Auditorium comunale Clemente Penna di Torre Le Nocelle, «Hirpus Samnites», il monologo comico di e con Angelo Sateriale.\nUn viaggio ironico tra storia, lingua, usi, costumi e difetti di due terre vicine. Organizza l’Amministrazione comunale.",
+   "ar": 0.6667
+  },
+  {
+   "s": "2026-12-30",
+   "h": "Dalle 22:00",
+   "n": "Sona-Mò, Pino Daniele Tribute Band",
+   "l": "FreakOut Birreria",
+   "z": "Grottaminarda",
+   "c": "Concerti",
+   "im": "sonamofreakout",
+   "fonte": "https://www.instagram.com/reel/DhTMEpRjtv-/ (fonte: Controllo Muse)",
+   "x": "Mercoledì 30 dicembre, dalle 22:00, alla FreakOut Birreria di Grottaminarda serata live con i Sona-Mò, tribute band di Pino Daniele.",
+   "via": "Controllo Muse",
+   "ar": 0.7407
+  },
+  {
+   "s": "2026-12-30",
+   "h": "Ore 21:30",
+   "n": "Across the Beatles Universe",
+   "l": "Castello D’Aquino, Caffè Letterario",
+   "z": "Grottaminarda",
+   "c": "Concerti",
+   "p": 0,
+   "im": "beatlesuniversegrotta",
+   "fonte": "https://lamiacampania.it/eventi/?event_slug=across-the-beatles-universe-rzSPl7yv2",
+   "x": "Mercoledì 30 dicembre alle 21:30, al Caffè Letterario del Castello D’Aquino di Grottaminarda, concerto live dedicato ai Beatles e presentazione di «Un altro libro sui Beatles» di Francesco Brusco.\nIngresso libero.",
+   "ar": 0.8095
+  },
+  {
+   "s": "2027-01-01",
+   "h": "Ore 21:00",
+   "n": "Tombola Show con Enzo & Mario",
+   "l": "Casa della Cultura",
+   "z": "Aquilonia",
+   "c": "Serate e feste",
+   "p": 0,
+   "im": "tombolashowaquilonia",
+   "fonte": "https://www.instagram.com/p/DhS1YzZhRRA/ (fonte: Controllo Muse)",
+   "x": "La sera di Capodanno il Forum dei Giovani di Aquilonia organizza la Tombola Show con Enzo & Mario: venerdì 1° gennaio alle 21:00 alla Casa della Cultura.\nIngresso libero, divertimento e premi per tutti.",
+   "via": "Controllo Muse",
+   "ar": 0.6957
+  },
+  {
+   "s": "2027-01-03",
+   "h": "Ore 20:00",
+   "n": "Tombole & Karaoke di Natale",
+   "l": "Auditorium",
+   "z": "Montemarano",
+   "c": "Serate e feste",
+   "im": "tombolekaraokemontemarano",
+   "fonte": "https://lamiacampania.it/eventi/?event_slug=tombole-karaoke-di-natale-joYSe9NdA",
+   "x": "Domenica 3 gennaio all’Auditorium di Montemarano, la serata della Promontemarano:\n• Ore 20:00 prima tombola dedicata ai bambini, offerta dalla Promontemarano\n• A seguire tombola, karaoke e accompagnamento musicale a cura di Tony Gambale\nAngolo bar per tutta la serata.",
+   "ar": 0.7514
   }
  ]
 }
