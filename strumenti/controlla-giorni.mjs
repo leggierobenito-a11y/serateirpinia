@@ -8,7 +8,7 @@ const KV = JSON.parse(readFileSync(api, 'utf8')), ANNO = +oggi.slice(0, 4), MESI
 const giorno = t => new Date(t).toISOString().slice(0, 10), ms = d => Date.parse(d + 'T12:00:00Z');
 const env = { SERATE: { get: async () => JSON.stringify(KV) }, ASSETS: { fetch: async r => { try { return new Response(leggi('.' + new URL(r.url).pathname)); } catch { return new Response('', { status: 404 }); } } } };
 const P = await leggiApprovati(env, 'https://serateirpinia.it/'), S = leggi('index.html').split('\n').filter(l => /^\s*\{"?s"?:"20/.test(l)).map(l => Function('return ' + l.trim().replace(/,$/, ''))());
-const C = JSON.parse(leggi('dati/candidati.json')).candidati.filter(c => !P.some(p => p.id === c.im));
+const VIA = JSON.parse(leggi('dati/correzioni.json')).togli || [], C = JSON.parse(leggi('dati/candidati.json')).candidati.filter(c => !VIA.includes(c.im) && !P.some(p => p.id === c.im));
 let n = 0, k = 0;
 for (const [dove, L] of [['pannello', P], ['sito', S], ['in attesa', C]]) for (const e of L) {
   if ((e.e || e.s) < oggi) continue; n++;

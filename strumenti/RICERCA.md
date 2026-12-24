@@ -103,6 +103,7 @@ Massimo 12 eventi per mattina, i più rilevanti.
 - Se l'evento NON è confermato da una fonte ufficiale (solo voci, post di privati, date incerte) non si aggiunge: segnalalo nel resoconto finale.
 - Scaricala, ritaglia bordi, scritte e loghi di altri siti e salvala in `locandine/<im>.webp` (PIL, quality 85).
 - Poi `python3 strumenti/miniature.py`.
+- Sul portale della Provincia guarda tutte le immagini della pagina (`/sites/default/files/AAAA-MM/`): spesso sono il cartellone intero del paese, con tutte le date (es. Natale ad Andretta).
 - `im` = nome breve, solo lettere minuscole e numeri, unico (controlla che non esista già in `locandine/`).
 
 ## 6. Messa in attesa (dati/candidati.json)
@@ -116,6 +117,7 @@ REGOLA GIORNI: se un evento di più giorni si tiene solo in giorni precisi (cart
 ## 7. Pubblicazione
 - `node strumenti/aggiorna-agenda.js <oggi>` (rigenera agenda e pagine, toglie eventi passati).
 - Controlla che `index.html` non abbia errori: `node -e` non basta; apri la pagina con Playwright (`python3 -m http.server`) e verifica che non ci siano errori in console e che gli eventi nuovi compaiano.
+- Doppioni e giorni, sempre prima del commit: `curl -s https://serateirpinia.it/api/eventi > /tmp/api.json`, poi `python3 -I strumenti/controlla-doppioni.py /tmp/api.json <oggi>` (coppie con la stessa locandina o nello stesso posto negli stessi giorni: se è lo stesso evento togli quello in attesa; una serata singola dentro un cartellone va bene) e `node strumenti/controlla-giorni.mjs /tmp/api.json <oggi>`. Guarda le locandine, non decidere dal solo testo.
 - Commit su main con messaggio "Ricerca automatica: N eventi da approvare, M aggiornati" e push su `main` (Cloudflare pubblica da main). In caso di rifiuto: `git pull --no-edit origin main` e ripeti il push.
 - Il commit si fa sempre, perché il rapporto del giorno va salvato in `dati/ricerca.json`.
 
