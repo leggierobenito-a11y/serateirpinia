@@ -12,7 +12,7 @@ import { onRequestPost as stat } from "./stat.js";
 import { registra, diretta, totali } from "./diario.js";
 import { meteoApi } from "./meteo.js";
 import { statoIG, raccogliIG } from "./instagram.js";
-import { pushApi, automatiche } from "./notifiche.js";
+import { pushApi, automatiche, avvisaRicerca } from "./notifiche.js";
 export { Diario } from "./diario.js";
 
 const nonPermesso = () => new Response("Metodo non permesso", { status: 405 });
@@ -62,6 +62,7 @@ export default {
   // ogni ora: notifiche automatiche (programma del weekend il venerdì)
   async scheduled(ev, env, ctx) {
     ctx.waitUntil(automatiche(env).catch(e => console.log("notifiche automatiche", e && e.message)));
+    ctx.waitUntil(avvisaRicerca(env).catch(e => console.log("avviso ricerca", e && e.message)));
     ctx.waitUntil(raccogliIG(env).catch(e => console.log("instagram", e && e.message)));
   },
 };

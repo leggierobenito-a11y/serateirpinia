@@ -1291,9 +1291,9 @@ function avvHome(provato){
 }
 const avvEsito=x=>!x||!x.st_t?"":x.stato>=200&&x.stato<300?"✅ Ultima notifica consegnata il "+ntQ(x.st_t):"⚠️ Ultima notifica non consegnata il "+ntQ(x.st_t)+(x.stato?" (errore "+esc(x.stato)+")":": nessuna risposta");
 function avvTesto(){
-  const u=NT&&(NT.avvisi||[]).find(x=>x.id===AVID),come="Una notifica su "+QUESTO+" appena un organizzatore invia una locandina, anche con il pannello chiuso. La tocchi e si apre già sull’evento.";
+  const u=NT&&(NT.avvisi||[]).find(x=>x.id===AVID),come="Una notifica su "+QUESTO+" appena un organizzatore invia una locandina, e quando la ricerca del mattino trova eventi nuovi, anche con il pannello chiuso. La tocchi e si apre già su quelli da approvare.";
   return {off:["Avvisami quando arriva un evento da approvare",come],
-    on:["Avvisi accesi su "+QUESTO,avvEsito(u)||"Ti scrivo appena un organizzatore invia un evento."],
+    on:["Avvisi accesi su "+QUESTO,avvEsito(u)||"Ti scrivo appena un organizzatore invia un evento o la ricerca del mattino ne trova di nuovi."],
     no:["Le notifiche del pannello sono bloccate",IOS?"Apri Impostazioni › Notifiche › SI Pannello e accendi «Consenti notifiche», poi torna qui: gli avvisi si attivano da soli.":"Tocca l’icona accanto all’indirizzo › Notifiche › Consenti, poi torna qui: gli avvisi si attivano da soli."],
     app:["Avvisami quando arriva un evento da approvare","Su iPhone le notifiche arrivano solo all’app: apri il pannello dall’icona <b>SI Pannello</b> sulla schermata Home e accendile da lì. Se l’icona non c’è, in Safari premi Condividi › Aggiungi alla schermata Home."],
     ios:["Per gli avvisi serve iOS 16.4 o più recente","Aggiorna da Impostazioni › Generali › Aggiornamento software, poi torna qui."],

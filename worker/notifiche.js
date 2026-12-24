@@ -3,7 +3,8 @@
 //            POST /api/push/evento {n, tipo: "vista"|"aperta", ep} (lo manda il service worker)
 // Dal pannello (con la password): GET /api/admin/push (numeri) · POST /api/admin/push {azione: "invia"|"prova"|"auto"|"anteprima"|"iscrivi"}
 //            e per gli avvisi a chi gestisce il sito: "avvisi" (accende questo telefono) · "avvisiVia" · "avvisiProva"
-import { autorizzato } from "./admin.js";
+import { autorizzato, candidati } from "./admin.js";
+import { correzioni } from "./approvati.js";
 import { eventiWeekend, eventiOggi } from "./dinamiche.js";
 
 const j = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" } });
@@ -33,6 +34,26 @@ export async function avvisaProposta(env, ev) {
   await dobj(env).admManda({ k: "prop-" + ev.id, corpo: {
     t: "📥 Nuovo evento da approvare", b: nome + "\n" + ev.z + ", " + quando + (K.size > 1 ? " · in attesa ce ne sono " + K.size : ""),
     u: "/admin?vai=prop&p=" + ev.id, g: "prop-" + ev.id, n: K.size } });
+}
+
+// la ricerca del mattino ha messo eventi nuovi in attesa: un avviso solo per tutti. Si guarda ogni ora, di giorno; in KV ("candvisti")
+// restano i codici già segnalati e si scrive solo quando cambia qualcosa. La prima volta segna quelli che ci sono già, senza avvisare.
+export async function avvisaRicerca(env) {
+  if (!env.DIARIO) return;
+  const { ora } = romaOra(); if (ora < 7 || ora > 21) return;
+  const url = "https://serateirpinia.it/", via = new Set((await correzioni(env, url)).togli || []);
+  const L = (await candidati(env, url)).filter(c => c.n && !via.has(c.im)); if (!L.length) return;
+  const prima = await env.SERATE.get("candvisti"), V = new Set(JSON.parse(prima || "[]")), N = L.filter(c => !V.has(c.im));
+  if (!N.length) return;
+  if (prima !== null) {
+    const oggi = romaOra().oggi, stasera = N.filter(c => c.r ? c.r.some(([a, b]) => a <= oggi && oggi <= b) : c.s <= oggi).length;
+    const nomi = N.slice(0, 3).map(c => (c.n.length > 48 ? c.n.slice(0, 46).trim() + "…" : c.n) + " (" + c.z + ")");
+    await dobj(env).admManda({ k: "ricerca-" + N[0].im, corpo: {
+      t: N.length === 1 ? "🔎 La ricerca ha trovato un evento da approvare" : "🔎 La ricerca ha trovato " + N.length + " eventi da approvare",
+      b: nomi.join("\n") + (N.length === 4 ? "\ne un altro" : N.length > 4 ? "\ne altri " + (N.length - 3) : "") + (stasera ? "\n⏰ " + (stasera === 1 ? "1 è già oggi" : stasera + " sono già oggi") : ""),
+      u: "/admin?vai=prop", g: "ricerca" } });
+  }
+  await env.SERATE.put("candvisti", JSON.stringify(L.map(c => c.im)));
 }
 
 // testo della notifica automatica del weekend

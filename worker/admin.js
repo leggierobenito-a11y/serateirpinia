@@ -45,7 +45,7 @@ async function tuttiCandidati(env, url) {
   try { const r = await env.ASSETS.fetch(new Request(new URL("/dati/candidati.json", url))); if (r.ok) return (await r.json()).candidati || []; } catch {}
   return [];
 }
-async function candidati(env, url) {
+export async function candidati(env, url) {
   const D = await decisi(env), oggi = new Date().toISOString().slice(0, 10);
   return (await tuttiCandidati(env, url)).filter(c => c && c.im && !D[c.im] && (c.e || c.s) >= oggi);
 }
