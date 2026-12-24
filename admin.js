@@ -85,9 +85,14 @@ function descrBase(p){
   return [(p.n||"")+(p.z?" a "+p.z:"")+(p.l?", "+p.l:"")+".",[q,h].filter(Boolean).join(", ")+".",pr?pr+".":"",AUTO].filter(x=>x&&x!==".").join(" ").replace(/\.\./g,".");
 }
 /* scheda di revisione veloce: riassunto + Accetta / Modifica / Scarta; il modulo completo si apre con Modifica */
-const quandoS=p=>giorno(p.s)+(p.e&&p.e!==p.s?" → "+giorno(p.e):"");
+/* giorni precisi, quando l'evento non c'è tutti i giorni: «27, 29–30 dic · 2, 5–6 gen» */
+const giorniP=p=>Array.isArray(p.r)&&p.r.length&&Array.isArray(p.r[0])?p.r:null;
+function giorniS(r,lungo){const G=[],m=d=>d.toLocaleDateString("it-IT",{month:lungo?"long":"short"});
+  for(const[a,b]of r){const x=iso(a),y=iso(b),k=m(y),t=a===b?""+x.getDate():m(x)===k?x.getDate()+"–"+y.getDate():x.getDate()+" "+m(x)+" – "+y.getDate(),u=G[G.length-1];if(u&&u.k===k)u.t.push(t);else G.push({k,t:[t]});}
+  return G.map(g=>g.t.join(", ")+" "+g.k).join(" · ");}
+const quandoS=p=>giorniP(p)?"Solo "+giorniS(p.r):giorno(p.s)+(p.e&&p.e!==p.s?" → "+giorno(p.e):"");
 /* etichetta colorata: Oggi / Domani / In corso / giorno della settimana */
-const quandoB=p=>{if(!p.s)return null;const o=new Date();o.setHours(0,0,0,0);const a=iso(p.s),b=iso(p.e||p.s),n=Math.round((a-o)/864e5);
+const quandoB=p=>{if(!p.s)return null;const o=new Date();o.setHours(0,0,0,0);const g=(giorniP(p)||[]).find(x=>iso(x[1])>=o)||[p.s,p.e||p.s],a=iso(g[0]),b=iso(g[1]),n=Math.round((a-o)/864e5);
   if(a<=o&&b>=o)return n<0?["In corso","og"]:["Oggi","og"];if(n===1)return["Domani","dm"];
   if(n>1&&n<7)return[a.toLocaleDateString("it-IT",{weekday:"long"}).replace(/^./,c=>c.toUpperCase())+" · tra "+n+" giorni",""];
   return n>0?["Tra "+n+" giorni",""]:null;};
@@ -143,6 +148,7 @@ const leggi=f=>{const E=f.elements,ev={};["n","s","e","h","z","c","l","p","pt","
 function campi(p){
   return '<label>Nome<input name="n" value="'+esc(p.n)+'"></label>'
    +'<div class="two"><label>Primo giorno<input type="date" name="s" value="'+esc(p.s)+'"></label><label>Ultimo giorno<input type="date" name="e" value="'+esc(p.e)+'"></label></div>'
+   +(giorniP(p)?'<p class="leg" style="margin-bottom:12px">📅 Sul sito compare solo nei giorni giusti: <b>'+esc(giorniS(p.r))+'</b>. Se cambi le date qui sopra, valgono tutte quelle dal primo all’ultimo giorno.</p>':'')
    +'<label>Orari<input name="h" value="'+esc(p.h)+'"></label>'
    +'<div class="two"><label>Paese<input name="z" value="'+esc(p.z)+'"></label><label>Categoria<select name="c">'+CAT.map(c=>'<option'+(c===p.c?" selected":"")+'>'+c+'</option>').join("")+'</select></label></div>'
    +'<label>Luogo<input name="l" value="'+esc(p.l)+'"></label>'
@@ -159,7 +165,7 @@ const tocca=(e,a,b)=>per(e).some(([x,y])=>x<=b&&y>=a);
 const dow=OGGI.getDay(),WE=[dow===0||dow===6?OGGI:dopo(5-dow),dow===0?OGGI:dopo((7-dow)%7)];
 const gl=d=>d.toLocaleDateString("it-IT",{weekday:"long",day:"numeric",month:"long"});
 const cap=s=>s?s[0].toUpperCase()+s.slice(1):s;
-const quando=e=>e.e&&e.e!==e.s?"Dal "+gl(iso(e.s))+" al "+gl(iso(e.e)):cap(gl(iso(e.s)));
+const quando=e=>giorniP(e)?giorniS(e.r,1):e.e&&e.e!==e.s?"Dal "+gl(iso(e.s))+" al "+gl(iso(e.e)):cap(gl(iso(e.s)));
 const prezzo=e=>e.p>0?e.p+" €"+(e.pt?" · "+e.pt:""):e.p===0?(e.pt||"Ingresso gratuito"):(e.pt||"");
 const tag=s=>"#"+s.normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^A-Za-z0-9]/g,"").toLowerCase();
 const CATTAG={"Sagre":"#sagre #sagreirpinia","Concerti":"#concerti #musicalive","DJ set":"#djset #nightlife","Serate e feste":"#serate #party","Natale e mercatini":"#natale #mercatinidinatale","Tradizioni e cultura":"#tradizioni #cultura"};
@@ -445,7 +451,7 @@ const ko=x=>toast("⚠️ "+(x.message||x),null,7000);
 function riga(e){
   const d=document.createElement("div"),nas=nascosto(e),tol=tolto(e),ff=fissoFino(e);
   d.className="ap"+(nas?" nas":"");
-  const per=e.e&&e.e!==e.s?giornoBreve(e.s)+" – "+giornoBreve(e.e):cap(gLungo(e.s));
+  const per=giorniP(e)?"Solo "+giorniS(e.r):e.e&&e.e!==e.s?giornoBreve(e.s)+" – "+giornoBreve(e.e):cap(gLungo(e.s));
   const tg=(tol?[["n","🗑 Tolto dal sito"]]:[ff?["","📌 Fissata fino al "+giornoBreve(ff)]:e.top?["","⭐ In evidenza"]:null,nas?["n","🙈 Nascosto"]:null,e.kv?["k","Aggiunto da qui"]:null,e.mod?["k","✏️ Modificato"]:null]).filter(Boolean).map(([k,t])=>'<span class="tg '+k+'">'+esc(t)+'</span>').join("");
   const B=(a,e2,t,c)=>'<button type="button" data-a="'+a+'"'+(c?' class="'+c+'"':"")+'><span>'+e2+'</span>'+t+'</button>';
   const bt=tol?B("rimetti","↩️","Rimetti sul sito","g")
@@ -588,7 +594,7 @@ function campiNuovi(){
    +'<div class="two"><label>Paese<input name="z" list="comuni" required></label><label>Categoria<select name="c">'+CAT.map(c=>"<option>"+c+"</option>").join("")+'</select></label></div>'
    +'<label>Luogo<input name="l" required maxlength="120" placeholder="Locale, piazza…"></label>'
    +'<div class="two"><label>Prezzo € <small>(0 = gratis, vuoto = non noto)</small><input name="p" inputmode="decimal"></label><label>Note prezzo<input name="pt" maxlength="200"></label></div>'
-   +'<label>Descrizione<textarea name="x" maxlength="1200" rows="5"></textarea></label>'
+   +'<label>Descrizione<textarea name="x" maxlength="6000" rows="5"></textarea></label>'
    +'<label class="chk"><input type="checkbox" name="top" value="1"> Locandina fissata in prima posizione (sponsor)</label>'
    +'</form>';
 }

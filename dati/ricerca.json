@@ -2,7 +2,7 @@
  "rapporti": [
   {
    "data": "2026-12-24",
-   "ora": "08:45",
+   "ora": "08:13",
    "proposti": [
     {
      "n": "Aperitivo della Vigilia al Mood",
@@ -229,6 +229,77 @@
      "im": "giochisenzafrontierecervinara",
      "cosa": "ancora in attesa: messa la locandina ufficiale, dalle 20:30, squadre da 5",
      "fonte": "https://www.instagram.com/p/DhSpxGBgGfw/ (fonte: Controllo Muse)"
+    },
+    {
+     "n": "Natale 2026 al Martin’s Rooms Pub",
+     "z": "Torella dei Lombardi",
+     "im": "natalemartinstorella",
+     "cosa": "corretto dalla locandina: il 25, il 31 e il 1° gennaio il pub chiude solo qualche ora, il brindisi è il 24 alle 23:30; sul sito compare solo nei giorni con un evento"
+    },
+    {
+     "n": "Presepe Vivente di San Pietro",
+     "z": "Montoro",
+     "im": "umxxr02g71801512974",
+     "cosa": "aggiunta la data che mancava, martedì 5 gennaio, e l’orario 18:00-21:00"
+    },
+    {
+     "n": "Aironi Neri, tribute band dei Nomadi",
+     "z": "Montefalcione",
+     "im": "umy0jig9f3616193579",
+     "cosa": "titolo completo e solo sabato 26, come sulla locandina"
+    },
+    {
+     "n": "Natale al MuBi",
+     "z": "Avellino",
+     "im": "natalealmubi",
+     "cosa": "aggiunti il 4 e il 5 gennaio, la tombola per adulti del 28 e le visite guidate, dal programma del museo"
+    },
+    {
+     "n": "Festival delle Fiabe",
+     "z": "Avellino",
+     "im": "festivalfiabeavellino",
+     "cosa": "descrizione intera (sul sito era tagliata) e solo i giorni in cui c’è davvero"
+    },
+    {
+     "n": "Natale a DesTEENazione",
+     "z": "Mercogliano",
+     "im": "desteenazionemercogliano",
+     "cosa": "sul sito solo nei giorni in cui c’è davvero"
+    },
+    {
+     "n": "Raccontando il presepe… vivente",
+     "z": "Serino",
+     "im": "presepeserino",
+     "cosa": "sul sito solo il 27 e 28 dicembre e il 2, 3 e 4 gennaio"
+    },
+    {
+     "n": "Cervinara e l’incanto del Natale",
+     "z": "Cervinara",
+     "im": "incantonatalecervinara",
+     "cosa": "aggiunti il 30 dicembre, il 6 gennaio e gli appuntamenti che mancavano"
+    },
+    {
+     "n": "La Magia del Natale a Montefalcione",
+     "z": "Montefalcione",
+     "im": "magianatalemontefalcione",
+     "cosa": "aggiunti il 28 dicembre e il 5 gennaio"
+    },
+    {
+     "n": "Le Botteghe di Natale",
+     "z": "Montella",
+     "im": "botteghemontella",
+     "cosa": "programma giorno per giorno preso dalla locandina"
+    },
+    {
+     "n": "Tombolata e DJ set al Bar Italia",
+     "z": "Castelfranci",
+     "im": "festebaritaliacastelfranci",
+     "cosa": "locandina intera (era tagliata sopra e sotto) con orari e premi"
+    },
+    {
+     "n": "Altre 35 schede con un programma",
+     "z": "Irpinia",
+     "cosa": "ricontrollate sulle locandine: orari dei prossimi appuntamenti, tolti quelli già passati"
     }
    ],
    "tolti": [],
@@ -292,6 +363,11 @@
      "z": "Melito Irpino",
      "motivo": "l’organizzazione chiede di non pubblicarlo ancora",
      "fonte": "Controllo Muse"
+    },
+    {
+     "n": "Eventi di Natale al Bar Italia · Aperitivo di Natale al The Ship",
+     "z": "Castelfranci",
+     "motivo": "tolti da quelli da controllare: erano doppioni di due eventi già sul sito"
     }
    ],
    "articoli": []

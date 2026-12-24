@@ -42,7 +42,7 @@
    "ar": 0.7998
   },
   "incantonatalecervinara": {
-   "x": "Il programma natalizio del Comune di Cervinara con la Pro Loco e le associazioni.\n• Dom 20 ore 17:00: Mercatini di Natale nel rione San Pietro (Comitato San Pio)\n• Lun 21 ore 17:30: Gran Galà dello Sport e della Cultura (Teatro De Vito). Il Villaggio di Babbo Natale in Villa Comunale, per la pioggia, è spostato a domenica 27 alle 10:30 (avviso del Comune)\n• Sab 26 ore 22:00: Dischetti Music (Villa Comunale)\n• Dom 27 ore 10:30: Secret Santa (Villa Comunale)\n• Lun 28 ore 20:00: Frank Iron Rock Band live (Piazza Trescine)\n• Mar 29 ore 16:00: Il Villaggio di Marzapane; ore 20:30 The Nasty Habits (Villa Comunale)\n• Sab 2 gennaio ore 22:00: Dischetti Music; dom 3 ore 16:00 Villaggio Happyfania\n• Sab 16 gennaio ore 19:00: Aspettando il falò di Sant’Antuono con Gigi Band live (Piazza Regina Elena)",
+   "x": "Il programma natalizio del Comune di Cervinara con la Pro Loco e le associazioni.\n• Sab 26 ore 22:00: Dischetti Music (Villa Comunale)\n• Dom 27 ore 10:30: Secret Santa e Il Villaggio di Babbo Natale, rinviato per la pioggia a questa data (Villa Comunale)\n• Lun 28 ore 18:00: «Nonsolorock», libro di Enzo Cioffi (Sala della Cultura); ore 20:00 Frank Iron Rock Band live (Piazza Trescine)\n• Mar 29 ore 16:00: Il Villaggio di Marzapane con artisti di strada (Piazza Regina Elena); Giochi senza frontiere (Palacaudium); ore 20:30 The Nasty Habits (Villa Comunale)\n• Mer 30 ore 19:30: recita dell’Azione Cattolica Ragazzi (Teatro De Vito)\n• Sab 2 gennaio ore 22:00: Dischetti Music (Villa Comunale)\n• Dom 3 gennaio ore 16:00: Villaggio Happyfania (viale S. Antonio)\n• Mer 6 gennaio: Bacio del Bambino (Piazza Trescine)\n• Sab 16 gennaio ore 17:30: benedizione degli animali; ore 19:00 Aspettando il falò di Sant’Antuono con Gigi Band live (Piazza Regina Elena)",
    "r": [
     [
      "2026-12-20",
@@ -50,17 +50,22 @@
     ],
     [
      "2026-12-26",
-     "2026-12-29"
+     "2026-12-30"
     ],
     [
      "2027-01-02",
      "2027-01-03"
     ],
     [
+     "2027-01-06",
+     "2027-01-06"
+    ],
+    [
      "2027-01-16",
      "2027-01-16"
     ]
-   ]
+   ],
+   "h": "Sab 26 ore 22:00 · dom 27 ore 10:30 · lun 28 dalle 18:00"
   },
   "cimarosaxmas": {
    "r": [
@@ -76,7 +81,8 @@
      "2026-12-29",
      "2026-12-30"
     ]
-   ]
+   ],
+   "h": "Mar 29 e mer 30 dicembre ore 19:00"
   },
   "christmastitoff": {
    "r": [
@@ -104,7 +110,9 @@
      "2027-01-05",
      "2027-01-05"
     ]
-   ]
+   ],
+   "h": "Gio 24 dopo la mezzanotte, le altre serate nella descrizione",
+   "x": "Il Natale del Titoff, l’Irpinian Pub di Bagnoli Irpino.\n• Giovedì 24, dopo la mezzanotte: Christmas Party con Mario Carbone DJ e la voce di Alberto Pascucci\n• Sabato 26: live con gli 838, tributo agli 883\n• Mercoledì 30: Titoff Quiz Night\n• Sabato 2 gennaio: live con gli Indiemen\n• Martedì 5 gennaio, dopo la mezzanotte: Epiphany Party con Mario Carbone DJ e DJ El Caribe"
   },
   "xmasneverback": {
    "r": [
@@ -136,7 +144,9 @@
      "2027-01-05",
      "2027-01-05"
     ]
-   ]
+   ],
+   "h": "Ven 25 karaoke · dom 27 e ven 1 gennaio tombola",
+   "x": "Le feste di Natale al Never Back Bar di Lioni.\n• Venerdì 25: karaoke con Gians\n• Domenica 27: tombola di Natale\n• Venerdì 1 gennaio: tombola di Capodanno\n• Domenica 3: aperitivo con Mario Carbone\n• Martedì 5: musica con Simone Pastore"
   },
   "sognopalazzofilangieri": {
    "r": [
@@ -152,10 +162,22 @@
      "2026-12-28",
      "2026-12-28"
     ]
-   ]
+   ],
+   "h": "Lun 28: castello aperto alle 16:00, tombolata alle 16:30",
+   "x": "It’s Christmas 2026 a Lapio: il castello di Palazzo Filangieri riapre le porte per la magia del Natale, con Babbo Natale che aspetta le letterine. Ingresso gratuito.\n• Lunedì 28 dicembre: apertura del castello alle 16:00, tombolata alle 16:30"
   },
   "presepeserino": {
-   "h": "Dalle 17:00 alle 21:00: 27 e 28 dicembre, 2, 3 e 4 gennaio"
+   "h": "Dalle 17:00 alle 21:00: 27 e 28 dicembre, 2, 3 e 4 gennaio",
+   "r": [
+    [
+     "2026-12-27",
+     "2026-12-28"
+    ],
+    [
+     "2027-01-02",
+     "2027-01-04"
+    ]
+   ]
   },
   "nataleavella": {
    "r": [
@@ -187,7 +209,9 @@
      "2027-01-05",
      "2027-01-08"
     ]
-   ]
+   ],
+   "h": "Lun 28 ore 16:00 · dal 5 all’8 gennaio, un appuntamento al giorno",
+   "x": "Il Comune di Avella presenta «Natale ad Avella – Tradizione, luce e meraviglia», il calendario di Natale del progetto #ScopriAvella, fino all’8 gennaio.\n• Lunedì 28 dicembre, ore 16:00: Pittura verticale a Palazzo Ducale\n• Martedì 5 gennaio, ore 16:00: «Un po’ stregaccia un po’ Befana» al Teatro Biancardi\n• Mercoledì 6 gennaio, ore 10:30: Aspettando la Befana in piazza Municipio\n• Giovedì 7 gennaio, ore 10:30: «Ti racconto una storia», favole e cioccolata calda al Teatro Biancardi\n• Venerdì 8 gennaio, ore 17:30: Baby Chef, laboratorio di cucina creativa"
   },
   "aperitivicanterinimugnano": {
    "r": [
@@ -211,7 +235,8 @@
      "2026-12-26",
      "2026-12-27"
     ]
-   ]
+   ],
+   "x": "Il Natale al Castello di Gesualdo: visita al Castello di Babbo Natale, mercatini di Natale, spettacoli, ampia area food, visita al borgo e alla Cittadella del Presepe, mostre presepiali e laboratori.\nUltimi due giorni: sabato 26 e domenica 27 dicembre, orario continuato dalle 11:00 alle 22:00.\nBiglietto 10 €, ridotto 5 € dai 6 ai 13 anni (prezzi indicati dal portale della Provincia).\nInfo e prenotazioni: 349 329 9442 · 334 223 4345 · 375 877 9363 · 353 203 6960."
   },
   "nataleateora": {
    "r": [
@@ -227,7 +252,9 @@
      "2026-12-24",
      "2027-01-06"
     ]
-   ]
+   ],
+   "h": "Falò gio 24 ore 22:00 · presepe dal 25 dicembre dalle 17:00",
+   "x": "Il cartellone di Natale del Comune di Teora con la Pro Loco e le associazioni del paese.\n• Gio 24 ore 22:00: accensione del Falò di Natale; ore 22:30 apertura del presepe permanente (dal 25 dicembre al 6 gennaio aperto dalle 17:00)\n• Dom 27 ore 20:00: Tombolata della Pro Loco (sotto Piazza XX Settembre)\n• Lun 28 ore 20:00: Serata live (Taverna del Lupo)\n• Mer 30 ore 20:00: Tombolata (Taverna del Lupo)\n• Gio 31 ore 21:00: Cenone di fine anno (Agriturismo Il Calise)\n• Dom 3 gennaio ore 20:30: serata del Forum dei Giovani (Teatro Europa)\n• Lun 4 gennaio ore 16:00: Tombolata dell’A.C.R. (Sala Don Bosco)\n• Mar 5 gennaio ore 20:00: Serata danzante (Taverna del Lupo)\n• Mer 6 gennaio ore 16:00: Arrivo dei Re Magi, ritrovo del corteo nella piazzetta accanto al presepe permanente"
   },
   "magianatalemontefalcione": {
    "r": [
@@ -237,10 +264,6 @@
     ],
     [
      "2026-12-27",
-     "2026-12-27"
-    ],
-    [
-     "2026-12-29",
      "2026-12-29"
     ],
     [
@@ -248,10 +271,12 @@
      "2027-01-03"
     ],
     [
-     "2027-01-06",
+     "2027-01-05",
      "2027-01-06"
     ]
-   ]
+   ],
+   "h": "Dom 27 e mar 29 ore 19:00 · dom 3 e mer 6 gennaio ore 18:30",
+   "x": "Sesta edizione de La Magia del Natale del Comune di Montefalcione.\n• Dom 27 ore 19:00: concerto «Sinfonia di Natale» del coro parrocchiale S. Maria Assunta (Chiesa di N.S. del Sacro Cuore)\n• Lun 28 ore 16:00: laboratorio musicale «Altro senso» (Palazzo Capone, piazza G. Marconi); altri incontri il 2, 5 e 6 gennaio\n• Mar 29 ore 15:30: laboratori creativi «Trame di carta e stoffa» (Palazzo Capone); ore 19:00 «Una serata tra Vienna, Betlemme e…», orchestra di fiati Opera Prima (Chiesa di N.S. del Sacro Cuore)\n• Sab 2 gennaio: caccia al tesoro invernale «Nel cuore del tempo», a cura degli Argonauti\n• Dom 3 gennaio ore 18:30: spettacolo teatrale «Ogni anno» (palestra comunale)\n• Mar 5 gennaio ore 15:30: laboratori creativi dell’Epifania (Palazzo Capone)\n• Mer 6 gennaio ore 18:30: Viva viva la Befana (palestra comunale)"
   },
   "lacedoniachristmastale": {
    "r": [
@@ -267,7 +292,9 @@
      "2026-12-25",
      "2027-01-06"
     ]
-   ]
+   ],
+   "h": "Ven 25 ore 23:00 · sab 26 dalle 16:30 · dom 27 dalle 12:00",
+   "x": "«Il Natale lo facciamo noi»: il cartellone di Lacedonia con la Pro Loco, il Forum dei Giovani e le associazioni.\n• Ven 25 ore 23:00: Christmas Night Party con DJ set (Palatenda)\n• Sab 26: Presepe Vivente (16:30, Piazza F. De Sanctis); Peppe Iodice (21:00, Teatro Comunale); Fuori dall’Hype, Pinguini Tattici Nucleari cover band (22:30, Palatenda)\n• Dom 27: aperitivo «Sacra Famiglia» (12:00, Palatenda); Calici in centro, Christmas Edition, con cantine aperte, musica live e DJ set (19:30, centro storico)\n• Lun 28: tombolata per bambini (17:30, Canonica); Francesco Caggiano live (21:30, Palatenda)\n• Mar 29 ore 22:00: Agostino Gerardi live trio (Palatenda)\n• Mer 30 ore 21:00: tombolata di fine anno (Palatenda)\n• Gio 31 ore 23:59: Capodanno a Lacedonia (Palatenda)\n• Ven 1 gennaio ore 22:00: Il Quizzone Lacedoniese (Palatenda)\n• Sab 2 gennaio ore 19:00: All you can spritz (Palatenda)\n• Dom 3 gennaio ore 22:00: Lacedonia’s Got Talent (Palatenda)\n• Lun 4 gennaio ore 21:00: Serata Rossoblù con Giovanni Sena (Palatenda)\n• Mar 5 gennaio ore 21:00: Stelle di Broadway, tributo a Cesare Cremonini e Lunapop (Palatenda)\n• Mer 6 gennaio ore 17:30: Occhi al cielo, sta arrivando la Befana (Palatenda)"
   },
   "nataleacalitri": {
    "h": "Sab 26 dalle 17:00 · mer 30 dalle 18:00",
@@ -292,7 +319,7 @@
    "x": "Il cartellone di Natale del Comune di Calitri, giorno per giorno.\n• Sab 26: XXVIII Presepe Vivente e «Luci, suoni e profumi nel presepe dell’800» nei vicoli del centro storico, 17:00-21:00; Presepiando 17:00-21:30; Sapori d’inverno nel borgo, Calici in grotta, Mandolini in grotta e zampognari per le vie; ore 21:30 A Cunvrsazion, musica folk (piazza Scoca)\n• Dom 27 ore 19:00: «Questi fantasmi!» di Eduardo De Filippo (Salone Parrocchiale)\n• Lun 28: «Oltre il racconto» di Francesco Ziccardi, corto teatrale e presentazione del romanzo «La Cattedrale» (Casa della Musica)\n• Mar 29 ore 18:30: Concerto di Natale del gran concerto bandistico «Giovanni Rinaldi» (Casa ex-ECA); ore 21:00 «Questi fantasmi!» (Salone Parrocchiale)\n• Mer 30: La Baracca dei Buffoni, teatro di strada (18:00 e 20:00, piazza Scoca); Corale Canteuterpe (19:00, Casa ex-ECA); Rota Rossa con I Briganti d’Alta Irpinia (21:30, piazza Scoca); Presepiando nei vicoli\n• Sab 2 gennaio: Quaderni Calitrani vol. II (Casa ex-ECA)\n• Dom 3 gennaio ore 19:00: «Questi fantasmi!» (Salone Parrocchiale)\n• Mar 5: Tombolata (Salone Parrocchiale); mer 6: Il Villaggio della Befana (Palestra San Berardino)\nPresepiando (grotte di corso Matteotti, chiesa dell’Annunziata e Ufficio Turistico) fino al 10 gennaio."
   },
   "natalemonteforte2026": {
-   "x": "Il cartellone di Natale del Comune di Monteforte Irpino, con oltre trenta appuntamenti.\n• Dom 20: Vinyl con Gianpy alle 12:00 a Palazzo Loffredo, pranzo sociale alle 13:00, Max e Very Dance per Telethon alle 17:30 al Palazzetto, Hirpini Cantores alle 18:30 nella chiesa dei SS. Martino e Nicola\n• Mar 22: Bottega creativa alle 17:00 in Biblioteca, incontro con i giovani alle 18:00 in Sala Consiliare\n• Mer 23: concerto di Natale della Corale Polifonica Monteforte alle 19:30 nella parrocchia dei SS. Martino e Nicola, piazza Umberto I\n• Dom 27: aperitivo alle 12:00 al Parco Loffredo\n• Lun 28: mostra, libro e scherma alle 18:00, tombolata alle 19:00, cortometraggio «Lento» alle 20:00\n• Mer 30: Candlelight alle 19:30 nella chiesa di San Nicola di Bari\n• Dom 3 gennaio: Lo Schiaccianoci alle 17:00 e Orchestra Syntonie alle 19:30\n• Ven 8 gennaio: Maurizio Merolla; sab 9 gennaio: teatro"
+   "x": "Il cartellone di Natale del Comune di Monteforte Irpino, con oltre trenta appuntamenti.\n• Dom 27: aperitivo alle 12:00 al Parco Loffredo\n• Lun 28: mostra, libro e scherma alle 18:00, tombolata alle 19:00, cortometraggio «Lento» alle 20:00\n• Mer 30: Candlelight alle 19:30 nella chiesa di San Nicola di Bari\n• Dom 3 gennaio: Lo Schiaccianoci alle 17:00 e Orchestra Syntonie alle 19:30\n• Ven 8 gennaio: Maurizio Merolla; sab 9 gennaio: teatro"
   },
   "magianatalemontoro": {
    "r": [
@@ -308,7 +335,8 @@
      "2027-01-03",
      "2027-01-03"
     ]
-   ]
+   ],
+   "h": "Dom 27 dicembre ore 19:00, dom 3 gennaio"
   },
   "cinemanatalefrigento": {
    "r": [
@@ -320,7 +348,8 @@
      "2026-12-30",
      "2026-12-30"
     ]
-   ]
+   ],
+   "h": "Mer 30 ore 21:00"
   },
   "natalealmubi": {
    "r": [
@@ -335,8 +364,15 @@
     [
      "2027-01-02",
      "2027-01-02"
+    ],
+    [
+     "2027-01-04",
+     "2027-01-05"
     ]
-   ]
+   ],
+   "e": "2027-01-05",
+   "h": "Alle 10:30 e alle 17:00, giorno per giorno nella descrizione",
+   "x": "Il Natale del Museo Irpino e della Biblioteca provinciale di Avellino.\n• Lun 28 dicembre: alle 10:30 tombola per piccoli lettori, 7-13 anni (Biblioteca, corso Europa); alle 17:00 tombola per adulti (Sala Dorso)\n• Mar 29: alle 10:30 gioco dell’oca, 6-13 anni (Biblioteca); alle 17:00 Luce d’oro, laboratorio di doratura (Carcere Borbonico)\n• Mer 30: alle 10:30 Christmas Memory, 6-13 anni (Biblioteca); alle 17:00 Il mistero della tavolozza, 6-10 anni (Carcere Borbonico)\n• Sab 2 gennaio: alle 10:30 tombola dei piccolissimi, 0-5 anni (Biblioteca); alle 16:30 L’Irpinia si racconta, visita guidata al Carcere Borbonico, ingresso libero\n• Lun 4 gennaio: alle 17:00 Silent reading tra i presepi (Sala Penta), ingresso libero\n• Mar 5 gennaio: alle 10:30 Codice Carbonaro, 8-11 anni (Carcere Borbonico); alle 17:30 visita guidata alla Sezione Presepiale (Palazzo della Cultura), ingresso libero\nLaboratori e tombole su prenotazione: 0825 790526 (Biblioteca ragazzi), 0825 790515 (tombola per adulti)."
   },
   "traluccioleestellechianche": {
    "r": [
@@ -376,7 +412,8 @@
      "2027-01-05",
      "2027-01-05"
     ]
-   ]
+   ],
+   "h": "Gio 24 dalle 14:00 · dom 27 ore 18:00 · mer 30 ore 16:30"
   },
   "flumentilive": {
    "r": [
@@ -396,7 +433,8 @@
      "2027-01-05",
      "2027-01-05"
     ]
-   ]
+   ],
+   "h": "27 e 29 dicembre, 2 e 5 gennaio"
   },
   "natalesummonte": {
    "r": [
@@ -432,7 +470,9 @@
      "2027-01-09",
      "2027-01-09"
     ]
-   ]
+   ],
+   "h": "Dom 27 ore 18:30 e 20:30 · 5 gennaio ore 17:00 · 6 gennaio ore 19:00",
+   "x": "Il programma di Natale 2026-2027 del Comune di Summonte.\n• Dom 27 dicembre: ore 18:30 concerto «Around tango e… tra classica e jazz» con i maestri Caterina D’Amore e Rocco Zaccagnino (Chiesa Madre San Nicola di Bari); ore 20:30 tombola e porchetta a Embriciera\n• Mar 5 gennaio ore 17:00: Aspettando la Befana, animazione e spettacolo con Mister Punch (Auditorium Don Alberto De Simone)\n• Mer 6 gennaio ore 19:00: Concerto dell’Epifania «Venite Adoremus» (Auditorium Don Alberto De Simone)\n• Sab 9 gennaio ore 17:00: libro «La memoria ricorrente» di Paolo Speranza, poi il film «L’oro di Napoli» e la cena degustazione della Pro Loco Submontis (Complesso Castellare)"
   },
   "vivinatalesantostefano": {
    "r": [
@@ -452,7 +492,9 @@
      "2026-12-23",
      "2027-01-03"
     ]
-   ]
+   ],
+   "h": "Dom 27 dalle 10:00 · mar 29 ore 19:00 · dom 3 gennaio ore 16:30",
+   "x": "Il cartellone di Natale del Comune di Santo Stefano del Sole. Dal 23 dicembre c’è la giostra per i più piccoli in Piazza del Sole.\n• Dom 27, località Sozze-Circolo: ore 10:00 spettacolo per bambini; ore 18:30 convegno «Generazioni a confronto»; ore 19:30 musica popolare con Lo Sciaraball\n• Dal 28 dicembre, 9:00-12:00: laboratori per i bambini (Biblioteca Comunale)\n• Mar 29 ore 19:00: concerto natalizio con il coro e il soprano Giusy Perna (Aula Consiliare)\n• Mer 30, 17:00-19:00: cinema sferico, film di Natale (Palestra Comunale)\n• Dom 3 gennaio ore 16:30: arrivo dei Re Magi con i cammelli veri (Piazza del Sole); ore 18:00 la Befana in volo (Palestra Comunale)"
   },
   "botteghemontella": {
    "r": [
@@ -496,7 +538,9 @@
      "2027-01-05",
      "2027-01-06"
     ]
-   ]
+   ],
+   "h": "Sab 26 dalle 17:00 · dom 27 ore 16:00 · mer 30 dalle 17:00",
+   "x": "Montella vive Le Botteghe di Natale, la rassegna promossa dal Comune fino al 6 gennaio.\n• Sab 26 dicembre: dalle 17:00 tombolata della ASD Montella Football Academy (piazza Moscariello); ore 18:00 Ciro Giustiniani (piazza Bartoli)\n• Dom 27 dicembre ore 16:00: Il Natale dei bambini, con la ASD Montella Football Academy e il Piccolo Ranch (via M. Cianciulli)\n• Mer 30 dicembre: ore 17:00 Il Natale dei bambini; ore 21:00 80 Voglia di 90&2000 (piazza Bartoli)\n• Gio 31 dicembre ore 23:30: Amba Aradam (piazza Bartoli)\n• Sab 2 gennaio, dalle 19:00: Notte bianca in via del Corso, a cura dei commercianti\n• Mar 5 gennaio ore 18:00: Aspettando la Befana (piazza Moscariello)\n• Mer 6 gennaio: ore 17:00 Evviva la Befana in moto e aperitivo di auguri; ore 20:00 live music (piazza degli Irpini)"
   },
   "xmaschiusano": {
    "r": [
@@ -512,7 +556,8 @@
      "2026-12-18",
      "2027-01-06"
     ]
-   ]
+   ],
+   "x": "Il programma di Natale del Comune di Chiusano di San Domenico.\n• Gio 24 dicembre: La luce della vigilia, fiaccolata verso Borgo Ripa dopo la Santa Messa\n• Sab 26 e dom 27 dicembre: Il borgo diventa presepe, presepe vivente a Borgo Ripa\n• Gio 31 dicembre: Insieme verso il 2027, Capodanno sociale\n• Mar 5 gennaio: Il grande incanto della Befana, con il presepe vivente a Borgo Ripa, la Casetta Magica della Befana, animazione, baby dance e Befane sui trampoli\n• Mer 6 gennaio: L’incanto dell’Epifania, presepe vivente a Borgo Ripa e discesa della Befana\nFino al 6 gennaio anche le visite guidate al Museo interattivo del Cammino di Guglielmo."
   },
   "nataleroccabascerana": {
    "r": [
@@ -544,7 +589,9 @@
      "2027-01-05",
      "2027-01-05"
     ]
-   ]
+   ],
+   "h": "Sab 26 ore 18:30 · dom 3 gennaio ore 17:30 · mar 5 gennaio ore 19:00",
+   "x": "Il programma di Natale del Comune e della Pro Loco di Roccabascerana.\n• Sab 26 dicembre ore 18:30: Concerto di Santo Stefano (chiesa di Squillani)\n• Dom 3 gennaio ore 17:30: tombolata Aspettando la Befana con i prodotti tipici (Centro Arte e Cultura di Cassano Caudino)\n• Mar 5 gennaio ore 19:00: «Note di Natale», terza edizione (chiesa di Squillani)"
   },
   "natalevolturarese": {
    "r": [
@@ -584,12 +631,103 @@
      "2027-01-05",
      "2027-01-06"
     ]
-   ]
+   ],
+   "h": "Sab 26 ore 16:30 · dom 27 ore 18:00 · mar 29 ore 20:00",
+   "x": "Il programma di Natale di Volturara Irpina, a cura dell’Amministrazione comunale e della Pro Loco.\n• Sab 26 dicembre ore 16:30: film per bambini e tombola (Cinema Serrone)\n• Dom 27 dicembre ore 18:00: discesa di Babbo Natale dal campanile (Piazza Roma)\n• Mar 29 dicembre ore 20:00: tombola della Pro Loco (Cinema Serrone)\n• Dom 3 gennaio: ore 11:00 Festa della Natività nella Chiesa Madre; ore 18:00 rappresentazione teatrale e tombola (Cinema Serrone)\n• Mar 5 gennaio ore 16:00: incontro con i nonni della RSA Villa Clementina\n• Mer 6 gennaio ore 20:00: Tombola della Befana (Cinema Serrone)"
   },
   "rockin1000powerdrums": {
    "h": "Ore 19:00",
    "l": "Corso Vittorio Emanuele",
    "x": "Mercoledì 23 dicembre alle 19:00 Rockin’1000, la più grande rock band del mondo, arriva ad Avellino con «Power Drums»: cento batteristi suonano tutti insieme per un’ora in corso Vittorio Emanuele, in un evento pre-natalizio pensato apposta per la città, nel cartellone di Natale del Comune.\nChi suona la batteria può partecipare gratis iscrivendosi sul sito di Rockin’1000."
+  },
+  "natalemartinstorella": {
+   "r": [
+    [
+     "2026-12-24",
+     "2026-12-24"
+    ],
+    [
+     "2026-12-27",
+     "2026-12-28"
+    ],
+    [
+     "2027-01-03",
+     "2027-01-03"
+    ],
+    [
+     "2027-01-06",
+     "2027-01-06"
+    ]
+   ],
+   "h": "Gio 24 ore 18:00 · dom 27 ore 22:00 · lun 28 ore 20:30",
+   "x": "Il calendario di Natale del Martin’s Rooms Pub di Torella dei Lombardi:\n• Gio 24 dicembre, ore 18:00: aperitivo Martin’s della Vigilia con ricco buffet; alle 23:30 si riapre per il brindisi natalizio\n• Dom 27 dicembre, ore 22:00: Bassa Voce, duo acustico live\n• Lun 28 dicembre, ore 20:30: tombolata, primo premio un iPhone 18 Pro\n• Dom 3 gennaio, ore 20:30: karaoke e DJ set con Gio e Sab\n• Mer 6 gennaio, ore 20:30: tombolata dell’Epifania, primo premio un MacBook Neo 13\nIl locale è aperto tutti i giorni dal 22 dicembre al 10 gennaio: il 25 è chiuso dalle 13:30 alle 18:00, il 31 chiude alle 20:00, il 1° gennaio è chiuso dalle 13:00 alle 17:00. Info e prenotazioni al numero sulla locandina."
+  },
+  "mxxr02g71801512974": {
+   "e": "2027-01-05",
+   "r": [
+    [
+     "2026-12-26",
+     "2026-12-27"
+    ],
+    [
+     "2027-01-05",
+     "2027-01-05"
+    ]
+   ],
+   "h": "Dalle 18:00 alle 21:00",
+   "l": "San Pietro di Montoro",
+   "x": "Il presepe vivente di San Pietro di Montoro, organizzato dai ragazzi della Giostra dei Casali 2.0 con la parrocchia San Pietro a Resicco e il patrocinio del Comune: un percorso natalizio tra fede, tradizione e comunità. Ci saranno pizze, caciocavallo impiccato, patate sotto la cenere, caldarroste, zeppoline e vino.\n• Sabato 26 dicembre, 18:00-21:00: alle 18:00 la processione con i figuranti\n• Domenica 27 dicembre, 18:00-21:00\n• Martedì 5 gennaio, 18:00-21:00: alle 18:00 la Santa Messa nella capanna del presepe"
+  },
+  "my0jig9f3616193579": {
+   "n": "Aironi Neri, tribute band dei Nomadi",
+   "e": null,
+   "h": "Ore 22:30",
+   "l": "Bar Italia, via Sant’Antonio Abate 40",
+   "x": "Al Bar Italia di Montefalcione la musica dei Nomadi dal vivo con gli Aironi Neri, tribute band che festeggia 25 anni. Sabato 26 dicembre, inizio alle 22:30."
+  },
+  "desteenazionemercogliano": {
+   "r": [
+    [
+     "2026-12-23",
+     "2026-12-23"
+    ],
+    [
+     "2026-12-28",
+     "2026-12-30"
+    ],
+    [
+     "2027-01-04",
+     "2027-01-05"
+    ]
+   ],
+   "x": "DesTEENazione – Desideri in Azione, lo spazio per ragazzi dagli 11 ai 21 anni di Mercogliano, festeggia il Natale con giochi e laboratori gratuiti:\n• Lun 28 dicembre, 15:30-19:30: Capsula del Tempo\n• Mar 29 dicembre, 16:00-19:30: Escape Room\n• Mer 30 dicembre, 15:00-19:30: Tombola e Mercante in Fiera\n• Lun 4 gennaio, 16:00-19:30: Calza Sospesa\n• Mar 5 gennaio, 15:30-19:30: Sfida dell’Epifania\nDal 23 dicembre al 5 gennaio lo spazio è aperto dalle 10:00 alle 20:00; il 24 e il 31 dicembre dalle 9:00 alle 13:00, il 2 gennaio dalle 10:00 alle 18:00; chiuso il 25 e 26 dicembre, l’1 e il 6 gennaio."
+  },
+  "festivalfiabeavellino": {
+   "r": [
+    [
+     "2026-12-23",
+     "2026-12-24"
+    ],
+    [
+     "2026-12-26",
+     "2026-12-31"
+    ],
+    [
+     "2027-01-05",
+     "2027-01-07"
+    ]
+   ],
+   "x": "Torna il Festival delle Fiabe, «Ti racconto la città», terza edizione invernale a cura della Pro Loco Avellino APS e delle associazioni della città: laboratori, giochi e spettacoli gratuiti per i bambini, quasi tutti alla Villa Amendola.\n• Gio 24, 9:00-13:00: «Il Natale racconta Avellino», costruiamo la nostra città di Natale (Legambiente Avellino Alveare)\n• Sab 26, 9:00-13:00: «Il viaggio di Nocciolino tra i tesori della nostra terra» (Officine del Naturale)\n• Sab 26, 16:00-19:00: «’E decorazioni ’e Natale», storia illustrata dai bambini in dialetto avellinese (Nui ra’ Ferrovia)\n• Dom 27, 9:00-13:00: «Babbo Natale e gli elfi del riciclo» (Legambiente Avellino Alveare)\n• Dom 27, 16:00-19:00: «Cuori narranti», letture e azioni tra teatro e racconto (Clan H)\n• Lun 28, 9:00-13:00: «Diritto alla meraviglia», laboratorio di teatro, primo incontro (Clan H)\n• Lun 28, 16:00-19:00: «Cartoline di Natale da Avellino» (Nui ra’ Ferrovia)\n• Mar 29, 9:00-13:00: «Diritto alla meraviglia», secondo incontro (Clan H)\n• Mar 29, 16:00-19:00: teatro di burattini «Don Chisciotte e Sergio Panza» con musica dal vivo, a seguire la tombola dei bambini (Pro Loco Avellino)\n• Mer 30, 9:00-13:00: «Un Natale sostenibile tra i tesori della città» (Legambiente)\n• Mer 30, 16:00-19:00: «Il libro illustrato delle fiabe irpine» (Nui ra’ Ferrovia)\n• Gio 31, 9:00-13:00: «Le Fiabe in Subbuglio – Pinocchio» e attività laboratoriali (Arteteca)\n• Mar 5 gennaio, 9:00-13:00: «Il viaggio di Nocciolino… Aspettando la Befana» (Officine del Naturale)\n• Mer 6 gennaio, 11:00-13:00: Zampognari itineranti tra viale Italia e corso Vittorio Emanuele (La Bottega del Sottoscala)\n• Gio 7 gennaio, 16:00-19:00: «Marialonga, la Befana dalle braccia lunghe» (La Bottega del Sottoscala) e saluti finali"
+  },
+  "presepiochianche": {
+   "h": "Mostra fino al 6 gennaio, premiazione il 6 alle 18:00",
+   "x": "Concorso del presepio più bello a Chianchetelle: le opere sono in mostra nella chiesa di Santa Margherita fino al 6 gennaio. La premiazione è mercoledì 6 gennaio alle 18:00 nella chiesa di San Pietro Irpino, durante il concerto di Natale."
+  },
+  "natalemontefuscoweekend": {
+   "x": "Il Comune e la Pro Loco di Montefusco tornano con il Natale nel borgo: mercatini, musica, spettacoli, tradizione e sapori.\nSabato 26 dicembre:\n• 16:30-22:00 mercatini di Natale e degustazioni di prodotti tipici nel centro storico\n• 18:00 musiche di Natale con la U-Tone Band\n• 20:00 Magic Cabaret con Mago Pepe in piazza Castello\nDomenica 27 dicembre:\n• 10:00 e 12:00 suonate di campane del Gruppo Campanari Irpini\n• 10:00-22:00 mercatini di Natale e degustazioni\n• 18:00-20:00 intrattenimento musicale con il Team-Duo\n• 20:00 karaoke a cura di Attilio’s Band in piazza Castello"
+  },
+  "lacenowintercenter": {
+   "x": "Sull’Altopiano Laceno apre il Laceno Winter Center ’27: pista di pattinaggio su ghiaccio, mercatini natalizi, stand enogastronomici con i sapori del territorio e intrattenimento musicale.\n• Pista di pattinaggio: dal 19 dicembre al 14 febbraio, tutti i giorni 10:00-19:00\n• Mercatini natalizi: dal 19 dicembre al 6 gennaio e l’8, 9 e 10 gennaio, 10:00-19:00"
   }
  },
  "fissati": {

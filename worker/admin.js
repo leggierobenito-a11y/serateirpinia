@@ -1,6 +1,6 @@
 import { leggiRubrica, unisci, salvaRubrica } from "./rubrica.js";
 import { leggiDiario, leggiMese, biglietto, vetrinaUnisci, statPannello } from "./diario.js";
-import { leggiApprovati } from "./approvati.js";
+import { leggiApprovati, correzioni, corretto } from "./approvati.js";
 import { leggiLocandina } from "./leggi.js";
 import { impostazioni, bannerSalva, bannerStat, storico } from "./banner.js";
 // /api/admin: solo per te. Serve la password impostata su Cloudflare come ADMIN_PASSWORD.
@@ -9,6 +9,11 @@ const CAT = ["Sagre", "Concerti", "DJ set", "Serate e feste", "Natale e mercatin
 const j = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" } });
 const txt = (v, n) => String(v ?? "").replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, "").trim().slice(0, n);
 const dataOk = s => /^\d{4}-\d{2}-\d{2}$/.test(s) && !isNaN(Date.parse(s + "T00:00:00Z"));
+const LUNGA = 6000; // descrizione più lunga che si può salvare: i programmi di Natale di un paese arrivano a 3000 caratteri
+// giorni precisi di un evento che non c'è tutti i giorni (es. 24, 27 e 28 dicembre): coppie [primo, ultimo].
+// Accettando o modificando dal pannello restano quelli di prima, se le date non sono state cambiate.
+const giorniOk = r => Array.isArray(r) && r.length > 0 && r.length <= 60 && r.every(x => Array.isArray(x) && x.length === 2 && dataOk(x[0]) && dataOk(x[1]) && x[0] <= x[1]);
+const tieniGiorni = (ev, da) => { if (giorniOk(da.r) && ev.s === da.s && (ev.e || ev.s) === (da.e || da.s)) ev.r = da.r; };
 
 import { datiIG } from "./instagram.js";
 export async function autorizzato(request, env) {
@@ -60,12 +65,19 @@ async function archivia(env, vecchi) {
   if (fuori.length) { const N = await nomiVecchi(env); for (const e of fuori) N[e.im] = [e.n || "", e.z || "", e.c || "", e.s || ""]; await env.SERATE.put("nomi", JSON.stringify(N)); }
   await env.SERATE.put("archivio", JSON.stringify(A.slice(-500)));
 }
+// divide gli eventi in ancora vivi e finiti (contando le correzioni: un evento allungato non sparisce prima) e archivia i finiti
+async function pulisci(env, url, L) {
+  const K = await correzioni(env, url), oggi = new Date().toISOString().slice(0, 10), vivi = [], vecchi = [];
+  for (const e of L) { const c = corretto(e, K); ((c.e || c.s) >= oggi ? vivi : vecchi).push(e); }
+  await archivia(env, vecchi.map(e => corretto(e, K)));
+  return { vivi, vecchi };
+}
 async function archivio(env, url) {
   let A = []; try { A = JSON.parse(await env.SERATE.get("archivio") || "[]"); } catch {}
   try { const r = await env.ASSETS.fetch(new Request(new URL("/dati/archivio.json", url))); if (r.ok) A = A.concat(await r.json()); } catch {}
   // eventi del pannello già scaduti ma non ancora archiviati
   const oggi = new Date().toISOString().slice(0, 10);
-  try { for (const e of JSON.parse(await env.SERATE.get("approvati") || "[]")) if ((e.e || e.s) < oggi) A.push(leggero(e)); } catch {}
+  try { const K = await correzioni(env, url); for (const x of JSON.parse(await env.SERATE.get("approvati") || "[]")) { const e = corretto(x, K); if ((e.e || e.s) < oggi) A.push(leggero(e)); } } catch {}
   const v = new Set(); return A.filter(e => e && e.im && !v.has(e.im) && v.add(e.im));
 }
 
@@ -134,7 +146,7 @@ export async function onRequest({ request, env }) {
     if (q.azione === "modsito") {
       const m = q.evento || {}, mod = {
         n: txt(m.n, 120), s: txt(m.s, 10), e: txt(m.e, 10), h: txt(m.h, 200), l: txt(m.l, 120), z: txt(m.z, 60),
-        c: CAT.includes(m.c) ? m.c : "Serate e feste", pt: txt(m.pt, 200), x: txt(m.x, 1200),
+        c: CAT.includes(m.c) ? m.c : "Serate e feste", pt: txt(m.pt, 200), x: txt(m.x, LUNGA),
       };
       const p = txt(m.p, 8);
       mod.p = p !== "" && /^\d{1,5}(\.\d{1,2})?$/.test(p) ? Number(p) : null;
@@ -181,7 +193,7 @@ export async function onRequest({ request, env }) {
       const m = q.evento || {};
       const ev = {
         id, s: txt(m.s, 10), e: txt(m.e, 10), h: txt(m.h, 200), n: txt(m.n, 120), l: txt(m.l, 120), z: txt(m.z, 60),
-        c: CAT.includes(m.c) ? m.c : "Serate e feste", pt: txt(m.pt, 200), x: txt(m.x, 1500),
+        c: CAT.includes(m.c) ? m.c : "Serate e feste", pt: txt(m.pt, 200), x: txt(m.x, LUNGA),
         im: id, src: "/locandine/" + id + ".webp", ar: c.ar || 0.75, fonte: txt(c.fonte, 400),
       };
       const p = txt(m.p, 8);
@@ -191,10 +203,8 @@ export async function onRequest({ request, env }) {
       if (ev.e && (!dataOk(ev.e) || ev.e < ev.s)) return j({ errore: "La data di fine non è valida." }, 400);
       for (const k of ["e", "h", "pt", "x", "fonte"]) if (!ev[k]) delete ev[k];
       if (ev.e === ev.s) delete ev.e;
-      const oggi = new Date().toISOString().slice(0, 10);
-      const L0 = (await approvati(env)).filter(e => e.id !== id);
-      await archivia(env, L0.filter(e => (e.e || e.s) < oggi));
-      const L = L0.filter(e => (e.e || e.s) >= oggi);
+      tieniGiorni(ev, c);
+      const { vivi: L } = await pulisci(env, request.url, (await approvati(env)).filter(e => e.id !== id));
       L.push(ev);
       await env.SERATE.put("approvati", JSON.stringify(L));
     }
@@ -216,11 +226,12 @@ export async function onRequest({ request, env }) {
     const L0 = await approvati(env);
     const orig = q.azione === "modifica" ? L0.find(e => e.id === id) : JSON.parse(await env.SERATE.get("p:" + id) || "null");
     if (!orig) return j({ errore: q.azione === "modifica" ? "Evento non trovato." : "Proposta non trovata: forse è già stata gestita." }, 404);
-    const m = q.evento || {};
+    const m = q.evento || {}, mod = q.azione === "modifica";
     const ev = {
       id, s: txt(m.s, 10), e: txt(m.e, 10), h: txt(m.h, 200), n: txt(m.n, 120), l: txt(m.l, 120), z: txt(m.z, 60),
-      c: CAT.includes(m.c) ? m.c : "Serate e feste", pt: txt(m.pt, 200), x: txt(m.x, 1200),
-      im: "u" + id, src: "/api/locandina/" + id, ar: orig.ar || 0.75,
+      c: CAT.includes(m.c) ? m.c : "Serate e feste", pt: txt(m.pt, 200), x: txt(m.x, LUNGA),
+      // modificando, la locandina resta la sua: quelle della ricerca del mattino stanno in /locandine/, non tra quelle inviate
+      im: mod && orig.im || "u" + id, src: mod && orig.src || "/api/locandina/" + id, ar: orig.ar || 0.75,
     };
     const p = txt(m.p, 8);
     if (p !== "" && /^\d{1,5}(\.\d{1,2})?$/.test(p)) ev.p = Number(p);
@@ -230,13 +241,15 @@ export async function onRequest({ request, env }) {
     if (ev.e && (!dataOk(ev.e) || ev.e < ev.s)) return j({ errore: "La data di fine non è valida." }, 400);
     for (const k of ["e", "h", "pt", "x"]) if (!ev[k]) delete ev[k];
     if (ev.e === ev.s) delete ev.e;
-    const L = L0.filter(e => e.id !== id);
-    const oggi = new Date().toISOString().slice(0, 10);
-    const vivi = L.filter(e => (e.e || e.s) >= oggi), vecchi = L.filter(e => (e.e || e.s) < oggi);
+    if (mod) {
+      tieniGiorni(ev, corretto(orig, await correzioni(env, request.url)));
+      if (orig.fonte) ev.fonte = orig.fonte;
+      ev.mano = new Date().toISOString().slice(0, 16); // da qui in poi le correzioni vecchie non coprono più quello che hai scritto tu
+    }
+    const { vivi, vecchi } = await pulisci(env, request.url, L0.filter(e => e.id !== id));
     vivi.push(ev);
     await env.SERATE.put("approvati", JSON.stringify(vivi));
     await env.SERATE.delete("p:" + id);
-    await archivia(env, vecchi);
     for (const v of vecchi) { if (v.mini) await env.SERATE.delete("img:" + v.id); }
     return j({ ok: true });
   }
@@ -270,7 +283,7 @@ async function aggiungi(request, env) {
   const id = Date.now().toString(36) + crypto.getRandomValues(new Uint32Array(2)).join("").slice(0, 10);
   const ev = {
     id, s: txt(f.get("s"), 10), e: txt(f.get("e"), 10), h: txt(f.get("h"), 200), n: txt(f.get("n"), 120), l: txt(f.get("l"), 120), z: txt(f.get("z"), 60),
-    c: CAT.includes(f.get("c")) ? f.get("c") : "Serate e feste", pt: txt(f.get("pt"), 200), x: txt(f.get("x"), 1200),
+    c: CAT.includes(f.get("c")) ? f.get("c") : "Serate e feste", pt: txt(f.get("pt"), 200), x: txt(f.get("x"), LUNGA),
     im: "u" + id, src: "/api/locandina/" + id,
   };
   const p = txt(f.get("p"), 8).replace(",", ".");
@@ -291,10 +304,7 @@ async function aggiungi(request, env) {
   await env.SERATE.put("img:" + id, buf, { metadata: { tipo } });
   const mi = f.get("mini");
   if (mi && typeof mi !== "string") { const x = new Uint8Array(await mi.arrayBuffer()), t = tipoImg(x); if (t && x.length <= 400 * 1024) { await env.SERATE.put("imgmin:" + id, x, { metadata: { tipo: t } }); ev.mini = 1; } }
-  const oggi = new Date().toISOString().slice(0, 10);
-  const L0 = await approvati(env);
-  await archivia(env, L0.filter(e => (e.e || e.s) < oggi));
-  const L = L0.filter(e => (e.e || e.s) >= oggi);
+  const { vivi: L } = await pulisci(env, request.url, await approvati(env));
   L.push(ev);
   await env.SERATE.put("approvati", JSON.stringify(L));
   return j({ ok: true });
