@@ -1,5 +1,5 @@
 import { leggiRubrica, unisci, salvaRubrica } from "./rubrica.js";
-import { leggiDiario, biglietto, vetrinaUnisci, statPannello } from "./diario.js";
+import { leggiDiario, leggiMese, biglietto, vetrinaUnisci, statPannello } from "./diario.js";
 import { leggiApprovati } from "./approvati.js";
 import { leggiLocandina } from "./leggi.js";
 import { impostazioni, bannerSalva, bannerStat, storico } from "./banner.js";
@@ -74,6 +74,8 @@ export async function onRequest({ request, env }) {
   if (request.method === "GET") {
     // diario in diretta di tutto quello che succede sul sito
     if (new URL(request.url).searchParams.has("diario")) return j(await leggiDiario(env, request.url));
+    // statistiche mese per mese
+    if (new URL(request.url).searchParams.has("mese")) return j(await leggiMese(env, new URL(request.url).searchParams.get("mese")));
     // biglietto per collegarsi in diretta (WebSocket) senza mettere la password nell’indirizzo
     if (new URL(request.url).searchParams.has("biglietto")) return j({ b: await biglietto(env) });
     // aggiornamento in diretta del pannello (ogni 30 secondi): solo statistiche e numero di proposte, con poche letture

@@ -7,9 +7,12 @@ import { nuoveChiavi, invia as pushInviaUno } from "./push.js";
 const GIORNI = 45;
 const oraRoma = t => +new Date(t).toLocaleString("en-GB", { timeZone: "Europe/Rome", hour: "2-digit", hourCycle: "h23" });
 const giornoRoma = t => new Date(t).toLocaleDateString("sv-SE", { timeZone: "Europe/Rome" });
+// istante della mezzanotte italiana del giorno g (AAAA-MM-GG), giusto anche con l'ora legale
+const mezzanotte = g => { for (const o of ["+01:00", "+02:00"]) { const t = Date.parse(g + "T00:00:00" + o); if (giornoRoma(t) === g && oraRoma(t) === 0) return t; } return Date.parse(g + "T00:00:00+01:00"); };
 
 // visite per giorno della settimana, a partire dai conteggi per giorno (R = righe di "giorni" in ordine di data)
 const piuGiorni = (g, n) => new Date(Date.parse(g + "T12:00:00Z") + n * 864e5).toISOString().slice(0, 10);
+const estremi = m => { const g1 = m + "-01", [y, k] = m.split("-").map(Number); return [g1, m + "-" + String(new Date(Date.UTC(y, k, 0)).getUTCDate()).padStart(2, "0")]; };
 const gSett = g => (new Date(g + "T12:00:00Z").getUTCDay() + 6) % 7; // 0 = lunedì … 6 = domenica
 export function settimanaDa(R, oggi) {
   const M = {}; for (const r of R) M[r.g] = r;
@@ -88,8 +91,9 @@ export class Diario extends DurableObject {
       if (r.tipo === "app" || r.tipo === "notifiche") { this.pushTabelle(); this.sql.exec("INSERT INTO ev(g,k,n) VALUES(?,?,1) ON CONFLICT(g,k) DO UPDATE SET n=n+1", giornoRoma(r.t), (r.tipo + ":" + T(r.cosa)).slice(0, 60)); this.sql.exec("INSERT OR IGNORE INTO evp(k,v) VALUES(?,?)", (r.tipo + ":" + T(r.cosa)).slice(0, 60), r.v); }
       if (r.tipo === "pagina" && (r.fonte === "App" || /"app":"1"/.test(r.info || ""))) { this.sql.exec("INSERT OR IGNORE INTO app(v,primo) VALUES(?,?)", r.v, giornoRoma(r.t)); this._modi = null; }
     }
-    // pulizia ogni tanto
+    // pulizia ogni tanto (prima si mettono al sicuro i mesi finiti: dopo 45 giorni il diario si cancella)
     if (Math.random() < 0.02) {
+      try { this.mesiChiudi(); } catch (e) { console.log("mesi", e && e.message); }
       this.sql.exec("DELETE FROM log WHERE t < ?", Date.now() - GIORNI * 864e5);
       const lim = giornoRoma(Date.now() - 70 * 864e5);
       this.sql.exec("DELETE FROM vg WHERE g < ?", lim); this.sql.exec("DELETE FROM sg WHERE g < ?", lim);
@@ -107,8 +111,8 @@ export class Diario extends DurableObject {
   // statistiche delle locandine (prima stavano nel KV, che sul piano gratuito ha solo 1.000 scritture al giorno)
   statTab() { if (this._st) return; this._st = 1; this.sql.exec("CREATE TABLE IF NOT EXISTS stat(im TEXT, a TEXT, n INTEGER DEFAULT 0, PRIMARY KEY(im,a))"); this.sql.exec("CREATE TABLE IF NOT EXISTS statu(im TEXT PRIMARY KEY, u TEXT)"); this.sql.exec("CREATE TABLE IF NOT EXISTS meta(k TEXT PRIMARY KEY, v TEXT)"); }
   async statConta(per) {
-    this.statTab(); const u = new Date().toISOString().slice(0, 10);
-    for (const im in per) { for (const a in per[im]) this.sql.exec("INSERT INTO stat(im,a,n) VALUES(?,?,1) ON CONFLICT(im,a) DO UPDATE SET n=n+1", im, a); this.sql.exec("INSERT OR REPLACE INTO statu(im,u) VALUES(?,?)", im, u); }
+    this.statTab(); this.mesiTab(); const u = new Date().toISOString().slice(0, 10), m = giornoRoma(Date.now()).slice(0, 7);
+    for (const im in per) { for (const a in per[im]) { this.sql.exec("INSERT INTO stat(im,a,n) VALUES(?,?,1) ON CONFLICT(im,a) DO UPDATE SET n=n+1", im, a); this.statMese(m, im, a); } this.sql.exec("INSERT OR REPLACE INTO statu(im,u) VALUES(?,?)", im, u); }
     return true;
   }
   async statTutte() {
@@ -123,7 +127,7 @@ export class Diario extends DurableObject {
     for (const im in vecchie) { const c = vecchie[im] || {}; for (const a in c) if (a !== "u" && a !== "vt" && Number.isFinite(+c[a])) this.sql.exec("INSERT INTO stat(im,a,n) VALUES(?,?,?) ON CONFLICT(im,a) DO UPDATE SET n=n+excluded.n", im, a, +c[a]); if (c.u) this.sql.exec("INSERT OR IGNORE INTO statu(im,u) VALUES(?,?)", im, String(c.u)); }
     this.sql.exec("INSERT OR REPLACE INTO meta(k,v) VALUES('stat_kv','1')"); return true;
   }
-  async vetrina(ims) { for (const im of ims) this.sql.exec("INSERT INTO vetrina(im,n) VALUES(?,1) ON CONFLICT(im) DO UPDATE SET n=n+1", im); await this.avvisa({ vt: ims }); return ims.length; }
+  async vetrina(ims) { this.mesiTab(); const m = giornoRoma(Date.now()).slice(0, 7); for (const im of ims) { this.sql.exec("INSERT INTO vetrina(im,n) VALUES(?,1) ON CONFLICT(im) DO UPDATE SET n=n+1", im); this.statMese(m, im, "vt"); } await this.avvisa({ vt: ims }); return ims.length; }
   async bannerConta(s, a, sp, g) { const col = a === "c" ? "c" : "v"; this.sql.exec("INSERT INTO banner(g,s,sp," + col + ") VALUES(?,?,?,1) ON CONFLICT(g,s,sp) DO UPDATE SET " + col + "=" + col + "+1", g, s, sp); await this.avvisa({ banner: { s, a: col, sp, g } }); }
   async bannerStat() { return this.sql.exec("SELECT g,s,sp,v,c FROM banner WHERE g >= date('now','-400 days') ORDER BY g").toArray(); }
   async vetrinaTutte() { const o = {}; for (const r of this.sql.exec("SELECT im,n FROM vetrina").toArray()) o[r.im] = r.n; return o; }
@@ -159,23 +163,24 @@ export class Diario extends DurableObject {
     this.sql.exec("INSERT OR IGNORE INTO ore(g,h) VALUES(?,?)", g, h);
     this.sql.exec("UPDATE ore SET azioni=azioni+1, pagine=pagine+?, visite=visite+? WHERE g=? AND h=?", r.tipo === "pagina" ? 1 : 0, vis, g, h);
   }
-  // quante persone usano l'app installata o un browser (da info delle pagine aperte), con cache di 60 s
+  modiTra(da, a) {
+    const c = {};
+    for (const r of this.sql.exec("SELECT v, fonte, info FROM log WHERE tipo='pagina' AND t >= ? AND t < ?", da, a)) {
+      let i = {}; try { i = JSON.parse(r.info || "{}"); } catch (e) {}
+      const k = String(i.app) === "1" || r.fonte === "App" ? "App installata" : (i.b || "Non indicato");
+      (c[k] = c[k] || new Set()).add(r.v);
+    }
+    // una persona conta una volta sola: se ha usato anche l'app, conta come app
+    const app = c["App installata"] || new Set();
+    for (const k in c) if (k !== "App installata") for (const v of app) c[k].delete(v);
+    return Object.entries(c).map(([k, s]) => ({ k, n: s.size })).filter(x => x.n).sort((a, b) => b.n - a.n);
+  }
+  // quante persone usano l'app installata o un browser (da info delle pagine aperte), rifatto al massimo una volta l'ora
   modi() {
     const ora = Date.now();
     if (this._modi && ora - this._modi.t < 3600e3) return this._modi.d;
-    const inizio = (g) => Date.parse(giornoRoma(ora - g * 864e5) + "T00:00:00+01:00");
-    const q = (da) => {
-      const c = {};
-      for (const r of this.sql.exec("SELECT v, fonte, info FROM log WHERE tipo='pagina' AND t >= ?", da)) {
-        let i = {}; try { i = JSON.parse(r.info || "{}"); } catch (e) {}
-        const k = String(i.app) === "1" || r.fonte === "App" ? "App installata" : (i.b || "Non indicato");
-        (c[k] = c[k] || new Set()).add(r.v);
-      }
-      // una persona conta una volta sola: se ha usato anche l'app, conta come app
-      const app = c["App installata"] || new Set();
-      for (const k in c) if (k !== "App installata") for (const v of app) c[k].delete(v);
-      return Object.entries(c).map(([k, s]) => ({ k, n: s.size })).filter(x => x.n).sort((a, b) => b.n - a.n);
-    };
+    const inizio = (g) => mezzanotte(giornoRoma(ora - g * 864e5));
+    const q = da => this.modiTra(da, ora + 864e5);
     const d = { oggi: q(inizio(0)), sett: q(inizio(6)), trenta: q(inizio(29)), appTot: this.sql.exec("SELECT COUNT(*) n, MIN(primo) dal FROM app").one() };
     this._modi = { t: ora, d };
     return d;
@@ -245,6 +250,115 @@ export class Diario extends DurableObject {
     q += " ORDER BY id DESC LIMIT ?"; a.push(n);
     const righe = this.sql.exec(q, ...a).toArray();
     return { righe, riep: this.riepilogo(), ora: Date.now() };
+  }
+  // ===== statistiche mese per mese =====
+  // statm: le azioni su ogni locandina divise per mese ("stat" e "vetrina" tengono solo il totale di sempre).
+  // mesi:  la fotografia di un mese finito, con quello che la pulizia del diario farebbe perdere (persone diverse, fonti, città,
+  //        ricerche, pagine, dispositivi). Tutto il resto (visite, azioni, ore, app, banner, notifiche) sta in tabelle che non si cancellano mai.
+  mesiTab() {
+    if (this._mt) return;
+    this.statTab();
+    this.sql.exec("CREATE TABLE IF NOT EXISTS statm(m TEXT, im TEXT, a TEXT, n INTEGER DEFAULT 0, PRIMARY KEY(m,im,a)) WITHOUT ROWID");
+    this.sql.exec("CREATE TABLE IF NOT EXISTS mesi(m TEXT PRIMARY KEY, j TEXT, t INTEGER)");
+    if (!this.sql.exec("SELECT 1 FROM meta WHERE k='statm_ok'").toArray().length) {
+      // il sito è nato a dicembre 2026 e i conteggi per mese partono nello stesso mese: i totali di adesso sono tutti di dicembre
+      const m = giornoRoma(Date.now()).slice(0, 7);
+      if (m === "2026-12") {
+        this.sql.exec("INSERT OR IGNORE INTO statm(m,im,a,n) SELECT ?, im, a, n FROM stat WHERE n > 0 AND a <> 'vt'", m);
+        this.sql.exec("INSERT OR IGNORE INTO statm(m,im,a,n) SELECT ?, im, 'vt', n FROM vetrina WHERE n > 0", m);
+      }
+      this.sql.exec("INSERT OR REPLACE INTO meta(k,v) VALUES('statm_ok', ?)", m);
+    }
+    this._mt = 1;
+  }
+  statMese(m, im, a) { this.sql.exec("INSERT INTO statm(m,im,a,n) VALUES(?,?,?,1) ON CONFLICT(m,im,a) DO UPDATE SET n=n+1", m, im, a); }
+  // persone diverse del mese, e in quanti giorni diversi sono venute (1, 2, 3…)
+  mesePresenze(g1, g2) {
+    const fedeli = this.sql.exec("SELECT x.c g, COUNT(*) n FROM (SELECT v, COUNT(*) c FROM vg WHERE g >= ? AND g <= ? GROUP BY v) x GROUP BY x.c ORDER BY x.c", g1, g2).toArray();
+    return { persone: fedeli.reduce((s, r) => s + r.n, 0), fedeli };
+  }
+  // la parte pesante di un mese: rilegge il diario
+  mesePieno(m) {
+    const [g1, g2] = estremi(m), da = mezzanotte(g1), a = mezzanotte(piuGiorni(g2, 1));
+    const righe = (q, ...b) => this.sql.exec(q, ...b).toArray(), uno = (q, ...b) => righe(q, ...b)[0] || {};
+    const cls = (campo, conta, altro, n) => righe("SELECT " + campo + " k, COUNT(" + conta + ") n FROM log WHERE t >= ? AND t < ? " + altro + " GROUP BY k ORDER BY n DESC, k LIMIT " + n, da, a);
+    const lt = uno("SELECT MIN(t) t FROM log").t;
+    return {
+      ...this.mesePresenze(g1, g2),
+      fonti: cls("fonte", "DISTINCT s", "AND fonte <> ''", 12),
+      citta: cls("citta", "DISTINCT v", "AND citta <> ''", 15),
+      ricerche: cls("lower(trim(cosa))", "*", "AND tipo = 'cerca'", 20),
+      zone: cls("cosa", "*", "AND tipo = 'zona' AND cosa NOT LIKE 'Tutte%'", 12),
+      pagine: cls("CASE WHEN instr(pag,'?') > 0 THEN substr(pag, 1, instr(pag,'?') - 1) ELSE pag END", "*", "AND tipo = 'pagina'", 15),
+      disp: cls("disp", "DISTINCT v", "AND disp <> ''", 8),
+      modi: this.modiTra(da, a),
+      // tempo passato sul sito: somma delle pause tra un'azione e l'altra della stessa visita (le pause oltre 5 minuti non contano)
+      attivo: Math.round((uno("SELECT SUM(MIN(d, 300000)) ms FROM (SELECT t - LAG(t) OVER (PARTITION BY s ORDER BY t) d FROM log WHERE t >= ? AND t < ? AND s <> '?') WHERE d > 0", da, a).ms || 0) / 1000),
+      // il diario copriva già tutto il mese? (falso solo se una parte era già stata cancellata)
+      intero: lt == null || lt <= da || giornoRoma(lt) <= (uno("SELECT MIN(g) g FROM giorni WHERE g >= ?", g1).g || g1),
+    };
+  }
+  // mette al sicuro i mesi finiti (una volta sola per mese)
+  mesiChiudi() {
+    this.mesiTab();
+    const ora = Date.now(), corrente = giornoRoma(ora).slice(0, 7);
+    if (this._chiusi === corrente) return;
+    const fatti = new Set(this.sql.exec("SELECT m FROM mesi").toArray().map(r => r.m));
+    for (const { m } of this.sql.exec("SELECT DISTINCT substr(g,1,7) m FROM giorni ORDER BY m").toArray())
+      if (m < corrente && !fatti.has(m)) this.sql.exec("INSERT OR IGNORE INTO mesi(m,j,t) VALUES(?,?,?)", m, JSON.stringify(this.mesePieno(m)), ora);
+    this._chiusi = corrente;
+  }
+  // tutto quello che serve alla sezione «Mesi» del pannello. Numeri di visite, azioni, locandine e app sempre freschi;
+  // la parte pesante del mese in corso si rifà al massimo una volta l'ora
+  mese(chiesto) {
+    this.mesiChiudi(); this.pushTabelle();
+    const ora = Date.now(), oggi = giornoRoma(ora), corrente = oggi.slice(0, 7);
+    const righe = (q, ...b) => this.sql.exec(q, ...b).toArray(), uno = (q, ...b) => righe(q, ...b)[0] || {};
+    const elenco = righe("SELECT substr(g,1,7) m, SUM(visite) visite, SUM(pagine) pagine, SUM(azioni) azioni, MIN(g) dal, MAX(g) al, COUNT(*) attivi FROM giorni WHERE g <= ? GROUP BY 1 ORDER BY 1", oggi);
+    if (!elenco.some(x => x.m === corrente)) elenco.push({ m: corrente, visite: 0, pagine: 0, azioni: 0, dal: oggi, al: oggi, attivi: 0 });
+    const m = elenco.some(x => x.m === chiesto) ? chiesto : corrente, inCorso = m === corrente;
+    const foto = {}; for (const r of righe("SELECT m, j FROM mesi")) { try { foto[r.m] = JSON.parse(r.j); } catch (e) {} }
+    if (!this._me || this._me.m !== corrente || ora - this._me.t > 3600e3) this._me = { m: corrente, t: ora, d: this.mesePieno(corrente) };
+    foto[corrente] = Object.assign({}, this._me.d, this.mesePresenze(...estremi(corrente)));
+    const nuove = Object.fromEntries(righe("SELECT substr(primo,1,7) m, COUNT(*) n FROM vis GROUP BY 1").map(r => [r.m, r.n]));
+    const app = Object.fromEntries(righe("SELECT substr(primo,1,7) m, COUNT(*) n FROM app GROUP BY 1").map(r => [r.m, r.n]));
+    for (const x of elenco) { x.persone = (foto[x.m] || {}).persone || 0; x.nuove = nuove[x.m] || 0; x.app = app[x.m] || 0; }
+    const [g1, g2] = estremi(m), fine = inCorso ? oggi : g2, da = mezzanotte(g1), a = mezzanotte(piuGiorni(g2, 1));
+    // il mese prima: per il mese in corso si confrontano gli stessi giorni (per esempio dall'1 al 12), per un mese finito il mese intero
+    const mp = piuGiorni(g1, -1).slice(0, 7), [p1, p2] = estremi(mp), pf = inCorso ? (p1.slice(0, 8) + oggi.slice(8) < p2 ? p1.slice(0, 8) + oggi.slice(8) : p2) : p2;
+    let prima = null;
+    if (elenco.some(x => x.m === mp)) {
+      const s = uno("SELECT COALESCE(SUM(visite),0) visite, COALESCE(SUM(pagine),0) pagine, COALESCE(SUM(azioni),0) azioni, MIN(g) dal FROM giorni WHERE g >= ? AND g <= ?", p1, pf);
+      prima = Object.assign(s, { m: mp, da: p1, a: pf, intero: pf === p2,
+        persone: pf === p2 ? (foto[mp] || {}).persone || 0 : uno("SELECT COUNT(DISTINCT v) n FROM vg WHERE g >= ? AND g <= ?", p1, pf).n || 0,
+        nuove: uno("SELECT COUNT(*) n FROM vis WHERE primo >= ? AND primo <= ?", p1, pf).n || 0,
+        app: uno("SELECT COUNT(*) n FROM app WHERE primo >= ? AND primo <= ?", p1, pf).n || 0,
+        tipi: righe("SELECT tipo, SUM(n) n FROM tg WHERE g >= ? AND g <= ? GROUP BY tipo", p1, pf) });
+    }
+    // quando vengono: 7 giorni (lunedì = 0) per 24 ore
+    const calore = Array.from({ length: 7 }, () => Array(24).fill(0)), ore = Array.from({ length: 24 }, (_, h) => ({ h, visite: 0, pagine: 0, azioni: 0 }));
+    for (const r of righe("SELECT g, h, visite, pagine, azioni FROM ore WHERE g >= ? AND g <= ?", g1, g2)) { calore[gSett(r.g)][r.h] += r.visite; const o = ore[r.h]; o.visite += r.visite; o.pagine += r.pagine; o.azioni += r.azioni; }
+    const loc = {}; for (const r of righe("SELECT im, a, n FROM statm WHERE m = ?", m)) (loc[r.im] ||= {})[r.a] = r.n;
+    const f = foto[m] || {};
+    return {
+      m, oggi, inCorso, da: g1, a: g2, fine, mesi: elenco, prima,
+      tot: elenco.find(x => x.m === m),
+      giorni: righe("SELECT g, visite, persone, pagine, azioni FROM giorni WHERE g >= ? AND g <= ? ORDER BY g", g1, g2),
+      appGiorni: righe("SELECT primo g, COUNT(*) n FROM app WHERE primo >= ? AND primo <= ? GROUP BY primo ORDER BY primo", g1, g2),
+      ore, calore,
+      tipi: righe("SELECT tipo, SUM(n) n FROM tg WHERE g >= ? AND g <= ? GROUP BY tipo ORDER BY n DESC", g1, g2),
+      loc,
+      persone: { fedeli: f.fedeli || [], attivo: f.attivo || 0, intero: f.intero !== false },
+      fonti: f.fonti || [], citta: f.citta || [], ricerche: f.ricerche || [], zone: f.zone || [], pagine: f.pagine || [], disp: f.disp || [], modi: f.modi || [],
+      ev: righe("SELECT k, SUM(n) n FROM ev WHERE g >= ? AND g <= ? GROUP BY k ORDER BY n DESC", g1, g2),
+      push: {
+        nuovi: uno("SELECT COUNT(*) n FROM push WHERE creato >= ? AND creato < ?", da, a).n || 0,
+        tolti: uno("SELECT COUNT(*) n FROM pushvia WHERE t >= ? AND t < ?", da, a).n || 0,
+        invii: righe("SELECT id, t, tipo, titolo, dest, ok, ko, viste, aperte FROM pushinv WHERE tipo <> 'prova' AND t >= ? AND t < ? ORDER BY id DESC LIMIT 60", da, a),
+      },
+      banner: righe("SELECT s, sp, SUM(v) v, SUM(c) c FROM banner WHERE g >= ? AND g <= ? GROUP BY s, sp ORDER BY v DESC", g1, g2),
+      agg: inCorso ? this._me.t : ora, ora,
+    };
   }
   // ===== notifiche push =====
   pushTabelle() {
@@ -391,11 +505,11 @@ export class Diario extends DurableObject {
       nuovi30: uno("SELECT COUNT(*) n FROM vis WHERE primo >= ?", g30).n || 0,
       nuoviOggi: uno("SELECT COUNT(*) n FROM vis WHERE primo >= ?", oggi).n || 0,
       // da dove arrivano oggi (solo il nome della fonte e quante visite)
-      fonti: this.sql.exec("SELECT fonte, COUNT(DISTINCT s) n FROM log WHERE t > ? AND fonte <> '' GROUP BY fonte ORDER BY n DESC LIMIT 5", Date.parse(oggi + "T00:00:00+01:00")).toArray(),
+      fonti: this.sql.exec("SELECT fonte, COUNT(DISTINCT s) n FROM log WHERE t > ? AND fonte <> '' GROUP BY fonte ORDER BY n DESC LIMIT 5", mezzanotte(oggi)).toArray(),
       // in più per il widget: azioni di oggi per tipo, visite per ora, locandine più aperte oggi (solo il titolo pubblico), banner
       tipiOggi: Object.fromEntries(this.sql.exec("SELECT tipo, n FROM tg WHERE g=?", oggi).toArray().map(r => [r.tipo, r.n])),
       ore: this.sql.exec("SELECT h, visite FROM ore WHERE g=? ORDER BY h", oggi).toArray(),
-      top: this.sql.exec("SELECT cosa, COUNT(*) n FROM log WHERE t > ? AND tipo='locandina' AND cosa <> '' GROUP BY cosa ORDER BY n DESC LIMIT 5", Date.parse(oggi + "T00:00:00+01:00")).toArray(),
+      top: this.sql.exec("SELECT cosa, COUNT(*) n FROM log WHERE t > ? AND tipo='locandina' AND cosa <> '' GROUP BY cosa ORDER BY n DESC LIMIT 5", mezzanotte(oggi)).toArray(),
       banner: uno("SELECT COALESCE(SUM(v),0) v, COALESCE(SUM(c),0) c FROM banner WHERE g=?", oggi),
       t: ora,
     };
@@ -405,7 +519,7 @@ export class Diario extends DurableObject {
   async pushStat() {
     this.pushTabelle();
     const ora = Date.now(), uno = (q, ...b) => this.sql.exec(q, ...b).one(), oggi = giornoRoma(ora), g7 = giornoRoma(ora - 6 * 864e5), g30 = giornoRoma(ora - 29 * 864e5);
-    const inizio = g => Date.parse(g + "T00:00:00+01:00");
+    const inizio = mezzanotte;
     const conta = (k, da) => uno("SELECT COALESCE(SUM(n),0) n FROM ev WHERE k=? AND g>=?", k, da).n;
     const voce = k => ({ oggi: conta(k, oggi), sett: conta(k, g7), trenta: conta(k, g30), tot: conta(k, "0000"), persone: uno("SELECT COUNT(*) n FROM evp WHERE k=?", k).n });
     const voci = {}; for (const r of this.sql.exec("SELECT DISTINCT k FROM ev").toArray()) voci[r.k] = voce(r.k);
@@ -474,6 +588,12 @@ export async function leggiDiario(env, url) {
   const p = new URL(url).searchParams;
   const st = env.DIARIO.get(env.DIARIO.idFromName("sito"));
   return st.leggi({ dopo: +p.get("dopo") || 0, prima: +p.get("prima") || 0, n: +p.get("n") || 200, tipo: (p.get("tipo") || "").slice(0, 20) });
+}
+
+// statistiche di un mese (AAAA-MM; vuoto = mese in corso) per la sezione «Mesi» del pannello
+export async function leggiMese(env, m) {
+  if (!env.DIARIO) return { manca: true };
+  return env.DIARIO.get(env.DIARIO.idFromName("sito")).mese(/^\d{4}-(0[1-9]|1[0-2])$/.test(m || "") ? m : "");
 }
 
 // biglietto per il collegamento in diretta del pannello: valido 2 minuti, firmato con la password del pannello
