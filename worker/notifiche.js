@@ -2,6 +2,7 @@
 // Dal sito:  GET /api/push/chiave · POST /api/push/iscrivi {sub, v, app, disp} · POST /api/push/togli {ep}
 //            POST /api/push/evento {n, tipo: "vista"|"aperta", ep} (lo manda il service worker)
 // Dal pannello (con la password): GET /api/admin/push (numeri) · POST /api/admin/push {azione: "invia"|"prova"|"auto"|"anteprima"|"iscrivi"}
+//            e per gli avvisi a chi gestisce il sito: "avvisi" (accende questo telefono) · "avvisiVia" · "avvisiProva"
 import { autorizzato } from "./admin.js";
 import { eventiWeekend, eventiOggi } from "./dinamiche.js";
 
@@ -13,10 +14,25 @@ const b64ok = (s, a, b) => typeof s === "string" && /^[\w-]+$/.test(s) && s.leng
 const disp = ua => /iPad/.test(ua) ? "iPad" : /iPhone/.test(ua) ? "iPhone" : /Android/.test(ua) ? "Android" : /Macintosh/.test(ua) ? "Mac" : /Windows/.test(ua) ? "Windows" : "Altro";
 async function corpo(request) { try { return JSON.parse((await request.text()).slice(0, 5000)); } catch { return null; } }
 
+// dati dell'iscrizione come li dà il browser, controllati (null = non validi)
+const iscrizione = q => { const s = q && q.sub, k = s && s.keys; return s && epOk(s.endpoint) && k && b64ok(k.p256dh, 80, 100) && b64ok(k.auth, 16, 30) ? { ep: s.endpoint, p256dh: k.p256dh, auth: k.auth } : null; };
 async function iscrivi(env, q, ua, adm) {
-  const s = q && q.sub, k = s && s.keys;
-  if (!s || !epOk(s.endpoint) || !k || !b64ok(k.p256dh, 80, 100) || !b64ok(k.auth, 16, 30)) return j({ errore: "Iscrizione non valida" }, 400);
-  return j(await dobj(env).pushIscrivi({ ep: s.endpoint, p256dh: k.p256dh, auth: k.auth, v: T(q.v, 40), disp: disp(ua), app: !!q.app, adm }));
+  const s = iscrizione(q); if (!s) return j({ errore: "Iscrizione non valida" }, 400);
+  return j(await dobj(env).pushIscrivi({ ...s, v: T(q.v, 40), disp: disp(ua), app: !!q.app, adm }));
+}
+
+// ===== avviso a chi gestisce il sito: un organizzatore ha appena inviato un evento da approvare =====
+const dataIt = (g, o) => new Date(g + "T12:00:00Z").toLocaleDateString("it-IT", { timeZone: "Europe/Rome", day: "numeric", month: "long", ...o });
+export async function avvisaProposta(env, ev) {
+  if (!env.DIARIO) return;
+  // quante ne aspettano in tutto, questa compresa: serve al testo e al numero sull'icona del pannello
+  const K = new Set(["p:" + ev.id]);
+  try { let cursor; do { const r = await env.SERATE.list({ prefix: "p:", cursor }); for (const k of r.keys) K.add(k.name); cursor = r.list_complete ? null : r.cursor; } while (cursor); } catch (e) {}
+  const nome = ev.n.length > 90 ? ev.n.slice(0, 88).trim() + "…" : ev.n;
+  const quando = ev.e ? "dal " + dataIt(ev.s) + " al " + dataIt(ev.e) : dataIt(ev.s, { weekday: "long" });
+  await dobj(env).admManda({ k: "prop-" + ev.id, corpo: {
+    t: "📥 Nuovo evento da approvare", b: nome + "\n" + ev.z + ", " + quando + (K.size > 1 ? " · in attesa ce ne sono " + K.size : ""),
+    u: "/admin?vai=prop&p=" + ev.id, g: "prop-" + ev.id, n: K.size } });
 }
 
 // testo della notifica automatica del weekend
@@ -87,6 +103,15 @@ export async function pushApi(request, env, p) {
     }
     const q = await corpo(request) || {};
     if (q.azione === "iscrivi") return iscrivi(env, q, ua, true);
+    if (q.azione === "avvisi") {
+      const s = iscrizione(q); if (!s) return j({ errore: "Iscrizione non valida" }, 400);
+      return j(await o.admIscrivi({ ...s, disp: disp(ua), app: !!q.app, auto: !!q.auto, rifatta: !!q.rifatta, era: /^[0-9a-f]{24}$/.test(q.era || "") ? q.era : "" }));
+    }
+    if (q.azione === "avvisiVia") return j(await o.admVia(q.id));
+    if (q.azione === "avvisiProva") {
+      const r = await o.admManda({ uno: T(q.id, 80), k: "prova-" + Date.now().toString(36), corpo: { t: q.primo ? "🔔 Avvisi accesi" : "🔔 Prova degli avvisi", b: q.primo ? "Da adesso ti scrivo qui appena arriva un evento da approvare. Tocca per aprire le Proposte." : "Funziona: gli avvisi del pannello arrivano qui. Tocca per aprire le Proposte.", u: "/admin?vai=prop", g: "prova" } });
+      return j(r.ok ? r : { ok: false, errore: "Questo dispositivo non riceve più gli avvisi: riaccendili." });
+    }
     if (q.azione === "provaSi") return j(await o.pushProva(q.id, !!q.on));
     if (q.azione === "rimuovi") return j(await o.pushRimuovi(q.id));
     if (q.azione === "pref" && ["rep", "home", "repo"].includes(q.k) && env.SERATE) {

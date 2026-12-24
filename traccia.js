@@ -1,6 +1,11 @@
 /* Serate Irpinia: diario anonimo delle azioni sul sito, mostrato in diretta nel pannello admin.
    Nessun dato personale: un codice a caso per il visitatore, la pagina e cosa viene premuto. */
 (function () {
+  // tocco su una notifica con il sito già aperto, su qualsiasi pagina: il service worker (sw.js) dice dove andare
+  if ("serviceWorker" in navigator && !window.siVai && !/^\/admin/.test(location.pathname)) {
+    window.siVai = 1;
+    navigator.serviceWorker.addEventListener("message", function (m) { var d = m.data || {}; if (d.tipo === "vai" && typeof d.u === "string" && d.u.indexOf(location.origin + "/") === 0) location.assign(d.u); });
+  }
   if (window.siLog || /^\/admin/.test(location.pathname) || navigator.webdriver && !/[?&]prova/.test(location.search)) return;
   var rnd = function () { return Math.random().toString(36).slice(2, 10) + Date.now().toString(36); };
   var V, S, F;

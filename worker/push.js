@@ -46,12 +46,13 @@ export async function vapid(endpoint, chiavi) {
 }
 
 // invia una notifica a un iscritto. Ritorna {ok, via} (via = l'iscrizione non vale più e va tolta)
-export async function invia(sub, dati, chiavi) {
+// opz: ttl = per quanti secondi il servizio la conserva se il telefono è spento, urgenza = "normal" o "high" (subito, anche con il telefono in risparmio)
+export async function invia(sub, dati, chiavi, opz = {}) {
   try {
     const corpo = await cifra(JSON.stringify(dati), sub.p256dh, sub.auth);
     const r = await fetch(sub.ep, {
       method: "POST",
-      headers: { Authorization: await vapid(sub.ep, chiavi), TTL: "86400", Urgency: "normal", "Content-Encoding": "aes128gcm", "Content-Type": "application/octet-stream" },
+      headers: { Authorization: await vapid(sub.ep, chiavi), TTL: String(opz.ttl || 86400), Urgency: opz.urgenza || "normal", "Content-Encoding": "aes128gcm", "Content-Type": "application/octet-stream" },
       body: corpo,
     });
     if (r.status >= 300) console.log("push rifiutata", r.status, new URL(sub.ep).host, (await r.text().catch(() => "")).slice(0, 200));

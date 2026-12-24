@@ -118,10 +118,11 @@ function rev(p,o){
 }
 function scheda(p0){
   let p=p0;if(!String(p.x||"").trim())p=Object.assign({},p,{x:descrBase(p)});
-  return rev(p,{src:"/api/locandina/"+encodeURIComponent(p.id),mini:p.mini?"/api/locandina/"+encodeURIComponent(p.id)+"?min=1":"",si:"Approva",no:"Rifiuta",
+  const d=rev(p,{src:"/api/locandina/"+encodeURIComponent(p.id),mini:p.mini?"/api/locandina/"+encodeURIComponent(p.id)+"?min=1":"",si:"Approva",no:"Rifiuta",
     info:'📥 Inviato da <b>'+esc(p.contatto)+'</b> · '+esc(new Date(p.creato).toLocaleString("it-IT",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})),
     corpoSi:ev=>({azione:"approva",id:p.id,evento:ev}),corpoNo:{azione:"rifiuta",id:p.id},conferma:"Rifiutare e cancellare “"+p.n+"”?",
-    tolta:()=>{PROPL=PROPL.filter(x=>x.id!==p0.id);NPROP=PROPL.length;propSegna();},dopoNo:()=>toast("Proposta rifiutata")});
+    tolta:()=>{PROPL=PROPL.filter(x=>x.id!==p0.id);NPROP=PROPL.length;propSegna();avvChiudi(p0.id);},dopoNo:()=>toast("Proposta rifiutata")});
+  d.dataset.id=p0.id;return d;
 }
 function schedaC(p){
   return rev(p,{src:"/locandine/"+encodeURIComponent(p.im)+".webp",mini:"/locandine/min/"+encodeURIComponent(p.im)+".webp",si:"Accetta",no:"Scarta",
@@ -234,7 +235,7 @@ function titolo(){
 function badge(){
   const p=NPROP+NCAND,r=repDaInviare(),n=ricNovita(),m=v=>v>99?"99+":v||"";
   [["bdp",p],["bbdp",p],["bdrep",r],["sbdrep",r],["bdr",n],["sbdr",n],["bbdrep",r||n]].forEach(([i,v])=>$(i).textContent=m(v));$("bbdrep").classList.toggle("v",!r);
-  document.title=(NPROP?"("+NPROP+") ":"")+"Serate Irpinia: pannello";titolo();
+  document.title=(NPROP?"("+NPROP+") ":"")+"Serate Irpinia: pannello";titolo();avvNumero();
 }
 $("tabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{if(b.dataset.t==="eventi"&&GIORNO!==null){GIORNO=null;rifai("eventi");}vai(b.dataset.t);});
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-vai]");if(!b||b.closest(".home.ed"))return;e.preventDefault();if(b.dataset.g!=null){GIORNO=+b.dataset.g;SPORCO.add("eventi");}vai(b.dataset.vai);});
@@ -374,8 +375,8 @@ setInterval(()=>{
 document.addEventListener("visibilitychange",()=>{if(document.hidden||$("app").hidden||giornoNuovo())return;if(ULT&&Date.now()-ULT>15e3)vivo();diario();wsConnetti();});
 $("live").onclick=()=>toast($("live").classList.contains("off")?"⚠️ "+$("livet").textContent:"🟢 Collegato: quello che succede sul sito arriva qui da solo");
 /* avvisi in cima alla Home; B=[[pulsante, cosa fa, secondario]] */
-function avviso(id,html,B){const v=$("novita").querySelector('[data-n="'+id+'"]');if(v)v.remove();if(!html)return;const d=document.createElement("div");d.className="avv";d.dataset.n=id;d.innerHTML='<p>'+html+'</p>';
-  (B||[]).concat([["✕",null]]).forEach(([t,f,o])=>{const b=document.createElement("button");b.type="button";b.className=t==="✕"?"x":"btn p"+(o?" o":"");b.textContent=t;if(t==="✕")b.setAttribute("aria-label","Chiudi");b.onclick=()=>{d.remove();f&&f();};d.appendChild(b);});$("novita").appendChild(d);}
+function avviso(id,html,B,chiuso){const v=$("novita").querySelector('[data-n="'+id+'"]');if(v)v.remove();if(!html)return;const d=document.createElement("div");d.className="avv";d.dataset.n=id;d.innerHTML='<p>'+html+'</p>';
+  (B||[]).concat([["✕",chiuso]]).forEach(([t,f,o])=>{const b=document.createElement("button");b.type="button";b.className=t==="✕"?"x":"btn p"+(o?" o":"");b.textContent=t;if(t==="✕")b.setAttribute("aria-label","Chiudi");b.onclick=()=>{d.remove();f&&f();};d.appendChild(b);});$("novita").appendChild(d);}
 /* cosa è successo mentre il pannello era chiuso su questo dispositivo */
 function mentreVia(){
   let P=null;const t=+localStorage.getItem("si_snapt")||0;try{P=JSON.parse(localStorage.getItem("si_snap")||"null");}catch(_){}
@@ -912,8 +913,8 @@ async function entra(){
   catch(e){const rete=!e.status;$("lerr").textContent=rete?"Non riesco a collegarmi: controlla la connessione. Riprovo da solo tra poco.":e.message;$("app").hidden=true;$("login").hidden=false;dentro(false);
     if(rete&&PW)RITENTA=setTimeout(()=>{if($("app").hidden)entra();},5000);return;}
   localStorage.setItem("si_admin",PW);$("login").hidden=true;$("app").hidden=false;dentro(false);ULT=Date.now();mentreVia();
-  const t=localStorage.getItem("si_tab");vai(DIS[t]?t:"home");
-  ntCarica();diario().then(wsConnetti);
+  const t=localStorage.getItem("si_tab");vai(DIS[t]?t:"home");propMostra();
+  ntCarica();avvSveglia();diario().then(wsConnetti);
 }
 $("accTutti").onclick=async()=>{if(!confirm("Pubblicare tutti i "+NCAND+" eventi trovati dalla ricerca?"))return;const b=$("accTutti"),L=CANDL.slice();b.disabled=true;let ok=0;
   for(const p of L){b.textContent="Pubblico "+(ok+1)+" di "+L.length+"…";try{await schedaC(p)._accetta();ok++;}catch(_){}}
@@ -921,7 +922,7 @@ $("accTutti").onclick=async()=>{if(!confirm("Pubblicare tutti i "+NCAND+" eventi
 $("esci2").onclick=()=>{$("sheet").classList.remove("on");$("esci").click();};
 $("lb").onclick=()=>$("lb").close();
 $("login").onsubmit=async e=>{e.preventDefault();PW=$("pw").value;const b=e.target.querySelector(".btn");b.disabled=true;await entra();b.disabled=false;};
-$("esci").onclick=()=>{if(!confirm("Uscire dal pannello su questo dispositivo? Per rientrare serve la password."))return;if(fsOn())fsToggle();localStorage.removeItem("si_admin");PW="";$("pw").value="";$("app").hidden=true;$("login").hidden=false;if(WS)WS.close();};
+$("esci").onclick=async()=>{const av=AVV==="on";if(!confirm("Uscire dal pannello su questo dispositivo? Per rientrare serve la password."+(av?" Qui si spengono anche gli avvisi degli eventi da approvare.":"")))return;if(av){await avvSpegni(AVID).catch(avvStacca);avvSegna("");localStorage.removeItem("si_avvno");}if("clearAppBadge" in navigator)navigator.clearAppBadge().catch(()=>{});if(fsOn())fsToggle();localStorage.removeItem("si_admin");PW="";$("pw").value="";$("app").hidden=true;$("login").hidden=false;if(WS)WS.close();};
 
 /* ===== DIARIO in diretta: ogni azione delle persone sul sito ===== */
 let DOK=null,DR=[],DMAX=0,DF="tutto",DCHI="",DRI=null,DPOLL=false,FMAX=0,FK="",FN=60;
@@ -1101,7 +1102,7 @@ function prefUnisci(P){if(PREFOK||!P)return;PREFOK=true;
   try{if(P.repo&&!localStorage.getItem("si_repo")){localStorage.setItem("si_repo",P.repo);$("repo").value=P.repo;rifai("rep");}}catch(_){}
   try{const KH="si_home_layout";if(P.home&&!localStorage.getItem(KH)){localStorage.setItem(KH,JSON.stringify(P.home));homeRileggi();}
     else if(!P.home&&localStorage.getItem(KH))prefSalva("home",JSON.parse(localStorage.getItem(KH)));}catch(_){}}
-async function ntCarica(){try{const o=await ntApi();prefUnisci(o.prefs);NT=o.stat;NTW=o.weekend;NTANT=o.anteprime||{};if(SEZ==="noti")ntRender();else SPORCO.add("noti");if(SEZ==="home")oggiRender();else SPORCO.add("home");titolo();}catch(e){}}
+async function ntCarica(){try{const o=await ntApi();prefUnisci(o.prefs);NT=o.stat;NTW=o.weekend;NTANT=o.anteprime||{};if(SEZ==="noti")ntRender();else SPORCO.add("noti");if(SEZ==="home")oggiRender();else SPORCO.add("home");avvRender();titolo();}catch(e){}}
 const ntPiu=()=>presto("nt",ntCarica,1200);
 const ntV=k=>(NT&&NT.voci&&NT.voci[k])||{oggi:0,sett:0,trenta:0,tot:0,persone:0};
 const ntQ=t=>new Date(t).toLocaleString("it-IT",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
@@ -1149,14 +1150,15 @@ function ntRender(){
   ntPrev();
 }
 /* telefoni di prova: ci finiscono solo quelli scelti da te */
+let NTMT="";
 function ntProve(){
-  const S=NT,R=u=>{const ok=u.stato>=200&&u.stato<300;return '<div class="ntu" data-id="'+esc(u.id)+'"><span>'+(u.app?'📱 App del sito':'🌐 Pannello o browser')+' · '+esc(u.disp||"?")+'<small>Notifiche attivate il '+ntQ(u.creato)+'<br>'+(u.st_t?(ok?'✅ Ultima notifica consegnata il ':'⚠️ Ultima notifica non consegnata (errore '+esc(u.stato)+') il ')+ntQ(u.st_t):'Nessuna notifica ancora')+'</small></span><div class="bt2">'
-    +(u.adm?'<button type="button" class="btn p" data-a="una">Manda una prova</button><button type="button" class="btn o p" data-a="no">Togli dalle prove</button>':'<button type="button" class="btn o p" data-a="si">Usa per le prove</button><button type="button" class="btn o p" data-a="una">Manda una prova</button><button type="button" class="btn r p" data-a="via" title="Sparisce da questo elenco, ma resta iscritto alle notifiche">Nascondi</button>')+'</div></div>';};
+  const S=NT,R=u=>'<div class="ntu" data-id="'+esc(u.id)+'"><span>'+(u.app?'📱 App del sito':'🌐 Pannello o browser')+' · '+esc(u.disp||"?")+'<small>Notifiche attivate il '+ntQ(u.creato)+'<br>'+(avvEsito(u)||'Nessuna notifica ancora')+'</small></span><div class="bt2">'
+    +(u.adm?'<button type="button" class="btn p" data-a="una">Manda una prova</button><button type="button" class="btn o p" data-a="no">Togli dalle prove</button>':'<button type="button" class="btn o p" data-a="si">Usa per le prove</button><button type="button" class="btn o p" data-a="una">Manda una prova</button><button type="button" class="btn r p" data-a="via" title="Sparisce da questo elenco, ma resta iscritto alle notifiche">Nascondi</button>')+'</div></div>';
   const ap=$("ntprvb").querySelector("details[open]");
   $("ntprvb").innerHTML='<p class="leg">Le prove arrivano <b>solo</b> ai telefoni che scegli tu qui. Toglierli dalle prove non li cancella: restano iscritti e ricevono le notifiche per tutti.</p><div class="ntul">'+((S.ultimi||[]).map(R).join("")||'<p class="vuoto">Nessun telefono di prova.</p>')+'</div>'
-    +'<div class="ntb"><button type="button" class="btn o" id="ntme">'+ic("noti")+'Usa questo dispositivo per le prove</button></div><p class="leg" id="ntmel" role="status" style="margin-top:8px"></p>'
+    +'<div class="ntb"><button type="button" class="btn o" id="ntme">'+ic("noti")+'Usa questo dispositivo per le prove</button></div><p class="leg" id="ntmel" role="status" style="margin-top:8px">'+esc(NTMT)+'</p>'
     +((S.recenti||[]).length?'<details class="ntrec"'+(ap?" open":"")+'><summary>Scegli tra gli ultimi iscritti ('+S.recenti.length+')</summary><p class="leg" style="margin-top:8px">Sono persone normali iscritte alle notifiche: diventano di prova solo se premi «Usa per le prove».</p><div class="ntul">'+S.recenti.map(R).join("")+'</div></details>':'')
-    +'<details class="aiuto" style="margin:12px 0 0"><summary>Perché toccando la prova si apre il pannello?</summary><p>La notifica si apre nell’app da cui l’hai attivata. Per provarla come i tuoi utenti: apri l’app <b>Serate Irpinia</b> dalla schermata Home, attiva lì le notifiche, poi qui apri «Scegli tra gli ultimi iscritti» e premi «Usa per le prove» sulla riga «App del sito».</p></details>';
+    +'<details class="aiuto" style="margin:12px 0 0"><summary>Come la provo come la vedono le persone?</summary><p>Una notifica si apre nell’app da cui è stata attivata: se la attivi da qui, arriva all’app del pannello. Per provarla come i tuoi utenti: apri l’app <b>Serate Irpinia</b> dalla schermata Home, attiva lì le notifiche, poi qui apri «Scegli tra gli ultimi iscritti» e premi «Usa per le prove» sulla riga «App del sito».</p></details>';
   $("ntme").onclick=ntMe;
 }
 $("ntprvb").onclick=async ev=>{const b=ev.target.closest("[data-a]"),r=b&&b.closest("[data-id]");if(!r)return;const id=r.dataset.id,a=b.dataset.a;
@@ -1193,18 +1195,14 @@ async function ntManda(prova){
   catch(e){$("ntmsg").textContent="⚠️ "+e.message;}
 }
 async function ntMe(){
-  const l=$("ntmel");
+  const dici=t=>{NTMT=t;$("ntmel").textContent=t;};
   try{
-    if(!("serviceWorker" in navigator)||!("PushManager" in window)){l.textContent=/iPhone|iPad/.test(navigator.userAgent)?"Su iPhone apri il pannello dall’icona sulla schermata Home (Condividi › Aggiungi alla schermata Home), poi riprova da lì.":"Questo browser non supporta le notifiche.";return;}
-    const p=await Notification.requestPermission();if(p!=="granted"){l.textContent="Notifiche non permesse: riattivale dalle impostazioni del telefono.";return;}
-    const reg=await navigator.serviceWorker.register("/sw.js",{scope:"/"});await navigator.serviceWorker.ready;
-    let sub=await reg.pushManager.getSubscription();
-    const k=(await (await fetch("/api/push/chiave",{cache:"no-store"})).json()).k,r=atob(k.replace(/-/g,"+").replace(/_/g,"/")+"===".slice((k.length+3)%4)),u=new Uint8Array([...r].map(c=>c.charCodeAt(0)));
-    if(sub){const v=sub.options&&sub.options.applicationServerKey?new Uint8Array(sub.options.applicationServerKey):null;if(!v||v.length!==u.length||v.some((x,i)=>x!==u[i])){try{await sub.unsubscribe();}catch(e){}sub=null;}}
-    if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u});
-    await ntApi({azione:"iscrivi",sub:sub.toJSON(),app:matchMedia("(display-mode: standalone)").matches||navigator.standalone?1:0});
-    l.textContent="✅ Fatto: questo telefono riceve le prove. Premi «Prova solo sul mio telefono».";ntCarica();
-  }catch(e){l.textContent="⚠️ Non è stato possibile: "+(e.message||e);}
+    if(!("serviceWorker" in navigator)||!("PushManager" in window)){dici(/iPhone|iPad/.test(navigator.userAgent)?"Su iPhone apri il pannello dall’icona sulla schermata Home (Condividi › Aggiungi alla schermata Home), poi riprova da lì.":"Questo browser non supporta le notifiche.");return;}
+    const p=await Notification.requestPermission();if(p!=="granted"){dici("Notifiche non permesse: riattivale dalle impostazioni del telefono.");return;}
+    const sub=await pushIscrivi("/sw.js","/");
+    await ntApi({azione:"iscrivi",sub:sub.toJSON(),app:inApp()?1:0});
+    dici("✅ Fatto: "+QUESTO+" riceve le prove. Premi «Prova solo sul mio telefono».");ntCarica();
+  }catch(e){dici("⚠️ Non è stato possibile: "+(e.message||e));}
 }
 (function(){
   for(let h=8;h<=22;h++)$("ntfora").insertAdjacentHTML("beforeend",'<option value="'+h+'">'+h+':00</option>');
@@ -1224,6 +1222,116 @@ async function ntMe(){
   $("ntsh").onclick=()=>{if(navigator.share)navigator.share({title:"Serate Irpinia",text:"Scarica l’app di Serate Irpinia 🎉 Tutte le serate dell’Irpinia, con le notifiche del weekend.",url:"https://serateirpinia.it/app"}).catch(()=>{});else window.open($("ntwa").href,"_blank");};
 })();
 $("ntvai").onclick=e=>{const b=e.target.closest("[data-v]");if(b)$(b.dataset.v).scrollIntoView({behavior:"smooth",block:"start"});};
+
+/* ===== AVVISI PER CHI GESTISCE IL SITO: una notifica su questo dispositivo appena arriva un evento da approvare =====
+   Elenco a parte da quello del pubblico (worker/diario.js, pushadm) e service worker a parte (admin-sw.js).
+   AVV: "on" accesi qui · "off" si possono accendere · "no" bloccati dal telefono · "app" serve l'app (iPhone aperto dal browser)
+        · "ios" iPhone da aggiornare · "mai" browser che non può */
+let AVV="",AVID=localStorage.getItem("si_avvid")||"",PROPVAI="",AVCHIEDE=false;
+const inApp=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+const IPAD=/iPad/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1),IOS=IPAD||/iPhone|iPod/.test(navigator.userAgent);
+const QUESTO=IPAD?"questo iPad":IOS?"questo iPhone":/Android/.test(navigator.userAgent)?"questo telefono":"questo computer";
+/* iscrizione di questo dispositivo, sempre con la chiave attuale del sito; nuova = butta via quella di prima */
+async function pushIscrivi(js,scope,nuova){
+  const reg=await navigator.serviceWorker.register(js,{scope}),w=reg.active?null:reg.installing||reg.waiting;
+  if(w&&w.state!=="activated")await new Promise((si,no)=>{const t=setTimeout(()=>no(new Error("il dispositivo non risponde, riprova")),12000);
+    w.addEventListener("statechange",()=>{if(w.state==="activated"){clearTimeout(t);si();}else if(w.state==="redundant"){clearTimeout(t);no(new Error("installazione non riuscita, riprova"));}});});
+  const k=(await (await fetch("/api/push/chiave",{cache:"no-store"})).json()).k,r=atob(k.replace(/-/g,"+").replace(/_/g,"/")+"===".slice((k.length+3)%4)),u=new Uint8Array([...r].map(c=>c.charCodeAt(0)));
+  let s=await reg.pushManager.getSubscription();
+  if(s){const v=s.options&&s.options.applicationServerKey?new Uint8Array(s.options.applicationServerKey):null;if(nuova||!v||v.length!==u.length||v.some((x,i)=>x!==u[i])){try{await s.unsubscribe();}catch(_){}s=null;}}
+  return s||reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u});
+}
+function avvLeggi(){
+  if(!("serviceWorker" in navigator&&"PushManager" in window&&"Notification" in window))return IOS?(inApp()?"ios":"app"):"mai";
+  return Notification.permission==="denied"?"no":Notification.permission==="granted"&&localStorage.getItem("si_avvisi")==="1"?"on":"off";
+}
+const avvReg=async()=>{const r=await navigator.serviceWorker.getRegistration("/admin");return r&&/\/admin$/.test(r.scope)?r:null;};
+async function avvManda(auto,rifatta){
+  const s=await pushIscrivi("/admin-sw.js","/admin",rifatta);
+  return ntApi({azione:"avvisi",sub:s.toJSON(),app:inApp()?1:0,era:AVID,auto:auto?1:0,rifatta:rifatta?1:0});
+}
+function avvSegna(id){if(id){localStorage.setItem("si_avvisi","1");localStorage.setItem("si_avvid",AVID=id);AVV="on";}else{localStorage.removeItem("si_avvisi");AVV=avvLeggi();}}
+async function avvStacca(){try{const r=await avvReg(),s=r&&await r.pushManager.getSubscription();if(s)await s.unsubscribe();}catch(_){}}
+/* premuto «Attiva gli avvisi»: chiede il permesso, iscrive il dispositivo e manda subito una prova */
+async function avvAttiva(){
+  AVV=avvLeggi();if(AVV!=="off"&&AVV!=="on")return avvRender();if(AVCHIEDE)return;AVCHIEDE=true;avvRender();
+  // su qualche telefono la domanda non compare: dopo un po' spiega dove accenderla, ma continua ad aspettare la risposta
+  const t=setTimeout(()=>{AVCHIEDE=false;avvRender();toast("Il telefono non te lo chiede? "+(IOS?"Apri Impostazioni › Notifiche › SI Pannello e accendi «Consenti notifiche», poi torna qui.":"Tocca l’icona accanto all’indirizzo › Notifiche › Consenti, poi torna qui."),null,12000);},9000);
+  try{
+    const p=Notification.permission==="granted"?"granted":await Notification.requestPermission();clearTimeout(t);
+    if(p==="granted"){const o=await avvManda();avvSegna(o.id);avvRender();
+      const q=await ntApi({azione:"avvisiProva",id:AVID,primo:1}).catch(()=>({}));toast(q.ok?"🔔 Avvisi accesi: tra pochi secondi ti arriva una notifica di conferma":"🔔 Avvisi accesi",null,6000);setTimeout(ntCarica,4000);}
+    else{if(p==="denied")localStorage.setItem("si_avvisi","1");AVV=avvLeggi();if(p!=="denied")toast("Non hai ancora scelto: premi di nuovo e poi «Consenti».",null,6000);}
+  }catch(e){clearTimeout(t);AVV=avvLeggi();toast("⚠️ Avvisi non accesi: "+(e.message||e),null,8000);}
+  AVCHIEDE=false;avvRender();avvHome(true);
+}
+async function avvSpegni(id){
+  await ntApi({azione:"avvisiVia",id});if(NT&&NT.avvisi)NT.avvisi=NT.avvisi.filter(x=>x.id!==id);
+  if(id===AVID){localStorage.setItem("si_avvno","1");await avvStacca();avvSegna("");}
+  avvRender();
+}
+/* a ogni apertura del pannello il dispositivo riconferma l'iscrizione, perché ogni tanto Apple e Google la cambiano */
+async function avvSveglia(){
+  AVV=avvLeggi();
+  if(AVV==="on")try{let o=await avvManda(true);if(o.rifai)o=await avvManda(true,true);if(o.attivo)avvSegna(o.id);else{await avvStacca();avvSegna("");}}catch(_){}
+  avvRender();avvHome();
+}
+/* invito in cima alla Home, finché non li accendi o non lo chiudi */
+function avvHome(provato){
+  const no=()=>localStorage.setItem("si_avvno","1");
+  if(AVV==="off"&&!localStorage.getItem("si_avvno"))avviso("avvisi","🔔 <b>Vuoi saperlo subito?</b> Una notifica su "+QUESTO+" appena arriva un evento da approvare.",[["Attiva",avvAttiva]],no);
+  else if(AVV==="no"&&provato)avviso("avvisi","🔕 "+avvTesto()[1],[],no);
+  else avviso("avvisi","");
+}
+const avvEsito=x=>!x||!x.st_t?"":x.stato>=200&&x.stato<300?"✅ Ultima notifica consegnata il "+ntQ(x.st_t):"⚠️ Ultima notifica non consegnata il "+ntQ(x.st_t)+(x.stato?" (errore "+esc(x.stato)+")":": nessuna risposta");
+function avvTesto(){
+  const u=NT&&(NT.avvisi||[]).find(x=>x.id===AVID),come="Una notifica su "+QUESTO+" appena un organizzatore invia una locandina, anche con il pannello chiuso. La tocchi e si apre già sull’evento.";
+  return {off:["Avvisami quando arriva un evento da approvare",come],
+    on:["Avvisi accesi su "+QUESTO,avvEsito(u)||"Ti scrivo appena un organizzatore invia un evento."],
+    no:["Le notifiche del pannello sono bloccate",IOS?"Apri Impostazioni › Notifiche › SI Pannello e accendi «Consenti notifiche», poi torna qui: gli avvisi si attivano da soli.":"Tocca l’icona accanto all’indirizzo › Notifiche › Consenti, poi torna qui: gli avvisi si attivano da soli."],
+    app:["Avvisami quando arriva un evento da approvare","Su iPhone le notifiche arrivano solo all’app: apri il pannello dall’icona <b>SI Pannello</b> sulla schermata Home e accendile da lì. Se l’icona non c’è, in Safari premi Condividi › Aggiungi alla schermata Home."],
+    ios:["Per gli avvisi serve iOS 16.4 o più recente","Aggiorna da Impostazioni › Generali › Aggiornamento software, poi torna qui."],
+    mai:["Questo browser non riceve notifiche","Apri il pannello dal telefono o con un altro browser aggiornato."]}[AVV]||["",""];
+}
+function avvBlocco(tutto){
+  if(!AVV||(!tutto&&AVV!=="on"&&(AVV==="mai"||localStorage.getItem("si_avvno"))))return "";const [t,x]=avvTesto(),b=(a,n,c)=>'<button type="button" class="btn '+c+'" data-avv="'+a+'" data-id="'+esc(AVID)+'"'+(a==="si"&&AVCHIEDE?' disabled':'')+'>'+n+'</button>';
+  return '<div class="avvc '+(AVV==="on"||AVV==="no"?AVV:"")+'"><span class="cp">'+ic("noti")+'</span><div><b>'+t+'</b><p>'+x+'</p></div>'
+    +(AVV==="off"?'<div class="bt">'+b("si",AVCHIEDE?"Un attimo…":"Attiva gli avvisi","")+(tutto?"":b("dopo","Non ora","o"))+'</div>':AVV!=="on"&&!tutto?'<div class="bt">'+b("dopo","Ho capito","o")+'</div>':AVV==="on"?'<div class="bt">'+b("prova",tutto?"Manda una prova":"Prova","o p")+(tutto?b("via","Spegni","o p"):"")+'</div>':"")+'</div>';
+}
+function avvRender(){
+  const L=(NT&&NT.avvisi||[]).filter(x=>x.id!==AVID||AVV!=="on"),R=x=>'<div class="ntu"><span>'+(x.app?"📱 App del pannello":"🌐 Pannello nel browser")+' · '+esc(x.disp||"?")+'<small>Avvisi accesi il '+ntQ(x.creato)+'<br>'+(avvEsito(x)||"Nessuna notifica ancora")+'</small></span><div class="bt2"><button type="button" class="btn o p" data-avv="prova" data-id="'+esc(x.id)+'">Manda una prova</button><button type="button" class="btn r p" data-avv="via" data-id="'+esc(x.id)+'">Togli</button></div></div>';
+  const metti=(id,h)=>{const e=$(id);if(e._h!==h){e._h=h;e.innerHTML=h;}};
+  metti("avvp",avvBlocco());
+  metti("avvb",avvBlocco(true)+(L.length?'<p class="leg" style="margin:14px 0 0">'+(AVV==="on"?"Anche qui":"Avvisi accesi su")+'</p><div class="ntul">'+L.map(R).join("")+'</div>':"")+'<p class="leg" style="margin-top:12px">Questi avvisi arrivano solo ai dispositivi dove sei entrato con la password: il pubblico non li vede, e le notifiche per tutti non passano da qui.</p>');
+}
+document.addEventListener("click",async e=>{const b=e.target.closest&&e.target.closest("[data-avv]");if(!b)return;const a=b.dataset.avv,id=b.dataset.id;
+  if(a==="si")return avvAttiva();
+  if(a==="dopo"){localStorage.setItem("si_avvno","1");avvRender();avvHome();return toast("Li trovi quando vuoi in Notifiche e app",null,4000);}
+  if(a==="via"&&!confirm(id===AVID&&AVV==="on"?"Spegnere gli avvisi su "+QUESTO+"?":"Togliere questo dispositivo dagli avvisi?"))return;
+  b.disabled=true;
+  try{if(a==="prova"){const o=await ntApi({azione:"avvisiProva",id});if(!o.ok)throw new Error(o.errore||"Non inviata");toast("📨 Prova mandata: arriva tra pochi secondi");setTimeout(ntCarica,4000);}
+    else{await avvSpegni(id);toast("Avvisi spenti");}}
+  catch(x){ko(x);}
+  b.disabled=false;});
+/* tornando dalle impostazioni del telefono: se ora le notifiche sono permesse (o bloccate) se ne accorge da solo */
+document.addEventListener("visibilitychange",()=>{if(document.hidden||$("app").hidden||!AVV)return;const s=avvLeggi();if(s===AVV)return;if(s==="on")avvSveglia();else{AVV=s;avvRender();avvHome();}});
+/* numero sull'icona del pannello: quanti eventi aspettano; la notifica di un evento già gestito sparisce */
+function avvNumero(){if(inApp()&&"setAppBadge" in navigator)(NPROP?navigator.setAppBadge(NPROP):navigator.clearAppBadge()).catch(()=>{});}
+async function avvChiudi(id){try{const r=await avvReg();if(r)(await r.getNotifications({tag:"prop-"+id})).forEach(n=>n.close());}catch(_){}}
+/* aperto da una notifica (/admin?vai=prop&p=codice): va alla sezione giusta, trova l'evento e lo illumina */
+function vaiDa(q){const u=new URLSearchParams(q),t=u.get("vai"),p=u.get("p")||"";if(!t||!Object.keys(DIS).includes(t))return false;localStorage.setItem("si_tab",t);PROPVAI=/^[a-z0-9]{4,40}$/i.test(p)?p:"";return true;}
+function propMostra(n){
+  if(!PROPVAI||SEZ!=="prop")return;n=n||0;
+  const d=$("prop").querySelector('[data-id="'+PROPVAI+'"]'),e=NOMI["u"+PROPVAI];
+  if(d){PROPVAI="";d.classList.add("qui");setTimeout(()=>d.scrollIntoView({block:"start",behavior:"smooth"}),60);setTimeout(()=>d.classList.remove("qui"),4200);}
+  else if(e){PROPVAI="";toast("“"+e.n+"” è già sul sito ✓",null,5000);}
+  else if(n<2)setTimeout(()=>{if(PROPVAI&&SEZ==="prop")carica().then(()=>propMostra(n+1)).catch(()=>{});},n?4000:1500); // appena inviato: la rete può metterci qualche secondo
+  else{PROPVAI="";toast("Questo evento non è più tra quelli in attesa: forse l’hai già gestito",null,6000);}
+}
+if("serviceWorker" in navigator)navigator.serviceWorker.addEventListener("message",e=>{const d=e.data||{};
+  if(d.tipo!=="vai"||!vaiDa(String(d.u||"").split("?")[1]||"")||$("app").hidden)return;
+  document.querySelectorAll("dialog[open]").forEach(x=>x.close());vai(localStorage.getItem("si_tab"));carica().then(()=>propMostra()).catch(()=>propMostra());});
+if(vaiDa(location.search))history.replaceState(null,"",location.pathname);
 
 /* ===== collegamento in diretta: ogni azione arriva nell'istante in cui succede ===== */
 let WSOK=false,WS=null,WSRIT=1500,WSPING=0,SSERVER={},PEND=[];const SEEN=new Set();
@@ -1273,7 +1381,7 @@ addEventListener("offline",()=>vivoStato(false,"Senza connessione"));
 
 /* ===== cerca veloce: sezioni, azioni, eventi, eventi finiti, contatti ===== */
 const PALS=[["home","home","Home","oggi diretta visite"],["mese","mese","Il mese","statistiche mensili mese report confronto"],["stat","stat","Statistiche delle locandine","numeri aperture condivisioni"],["prop","prop","Proposte da controllare","approva rifiuta ricerca"],["eventi","eventi","Eventi","modifica togli fissa nascondi"],["nuovo","nuovo","Aggiungi locandine","carica nuova pubblica"],["ric","ric","Ricerca del mattino","rapporto novita"],["rep","rep","Report per gli organizzatori","eventi finiti invia"],["rub","rub","Contatti","organizzatori telefono rubrica whatsapp"],["ban","ban","Banner sponsor","pubblicita viste clic"],["noti","noti","Notifiche e app","invia iscritti telefoni prova"],["social","social","Social","instagram storie didascalie follower"],["link","link","Link utili","pagine strumenti"]];
-const PALA=[["lettera","Invia una notifica","messaggio push",()=>{vai("noti");setTimeout(()=>$("ntinvio").scrollIntoView({block:"start"}),60);}],["foto","Storia di stasera","instagram immagine scarica",()=>window.open("/storia.html","_blank")],["copia","Copia la didascalia di stasera","instagram testo",()=>copia(didascaliaGiorno("stasera")).then(()=>toast("Didascalia copiata ✓"))],["home","Apri il sito","serateirpinia",()=>window.open("/","_blank")],["sposta","Sposta le schede della Home","ordina personalizza",()=>{vai("home");$("hsis").click();}],["pieno","Schermo intero","televisore",()=>fsToggle()]];
+const PALA=[["lettera","Invia una notifica","messaggio push",()=>{vai("noti");setTimeout(()=>$("ntinvio").scrollIntoView({block:"start"}),60);}],["noti","Avvisi quando arriva un evento da approvare","notifica avvisami proposta telefono",()=>{vai("noti");setTimeout(()=>$("avvn").scrollIntoView({block:"start"}),60);}],["foto","Storia di stasera","instagram immagine scarica",()=>window.open("/storia.html","_blank")],["copia","Copia la didascalia di stasera","instagram testo",()=>copia(didascaliaGiorno("stasera")).then(()=>toast("Didascalia copiata ✓"))],["home","Apri il sito","serateirpinia",()=>window.open("/","_blank")],["sposta","Sposta le schede della Home","ordina personalizza",()=>{vai("home");$("hsis").click();}],["pieno","Schermo intero","televisore",()=>fsToggle()]];
 let PALL=[],PALI=0;
 function palApri(){if($("app").hidden||document.querySelector("dialog[open]"))return;$("sheet").classList.remove("on");$("palq").value="";palRender();$("pal").showModal();$("palq").focus();}
 function palRender(){

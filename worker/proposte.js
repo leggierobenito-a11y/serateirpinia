@@ -1,5 +1,6 @@
 import { aggiungiRubrica } from "./rubrica.js";
 import { avvisaPannello } from "./diario.js";
+import { avvisaProposta } from "./notifiche.js";
 // POST /api/proposte: un organizzatore propone un evento. Resta in attesa finché non lo approvi da /admin.html.
 // Serve un namespace KV collegato al progetto con il nome SERATE.
 const CAT = ["Sagre", "Concerti", "DJ set", "Serate e feste", "Natale e mercatini", "Tradizioni e cultura"];
@@ -11,7 +12,7 @@ const tipoImg = b => b[0] === 0xff && b[1] === 0xd8 ? "image/jpeg"
   : b[0] === 0x89 && b[1] === 0x50 ? "image/png"
   : b[0] === 0x52 && b[1] === 0x49 && b[8] === 0x57 && b[9] === 0x45 ? "image/webp" : "";
 
-export async function onRequestPost({ request, env }) {
+export async function onRequestPost({ request, env, ectx }) {
   if (!env.SERATE) return j({ errore: "Invio non ancora attivo." }, 503);
   let f;
   try { f = await request.formData(); } catch { return j({ errore: "Richiesta non valida." }, 400); }
@@ -56,5 +57,8 @@ export async function onRequestPost({ request, env }) {
   await env.SERATE.put("p:" + id, JSON.stringify(ev));
   await aggiungiRubrica(env, ev);
   await avvisaPannello(env, { proposta: ev.n || "nuovo evento" });
+  // notifica sull'app del pannello: parte dopo la risposta, così chi invia l'evento non aspetta (e se non riesce, l'evento è già salvato)
+  const avviso = avvisaProposta(env, ev).catch(e => console.log("avviso proposta", e && e.message));
+  if (ectx) ectx.waitUntil(avviso); else await avviso;
   return j({ ok: true });
 }

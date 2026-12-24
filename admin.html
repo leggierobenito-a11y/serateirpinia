@@ -14,8 +14,8 @@
 <meta name="theme-color" content="#090D15">
 <title>Serate Irpinia: pannello</title>
 <script>if(localStorage.getItem("si_admin"))document.documentElement.className="dentro"</script>
-<link rel="stylesheet" href="/admin.css?v=1">
-<script src="/admin.js?v=1" defer></script>
+<link rel="stylesheet" href="/admin.css?v=2">
+<script src="/admin.js?v=2" defer></script>
 </head>
 <body>
 <!-- icone del pannello, disegnate per Serate Irpinia: si usano con <use href="#i-nome"> -->
@@ -156,6 +156,7 @@
     </section>
 
     <section class="tab st" data-t="prop">
+      <div id="avvp"></div>
       <h2 id="tp" style="margin-top:0">In attesa</h2>
       <details class="aiuto"><summary>Come funziona</summary><p>Sono gli eventi inviati dagli organizzatori con “Pubblica un evento”. Controlla i dati, correggili se serve e premi <b>Approva</b>: vanno subito sul sito.</p></details>
       <div id="prop"></div>
@@ -201,7 +202,8 @@
     </section>
 
     <section class="tab" data-t="noti" id="notibox">
-      <div class="seg vaisu" id="ntvai"><button type="button" data-v="ntinvio">Invia una notifica</button><button type="button" data-v="ntauto">Automatiche</button><button type="button" data-v="ntstor">Già inviate</button><button type="button" data-v="ntgra">Grafici</button><button type="button" data-v="ntlk">Link dell’app</button><button type="button" data-v="ntprv">Telefono di prova</button></div>
+      <div class="seg vaisu" id="ntvai"><button type="button" data-v="ntinvio">Invia una notifica</button><button type="button" data-v="avvn">Avvisi per te</button><button type="button" data-v="ntauto">Automatiche</button><button type="button" data-v="ntstor">Già inviate</button><button type="button" data-v="ntgra">Grafici</button><button type="button" data-v="ntlk">Link dell’app</button><button type="button" data-v="ntprv">Telefono di prova</button></div>
+      <div class="ntc" id="avvn"><h3><svg class="ic" aria-hidden="true"><use href="#i-noti"/></svg>Avvisi per te</h3><div id="avvb"></div></div>
       <div id="ntnum"><div class="osso"></div></div>
       <div class="ntg2">
       <div class="ntc" id="ntinvio"><h3><svg class="ic" aria-hidden="true"><use href="#i-lettera"/></svg>Invia una notifica</h3>

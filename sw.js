@@ -36,7 +36,7 @@ self.addEventListener("notificationclick", e => {
   // su iPhone l'app va aperta SUBITO (se si aspetta, iOS apre Safari): prima si apre, poi si conta l'apertura
   const apri = (async () => {
     const L = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
-    const c = L.find(x => x.url.startsWith(self.location.origin));
+    const c = L.find(x => x.url.startsWith(self.location.origin) && !/^\/admin/.test(new URL(x.url).pathname)); // mai sulla finestra del pannello
     if (c) { try { await c.focus(); } catch (x) {} c.postMessage({ tipo: "vai", u }); return; }
     await self.clients.openWindow(u);
   })();

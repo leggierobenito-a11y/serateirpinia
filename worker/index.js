@@ -21,7 +21,7 @@ export default {
   async fetch(request, env, ectx) {
     const url = new URL(request.url), p = url.pathname, m = request.method;
     const ctx = { request, env };
-    if (p === "/api/proposte") return m === "POST" ? proposte(ctx) : nonPermesso();
+    if (p === "/api/proposte") return m === "POST" ? proposte({ ...ctx, ectx }) : nonPermesso();
     if (p === "/api/ig/stato") return m === "GET" ? statoIG(env, url.searchParams.has("ora")) : nonPermesso();
     if (p === "/api/meteo") return m === "GET" ? meteoApi(request, env, ectx) : nonPermesso();
     if (p === "/api/eventi") return m === "GET" ? eventi(ctx) : nonPermesso();

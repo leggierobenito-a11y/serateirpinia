@@ -514,6 +514,23 @@ dialog.crop{max-width:560px;width:calc(100% - 24px)}.cropw{padding:16px}.cropw h
 .con details{margin-top:8px;font-size:.88rem}.con summary{cursor:pointer;color:var(--muted)}
 .con ul{margin:6px 0 0;padding-left:18px}
 
+/* ===== avvisi per chi gestisce il sito (evento da approvare) ===== */
+.avvc{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:2px 14px;align-items:center;background:linear-gradient(120deg,rgba(245,184,46,.17),rgba(245,184,46,.05));border:1px solid rgba(245,184,46,.34);border-radius:var(--ra);padding:15px 16px;margin:0 0 18px}
+.avvc .cp{width:44px;height:44px;border-radius:14px;background:var(--y);color:#0B0F17;display:grid;place-items:center}.avvc .cp .ic{width:25px;height:25px}
+.avvc div>b{display:block;font-size:1rem;line-height:1.3;font-weight:680}.avvc p b{color:var(--ink);font-weight:650}.avvc p{margin:3px 0 0;color:var(--ink2);font-size:.86rem;line-height:1.45}
+.avvc .bt{display:flex;gap:8px}
+.avvc.on{background:var(--card);border-color:var(--line);padding:11px 12px 11px 14px;grid-template-columns:36px minmax(0,1fr) auto}
+.avvc.on .cp{width:36px;height:36px;border-radius:12px;background:rgba(95,211,154,.16);color:var(--g)}.avvc.on .cp .ic{width:21px;height:21px}
+.avvc.on div>b{font-size:.94rem}.avvc.on p{color:var(--muted);font-size:.8rem;margin-top:1px}
+.avvc.no .cp{background:rgba(255,138,122,.16);color:var(--r)}.avvc.no{background:rgba(255,138,122,.07);border-color:rgba(255,138,122,.34)}
+#avvn .avvc{margin:0}#avvn .avvc.on{background:var(--card2);border-color:transparent}
+@media (max-width:560px){.avvc:not(.on){grid-template-columns:44px minmax(0,1fr)}.avvc:not(.on) .bt{grid-column:1/-1;margin-top:11px}.avvc:not(.on) .btn{flex:1;justify-content:center}
+  #avvn .avvc.on{grid-template-columns:36px minmax(0,1fr)}#avvn .avvc.on .bt{grid-column:1/-1;margin-top:9px}#avvn .avvc.on .btn{flex:1;justify-content:center}}
+/* arrivati da una notifica: l'evento si illumina */
+.card.rv{scroll-margin-top:96px}
+.card.rv.qui{animation:qui 1.1s ease-in-out 3}@keyframes qui{50%{border-color:var(--y);box-shadow:0 0 0 3px rgba(245,184,46,.38)}}
+@media (prefers-reduced-motion:reduce){.card.rv.qui{animation:none;border-color:var(--y)}}
+
 /* ===== notifiche ===== */
 .ntc{padding:16px 18px;margin:0 0 14px;scroll-margin-top:80px}.ntc label[hidden]{display:none!important}
 .ntc h3{margin-bottom:10px}

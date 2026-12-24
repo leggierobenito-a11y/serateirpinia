@@ -425,9 +425,59 @@ export class Diario extends DurableObject {
     await this.ctx.storage.setAlarm(Date.now() + 50);
     return { ok: true, id, dest: dest.length };
   }
+  // ===== avvisi del pannello: chi gestisce il sito viene avvisato appena arriva un evento da approvare =====
+  // Elenco a parte da quello del pubblico: qui non arrivano le notifiche per tutti, e questi avvisi non arrivano a nessun altro.
+  admTabelle() {
+    if (this._at) return; this._at = 1;
+    // via: 0 = attivo · 1 = spento dal pannello · 2 = non vale più (app tolta o notifiche spente dal telefono)
+    this.sql.exec("CREATE TABLE IF NOT EXISTS pushadm(id TEXT PRIMARY KEY, ep TEXT, p256dh TEXT, auth TEXT, disp TEXT, app INTEGER DEFAULT 0, creato INTEGER, visto INTEGER, stato INTEGER, st_t INTEGER, via INTEGER DEFAULT 0)");
+    this.sql.exec("CREATE TABLE IF NOT EXISTS pushadmcoda(k TEXT, id TEXT, corpo TEXT, t INTEGER, prove INTEGER DEFAULT 0, PRIMARY KEY(k,id))");
+  }
+  // auto = riconferma che il telefono fa da solo quando si apre il pannello; era = il suo codice di prima, se l'iscrizione è cambiata
+  async admIscrivi(o) {
+    this.admTabelle();
+    const riga = x => this.sql.exec("SELECT * FROM pushadm WHERE id=?", x).toArray()[0];
+    const id = await hashEp(o.ep), ora = Date.now(), c = riga(id), v = o.era && o.era !== id ? riga(o.era) : null;
+    if (o.auto && (c || v) && (c || v).via === 1) return { ok: true, attivo: false }; // spento da un altro dispositivo: resta spento
+    if (o.auto && c && c.via === 2 && !o.rifatta) return { ok: true, attivo: false, rifai: true }; // Apple o Google non la accettano più: il telefono ne fa una nuova
+    this.sql.exec(`INSERT INTO pushadm(id,ep,p256dh,auth,disp,app,creato,visto,via) VALUES(?,?,?,?,?,?,?,?,0)
+      ON CONFLICT(id) DO UPDATE SET ep=excluded.ep, p256dh=excluded.p256dh, auth=excluded.auth, disp=excluded.disp, app=excluded.app, visto=excluded.visto, via=0`,
+      id, o.ep, o.p256dh, o.auth, o.disp, o.app ? 1 : 0, v ? v.creato : ora, ora);
+    if (v) this.sql.exec("DELETE FROM pushadm WHERE id=?", o.era);
+    return { ok: true, attivo: true, id };
+  }
+  async admVia(id) {
+    this.admTabelle(); id = String(id).slice(0, 80);
+    this.sql.exec("UPDATE pushadm SET via=1 WHERE id=?", id); this.sql.exec("DELETE FROM pushadmcoda WHERE id=?", id);
+    return { ok: true };
+  }
+  admElenco() { this.admTabelle(); return this.sql.exec("SELECT id, disp, app, creato, visto, stato, st_t FROM pushadm WHERE via=0 ORDER BY creato DESC").toArray(); }
+  // mette in coda un avviso per i telefoni del pannello (uno = solo quel telefono); l'invio vero lo fa alarm()
+  async admManda(o) {
+    this.admTabelle();
+    const L = o.uno ? this.sql.exec("SELECT id FROM pushadm WHERE via=0 AND id=?", String(o.uno)).toArray() : this.sql.exec("SELECT id FROM pushadm WHERE via=0 LIMIT 20").toArray();
+    for (const d of L) this.sql.exec("INSERT OR REPLACE INTO pushadmcoda(k,id,corpo,t,prove) VALUES(?,?,?,?,0)", String(o.k).slice(0, 80), d.id, JSON.stringify(o.corpo), Date.now());
+    if (L.length) await this.ctx.storage.setAlarm(Date.now() + 50);
+    return { ok: !!L.length, dest: L.length };
+  }
+  // invia gli avvisi in coda; se Apple o Google sono occupati riprova dopo 10 secondi, 1, 5 e 30 minuti. Ritorna quando riprovare (null = finito)
+  async admCoda(k) {
+    this.admTabelle();
+    const R = this.sql.exec("SELECT c.k, c.id, c.corpo, c.prove, p.ep, p.p256dh, p.auth FROM pushadmcoda c JOIN pushadm p ON p.id=c.id AND p.via=0 WHERE c.t<=? LIMIT 20", Date.now()).toArray();
+    await Promise.all(R.map(async r => {
+      const x = await pushInviaUno(r, JSON.parse(r.corpo), k, { urgenza: "high", ttl: 3 * 86400 }), attesa = [10, 60, 300, 1800][r.prove];
+      this.sql.exec("UPDATE pushadm SET stato=?, st_t=? WHERE id=?", x.stato || 0, Date.now(), r.id);
+      if (x.via) this.sql.exec("UPDATE pushadm SET via=2 WHERE id=? AND via=0", r.id);
+      if (!x.ok && !x.via && attesa && (!x.stato || x.stato === 429 || x.stato >= 500)) this.sql.exec("UPDATE pushadmcoda SET prove=prove+1, t=? WHERE k=? AND id=?", Date.now() + attesa * 1000, r.k, r.id);
+      else this.sql.exec("DELETE FROM pushadmcoda WHERE k=? AND id=?", r.k, r.id);
+    }));
+    this.sql.exec("DELETE FROM pushadmcoda WHERE id NOT IN (SELECT id FROM pushadm WHERE via=0)");
+    return this.sql.exec("SELECT MIN(t) t FROM pushadmcoda").one().t;
+  }
   async alarm() {
     this.pushTabelle();
     const k = await this.pushChiavi();
+    let poi = null; try { poi = await this.admCoda(k); } catch (e) { console.log("avvisi del pannello", e && e.message); }
     this.sql.exec("DELETE FROM pushcoda WHERE id NOT IN (SELECT id FROM push)");
     const righe = this.sql.exec("SELECT c.inv, p.id, p.ep, p.p256dh, p.auth FROM pushcoda c JOIN push p ON p.id=c.id LIMIT 40").toArray();
     const I = {}; for (const r of righe) if (!I[r.inv]) I[r.inv] = this.sql.exec("SELECT * FROM pushinv WHERE id=?", r.inv).one();
@@ -445,6 +495,7 @@ export class Diario extends DurableObject {
     }));
     const resto = this.sql.exec("SELECT COUNT(*) n FROM pushcoda").one().n;
     if (resto) await this.ctx.storage.setAlarm(Date.now() + 1000);
+    else if (poi) await this.ctx.storage.setAlarm(Math.max(Date.now() + 1000, poi));
     this.sql.exec("UPDATE pushinv SET fine=? WHERE fine IS NULL AND id NOT IN (SELECT inv FROM pushcoda)", Date.now());
     this.avvisa({ pushstat: 1 });
   }
@@ -545,6 +596,7 @@ export class Diario extends DurableObject {
       coda: uno("SELECT COUNT(*) n FROM pushcoda").n,
       auto: await this.pushAuto(),
       regole: await this.pushRegole(),
+      avvisi: this.admElenco(),
       orari: this.pushOrari(),
     };
   }

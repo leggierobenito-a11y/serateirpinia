@@ -3,8 +3,8 @@
    con due pulsanti: attivare le notifiche (nuove serate e programma del weekend) e la posizione (mappa).
    Sul sito nel browser non compare nulla. */
 (function () {
-  // tocco su una notifica con l'app già aperta: il service worker chiede di andare alla pagina giusta
-  if ("serviceWorker" in navigator) navigator.serviceWorker.addEventListener("message", function (m) { var d = m.data || {}; if (d.tipo === "vai" && typeof d.u === "string" && d.u.indexOf(location.origin) === 0) location.assign(d.u); });
+  // tocco su una notifica con l'app già aperta: il service worker chiede di andare alla pagina giusta (sulle altre pagine lo fa traccia.js)
+  if ("serviceWorker" in navigator && !window.siVai) window.siVai = 1, navigator.serviceWorker.addEventListener("message", function (m) { var d = m.data || {}; if (d.tipo === "vai" && typeof d.u === "string" && d.u.indexOf(location.origin) === 0) location.assign(d.u); });
   var inst = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
   var puoPush = "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
   var LS = window.localStorage, ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
