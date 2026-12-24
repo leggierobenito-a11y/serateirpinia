@@ -536,22 +536,30 @@ export class Diario extends DurableObject {
   totali() {
     const ora = Date.now();
     if (this._tot && ora - this._tot.t < 300e3) return this._tot.d;
-    this.pushTabelle();
+    this.pushTabelle(); this.mesiTab();
     const oggi = giornoRoma(ora), ieri = giornoRoma(ora - 864e5), g7 = giornoRoma(ora - 6 * 864e5), g30 = giornoRoma(ora - 29 * 864e5);
     const uno = (q, ...b) => this.sql.exec(q, ...b).toArray()[0] || {};
     const giorno = g => uno("SELECT visite, azioni, persone FROM giorni WHERE g=?", g);
     const o = giorno(oggi), y = giorno(ieri);
+    // un mese intero (o fino a oggi): visite e azioni dai giorni, persone diverse dalle presenze o, se già pulite, dalla fotografia del mese
+    const mese = m => { const [g1, g2] = estremi(m), x = uno("SELECT COUNT(*) gg, COALESCE(SUM(visite),0) visite, COALESCE(SUM(azioni),0) azioni FROM giorni WHERE g >= ? AND g <= ?", g1, g2); if (!x.gg) return null;
+      let p = null; const f = uno("SELECT j FROM mesi WHERE m=?", m).j; if (f) try { p = JSON.parse(f).persone; } catch (e) {}
+      return { m, persone: p ?? (uno("SELECT COUNT(DISTINCT v) n FROM vg WHERE g >= ? AND g <= ?", g1, g2).n || 0), visite: x.visite, azioni: x.azioni }; };
+    const mm = oggi.slice(0, 7), qui = mese(mm);
     const d = {
       online: uno("SELECT COUNT(DISTINCT v) n FROM log WHERE t > ?", ora - 5 * 60e3).n || 0,
       oggi: { persone: o.persone || 0, visite: o.visite || 0, azioni: o.azioni || 0 },
       ieri: { persone: y.persone || 0, visite: y.visite || 0, azioni: y.azioni || 0 },
+      // ieri fino a quest'ora, per confrontare oggi alla pari
+      ieriOra: { h: oraRoma(ora), ...uno("SELECT COUNT(DISTINCT NULLIF(v,'?')) persone, COUNT(DISTINCT NULLIF(s,'?')) visite FROM log WHERE t >= ? AND t < ?", mezzanotte(ieri), ora - 864e5) },
       sett: uno("SELECT COUNT(DISTINCT v) n FROM vg WHERE g >= ? AND g <= ?", g7, oggi).n || 0,
       persone: +(uno("SELECT v FROM meta WHERE k='persone_tot'").v || 0),
       app: uno("SELECT COUNT(*) n FROM app").n || 0,
       appOggi: uno("SELECT COUNT(*) n FROM app WHERE primo>=?", oggi).n || 0,
       notifiche: uno("SELECT COUNT(*) n FROM push").n || 0,
       giorni: this.sql.exec("SELECT g, persone FROM giorni WHERE g >= ? ORDER BY g", g7).toArray(),
-      mese: uno("SELECT COUNT(DISTINCT v) n FROM vg WHERE g >= ? AND g <= ?", oggi.slice(0, 8) + "01", oggi).n || 0,
+      mese: qui ? qui.persone : 0,
+      mesi: [qui, mese(piuGiorni(mm + "-01", -1).slice(0, 7))].filter(Boolean),
       trenta: uno("SELECT COUNT(DISTINCT v) n FROM vg WHERE g >= ? AND g <= ?", g30, oggi).n || 0,
       visite7: uno("SELECT COALESCE(SUM(visite),0) n FROM giorni WHERE g >= ?", g7).n || 0,
       azioni7: uno("SELECT COALESCE(SUM(azioni),0) n FROM giorni WHERE g >= ?", g7).n || 0,
@@ -562,7 +570,7 @@ export class Diario extends DurableObject {
       // in più per il widget: azioni di oggi per tipo, visite per ora, locandine più aperte oggi (solo il titolo pubblico), banner
       tipiOggi: Object.fromEntries(this.sql.exec("SELECT tipo, n FROM tg WHERE g=?", oggi).toArray().map(r => [r.tipo, r.n])),
       ore: this.sql.exec("SELECT h, visite FROM ore WHERE g=? ORDER BY h", oggi).toArray(),
-      top: this.sql.exec("SELECT cosa, COUNT(*) n FROM log WHERE t > ? AND tipo='locandina' AND cosa <> '' GROUP BY cosa ORDER BY n DESC LIMIT 5", mezzanotte(oggi)).toArray(),
+      top: this.sql.exec("SELECT cosa, MAX(im) im, COUNT(*) n FROM log WHERE t > ? AND tipo='locandina' AND cosa <> '' GROUP BY cosa ORDER BY n DESC, cosa LIMIT 5", mezzanotte(oggi)).toArray(),
       banner: uno("SELECT COALESCE(SUM(v),0) v, COALESCE(SUM(c),0) c FROM banner WHERE g=?", oggi),
       t: ora,
     };
@@ -669,6 +677,8 @@ export async function totali(env, request, ectx) {
   const c = await cache.match(chiave); if (c) return c;
   let d = { online: 0, oggi: {}, ieri: {}, giorni: [] };
   try { if (env.DIARIO) d = await env.DIARIO.get(env.DIARIO.idFromName("sito")).totali(); } catch (e) {}
+  // quanti eventi inviati dagli organizzatori aspettano una risposta (solo il numero)
+  try { let n = 0, cursor; do { const r = await env.SERATE.list({ prefix: "p:", cursor }); n += r.keys.length; cursor = r.list_complete ? null : r.cursor; } while (cursor); d = { ...d, attesa: n }; } catch (e) {}
   try { const r = await env.ASSETS.fetch(new Request(new URL("/dati/instagram.json", request.url))); if (r.ok) { const ig = await r.json(); d = { ...d, ig: { follower: ig.follower ?? null, views: ig.views ?? null, aggiornato: ig.aggiornato || null } }; } } catch (e) {}
   const res = new Response(JSON.stringify(d), { headers: h });
   ectx?.waitUntil?.(cache.put(chiave, res.clone()));
