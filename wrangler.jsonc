@@ -10,7 +10,7 @@
     "binding": "ASSETS",
     // la home, le API e le pagine con elenchi di eventi (paesi, categorie, calendario, singoli eventi) passano dal Worker,
     // così gli eventi nascosti o tolti dal pannello spariscono subito; tutti gli altri file vengono serviti direttamente
-    "run_worker_first": ["/", "/index.html", "/api/*", "/app", "/app/", "/scarica", "/stasera", "/weekend", "/stasera/", "/weekend/", "/capodanno", "/capodanno/", "/tombolate", "/tombolate/", "/dati/*", "/eventi", "/eventi/*", "/paesi", "/paesi/*", "/categorie/*", "/sitemap.xml", "/strade", "/strade/", "/strade.html", "/strade.js", "/strade/img"]
+    "run_worker_first": ["/", "/index.html", "/api/*", "/app", "/app/", "/scarica", "/stasera", "/weekend", "/stasera/", "/weekend/", "/capodanno", "/capodanno/", "/tombolate", "/tombolate/", "/dati/*", "/eventi", "/eventi/*", "/paesi", "/paesi/*", "/categorie/*", "/pubblicizza", "/sitemap.xml", "/strade", "/strade/", "/strade.html", "/strade.js", "/strade/img"]
   }
   // Workers AI: legge le locandine caricate nel pannello e compila i campi (piano gratuito, nessuna chiave da impostare)
   ,"ai": { "binding": "AI" }

@@ -48,11 +48,16 @@ async function candidati(env, url) {
 
 // Archivio degli eventi finiti (per i report agli organizzatori): eventi del pannello (KV "archivio") + file dati/archivio.json.
 const leggero = e => { const o = {}; for (const k of ["id","im","n","s","e","h","l","z","c","pt","src","mini"]) if (e[k] != null && e[k] !== "") o[k] = e[k]; if (e.x) o.x = String(e.x).slice(0, 300); return o; };
+// nome, paese, categoria e data delle locandine uscite dall'archivio (che tiene gli ultimi 500 eventi): poche decine di byte l'una,
+// restano per sempre e servono a leggere le statistiche dei mesi vecchi
+async function nomiVecchi(env) { try { return JSON.parse(await env.SERATE.get("nomi") || "{}"); } catch { return {}; } }
 async function archivia(env, vecchi) {
   if (!vecchi.length) return;
   let A = []; try { A = JSON.parse(await env.SERATE.get("archivio") || "[]"); } catch {}
   const gia = new Set(A.map(e => e.im));
   for (const v of vecchi) if (!gia.has(v.im)) A.push(leggero(v));
+  const fuori = A.slice(0, -500);
+  if (fuori.length) { const N = await nomiVecchi(env); for (const e of fuori) N[e.im] = [e.n || "", e.z || "", e.c || "", e.s || ""]; await env.SERATE.put("nomi", JSON.stringify(N)); }
   await env.SERATE.put("archivio", JSON.stringify(A.slice(-500)));
 }
 async function archivio(env, url) {
@@ -75,7 +80,11 @@ export async function onRequest({ request, env }) {
     // diario in diretta di tutto quello che succede sul sito
     if (new URL(request.url).searchParams.has("diario")) return j(await leggiDiario(env, request.url));
     // statistiche mese per mese
-    if (new URL(request.url).searchParams.has("mese")) return j(await leggiMese(env, new URL(request.url).searchParams.get("mese")));
+    if (new URL(request.url).searchParams.has("mese")) {
+      const [d, N] = await Promise.all([leggiMese(env, new URL(request.url).searchParams.get("mese")), nomiVecchi(env)]);
+      d.nomi = {}; for (const im in d.loc || {}) if (N[im]) d.nomi[im] = N[im];
+      return j(d);
+    }
     // biglietto per collegarsi in diretta (WebSocket) senza mettere la password nell’indirizzo
     if (new URL(request.url).searchParams.has("biglietto")) return j({ b: await biglietto(env) });
     // aggiornamento in diretta del pannello (ogni 30 secondi): solo statistiche e numero di proposte, con poche letture

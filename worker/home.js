@@ -43,13 +43,12 @@ export async function onRequest({ request, next, env }) {
   if (/^\/(paesi|categorie|eventi)\//.test(url.pathname)) return senzaNascosti(request, res, env);
   if (!(url.pathname === "/" || url.pathname === "/index.html")) return res;
   if (!(res.headers.get("content-type") || "").includes("text/html") || res.status !== 200) return res;
-  let L;
-  try { L = await leggiApprovati(env, request.url); } catch { return res; }
+  // letture insieme, non una dopo l'altra: la pagina parte prima
+  let L, R, html;
+  try { [L, R, html] = await Promise.all([leggiApprovati(env, request.url), ritocchi(env), res.clone().text()]); } catch { return res; }
   const oggi = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Rome" }).format(new Date(Date.now() - 6 * 36e5)); // fino alle 6 restano le serate di ieri
-  const R = await ritocchi(env);
   L = L.filter(e => e && e.s && e.n && (e.e || e.s) >= oggi && !R.nascosti.includes(e.im));
 
-  let html = await res.text();
   const dati = "<script>window.EVENTI_APPROVATI=" + JSON.stringify(L).replace(/</g, "\\u003c") + ";window.SI_RIT=" + JSON.stringify(R).replace(/</g, "\\u003c") + ";</script>";
   html = html.replace("<!-- EVENTI_APPROVATI -->", dati);
   if (L.length || R.nascosti.length) {

@@ -97,7 +97,7 @@
     if (el.closest("#cf")) dove = "carosello in alto";
     else if (el.closest(".leaflet-container")) dove = "mappa";
     else if (el.closest("dialog")) { var dg = el.closest("dialog"); dove = dg.id === "dlg" || /\bsi\b/.test(dg.className) ? "scheda della locandina" : (dg.getAttribute("aria-label") || "finestra"); }
-    else if (lst && lst.parentElement) { var fr = [].filter.call(lst.parentElement.children, function (x) { return x.matches(".card,[data-im]"); }); dove = "elenco eventi, " + (fr.indexOf(lst) + 1) + "ª locandina"; }
+    else if (lst && lst.parentElement) { var fr = [].filter.call(lst.parentElement.children, function (x) { return x.matches(".card,[data-im]"); }); dove = "elenco eventi, " + (lst.getAttribute("data-k") || fr.indexOf(lst) + 1) + "ª locandina"; }
     else if (el.closest("header,nav,.top,.menu")) dove = "menu in alto";
     else if (el.closest("footer")) dove = "fondo pagina";
     else { var sx = el.closest("section[id],div[id]"); if (sx && sx.id) dove = "sezione " + sx.id; }
@@ -157,10 +157,14 @@
     }, 700));
   }, { capture: true, passive: true });
   // quanto scorre la pagina
-  var fatto = {};
+  var fatto = {}, scT = 0;
+  // l'altezza della pagina si legge al massimo tre volte al secondo, e mai più dopo il 90%: così lo scorrimento resta fluido
   addEventListener("scroll", function () {
-    var h = document.documentElement, p = (scrollY + innerHeight) / Math.max(1, h.scrollHeight) * 100;
-    [50, 90].forEach(function (k) { if (p >= k && !fatto[k]) { fatto[k] = 1; log("scorri", k === 90 ? "fino in fondo" : "metà pagina"); } });
+    if (scT || fatto[90]) return;
+    scT = setTimeout(function () {
+      scT = 0; var h = document.documentElement, p = (scrollY + innerHeight) / Math.max(1, h.scrollHeight) * 100;
+      [50, 90].forEach(function (k) { if (p >= k && !fatto[k]) { fatto[k] = 1; log("scorri", k === 90 ? "fino in fondo" : "metà pagina"); } });
+    }, 300);
   }, { passive: true });
   addEventListener("appinstalled", function () { log("app", "app installata"); });
   // errori del sito: si ignorano quelli dei browser interni di Instagram/Facebook e delle estensioni, che non dipendono dal sito

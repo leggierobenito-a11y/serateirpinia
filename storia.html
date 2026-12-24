@@ -6,18 +6,18 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0B0F17">
 <title>Serate Irpinia: crea la storia</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;1,800&family=Barlow:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/vendor/font/caratteri.css">
 <style>
-:root{--bg:#0B0F17;--ink:#F4F1E8;--muted:#9AA0B0;--card:#161B26;--line:#2A3040;--y:#F5B82E;color-scheme:dark}
+:root{--bg:#0B0F17;--ink:#F4F1E8;--muted:#9AA0B0;--card:#161B26;--line:#2A3040;--y:#F5B82E;--head:"Barlow Condensed","Arial Narrow",Impact,sans-serif;--body:"Barlow","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;color-scheme:dark;accent-color:#F5B82E}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.5 var(--body)}
+a,button,label{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--y);outline-offset:3px;border-radius:8px}
 .w{max-width:980px;margin:0 auto;padding:18px 16px 60px;display:grid;grid-template-columns:1fr 340px;gap:22px;align-items:start}
-h1{font-size:1.4rem;margin:0 0 4px}
+h1{font:italic 800 clamp(2rem,7vw,2.7rem)/1 var(--head);text-transform:uppercase;text-wrap:balance;margin:4px 0 10px}
 p.m{color:var(--muted);margin:0 0 14px;font-size:.95rem}
 .seg{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
-.seg button,.btn{font:600 .95rem system-ui,sans-serif;padding:10px 16px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:44px}
+.seg button,.btn{font:600 .95rem/1.2 var(--body);padding:10px 16px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:44px}
 .seg button.on,.btn{background:var(--y);color:#0B0F17;border-color:var(--y)}
 .btn.o{background:transparent;color:var(--ink);border-color:var(--line)}
 .lst{display:grid;gap:8px;margin:0 0 16px}
@@ -25,15 +25,18 @@ p.m{color:var(--muted);margin:0 0 14px;font-size:.95rem}
 .lst label.on{border-color:var(--y)}
 .lst input{width:20px;height:20px;flex:none}
 .lst img{width:38px;border-radius:6px;flex:none}
-.lst small{display:block;color:var(--muted)}
+.lst span{font-weight:600;line-height:1.3;min-width:0}
+.lst small{display:block;color:var(--muted);font-weight:400;margin-top:2px}
 .fld{display:block;margin:0 0 12px;font-size:.88rem;font-weight:600}
 .fld input{display:block;width:100%;margin-top:4px;font:inherit;font-weight:400;color:var(--ink);background:rgba(255,255,255,.05);border:1.5px solid rgba(255,255,255,.14);border-radius:10px;padding:8px 12px;min-height:42px}
 details.fld summary{cursor:pointer;padding:6px 0}
 canvas{width:100%;height:auto;border-radius:18px;border:1px solid var(--line);display:block;position:sticky;top:12px}
-.acts{display:flex;flex-wrap:wrap;gap:8px}
-@media (max-width:760px){.w{grid-template-columns:1fr}canvas{position:static;max-width:360px;margin:0 auto}}
+.acts{display:flex;flex-wrap:wrap;gap:8px;position:sticky;bottom:0;padding:12px 0 calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,var(--bg) 14px)}
+.acts .btn{flex:1 1 auto;min-height:48px}
+/* sul telefono: prima l'anteprima, poi la scelta; i pulsanti restano sempre a portata di mano */
+@media (max-width:760px){.w{grid-template-columns:minmax(0,1fr);gap:16px;padding-top:calc(14px + env(safe-area-inset-top,0px));padding-bottom:0}canvas{order:-1;position:static;max-width:210px;margin:0 auto}}
 </style>
-<script defer src="/zoom.js?v=1"></script>
+<script defer src="/zoom.js?v=2"></script>
 </head>
 <body>
 <div class="w">
@@ -200,6 +203,6 @@ document.querySelectorAll("#giorno button").forEach(b=>b.onclick=()=>{document.q
   lista();
 })();
 </script>
-<script src="/traccia.js?v=7" defer></script>
+<script src="/traccia.js?v=8" defer></script>
 </body>
 </html>

@@ -4,13 +4,9 @@
 // Se l'evento ha già una descrizione scritta a mano (dall'organizzatore o dal pannello), resta quella.
 export const AUTO = "Tutti i dettagli sono sulla locandina.";
 export async function leggiApprovati(env, url) {
-  let L = [];
-  try { L = JSON.parse(await env.SERATE.get("approvati") || "[]"); } catch {}
-  let D = {};
-  try { const r = await env.ASSETS.fetch(new Request(new URL("/dati/descrizioni.json", url || "https://serateirpinia.it/"))); if (r.ok) D = await r.json(); } catch {}
-  // correzioni fatte dal repository (dati/correzioni.json): eventi da togliere e campi da cambiare
-  let K = {};
-  try { const r = await env.ASSETS.fetch(new Request(new URL("/dati/correzioni.json", url || "https://serateirpinia.it/"))); if (r.ok) K = await r.json(); } catch {}
+  const file = async f => { try { const r = await env.ASSETS.fetch(new Request(new URL(f, url || "https://serateirpinia.it/"))); return r.ok ? await r.json() : {}; } catch { return {}; } };
+  // le tre letture insieme; dati/correzioni.json: correzioni fatte dal repository (eventi da togliere e campi da cambiare)
+  let [L, D, K] = await Promise.all([(async () => { try { return JSON.parse(await env.SERATE.get("approvati") || "[]"); } catch { return []; } })(), file("/dati/descrizioni.json"), file("/dati/correzioni.json")]);
   const via = new Set(K.togli || []), mod = K.modifiche || {};
   L = L.filter(e => e && !via.has(e.id)).map(e => mod[e.id] ? Object.assign({}, e, mod[e.id]) : e);
   return L.map(e => {

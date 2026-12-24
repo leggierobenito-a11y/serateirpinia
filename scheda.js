@@ -70,7 +70,7 @@ dialog.siz .xb{position:fixed;top:14px;right:14px;margin:0}
 .si .spn2{margin:12px 0 0;padding:12px 14px;border:1px dashed rgba(245,184,46,.5);border-radius:12px;font-size:.86rem;color:var(--muted)}.si .spn2 b{color:var(--ink)}
 @media (prefers-reduced-motion:reduce){dialog.si *,dialog.si{animation:none!important}}
 `;
-if(!document.querySelector('link[href*="Barlow+Condensed"]')){const f=document.createElement("link");f.rel="stylesheet";f.href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;1,800&family=Barlow:wght@400;600;700&display=swap";document.head.appendChild(f);}
+if(!document.querySelector('link[href*="/pagine.css"],link[href*="/vendor/font/caratteri"]')){const f=document.createElement("link");f.rel="stylesheet";f.href="/vendor/font/caratteri.css";document.head.appendChild(f);}
 const st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));

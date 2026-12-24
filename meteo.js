@@ -36,11 +36,17 @@
     }
   }
   function carica() {
-    fetch("/api/meteo").then(function (r) { return r.json(); }).then(function (d) { M = d.m || {}; riempi(); }).catch(function () {});
+    fetch("/api/meteo").then(function (r) { return r.json(); }).then(function (d) { M = d.m || {}; riempi(); dispatchEvent(new Event("si-meteo")); }).catch(function () {});
   }
   carica();
   setInterval(function () { if (!document.hidden) carica(); }, 10 * 60e3);
   document.addEventListener("visibilitychange", function () { if (!document.hidden) carica(); });
-  new MutationObserver(function () { if (M && !fermo) { fermo = true; requestAnimationFrame(riempi); } })
+  // si aggiorna solo quando compare davvero un nuovo paese (non a ogni piccolo cambiamento della pagina)
+  function serve(L) {
+    for (var i = 0; i < L.length; i++) for (var k = 0, N = L[i].addedNodes; k < N.length; k++)
+      if (N[k].nodeType === 1 && (N[k].hasAttribute("data-mz") || N[k].querySelector("[data-mz]"))) return true;
+    return false;
+  }
+  new MutationObserver(function (L) { if (M && !fermo && serve(L)) { fermo = true; requestAnimationFrame(riempi); } })
     .observe(document.documentElement, { childList: true, subtree: true });
 })();

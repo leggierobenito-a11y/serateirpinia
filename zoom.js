@@ -115,3 +115,32 @@
   document.addEventListener("close", function (e) { if (e.target.matches && e.target.matches(VIS)) reset(e.target); }, true);
   window.addEventListener("resize", function () { document.querySelectorAll(VIS).forEach(reset); });
 })();
+
+/* Gesto o tasto "indietro" con una finestra aperta (locandina, modulo, elenco dei paesi…): si chiude la finestra,
+   senza uscire dalla pagina. Su Android lo fa già il browser. */
+(function () {
+  var P = window.HTMLDialogElement && HTMLDialogElement.prototype;
+  if (!P || !P.showModal || !history.pushState || (window.CloseWatcher && /Android/i.test(navigator.userAgent))) return;
+  var pila = [], mostra = P.showModal, salta = 0, voluta = "";
+  var livello = function () { return (history.state && history.state.finestra) || 0; };
+  if (livello()) try { history.replaceState(null, ""); } catch (e) {} // pagina ricaricata mentre una finestra era aperta
+  P.showModal = function () {
+    var d = this;
+    mostra.call(d);
+    if (pila.indexOf(d) > -1) return;
+    pila.push(d);
+    // tornando indietro la pagina sotto resta ferma dov'è (il browser non deve rimetterla lui a posto)
+    try { if (!voluta) voluta = history.scrollRestoration || "auto"; history.scrollRestoration = "manual"; history.pushState({ finestra: pila.length }, ""); } catch (e) {}
+    d.addEventListener("close", function () {
+      var i = pila.indexOf(d);
+      if (i < 0) return; // l'ha già chiusa il gesto "indietro"
+      pila.splice(i, 1);
+      if (livello() > pila.length) { salta++; history.back(); }
+    }, { once: true });
+  };
+  window.addEventListener("popstate", function () {
+    if (salta) salta--;
+    else for (var n = livello(); pila.length > n;) { var d = pila.pop(); if (d.open) d.close(); }
+    if (!pila.length && voluta) { try { history.scrollRestoration = voluta; } catch (e) {} voluta = ""; }
+  });
+})();

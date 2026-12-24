@@ -7,7 +7,7 @@ import { onRequestGet as eventi } from "./eventi.js";
 import { onRequestGet as locandina } from "./locandina.js";
 import { onRequest as admin, ritocchi, ritocchiSito } from "./admin.js";
 import { onRequest as home } from "./home.js";
-import { onRequest as dinamiche, paginaPaese, indicePaesi, paginaCategoria, indiceEventi, paginaEvento, sitemap } from "./dinamiche.js";
+import { onRequest as dinamiche, paginaPaese, indicePaesi, paginaCategoria, indiceEventi, paginaEvento, sitemap, nonTrovata, pubblicizza } from "./dinamiche.js";
 import { onRequestPost as stat } from "./stat.js";
 import { registra, diretta, totali } from "./diario.js";
 import { meteoApi } from "./meteo.js";
@@ -83,15 +83,17 @@ export default {
       if (p === "/paesi" || p === "/paesi/" || p === "/paesi/index.html") return p === "/paesi/" ? indicePaesi(ctx) : Response.redirect(url.origin + "/paesi/", 301);
       if (p === "/eventi" || p === "/eventi/" || p === "/eventi/index.html") return p === "/eventi/" ? indiceEventi(ctx) : Response.redirect(url.origin + "/eventi/", 301);
       let mm = p.match(/^\/paesi\/([a-z0-9-]+)$/);
-      if (mm) return (await paginaPaese(ctx, mm[1])) || home({ ...ctx, next: () => env.ASSETS.fetch(request) });
+      if (mm) return (await paginaPaese(ctx, mm[1])) || nonTrovata(ctx);
       mm = p.match(/^\/categorie\/([a-z0-9-]+)$/);
-      if (mm) return (await paginaCategoria(ctx, mm[1])) || home({ ...ctx, next: () => env.ASSETS.fetch(request) });
+      if (mm) return (await paginaCategoria(ctx, mm[1])) || nonTrovata(ctx);
+      if (p === "/categorie" || p === "/categorie/") return Response.redirect(url.origin + "/eventi/", 302);
+      if (p === "/pubblicizza") return pubblicizza(ctx);
     }
     const r = await home({ ...ctx, next: () => env.ASSETS.fetch(request) });
     // evento senza pagina fissa: approvato dal pannello (pagina fatta al momento) o passato (rimanda al suo paese)
     const me = r.status === 404 && (m === "GET" || m === "HEAD") && p.match(/^\/eventi\/([a-z0-9]+)(?:\.html)?\/?$/i);
-    if (me) return (await paginaEvento(ctx, me[1])) || r;
-    return r;
+    if (me) return (await paginaEvento(ctx, me[1])) || nonTrovata(ctx);
+    return r.status === 404 && (m === "GET" || m === "HEAD") ? nonTrovata(ctx) : r;
   },
   // ogni ora: notifiche automatiche (programma del weekend il venerdì)
   async scheduled(ev, env, ctx) {

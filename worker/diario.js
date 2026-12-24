@@ -205,11 +205,11 @@ export class Diario extends DurableObject {
         return { oggi: q(oggi), sett: q(g7), trenta: q(g30), tot: q("0000"), dal: (this.sql.exec("SELECT MIN(g) g FROM tg").one().g || null) }; })(),
       modi: H.modi,
       oggi: giorno(oggi), ieri: giorno(ieri), sett: P(g7, oggi, "sett"), mese: P(mese, oggi, "mese"), mesePrima: P(mp, mpf, "mesePrima"), trenta: P(g30, oggi, "trenta"), tot, nuovi30: H.nuovi30,
-      giorni: this.sql.exec("SELECT g, visite, persone, pagine FROM giorni WHERE g >= ? ORDER BY g", g30).toArray(),
+      giorni: this.sql.exec("SELECT g, visite, persone, pagine, azioni FROM giorni WHERE g >= ? ORDER BY g", g30).toArray(),
       settimana: settimanaDa(this.sql.exec("SELECT g, visite, persone, pagine FROM giorni ORDER BY g").toArray(), oggi),
       ore: {
-        oggi: this.sql.exec("SELECT h, visite, pagine FROM ore WHERE g = ? ORDER BY h", oggi).toArray(),
-        ieri: this.sql.exec("SELECT h, visite, pagine FROM ore WHERE g = ? ORDER BY h", ieri).toArray(),
+        oggi: this.sql.exec("SELECT h, visite, pagine, azioni FROM ore WHERE g = ? ORDER BY h", oggi).toArray(),
+        ieri: this.sql.exec("SELECT h, visite, pagine, azioni FROM ore WHERE g = ? ORDER BY h", ieri).toArray(),
         // media per ora negli ultimi 30 giorni (solo i giorni in cui il conteggio era attivo)
         media: this.sql.exec("SELECT h, ROUND(SUM(visite)*1.0/MAX(1,(SELECT COUNT(*) FROM giorni WHERE g >= ?)),1) visite, SUM(visite) tot FROM ore WHERE g >= ? GROUP BY h ORDER BY h", g30, g30).toArray(),
         ora: oraRoma(ora),
@@ -324,10 +324,11 @@ export class Diario extends DurableObject {
     const app = Object.fromEntries(righe("SELECT substr(primo,1,7) m, COUNT(*) n FROM app GROUP BY 1").map(r => [r.m, r.n]));
     for (const x of elenco) { x.persone = (foto[x.m] || {}).persone || 0; x.nuove = nuove[x.m] || 0; x.app = app[x.m] || 0; }
     const [g1, g2] = estremi(m), fine = inCorso ? oggi : g2, da = mezzanotte(g1), a = mezzanotte(piuGiorni(g2, 1));
-    // il mese prima: per il mese in corso si confrontano gli stessi giorni (per esempio dall'1 al 12), per un mese finito il mese intero
-    const mp = piuGiorni(g1, -1).slice(0, 7), [p1, p2] = estremi(mp), pf = inCorso ? (p1.slice(0, 8) + oggi.slice(8) < p2 ? p1.slice(0, 8) + oggi.slice(8) : p2) : p2;
-    let prima = null;
-    if (elenco.some(x => x.m === mp)) {
+    // il mese prima: per il mese in corso si confrontano gli stessi giorni già finiti (dal primo a ieri, perché oggi è a metà), per un mese finito il mese intero
+    const ieri = piuGiorni(oggi, -1), mp = piuGiorni(g1, -1).slice(0, 7), [p1, p2] = estremi(mp), pi = p1.slice(0, 8) + ieri.slice(8), pf = inCorso && pi < p2 ? pi : p2;
+    let prima = null, finora = null;
+    if (elenco.some(x => x.m === mp) && (!inCorso || ieri >= g1)) {
+      if (inCorso) finora = { a: ieri, persone: uno("SELECT COUNT(DISTINCT v) n FROM vg WHERE g >= ? AND g <= ?", g1, ieri).n || 0, tipi: righe("SELECT tipo, SUM(n) n FROM tg WHERE g >= ? AND g <= ? GROUP BY tipo", g1, ieri) };
       const s = uno("SELECT COALESCE(SUM(visite),0) visite, COALESCE(SUM(pagine),0) pagine, COALESCE(SUM(azioni),0) azioni, MIN(g) dal FROM giorni WHERE g >= ? AND g <= ?", p1, pf);
       prima = Object.assign(s, { m: mp, da: p1, a: pf, intero: pf === p2,
         persone: pf === p2 ? (foto[mp] || {}).persone || 0 : uno("SELECT COUNT(DISTINCT v) n FROM vg WHERE g >= ? AND g <= ?", p1, pf).n || 0,
@@ -335,16 +336,17 @@ export class Diario extends DurableObject {
         app: uno("SELECT COUNT(*) n FROM app WHERE primo >= ? AND primo <= ?", p1, pf).n || 0,
         tipi: righe("SELECT tipo, SUM(n) n FROM tg WHERE g >= ? AND g <= ? GROUP BY tipo", p1, pf) });
     }
-    // quando vengono: 7 giorni (lunedì = 0) per 24 ore
+    // quando vengono: 7 giorni (lunedì = 0) per 24 ore, solo sui giorni finiti (servono per la media)
     const calore = Array.from({ length: 7 }, () => Array(24).fill(0)), ore = Array.from({ length: 24 }, (_, h) => ({ h, visite: 0, pagine: 0, azioni: 0 }));
-    for (const r of righe("SELECT g, h, visite, pagine, azioni FROM ore WHERE g >= ? AND g <= ?", g1, g2)) { calore[gSett(r.g)][r.h] += r.visite; const o = ore[r.h]; o.visite += r.visite; o.pagine += r.pagine; o.azioni += r.azioni; }
+    for (const r of righe("SELECT g, h, visite, pagine, azioni FROM ore WHERE g >= ? AND g <= ?", g1, g2)) { if (!inCorso || r.g < oggi) calore[gSett(r.g)][r.h] += r.visite; const o = ore[r.h]; o.visite += r.visite; o.pagine += r.pagine; o.azioni += r.azioni; }
     const loc = {}; for (const r of righe("SELECT im, a, n FROM statm WHERE m = ?", m)) (loc[r.im] ||= {})[r.a] = r.n;
     const f = foto[m] || {};
     return {
-      m, oggi, inCorso, da: g1, a: g2, fine, mesi: elenco, prima,
+      m, oggi, inCorso, da: g1, a: g2, fine, mesi: elenco, prima, finora,
       tot: elenco.find(x => x.m === m),
       giorni: righe("SELECT g, visite, persone, pagine, azioni FROM giorni WHERE g >= ? AND g <= ? ORDER BY g", g1, g2),
       appGiorni: righe("SELECT primo g, COUNT(*) n FROM app WHERE primo >= ? AND primo <= ? GROUP BY primo ORDER BY primo", g1, g2),
+      nuoveGiorni: righe("SELECT primo g, COUNT(*) n FROM vis WHERE primo >= ? AND primo <= ? GROUP BY primo ORDER BY primo", g1, g2),
       ore, calore,
       tipi: righe("SELECT tipo, SUM(n) n FROM tg WHERE g >= ? AND g <= ? GROUP BY tipo ORDER BY n DESC", g1, g2),
       loc,

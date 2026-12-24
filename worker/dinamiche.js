@@ -2,6 +2,8 @@ import { leggiApprovati } from "./approvati.js";
 import { ritocchiSito as ritocchi } from "./admin.js";
 import CATT from "../strumenti/categorie.json";
 import COMUNI from "../comuni.json";
+import ELENCO from "../strumenti/elenco.js"; // scheda dell'elenco, date corte e modello della pagina (gli stessi di strumenti/pagine.js)
+const { scheda, corta } = ELENCO;
 // le serate del giorno prima restano visibili fino alle 6 del mattino (chi è fuori la notte le trova ancora)
 const NOTTE = 6 * 36e5;
 // /stasera e /weekend: pagine costruite al momento, così sono sempre aggiornate al giorno giusto (ora italiana).
@@ -46,8 +48,8 @@ const quando = e => {
   return e.e && e.e !== e.s ? "Da " + g(iso(e.s)) + " a " + g(iso(e.e)) : g(iso(e.s));
 };
 const mini = e => { const s = e.src; if (!s) return "/locandine/min/" + e.im + ".webp"; const m = s.match(/^\/locandine\/([a-z0-9]+)\.webp$/); if (m) return "/locandine/min/" + m[1] + ".webp"; return e.mini && s.startsWith("/api/locandina/") ? s + "?min=1" : s; };
-const card = e => '<a class="ev" data-im="' + esc(e.im) + '" href="' + link(e) + '"><img src="' + esc(mini(e)) + '" alt="" loading="lazy" decoding="async"' + (mini(e) === img(e) ? "" : ' onerror="this.onerror=null;this.src=\'' + esc(img(e)) + '\'"') + ' style="aspect-ratio:' + (e.ar || .75) + '">' +
-  "<span><b>" + esc(e.n) + "</b><small>" + esc(quando(e)) + (e.h ? " · " + esc(e.h.length > 60 ? e.h.slice(0, 58) + "…" : e.h) : "") + "</small><small>" + esc(e.z) + " · " + esc(e.c) + "</small></span></a>";
+const oggiMs = () => +iso(new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Rome" }).format(new Date(Date.now() - NOTTE)));
+const card = e => scheda(e, { oggi: oggiMs(), img: img(e), mini: mini(e), ar: e.ar, link: link(e), vivo: true });
 
 // eventi del prossimo weekend (per la notifica automatica del venerdì): {a, b, eventi} con le date in formato AAAA-MM-GG
 export async function eventiWeekend(env) {
@@ -101,7 +103,7 @@ export async function onRequest({ request, env }) {
     : "Per " + (quale === "/stasera" ? "stasera" : "questo weekend") + " non abbiamo ancora eventi in calendario. Qui sotto trovi i prossimi appuntamenti in Irpinia.";
   const prossimi = lista.length ? [] : L.filter(e => iso(e.e || e.s) >= oggi).slice(0, 12);
   const altro = quale === "/stasera" ? '<a class="btn alt" href="/weekend">Questo weekend</a>' : '<a class="btn alt" href="/stasera">Stasera</a>';
-  const corpo = '<p class="crumb"><a href="/">Serate Irpinia</a></p><h1>' + h1 + '</h1><p class="lead">' + esc(intro) + "</p>" +
+  const corpo = '<h1>' + h1 + '</h1><p class="lead">' + esc(intro) + "</p>" +
     '<div class="evs">' + (lista.length ? lista : prossimi).map(card).join("") + "</div>" +
     '<p><a class="btn" href="/">Tutte le locandine</a> ' + altro + ' <a class="btn alt" href="/mappa">Mappa degli eventi</a></p>' +
     "<h2>Eventi per paese</h2><p class=\"tags\">" + [...new Set(L.map(e => e.z))].sort((x, y) => x.localeCompare(y, "it")).map(z => '<a href="/paesi/' + slug(z) + '">' + esc(z) + "</a>").join("") + "</p>";
@@ -109,50 +111,7 @@ export async function onRequest({ request, env }) {
   return new Response(html, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=300" } });
 }
 
-function pagina({ titolo, descr, url, corpo, img, ld }) {
-  const og = img ? (img.startsWith("http") ? img : SITO + img) : SITO + "/og.jpg";
-  const nav = '<nav class="nv" aria-label="Sezioni"><a href="/stasera">Stasera</a><a href="/weekend">Weekend</a><a href="/eventi/">Tutti gli eventi</a><a href="/paesi/">Paesi</a><a href="/mappa">Mappa</a>' +
-    CAT.map(c => '<a href="/categorie/' + slug(c) + '">' + esc(c) + "</a>").join("") + "</nav>";
-  return `<!DOCTYPE html>
-<html lang="it">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>${esc(titolo)}</title>
-<meta name="description" content="${esc(descr)}">
-<link rel="canonical" href="${SITO + url}">
-<meta name="theme-color" content="#0B0F17">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Serate Irpinia">
-<meta property="og:locale" content="it_IT">
-<meta property="og:title" content="${esc(titolo)}">
-<meta property="og:description" content="${esc(descr)}">
-<meta property="og:url" content="${SITO + url}">
-<meta property="og:image" content="${esc(og)}">
-<link rel="icon" href="/icon-192.png">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-${ld ? '<script type="application/ld+json">' + JSON.stringify(ld).replace(/</g, "\\u003c") + "</script>\n" : ""}<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8376123176336019" crossorigin="anonymous"></script>
-<link rel="stylesheet" href="/pagine.css?v=8">
-<script defer src="/zoom.js?v=1"></script>
-</head>
-<body>
-<header class="top"><div class="wrap"><a class="logo" href="/"><img src="/icon-192.png" alt="" width="36" height="36"><span>Serate Irpinia</span></a><a class="btn sm" href="/#pubblica" data-pubblica>Pubblica</a></div></header>
-<main class="wrap">
-${corpo}
-</main>
-<footer class="wrap">
-${nav}
-<nav class="nv" aria-label="Informazioni"><a href="/chi-siamo">Chi siamo</a><a href="/come-pubblicare">Come pubblicare un evento</a><a href="/pubblicizza">Pubblicizza il tuo evento</a><a href="/contatti">Contatti</a><a href="/privacy">Privacy e cookie</a></nav>
-<p>© Serate Irpinia · Tutti gli eventi, le sagre, i concerti e le serate in provincia di Avellino. Orari e prezzi possono cambiare: conferma sempre con l’organizzatore. Le locandine appartengono ai rispettivi organizzatori e autori: per farne togliere una scrivi a <a href="mailto:serateirpinia@gmail.com">serateirpinia@gmail.com</a>.</p>
-</footer>
-<script defer src="/scheda.js?v=13"></script>
-<script defer src="/meteo.js?v=3"></script>
-<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8eddb8d7ff1e4193a5c62293e74c5583"}'></script>
-<script src="/traccia.js?v=7" defer></script>
-</body>
-</html>
-`;
-}
+const pagina = o => ELENCO.pagina({ cat: CAT.map(c => ["/categorie/" + slug(c), esc(c)]), ...o });
 
 /* ---------- pagine SEO costruite al momento: paesi (tutti i 118 comuni), categorie, calendario, eventi del pannello ---------- */
 const a_ = z => (/^[AaÀà]/.test(z) ? "ad " : "a ") + z;
@@ -218,7 +177,7 @@ export async function indicePaesi({ request, env }) {
   for (const e of L) n[e.z] = (n[e.z] || 0) + 1;
   const Z = Object.keys(COMUNI).sort((a, b) => a.localeCompare(b, "it"));
   const con = Z.filter(z => n[z]).length;
-  const corpo = '<p class="crumb"><a href="/">Serate Irpinia</a></p><h1>Eventi per paese</h1><p class="lead">Tutti i 118 comuni della provincia di Avellino. Scegli un paese per vedere gli eventi in programma lì e nei paesi vicini: adesso ' + con + " paesi hanno almeno un evento in calendario.</p>" +
+  const corpo = '<h1>Eventi per paese</h1><p class="lead">Tutti i 118 comuni della provincia di Avellino. Scegli un paese per vedere gli eventi in programma lì e nei paesi vicini: adesso ' + con + " paesi hanno almeno un evento in calendario.</p>" +
     '<ul class="pz">' + Z.map(z => '<li><a href="/paesi/' + slug(z) + '">' + esc(z) + "</a> <span>" + (n[z] ? n[z] + (n[z] === 1 ? " evento" : " eventi") : "") + "</span></li>").join("") + "</ul>";
   return risposta(pagina({ titolo: "Eventi per paese in Irpinia: i 118 comuni | Serate Irpinia", descr: "Scegli uno dei 118 comuni della provincia di Avellino e scopri sagre, concerti, feste e serate in programma lì e nei paesi vicini.", url: "/paesi/", corpo }));
 }
@@ -239,7 +198,7 @@ export async function paginaCategoria({ request, env }, sl) {
 
 export async function indiceEventi({ request, env }) {
   const L = await futuri(request, env), anno = oggiR().getUTCFullYear(), pz = new Set(L.map(e => e.z));
-  const corpo = '<p class="crumb"><a href="/">Serate Irpinia</a></p><h1>Eventi in Irpinia e ad Avellino: il calendario completo</h1>' +
+  const corpo = '<h1>Eventi in Irpinia e ad Avellino: il calendario completo</h1>' +
     '<p class="lead">Il calendario completo dei prossimi appuntamenti in provincia di Avellino, in ordine di data: ' + L.length + " eventi tra sagre, concerti, DJ set, feste e tradizioni in " + pz.size + " paesi. Aggiornato al " + giornoT(oggiR()) + ". Apri un evento per vedere la locandina, gli orari, il luogo e la descrizione completa.</p>" +
     lista(L) + "<h2>Eventi per paese</h2>" + tagPaesi(L);
   return risposta(pagina({ titolo: "Eventi in Irpinia " + anno + ": calendario di sagre, concerti e feste | Serate Irpinia", descr: "Il calendario di tutti gli eventi in Irpinia e in provincia di Avellino: sagre, concerti, DJ set, feste, mercatini di Natale e tradizioni.", url: "/eventi/", corpo, ld: elenco(L, "Eventi in Irpinia") }));
@@ -281,7 +240,7 @@ export async function paginaEvento({ request, env }, im) {
     location: { "@type": "Place", name: e.l || e.z, address: { "@type": "PostalAddress", addressLocality: e.z, addressRegion: "AV", addressCountry: "IT" } },
     image: [im1], description: e.x || e.n, url: SITO + link(e) };
   const corpo = '<p class="crumb"><a href="/">Serate Irpinia</a> › <a href="/paesi/' + slug(e.z) + '">Eventi ' + esc(a_(e.z)) + "</a></p>" +
-    "<h1>" + esc(e.n) + "</h1>" + '<p class="sub">' + esc(quando(e).replace(/^./, c => c.toUpperCase())) + " · " + esc(e.z) + "</p>" +
+    "<h1>" + esc(e.n) + "</h1>" + '<p class="sub">' + esc(corta(e, +oggi)) + " · " + esc(e.z) + "</p>" +
     '<div class="ev1"><img class="loc" data-im="' + esc(e.im) + '" src="' + esc(img(e)) + '" alt="Locandina di ' + esc(e.n) + '" style="aspect-ratio:' + (e.ar || 0.75) + '">' +
     '<div><dl class="info">' + righe + "</dl><h2>Di cosa si tratta</h2>" + testo(e.x || "Tutti i dettagli sono sulla locandina.") +
     '<p class="nota">Informazioni prese dalla locandina ufficiale dell’evento. Orari, prezzi e programma possono cambiare: prima di partire conferma sempre con chi organizza.</p>' +
@@ -308,4 +267,27 @@ export async function sitemap({ request, env }) {
     if (extra) x = x.replace("</urlset>", extra + "\n</urlset>");
   } catch {}
   return new Response(x, { headers: { "content-type": "application/xml; charset=utf-8", "cache-control": "public, max-age=3600" } });
+}
+
+// indirizzo sbagliato o pagina che non c'è più: invece di una pagina vuota, gli eventi di oggi e i pulsanti per ripartire
+export async function nonTrovata({ request, env }) {
+  const vuota = new Response(null, { status: 404 });
+  if (!(request.headers.get("accept") || "").includes("text/html") || /\.[a-z0-9]{2,5}$/i.test(new URL(request.url).pathname)) return vuota;
+  let es = [], stasera = []; const oggi = oggiR();
+  try { es = await futuri(request, env); stasera = es.filter(e => tocca(e, oggi, oggi)); } catch { return vuota; }
+  const L = (stasera.length ? stasera : es).sort((a, b) => (b.top ? 1 : 0) - (a.top ? 1 : 0) || (!!(a.e && a.e !== a.s) - !!(b.e && b.e !== b.s)) || (PRIO[a.c] ?? 2) - (PRIO[b.c] ?? 2)).slice(0, 6);
+  const corpo = '<h1>Pagina non trovata</h1><p class="lead">Il link è sbagliato, oppure la serata è già passata e l’abbiamo tolta. Riparti da qui: ci sono ' + es.length + " eventi in programma in Irpinia.</p>" +
+    '<p><a class="btn" href="/">Tutte le locandine</a> <a class="btn alt" href="/stasera">Stasera</a> <a class="btn alt" href="/weekend">Weekend</a> <a class="btn alt" href="/mappa">Mappa</a></p>' +
+    (L.length ? "<h2>" + (stasera.length ? "Cosa c’è oggi" : "I prossimi eventi") + "</h2>" + lista(L) : "");
+  return risposta(pagina({ titolo: "Pagina non trovata | Serate Irpinia", descr: "Questa pagina non esiste più. Scopri gli eventi in programma in Irpinia.", url: "/", corpo, senza: true }), 404, { "cache-control": "no-store", "x-robots-tag": "noindex" });
+}
+
+// pagina per gli organizzatori: il numero degli eventi in calendario conta anche quelli approvati dal pannello
+export async function pubblicizza({ request, env }) {
+  const r = await env.ASSETS.fetch(request);
+  if (r.status !== 200 || request.method !== "GET") return r;
+  let n = 0; try { n = (await futuri(request, env)).length; } catch {}
+  if (!n) return r;
+  const h = new Headers(r.headers); h.delete("content-length"); h.delete("etag"); h.set("cache-control", "public, max-age=300");
+  return new HTMLRewriter().on('[data-n="eventi"]', { element(el) { el.setInnerContent(String(n)); } }).transform(new Response(r.body, { status: 200, headers: h }));
 }
