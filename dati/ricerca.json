@@ -1,6 +1,269 @@
 {
  "rapporti": [
   {
+   "data": "2026-12-25",
+   "ora": "07:46",
+   "proposti": [
+    {
+     "n": "Incanto di Natale a Pratola Serra",
+     "z": "Pratola Serra",
+     "s": "2026-12-26",
+     "im": "incantopratolaserra",
+     "fonte": "https://sistemairpinia.provincia.avellino.it/it/pratola-serra-un-incanto-di-natale-2026 (fonte: Controllo Muse)"
+    },
+    {
+     "n": "Il Grande Mistero, concerto di Natale",
+     "z": "Lauro",
+     "s": "2026-12-27",
+     "im": "grandemisterolauro",
+     "fonte": "https://www.instagram.com/p/DhVHDX5o3K6/ (fonte: Controllo Muse)"
+    },
+    {
+     "n": "Domingo Latino, l’ultima dell’anno",
+     "z": "Monteforte Irpino",
+     "s": "2026-12-27",
+     "im": "domingolatinotime",
+     "fonte": "https://www.instagram.com/p/DhVW77BgLWs/ (fonte: Controllo Muse)"
+    },
+    {
+     "n": "Giornata del Tartufo in cantina",
+     "z": "Sant’Angelo all’Esca",
+     "s": "2026-12-27",
+     "im": "tartufocavalierpepe",
+     "fonte": "https://www.instagram.com/p/DhU8HHGCjCr/ (fonte: Controllo Muse)"
+    },
+    {
+     "n": "Tombolata di Natale con DJ Fox",
+     "z": "Mugnano del Cardinale",
+     "s": "2026-12-28",
+     "im": "tombolatamugnanofox",
+     "fonte": "https://www.regione.campania.it/regione-informa/notizie/mugnano-cardinale-natale-2026-si-accende-mercatini-spettacoli-tradizioni (fonte: Controllo Muse)"
+    },
+    {
+     "n": "Tombolata per bambini",
+     "z": "Aquilonia",
+     "s": "2027-01-02",
+     "im": "tombolabimbiaquilonia",
+     "fonte": "https://www.instagram.com/p/DhVLEJKRjEe/ (fonte: Controllo Muse)"
+    },
+    {
+     "n": "Palio dei Catuozzi, la premiazione",
+     "z": "San Martino Valle Caudina",
+     "s": "2027-01-06",
+     "im": "paliocatuozzi",
+     "fonte": "https://www.instagram.com/p/DhVAazwxIii/ (fonte: Controllo Muse)"
+    },
+    {
+     "n": "Simone Schettino e coro gospel a Borgo Ferrovia",
+     "z": "Avellino",
+     "s": "2027-01-03",
+     "im": "schettinogospelferrovia",
+     "fonte": "https://www.avellinotoday.it/eventi/natale-borgo-ferrovia-2026.html"
+    },
+    {
+     "n": "Quel che resta acceso, Candlelight",
+     "z": "Ariano Irpino",
+     "s": "2027-01-05",
+     "im": "candlelightariano",
+     "fonte": "https://www.avellinotoday.it/eventi/quel-che-resta-acceso-candlelight-futura-irpinia.html"
+    },
+    {
+     "n": "Bagnoli-Laceno Christmas Magic 2026",
+     "z": "Bagnoli Irpino",
+     "s": "2026-12-25",
+     "im": "bagnolichristmasmagic",
+     "fonte": "https://sistemairpinia.provincia.avellino.it/it/bagnoli-laceno-christmas-magic-2026-il-borgo-incantato"
+    },
+    {
+     "n": "Venticano Xmas 2026",
+     "z": "Venticano",
+     "s": "2026-12-27",
+     "im": "venticanoxmas",
+     "fonte": "https://sistemairpinia.provincia.avellino.it/it/venticano-si-alza-il-sipario-su-xmas-2026"
+    },
+    {
+     "n": "Il Magico Natale di Ospedaletto",
+     "z": "Ospedaletto d’Alpinolo",
+     "s": "2026-12-31",
+     "im": "magicoospedaletto",
+     "fonte": "https://sistemairpinia.provincia.avellino.it/it/il-magico-natale-2026-2027-ad-ospedaletto-dalpinolo"
+    },
+    {
+     "n": "La magia del Natale a Lauro",
+     "z": "Lauro",
+     "s": "2026-12-26",
+     "im": "magianatalelauro",
+     "fonte": "https://sistemairpinia.provincia.avellino.it/it/lauro-tutto-pronto-la-magia-del-natale"
+    },
+    {
+     "n": "Natale con i tuoi a Zungoli",
+     "z": "Zungoli",
+     "s": "2026-12-27",
+     "im": "nataletuoizungoli",
+     "fonte": "https://sistemairpinia.provincia.avellino.it/it/natale-con-i-tuoi-zungoli"
+    },
+    {
+     "n": "Tra luci e stelle a Pietrastornina",
+     "z": "Pietrastornina",
+     "s": "2026-12-28",
+     "im": "lucistellepietrastornina",
+     "fonte": "https://sistemairpinia.provincia.avellino.it/it/pietrastornina-prosegue-la-rassegna-tra-luci-e-stelle"
+    },
+    {
+     "n": "Concerto di Natale: arie, melodie e canti",
+     "z": "Castelfranci",
+     "s": "2026-12-29",
+     "im": "concertonatalecastelfranci",
+     "fonte": "https://sistemairpinia.provincia.avellino.it/it/nellattesa-del-natale-castelfranci"
+    },
+    {
+     "n": "Il Villaggio di Babbo Natale",
+     "z": "Torrioni",
+     "s": "2026-12-27",
+     "im": "villaggiobabbotorrioni",
+     "fonte": "https://lamiacampania.it/eventi/?event_slug=il-villaggio-di-babbo-natale-fnSg0iTYQ"
+    },
+    {
+     "n": "Nascette lu Messia",
+     "z": "San Potito Ultra",
+     "s": "2026-12-27",
+     "im": "nascettelumessia",
+     "fonte": "https://lamiacampania.it/eventi/?event_slug=nascette-lu-messia-dwbEzBGUa"
+    },
+    {
+     "n": "Aspettando la Befana con il sestetto Harmonia",
+     "z": "Castelfranci",
+     "s": "2027-01-05",
+     "im": "befanaharmoniacastelfranci",
+     "fonte": "https://sistemairpinia.provincia.avellino.it/it/nellattesa-del-natale-castelfranci"
+    }
+   ],
+   "aggiornati": [
+    {
+     "n": "Presepe Vivente di Mirabella Eclano",
+     "z": "Mirabella Eclano",
+     "im": "presepemirabella",
+     "cosa": "rimesso sul sito con la data nuova, 28 dicembre dalle 18:30: era sparito dopo il rinvio",
+     "fonte": "https://sistemairpinia.provincia.avellino.it/it/la-vi-edizione-il-presepe-vivente-mirabella-eclano"
+    },
+    {
+     "n": "Ghemon al Teatro Gesualdo",
+     "z": "Avellino",
+     "im": "ghemongesualdo",
+     "cosa": "rimesso sul sito con la data nuova, 15 aprile: era sparito dopo il rinvio",
+     "fonte": "https://www.ticketone.it/artist/ghemon/ghemon-la-prima-volta-lultima-volta-lunica-volta-4055674/"
+    },
+    {
+     "n": "Natale a Roccabascerana",
+     "z": "Roccabascerana",
+     "im": "nataleroccabascerana",
+     "cosa": "aggiunto il presepe vivente di Tuoro, rinviato al 27 dicembre dalle 17:30",
+     "fonte": "https://www.sannicolatuoro.it/il-natale-della-nostra-comunita/ (fonte: Controllo Muse)"
+    },
+    {
+     "n": "Natale a Vallesaccarda",
+     "z": "Vallesaccarda",
+     "im": "natalevallesaccarda",
+     "cosa": "sabato 26: torneo di briscola dalle 17:00 e tombolata alle 21:30, come sulla locandina del Forum",
+     "fonte": "https://www.instagram.com/p/DhVAEztCK4R/ (fonte: Controllo Muse)"
+    },
+    {
+     "n": "Lacedonia… A Christmas Tale",
+     "z": "Lacedonia",
+     "im": "lacedoniachristmastale",
+     "cosa": "Fuori dall’Hype del 26: ore 23:00 alla Tensostruttura, come sulla locandina della serata",
+     "fonte": "Controllo Muse del 25/12"
+    },
+    {
+     "n": "Natale a Montemiletto",
+     "z": "Montemiletto",
+     "im": "montemilettonatale",
+     "cosa": "aggiunto Fuori Campo, domenica 27 ore 19:00",
+     "fonte": "https://www.instagram.com/p/DhTpzsvOkxm/ (fonte: Controllo Muse)"
+    },
+    {
+     "n": "Avellino Brilla: Natale 2026",
+     "z": "Avellino",
+     "im": "avellinobrilla",
+     "cosa": "Corri con Babbo Natale il 26 alle 15:00 (portale della Provincia); inaugurazione della mostra in Dogana il 27 alle 18:00; tolto il programma del 24",
+     "fonte": "https://sistemairpinia.provincia.avellino.it/it/arte-luce-un-natale-dautore-ad-avellino"
+    },
+    {
+     "n": "Presepe Vivente di Venticano",
+     "z": "Venticano",
+     "im": "presepeviventeventicano",
+     "cosa": "luogo: piazza del Mastro; orario da confermare, perché le due locandine ufficiali non coincidono",
+     "fonte": "https://sistemairpinia.provincia.avellino.it/it/venticano-si-alza-il-sipario-su-xmas-2026"
+    },
+    {
+     "n": "Flumeri, Festival d’Inverno",
+     "z": "Flumeri",
+     "im": "flumentilive",
+     "cosa": "spettacolo del 29 dicembre alle 17:00: «L’Aggiustautto»",
+     "fonte": "https://lamiacampania.it/eventi/"
+    },
+    {
+     "n": "Natale a Cervinara",
+     "z": "Cervinara",
+     "im": "incantonatalecervinara",
+     "cosa": "Giochi senza frontiere del 29 alle 20:30",
+     "fonte": "Controllo Muse del 25/12"
+    }
+   ],
+   "tolti": [],
+   "scartati": [
+    {
+     "n": "Mercavini",
+     "z": "Castelvenere (BN)",
+     "motivo": "Muse lo dava a Castelvetere, ma la locandina dice Castelvenere, provincia di Benevento",
+     "fonte": "Controllo Muse del 25/12"
+    },
+    {
+     "n": "Tufo, coro dei bambini · Mirabella, concerto del 26",
+     "z": "Tufo, Mirabella Eclano",
+     "motivo": "già in attesa di approvazione nel pannello",
+     "fonte": "Controllo Muse del 25/12"
+    },
+    {
+     "n": "Tombola Musicale al Tappo Brillo",
+     "z": "Avellino",
+     "motivo": "già sul sito, mandata dall’organizzatore",
+     "fonte": "https://lamiacampania.it/eventi/"
+    },
+    {
+     "n": "IV Raduno Piazzese (24/1), Befana contadina di Sperone (6/1), tombolata della Misericordia di Castelfranci (3/1), calendario di Greci",
+     "z": "vari",
+     "motivo": "hanno la locandina, ma superano i 12 nuovi al giorno: da riprendere domani",
+     "fonte": "https://sistemairpinia.provincia.avellino.it/it/news"
+    },
+    {
+     "n": "Villanova del Battista, Ariano con Daniele Ronda, Villa Raiano, Avellino Scalo, Gigione a Vallesaccarda, «Que ce soit Claire»",
+     "z": "vari",
+     "motivo": "senza locandina o foto ufficiale",
+     "fonte": "Controllo Muse del 25/12"
+    },
+    {
+     "n": "Bingo del 10 gennaio",
+     "z": "Melito Irpino",
+     "motivo": "gli organizzatori hanno chiesto di non pubblicarlo ancora",
+     "fonte": "Controllo Muse del 25/12"
+    },
+    {
+     "n": "Tombola di Teora (27/12) e concerto di Guardia Lombardi (30/12)",
+     "z": "Teora, Guardia Lombardi",
+     "motivo": "già nei programmi pubblicati",
+     "fonte": "https://lamiacampania.it/eventi/"
+    },
+    {
+     "n": "Film, gare sportive, trekking e gite",
+     "z": "vari",
+     "motivo": "non rientrano negli eventi del sito",
+     "fonte": "https://lamiacampania.it/eventi/"
+    }
+   ],
+   "articoli": []
+  },
+  {
    "data": "2026-12-24",
    "ora": "08:13",
    "proposti": [

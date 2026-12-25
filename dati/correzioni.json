@@ -42,7 +42,7 @@
    "ar": 0.7998
   },
   "incantonatalecervinara": {
-   "x": "Il programma natalizio del Comune di Cervinara con la Pro Loco e le associazioni.\n• Sab 26 ore 22:00: Dischetti Music (Villa Comunale)\n• Dom 27 ore 10:30: Secret Santa e Il Villaggio di Babbo Natale, rinviato per la pioggia a questa data (Villa Comunale)\n• Lun 28 ore 18:00: «Nonsolorock», libro di Enzo Cioffi (Sala della Cultura); ore 20:00 Frank Iron Rock Band live (Piazza Trescine)\n• Mar 29 ore 16:00: Il Villaggio di Marzapane con artisti di strada (Piazza Regina Elena); Giochi senza frontiere (Palacaudium); ore 20:30 The Nasty Habits (Villa Comunale)\n• Mer 30 ore 19:30: recita dell’Azione Cattolica Ragazzi (Teatro De Vito)\n• Sab 2 gennaio ore 22:00: Dischetti Music (Villa Comunale)\n• Dom 3 gennaio ore 16:00: Villaggio Happyfania (viale S. Antonio)\n• Mer 6 gennaio: Bacio del Bambino (Piazza Trescine)\n• Sab 16 gennaio ore 17:30: benedizione degli animali; ore 19:00 Aspettando il falò di Sant’Antuono con Gigi Band live (Piazza Regina Elena)",
+   "x": "Il programma natalizio del Comune di Cervinara con la Pro Loco e le associazioni.\n• Sab 26 ore 22:00: Dischetti Music (Villa Comunale)\n• Dom 27 ore 10:30: Secret Santa e Il Villaggio di Babbo Natale, rinviato per la pioggia a questa data (Villa Comunale)\n• Lun 28 ore 18:00: «Nonsolorock», libro di Enzo Cioffi (Sala della Cultura); ore 20:00 Frank Iron Rock Band live (Piazza Trescine)\n• Mar 29 ore 16:00: Il Villaggio di Marzapane con artisti di strada (Piazza Regina Elena); ore 20:30 Giochi senza frontiere (Palacaudium); ore 20:30 The Nasty Habits (Villa Comunale)\n• Mer 30 ore 19:30: recita dell’Azione Cattolica Ragazzi (Teatro De Vito)\n• Sab 2 gennaio ore 22:00: Dischetti Music (Villa Comunale)\n• Dom 3 gennaio ore 16:00: Villaggio Happyfania (viale S. Antonio)\n• Mer 6 gennaio: Bacio del Bambino (Piazza Trescine)\n• Sab 16 gennaio ore 17:30: benedizione degli animali; ore 19:00 Aspettando il falò di Sant’Antuono con Gigi Band live (Piazza Regina Elena)",
    "r": [
     [
      "2026-12-20",
@@ -294,7 +294,7 @@
     ]
    ],
    "h": "Ven 25 ore 23:00 · sab 26 dalle 16:30 · dom 27 dalle 12:00",
-   "x": "«Il Natale lo facciamo noi»: il cartellone di Lacedonia con la Pro Loco, il Forum dei Giovani e le associazioni.\n• Ven 25 ore 23:00: Christmas Night Party con DJ set (Palatenda)\n• Sab 26: Presepe Vivente (16:30, Piazza F. De Sanctis); Peppe Iodice (21:00, Teatro Comunale); Fuori dall’Hype, Pinguini Tattici Nucleari cover band (22:30, Palatenda)\n• Dom 27: aperitivo «Sacra Famiglia» (12:00, Palatenda); Calici in centro, Christmas Edition, con cantine aperte, musica live e DJ set (19:30, centro storico)\n• Lun 28: tombolata per bambini (17:30, Canonica); Francesco Caggiano live (21:30, Palatenda)\n• Mar 29 ore 22:00: Agostino Gerardi live trio (Palatenda)\n• Mer 30 ore 21:00: tombolata di fine anno (Palatenda)\n• Gio 31 ore 23:59: Capodanno a Lacedonia (Palatenda)\n• Ven 1 gennaio ore 22:00: Il Quizzone Lacedoniese (Palatenda)\n• Sab 2 gennaio ore 19:00: All you can spritz (Palatenda)\n• Dom 3 gennaio ore 22:00: Lacedonia’s Got Talent (Palatenda)\n• Lun 4 gennaio ore 21:00: Serata Rossoblù con Giovanni Sena (Palatenda)\n• Mar 5 gennaio ore 21:00: Stelle di Broadway, tributo a Cesare Cremonini e Lunapop (Palatenda)\n• Mer 6 gennaio ore 17:30: Occhi al cielo, sta arrivando la Befana (Palatenda)"
+   "x": "«Il Natale lo facciamo noi»: il cartellone di Lacedonia con la Pro Loco, il Forum dei Giovani e le associazioni.\n• Ven 25 ore 23:00: Christmas Night Party con DJ set (Palatenda)\n• Sab 26: Presepe Vivente (16:30, Piazza F. De Sanctis); Peppe Iodice (21:00, Teatro Comunale); Fuori dall’Hype, Pinguini Tattici Nucleari cover band (23:00, Tensostruttura)\n• Dom 27: aperitivo «Sacra Famiglia» (12:00, Palatenda); Calici in centro, Christmas Edition, con cantine aperte, musica live e DJ set (19:30, centro storico)\n• Lun 28: tombolata per bambini (17:30, Canonica); Francesco Caggiano live (21:30, Palatenda)\n• Mar 29 ore 22:00: Agostino Gerardi live trio (Palatenda)\n• Mer 30 ore 21:00: tombolata di fine anno (Palatenda)\n• Gio 31 ore 23:59: Capodanno a Lacedonia (Palatenda)\n• Ven 1 gennaio ore 22:00: Il Quizzone Lacedoniese (Palatenda)\n• Sab 2 gennaio ore 19:00: All you can spritz (Palatenda)\n• Dom 3 gennaio ore 22:00: Lacedonia’s Got Talent (Palatenda)\n• Lun 4 gennaio ore 21:00: Serata Rossoblù con Giovanni Sena (Palatenda)\n• Mar 5 gennaio ore 21:00: Stelle di Broadway, tributo a Cesare Cremonini e Lunapop (Palatenda)\n• Mer 6 gennaio ore 17:30: Occhi al cielo, sta arrivando la Befana (Palatenda)"
   },
   "nataleacalitri": {
    "h": "Sab 26 dalle 17:00 · mer 30 dalle 18:00",
@@ -434,7 +434,8 @@
      "2027-01-05"
     ]
    ],
-   "h": "27 e 29 dicembre, 2 e 5 gennaio"
+   "h": "27 e 29 dicembre, 2 e 5 gennaio",
+   "x": "Il Festival d’Inverno della Pro Loco «La Spiga» di Flumeri.\n• Dom 27 ore 17:00: degustazioni di grano antico e olio Ravece DOP (Piazzetta Addolorata)\n• Mar 29 ore 17:00: «L’Aggiustautto» della Compagnia Puck Teatré (nel borgo)\n• Sab 2 gennaio ore 17:30: coro gospel (Chiesa Madre)\n• Mar 5 gennaio ore 17:00: «Beffarda e il pranzo delle Feste» (Auditorium Benedetto Croce)"
   },
   "natalesummonte": {
    "r": [
@@ -579,7 +580,7 @@
     ],
     [
      "2026-12-26",
-     "2026-12-26"
+     "2026-12-27"
     ],
     [
      "2027-01-03",
@@ -590,8 +591,8 @@
      "2027-01-05"
     ]
    ],
-   "h": "Sab 26 ore 18:30 · dom 3 gennaio ore 17:30 · mar 5 gennaio ore 19:00",
-   "x": "Il programma di Natale del Comune e della Pro Loco di Roccabascerana.\n• Sab 26 dicembre ore 18:30: Concerto di Santo Stefano (chiesa di Squillani)\n• Dom 3 gennaio ore 17:30: tombolata Aspettando la Befana con i prodotti tipici (Centro Arte e Cultura di Cassano Caudino)\n• Mar 5 gennaio ore 19:00: «Note di Natale», terza edizione (chiesa di Squillani)"
+   "h": "Sab 26 ore 18:30 · dom 27 dalle 17:30 · dom 3 gennaio ore 17:30 · mar 5 gennaio ore 19:00",
+   "x": "Il programma di Natale del Comune e della Pro Loco di Roccabascerana.\n• Sab 26 dicembre ore 18:30: Concerto di Santo Stefano (chiesa di Squillani)\n• Dom 27 dicembre dalle 17:30 alle 22:30: Istantanee da Betlemme, presepe vivente dei bambini, rinviato dal 19 (piazza Carabiniere Giuseppe Covino, Tuoro)\n• Dom 3 gennaio ore 17:30: tombolata Aspettando la Befana con i prodotti tipici (Centro Arte e Cultura di Cassano Caudino)\n• Mar 5 gennaio ore 19:00: «Note di Natale», terza edizione (chiesa di Squillani)"
   },
   "natalevolturarese": {
    "r": [
@@ -728,6 +729,11 @@
   },
   "lacenowintercenter": {
    "x": "Sull’Altopiano Laceno apre il Laceno Winter Center ’27: pista di pattinaggio su ghiaccio, mercatini natalizi, stand enogastronomici con i sapori del territorio e intrattenimento musicale.\n• Pista di pattinaggio: dal 19 dicembre al 14 febbraio, tutti i giorni 10:00-19:00\n• Mercatini natalizi: dal 19 dicembre al 6 gennaio e l’8, 9 e 10 gennaio, 10:00-19:00"
+  },
+  "presepeviventeventicano": {
+   "x": "Il Comune di Venticano e la Parrocchia S. Maria e S. Alessio presentano il Presepe Vivente «Il Presepe della Pace e dell’Accoglienza»:\n• Domenica 27 dicembre\n• Lunedì 28 dicembre\nOrario da confermare: la locandina del presepe indica le 19:00 domenica e le 18:00 lunedì, il cartellone del paese le 18:30 tutte e due le sere.\nScene con rappresentazione teatrale: l’araldo, i Re Magi, Re Erode, la chiromante, la scolaresca, il mercato, l’osteria, il fornaio, il cestaio e la venditrice di tappeti.",
+   "h": "Orario da confermare, dal tardo pomeriggio",
+   "l": "Piazza del Mastro"
   }
  },
  "fissati": {

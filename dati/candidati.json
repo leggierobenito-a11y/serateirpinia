@@ -132,15 +132,45 @@
   {
    "s": "2026-12-12",
    "e": "2027-01-05",
-   "h": "Sab 26 ore 18:30 · dom 3 gennaio ore 17:30 · mar 5 gennaio ore 19:00",
+   "h": "Sab 26 ore 18:30 · dom 27 dalle 17:30 · dom 3 gennaio ore 17:30 · mar 5 gennaio ore 19:00",
    "n": "Natale a Roccabascerana",
    "l": "Roccabascerana",
    "z": "Roccabascerana",
    "c": "Natale e mercatini",
    "im": "nataleroccabascerana",
    "fonte": "https://lamiacampania.it/eventi/?event_slug=natale-a-roccabascerana-9aOyo2fRw",
-   "x": "Il programma di Natale del Comune e della Pro Loco di Roccabascerana.\n• Sab 26 dicembre ore 18:30: Concerto di Santo Stefano (chiesa di Squillani)\n• Dom 3 gennaio ore 17:30: tombolata Aspettando la Befana con i prodotti tipici (Centro Arte e Cultura di Cassano Caudino)\n• Mar 5 gennaio ore 19:00: «Note di Natale», terza edizione (chiesa di Squillani)",
-   "ar": 0.6885
+   "x": "Il programma di Natale del Comune e della Pro Loco di Roccabascerana.\n• Sab 26 dicembre ore 18:30: Concerto di Santo Stefano (chiesa di Squillani)\n• Dom 27 dicembre dalle 17:30 alle 22:30: Istantanee da Betlemme, presepe vivente dei bambini, rinviato dal 19 (piazza Carabiniere Giuseppe Covino, Tuoro)\n• Dom 3 gennaio ore 17:30: tombolata Aspettando la Befana con i prodotti tipici (Centro Arte e Cultura di Cassano Caudino)\n• Mar 5 gennaio ore 19:00: «Note di Natale», terza edizione (chiesa di Squillani)",
+   "ar": 0.6885,
+   "r": [
+    [
+     "2026-12-12",
+     "2026-12-13"
+    ],
+    [
+     "2026-12-16",
+     "2026-12-16"
+    ],
+    [
+     "2026-12-19",
+     "2026-12-20"
+    ],
+    [
+     "2026-12-22",
+     "2026-12-22"
+    ],
+    [
+     "2026-12-26",
+     "2026-12-27"
+    ],
+    [
+     "2027-01-03",
+     "2027-01-03"
+    ],
+    [
+     "2027-01-05",
+     "2027-01-05"
+    ]
+   ]
   },
   {
    "s": "2026-12-13",
@@ -1318,7 +1348,7 @@
    "im": "incantonatalecervinara",
    "fonte": "https://www.ecampania.it/evento/eventi/551324/cervinara-dal-villaggio-di-babbo-natale-al-falo-di-sant-antuono-tutte-le-feste-nella-valle-caudina.html",
    "ar": 0.7,
-   "x": "Il programma natalizio del Comune di Cervinara con la Pro Loco e le associazioni.\n• Sab 26 ore 22:00: Dischetti Music (Villa Comunale)\n• Dom 27 ore 10:30: Secret Santa e Il Villaggio di Babbo Natale, rinviato per la pioggia a questa data (Villa Comunale)\n• Lun 28 ore 18:00: «Nonsolorock», libro di Enzo Cioffi (Sala della Cultura); ore 20:00 Frank Iron Rock Band live (Piazza Trescine)\n• Mar 29 ore 16:00: Il Villaggio di Marzapane con artisti di strada (Piazza Regina Elena); Giochi senza frontiere (Palacaudium); ore 20:30 The Nasty Habits (Villa Comunale)\n• Mer 30 ore 19:30: recita dell’Azione Cattolica Ragazzi (Teatro De Vito)\n• Sab 2 gennaio ore 22:00: Dischetti Music (Villa Comunale)\n• Dom 3 gennaio ore 16:00: Villaggio Happyfania (viale S. Antonio)\n• Mer 6 gennaio: Bacio del Bambino (Piazza Trescine)\n• Sab 16 gennaio ore 17:30: benedizione degli animali; ore 19:00 Aspettando il falò di Sant’Antuono con Gigi Band live (Piazza Regina Elena)",
+   "x": "Il programma natalizio del Comune di Cervinara con la Pro Loco e le associazioni.\n• Sab 26 ore 22:00: Dischetti Music (Villa Comunale)\n• Dom 27 ore 10:30: Secret Santa e Il Villaggio di Babbo Natale, rinviato per la pioggia a questa data (Villa Comunale)\n• Lun 28 ore 18:00: «Nonsolorock», libro di Enzo Cioffi (Sala della Cultura); ore 20:00 Frank Iron Rock Band live (Piazza Trescine)\n• Mar 29 ore 16:00: Il Villaggio di Marzapane con artisti di strada (Piazza Regina Elena); ore 20:30 Giochi senza frontiere (Palacaudium); ore 20:30 The Nasty Habits (Villa Comunale)\n• Mer 30 ore 19:30: recita dell’Azione Cattolica Ragazzi (Teatro De Vito)\n• Sab 2 gennaio ore 22:00: Dischetti Music (Villa Comunale)\n• Dom 3 gennaio ore 16:00: Villaggio Happyfania (viale S. Antonio)\n• Mer 6 gennaio: Bacio del Bambino (Piazza Trescine)\n• Sab 16 gennaio ore 17:30: benedizione degli animali; ore 19:00 Aspettando il falò di Sant’Antuono con Gigi Band live (Piazza Regina Elena)",
    "via": "Controllo Muse",
    "r": [
     [
@@ -1354,7 +1384,7 @@
    "im": "lacedoniachristmastale",
    "fonte": "https://www.instagram.com/p/DhAsLSKjgxV/",
    "ar": 0.8,
-   "x": "«Il Natale lo facciamo noi»: il cartellone di Lacedonia con la Pro Loco, il Forum dei Giovani e le associazioni.\n• Ven 25 ore 23:00: Christmas Night Party con DJ set (Palatenda)\n• Sab 26: Presepe Vivente (16:30, Piazza F. De Sanctis); Peppe Iodice (21:00, Teatro Comunale); Fuori dall’Hype, Pinguini Tattici Nucleari cover band (22:30, Palatenda)\n• Dom 27: aperitivo «Sacra Famiglia» (12:00, Palatenda); Calici in centro, Christmas Edition, con cantine aperte, musica live e DJ set (19:30, centro storico)\n• Lun 28: tombolata per bambini (17:30, Canonica); Francesco Caggiano live (21:30, Palatenda)\n• Mar 29 ore 22:00: Agostino Gerardi live trio (Palatenda)\n• Mer 30 ore 21:00: tombolata di fine anno (Palatenda)\n• Gio 31 ore 23:59: Capodanno a Lacedonia (Palatenda)\n• Ven 1 gennaio ore 22:00: Il Quizzone Lacedoniese (Palatenda)\n• Sab 2 gennaio ore 19:00: All you can spritz (Palatenda)\n• Dom 3 gennaio ore 22:00: Lacedonia’s Got Talent (Palatenda)\n• Lun 4 gennaio ore 21:00: Serata Rossoblù con Giovanni Sena (Palatenda)\n• Mar 5 gennaio ore 21:00: Stelle di Broadway, tributo a Cesare Cremonini e Lunapop (Palatenda)\n• Mer 6 gennaio ore 17:30: Occhi al cielo, sta arrivando la Befana (Palatenda)",
+   "x": "«Il Natale lo facciamo noi»: il cartellone di Lacedonia con la Pro Loco, il Forum dei Giovani e le associazioni.\n• Ven 25 ore 23:00: Christmas Night Party con DJ set (Palatenda)\n• Sab 26: Presepe Vivente (16:30, Piazza F. De Sanctis); Peppe Iodice (21:00, Teatro Comunale); Fuori dall’Hype, Pinguini Tattici Nucleari cover band (23:00, Tensostruttura)\n• Dom 27: aperitivo «Sacra Famiglia» (12:00, Palatenda); Calici in centro, Christmas Edition, con cantine aperte, musica live e DJ set (19:30, centro storico)\n• Lun 28: tombolata per bambini (17:30, Canonica); Francesco Caggiano live (21:30, Palatenda)\n• Mar 29 ore 22:00: Agostino Gerardi live trio (Palatenda)\n• Mer 30 ore 21:00: tombolata di fine anno (Palatenda)\n• Gio 31 ore 23:59: Capodanno a Lacedonia (Palatenda)\n• Ven 1 gennaio ore 22:00: Il Quizzone Lacedoniese (Palatenda)\n• Sab 2 gennaio ore 19:00: All you can spritz (Palatenda)\n• Dom 3 gennaio ore 22:00: Lacedonia’s Got Talent (Palatenda)\n• Lun 4 gennaio ore 21:00: Serata Rossoblù con Giovanni Sena (Palatenda)\n• Mar 5 gennaio ore 21:00: Stelle di Broadway, tributo a Cesare Cremonini e Lunapop (Palatenda)\n• Mer 6 gennaio ore 17:30: Occhi al cielo, sta arrivando la Befana (Palatenda)",
    "via": "Controllo Muse"
   },
   {
@@ -2844,14 +2874,14 @@
   {
    "s": "2026-12-27",
    "e": "2026-12-28",
-   "h": "Dom 27 ore 19:00, lun 28 ore 18:00",
+   "h": "Orario da confermare, dal tardo pomeriggio",
    "n": "Presepe Vivente: il Presepe della Pace e dell’Accoglienza",
-   "l": "Luogo da confermare",
+   "l": "Piazza del Mastro",
    "z": "Venticano",
    "c": "Tradizioni e cultura",
    "im": "presepeviventeventicano",
    "fonte": "https://www.instagram.com/p/DhQdwrkI9T8/ (fonte: Controllo Muse)",
-   "x": "Il Comune di Venticano e la Parrocchia S. Maria e S. Alessio presentano il Presepe Vivente «Il Presepe della Pace e dell’Accoglienza»:\n• Domenica 27 dicembre alle 19:00\n• Lunedì 28 dicembre alle 18:00\nScene con rappresentazione teatrale: l’araldo, i Re Magi, Re Erode, la chiromante, la scolaresca, il mercato, l’osteria, il fornaio, il cestaio e la venditrice di tappeti.",
+   "x": "Il Comune di Venticano e la Parrocchia S. Maria e S. Alessio presentano il Presepe Vivente «Il Presepe della Pace e dell’Accoglienza»:\n• Domenica 27 dicembre\n• Lunedì 28 dicembre\nOrario da confermare: la locandina del presepe indica le 19:00 domenica e le 18:00 lunedì, il cartellone del paese le 18:30 tutte e due le sere.\nScene con rappresentazione teatrale: l’araldo, i Re Magi, Re Erode, la chiromante, la scolaresca, il mercato, l’osteria, il fornaio, il cestaio e la venditrice di tappeti.",
    "ar": 0.8,
    "via": "Controllo Muse"
   },
@@ -3448,6 +3478,374 @@
    "fonte": "https://sistemairpinia.provincia.avellino.it/it/node/8034",
    "ar": 0.6612,
    "x": "Il cartellone di Natale di Andretta, fino al 6 gennaio.\n• Gio 24 dicembre ore 23:00: Christmas Party Good Vibes\n• Sab 26 dicembre: Presepe Vivente, ore 19:00 e ore 21:00 (piazza Francesco Tedesco); ore 23:00 Club Night (Bar Di Benedetto)\n• Dom 27 dicembre ore 17:00: Villaggio di Natale (piazza Miele)\n• Lun 28 dicembre ore 21:30: Duo Elythera, musica dal vivo (Auditorium Comunale)\n• Mar 29 dicembre ore 21:30: tombolata (Bar Di Benedetto)\n• Mer 30 dicembre, dalle 18:00 alle 23:00: Vibrazioni nel Borgo, con aperitivo (Palazzo Miele)\n• Ven 1 gennaio ore 23:00: Bienvenido 2027 (Bar Di Benedetto)\n• Sab 2 gennaio ore 17:00: animazione per bambini, a cura del Centro SAI (Centro di Comunità)\n• Dom 3 gennaio: ore 21:00 karaoke; ore 23:30 DJ set e performance (Palazzo Miele)\n• Mar 5 gennaio ore 21:00: Aspettando la Befana, a cura del Forum (Centro di Comunità)\n• Mer 6 gennaio ore 17:00: Presepe Vivente (piazza Miele)"
+  },
+  {
+   "s": "2026-12-26",
+   "e": "2027-01-05",
+   "h": "Sab 26 dalle 15:30 · dom 27 ore 19:00 · lun 28 ore 19:00",
+   "n": "Incanto di Natale a Pratola Serra",
+   "l": "Ex E.C.A., Serra di Pratola e piazza II Ottobre",
+   "z": "Pratola Serra",
+   "c": "Natale e mercatini",
+   "im": "incantopratolaserra",
+   "fonte": "https://sistemairpinia.provincia.avellino.it/it/pratola-serra-un-incanto-di-natale-2026 (fonte: Controllo Muse)",
+   "x": "Il programma di Natale di Pratola Serra, giorno per giorno.\n• Sab 26 dicembre: ore 15:30 laboratorio di Natale (ex E.C.A.); ore 18:30 concerto «Il Figlio e il Padre» del Coro Ada (chiesa Maria SS. Addolorata)\n• Dom 27 dicembre ore 19:00: Falò al Castello con Anema e Core Duo (Castello di Corrado Tedesco, Serra di Pratola)\n• Lun 28 dicembre ore 19:00: tombolata della Pro Loco (ex E.C.A.)\n• Gio 31 dicembre ore 10:00: laboratorio per bambini\n• Sab 2 gennaio ore 19:00: Il Cervellone (ex E.C.A.)\n• Mar 5 gennaio ore 15:00: Aspettando la Befana (piazza II Ottobre)",
+   "ar": 0.7075,
+   "r": [
+    [
+     "2026-12-26",
+     "2026-12-26"
+    ],
+    [
+     "2026-12-27",
+     "2026-12-27"
+    ],
+    [
+     "2026-12-28",
+     "2026-12-28"
+    ],
+    [
+     "2026-12-31",
+     "2026-12-31"
+    ],
+    [
+     "2027-01-02",
+     "2027-01-02"
+    ],
+    [
+     "2027-01-05",
+     "2027-01-05"
+    ]
+   ],
+   "via": "Controllo Muse"
+  },
+  {
+   "s": "2026-12-27",
+   "h": "Ore 19:30",
+   "n": "Il Grande Mistero, concerto di Natale",
+   "l": "Chiesa dell’Annunziata, Fontenovella",
+   "z": "Lauro",
+   "c": "Concerti",
+   "im": "grandemisterolauro",
+   "fonte": "https://www.instagram.com/p/DhVHDX5o3K6/ (fonte: Controllo Muse)",
+   "x": "Domenica 27 dicembre alle 19:30, nella chiesa dell’Annunziata di Fontenovella, il concerto di Natale «Il Grande Mistero» con il coro Laeti Cantores di Salerno, diretto da Roberto Maggio.",
+   "ar": 0.75,
+   "via": "Controllo Muse"
+  },
+  {
+   "s": "2026-12-27",
+   "h": "Orario da confermare",
+   "n": "Domingo Latino, l’ultima dell’anno",
+   "l": "Time Event, via Piano Alvanella 38A",
+   "z": "Monteforte Irpino",
+   "c": "DJ set",
+   "im": "domingolatinotime",
+   "fonte": "https://www.instagram.com/p/DhVW77BgLWs/ (fonte: Controllo Muse)",
+   "x": "Domenica 27 dicembre l’ultima domenica latina dell’anno al Time Event di Monteforte Irpino, con DJ Pierpaolo Pagano. La locandina non indica l’orario: chiedilo al momento della prenotazione. Info: 339 742 2326.",
+   "ar": 0.8052,
+   "via": "Controllo Muse"
+  },
+  {
+   "s": "2026-12-27",
+   "h": "Orario da confermare",
+   "n": "Giornata del Tartufo in cantina",
+   "l": "Tenuta Cavalier Pepe",
+   "z": "Sant’Angelo all’Esca",
+   "c": "Serate e feste",
+   "im": "tartufocavalierpepe",
+   "fonte": "https://www.instagram.com/p/DhU8HHGCjCr/ (fonte: Controllo Muse)",
+   "x": "Domenica 27 dicembre la Tenuta Cavalier Pepe dedica una giornata al tartufo: benvenuto in cantina, caccia al tartufo, Atelier del Tartufo e pranzo degustazione. L’orario non è indicato: chiedilo alla cantina quando prenoti.",
+   "ar": 0.8004,
+   "via": "Controllo Muse"
+  },
+  {
+   "s": "2026-12-28",
+   "h": "Ore 20:00",
+   "n": "Tombolata di Natale con DJ Fox",
+   "l": "Antico Casale, via Roma 5",
+   "z": "Mugnano del Cardinale",
+   "c": "Serate e feste",
+   "im": "tombolatamugnanofox",
+   "fonte": "https://www.regione.campania.it/regione-informa/notizie/mugnano-cardinale-natale-2026-si-accende-mercatini-spettacoli-tradizioni (fonte: Controllo Muse)",
+   "x": "Lunedì 28 dicembre alle 20:00 la Tombolata di Natale all’Antico Casale di Mugnano del Cardinale: cena con aperitivo di benvenuto, tombola e musica con DJ Fox. Fa parte del programma di Natale riportato sulla locandina.",
+   "ar": 0.75,
+   "via": "Controllo Muse"
+  },
+  {
+   "s": "2027-01-02",
+   "h": "Ore 17:00",
+   "n": "Tombolata per bambini",
+   "l": "Casa della Cultura, via Circumvallazione Destra 36",
+   "z": "Aquilonia",
+   "c": "Natale e mercatini",
+   "im": "tombolabimbiaquilonia",
+   "fonte": "https://www.instagram.com/p/DhVLEJKRjEe/ (fonte: Controllo Muse)",
+   "x": "Sabato 2 gennaio alle 17:00 la tombolata dedicata ai bambini nella Casa della Cultura di Aquilonia, organizzata dalla Pro Loco Dante Castucci.",
+   "ar": 0.8,
+   "via": "Controllo Muse"
+  },
+  {
+   "s": "2027-01-06",
+   "h": "Ore 11:00",
+   "n": "Palio dei Catuozzi, la premiazione",
+   "l": "Sede della Pro Loco",
+   "z": "San Martino Valle Caudina",
+   "c": "Tradizioni e cultura",
+   "im": "paliocatuozzi",
+   "fonte": "https://www.instagram.com/p/DhVAazwxIii/ (fonte: Controllo Muse)",
+   "x": "Mercoledì 6 gennaio alle 11:00, nella sede della Pro Loco, la premiazione del Palio dei Catuozzi di San Martino Valle Caudina. Si vota online con i like fino alla mezzanotte di domenica 27 dicembre.",
+   "ar": 0.5713,
+   "via": "Controllo Muse"
+  },
+  {
+   "s": "2027-01-03",
+   "e": "2027-01-06",
+   "h": "Dom 3 ore 18:00 · mer 6 ore 21:00",
+   "n": "Simone Schettino e coro gospel a Borgo Ferrovia",
+   "l": "Teatro Santa Chiara, Borgo Ferrovia",
+   "z": "Avellino",
+   "c": "Serate e feste",
+   "im": "schettinogospelferrovia",
+   "fonte": "https://www.avellinotoday.it/eventi/natale-borgo-ferrovia-2026.html",
+   "x": "Due serate al Teatro Santa Chiara per il Natale di Borgo Ferrovia.\n• Dom 3 gennaio ore 18:00: Simone Schettino Show\n• Mer 6 gennaio ore 21:00: concerto gospel della Saint Thomas Gospel Family\nInfo WhatsApp: 349 235 9064.",
+   "ar": 0.7075,
+   "r": [
+    [
+     "2027-01-03",
+     "2027-01-03"
+    ],
+    [
+     "2027-01-06",
+     "2027-01-06"
+    ]
+   ]
+  },
+  {
+   "s": "2027-01-05",
+   "h": "Ore 19:00",
+   "n": "Quel che resta acceso, Candlelight",
+   "l": "Auditorium comunale",
+   "z": "Ariano Irpino",
+   "c": "Concerti",
+   "p": 0,
+   "im": "candlelightariano",
+   "fonte": "https://www.avellinotoday.it/eventi/quel-che-resta-acceso-candlelight-futura-irpinia.html",
+   "x": "Martedì 5 gennaio alle 19:00, all’Auditorium comunale di Ariano Irpino, una serata a lume di candela tra musica, danza e teatro: Maria Emanuela Curato al pianoforte, Roberta Musto per la danza e La Fermata per il teatro. Poi la parola alle associazioni del territorio. A cura di Futura Irpinia, per la rassegna Fuori Centro. Ingresso gratuito.",
+   "ar": 0.8
+  },
+  {
+   "s": "2026-12-25",
+   "e": "2027-01-06",
+   "h": "Ven 25 ore 20:00 · sab 26 ore 21:00 · dom 27 dalle 10:30",
+   "n": "Bagnoli-Laceno Christmas Magic 2026",
+   "l": "Piazza Di Capua, Cinema Comunale e Laceno",
+   "z": "Bagnoli Irpino",
+   "c": "Natale e mercatini",
+   "im": "bagnolichristmasmagic",
+   "fonte": "https://sistemairpinia.provincia.avellino.it/it/bagnoli-laceno-christmas-magic-2026-il-borgo-incantato",
+   "x": "Il borgo incantato: il programma di Natale di Bagnoli Irpino e del Laceno.\n• Ven 25 dicembre ore 20:00: Christmas Party (piazza Di Capua)\n• Sab 26 dicembre ore 21:00: tombolata di Santo Stefano (Cinema Comunale)\n• Dom 27 dicembre: ore 10:30 Christmas Band Show; ore 18:00 Boomerang Street Band (piazza Di Capua); ore 21:00 tombolata (Cinema Comunale)\n• Lun 28 e mar 29 dicembre dalle 16:00: Presepe Vivente\n• Mar 29 dicembre ore 21:00: tombolata a Laceno (Piazzetta Residence)\n• Mer 30 dicembre: Fiocchi e Sapori (Piazzetta Residence); ore 21:00 spettacolo comico di Enzo e Sal (Cinema Comunale)\n• Ven 1 gennaio ore 21:00: tombolata di Capodanno (Cinema Comunale)\n• Sab 2 gennaio: Hirpinia Film Fest\n• Dom 3 gennaio ore 18:00: Aspettando i Re Magi… a tutto rock (Aula consiliare)\n• Mar 5 gennaio: Fiocchi e Sapori; ore 21:00 tombolata Aspettando la Befana (Cinema Comunale); ore 23:30 Epiphany Party (Titoff)\n• Mer 6 gennaio dalle 16:00: Volo della Befana (Largo Castello)\nMercatini al Piazzale Seggiovie.",
+   "ar": 0.6706,
+   "r": [
+    [
+     "2026-12-25",
+     "2026-12-30"
+    ],
+    [
+     "2027-01-01",
+     "2027-01-03"
+    ],
+    [
+     "2027-01-05",
+     "2027-01-06"
+    ]
+   ]
+  },
+  {
+   "s": "2026-12-27",
+   "e": "2027-01-06",
+   "h": "Dom 27 dalle 10:00 · mar 29 dalle 16:00 · mer 30 ore 21:00",
+   "n": "Venticano Xmas 2026",
+   "l": "Tensostruttura riscaldata, piazza Monumento ai Caduti",
+   "z": "Venticano",
+   "c": "Natale e mercatini",
+   "im": "venticanoxmas",
+   "fonte": "https://sistemairpinia.provincia.avellino.it/it/venticano-si-alza-il-sipario-su-xmas-2026",
+   "x": "Il programma di Natale di Venticano, quasi tutto nella tensostruttura riscaldata.\n• Dom 27 dicembre ore 10:00: Il Villaggio di Natale\n• Dom 27 e lun 28 dicembre: Presepe Vivente (piazza del Mastro), orario da confermare\n• Mar 29 dicembre: ore 16:00 Sfide sotto l’albero; ore 18:00 film\n• Mer 30 dicembre ore 21:00: Il Cervellone\n• Gio 31 dicembre, da mezzanotte: New Year 2027 DJ Party\n• Ven 1 gennaio ore 18:30: tombolata\n• Sab 2 gennaio ore 11:30: brindisi\n• Lun 4 gennaio ore 17:00: presentazione di un libro\n• Mar 5 gennaio ore 19:30: Aspettando la Befana, tombolata musicale\n• Mer 6 gennaio ore 19:30: Serata in allegria, quiz e varietà",
+   "ar": 0.8,
+   "r": [
+    [
+     "2026-12-27",
+     "2026-12-31"
+    ],
+    [
+     "2027-01-01",
+     "2027-01-02"
+    ],
+    [
+     "2027-01-04",
+     "2027-01-06"
+    ]
+   ]
+  },
+  {
+   "s": "2026-12-31",
+   "e": "2027-01-06",
+   "h": "Dom 3 gennaio ore 17:30 · mer 6 gennaio ore 18:00",
+   "n": "Il Magico Natale di Ospedaletto",
+   "l": "Centro Sociale e chiesa SS. Filippo e Giacomo",
+   "z": "Ospedaletto d’Alpinolo",
+   "c": "Natale e mercatini",
+   "im": "magicoospedaletto",
+   "fonte": "https://sistemairpinia.provincia.avellino.it/it/il-magico-natale-2026-2027-ad-ospedaletto-dalpinolo",
+   "x": "Gli appuntamenti di fine anno e dell’Epifania a Ospedaletto d’Alpinolo.\n• Gio 31 dicembre: Te Deum di ringraziamento\n• Dom 3 gennaio ore 17:30: La Tombola scostumata con gli Spaccapaese (Centro Sociale)\n• Mer 6 gennaio ore 18:00: Concerto della Pace con il Coro Daltrocanto (chiesa SS. Filippo e Giacomo)",
+   "ar": 0.6664,
+   "r": [
+    [
+     "2026-12-31",
+     "2026-12-31"
+    ],
+    [
+     "2027-01-03",
+     "2027-01-03"
+    ],
+    [
+     "2027-01-06",
+     "2027-01-06"
+    ]
+   ]
+  },
+  {
+   "s": "2026-12-26",
+   "e": "2027-01-20",
+   "h": "Sab 26 ore 19:30 · lun 28 ore 19:30 · mar 29 ore 19:00",
+   "n": "La magia del Natale a Lauro",
+   "l": "Salone San Filippo Neri, Collegiata, piazza Lancellotti",
+   "z": "Lauro",
+   "c": "Natale e mercatini",
+   "im": "magianatalelauro",
+   "fonte": "https://sistemairpinia.provincia.avellino.it/it/lauro-tutto-pronto-la-magia-del-natale",
+   "x": "Luci, suoni e tradizioni: il programma del Comune di Lauro con il Comitato Festa e le associazioni.\n• Sab 26 dicembre ore 19:30: Cantano i Pastori (Salone San Filippo Neri)\n• Lun 28 dicembre ore 19:30: «E se il Natale fosse un sogno?», concerto dell’associazione Orchestriamo (Collegiata)\n• Mar 29 dicembre ore 19:00: tombolata (Tennis Club)\n• Ven 1 gennaio ore 20:30: Concerto di Capodanno con I Virtuosi Napoletani (chiesa del Carmine)\n• Sab 2 gennaio ore 19:00: La Smorfia con Orchestriamo (Salone San Filippo Neri)\n• Mar 5 gennaio, 10:00-13:00 e 15:00-18:00: Villaggio della Befana con gonfiabili e animazione (piazza Lancellotti)\n• Mer 6 gennaio ore 20:30: La Befana scende in piazza (Migliano)\n• Sab 16 e dom 17 gennaio dalle 16:00: Storie d’Inverno (Castello Lancellotti)\n• Mar 19 gennaio ore 19:00: Focara di San Sebastiano (rione Vigna)\n• Mer 20 gennaio ore 19:30: concerto per la festa di San Sebastiano",
+   "ar": 0.6998,
+   "r": [
+    [
+     "2026-12-26",
+     "2026-12-26"
+    ],
+    [
+     "2026-12-28",
+     "2026-12-29"
+    ],
+    [
+     "2027-01-01",
+     "2027-01-02"
+    ],
+    [
+     "2027-01-05",
+     "2027-01-06"
+    ],
+    [
+     "2027-01-16",
+     "2027-01-17"
+    ],
+    [
+     "2027-01-19",
+     "2027-01-20"
+    ]
+   ]
+  },
+  {
+   "s": "2026-12-27",
+   "e": "2027-01-06",
+   "h": "Dom 27 ore 17:30 · lun 28 ore 20:30 · mer 30 ore 21:00",
+   "n": "Natale con i tuoi a Zungoli",
+   "l": "Chiesa Madre, piazza Castello ed ex scuole medie",
+   "z": "Zungoli",
+   "c": "Natale e mercatini",
+   "im": "nataletuoizungoli",
+   "fonte": "https://sistemairpinia.provincia.avellino.it/it/natale-con-i-tuoi-zungoli",
+   "x": "Il programma delle feste nel borgo di Zungoli.\n• Dom 27 dicembre ore 17:30: Concerto popolare di Natale (Chiesa Madre Santa Maria Assunta), poi l’estrazione della lotteria in piazza Castello\n• Lun 28 dicembre ore 20:30: Christmas Zungolese, cena comunitaria a L’Angolo Verde, su prenotazione\n• Mar 29 dicembre ore 15:30: Racconti sotto l’albero, per bambini da 5 a 9 anni (ex scuole medie)\n• Mer 30 dicembre ore 21:00: tombolata tipica con giro a sorpresa (ex scuole medie)\n• Sab 2 gennaio ore 21:00: tombola scostumata e karaoke (ex scuole medie)\n• Dom 3 gennaio ore 18:00: concerto delle corali parrocchiali (chiesa Santa Maria Assunta)\n• Lun 4 gennaio ore 21:00: serata giochi da tavolo con dolci e stuzzichini (ex scuole medie)\n• Mar 5 gennaio ore 15:30: Racconti sotto l’albero, per ragazzi da 10 a 15 anni (ex scuole medie)\n• Mer 6 gennaio ore 17:30: Happyfania, spettacolo e arrivo della Befana (piazza Castello)",
+   "ar": 0.6667,
+   "r": [
+    [
+     "2026-12-27",
+     "2026-12-30"
+    ],
+    [
+     "2027-01-02",
+     "2027-01-06"
+    ]
+   ]
+  },
+  {
+   "s": "2026-12-28",
+   "e": "2027-01-05",
+   "h": "Lun 28 ore 18:30 · mar 5 gennaio ore 16:00",
+   "n": "Tra luci e stelle a Pietrastornina",
+   "l": "Chiesa SS. Annunziata e piazza San Iermano",
+   "z": "Pietrastornina",
+   "c": "Concerti",
+   "im": "lucistellepietrastornina",
+   "fonte": "https://sistemairpinia.provincia.avellino.it/it/pietrastornina-prosegue-la-rassegna-tra-luci-e-stelle",
+   "x": "La XXIII edizione della rassegna diretta da Leonardo Quadrini.\n• Lun 28 dicembre ore 18:30: concerto di fine anno con l’Orchestra Internazionale della Campania, diretta da Veaceslav Quadrini Ceaicovschi (chiesa SS. Annunziata)\n• Mar 5 gennaio ore 16:00: Arriva la Befana, spettacolo per bambini e attrazioni (piazza San Iermano)",
+   "ar": 0.7075,
+   "r": [
+    [
+     "2026-12-28",
+     "2026-12-28"
+    ],
+    [
+     "2027-01-05",
+     "2027-01-05"
+    ]
+   ]
+  },
+  {
+   "s": "2026-12-29",
+   "h": "Ore 18:30",
+   "n": "Concerto di Natale: arie, melodie e canti",
+   "l": "Sala Consiliare",
+   "z": "Castelfranci",
+   "c": "Concerti",
+   "im": "concertonatalecastelfranci",
+   "fonte": "https://sistemairpinia.provincia.avellino.it/it/nellattesa-del-natale-castelfranci",
+   "x": "Martedì 29 dicembre alle 18:30, nella Sala Consiliare di Castelfranci, il concerto di Natale «Arie, Melodie e Canti della tradizione»: Massimo Buonavita al pianoforte, Lucia Gaeta soprano, Gabriele Tramontozzi basso e Armando Alfano al violino. Tutta la cittadinanza è invitata.",
+   "ar": 0.7999
+  },
+  {
+   "s": "2026-12-27",
+   "h": "Ore 11:00",
+   "n": "Il Villaggio di Babbo Natale",
+   "l": "Torrioni",
+   "z": "Torrioni",
+   "c": "Natale e mercatini",
+   "im": "villaggiobabbotorrioni",
+   "fonte": "https://lamiacampania.it/eventi/?event_slug=il-villaggio-di-babbo-natale-fnSg0iTYQ",
+   "x": "Domenica 27 dicembre dalle 11:00 a Torrioni arriva il Villaggio di Babbo Natale: la casa di Babbo Natale, gli elfi, gonfiabili, giochi e zucchero filato. A cura del Comune e di GenerIdea Odv.",
+   "ar": 0.9133
+  },
+  {
+   "s": "2026-12-27",
+   "h": "Ore 19:00",
+   "n": "Nascette lu Messia",
+   "l": "Museo del Lavoro, piazza Baroni Amatucci",
+   "z": "San Potito Ultra",
+   "c": "Tradizioni e cultura",
+   "im": "nascettelumessia",
+   "fonte": "https://lamiacampania.it/eventi/?event_slug=nascette-lu-messia-dwbEzBGUa",
+   "x": "Domenica 27 dicembre alle 19:00, al Museo del Lavoro di San Potito Ultra, racconti sonori della tradizione con Valerio Ricciardelli e Tammurriarè. Con il Comune e il MuMasCa.",
+   "ar": 0.7194
+  },
+  {
+   "s": "2027-01-05",
+   "h": "Ore 18:00",
+   "n": "Aspettando la Befana con il sestetto Harmonia",
+   "l": "Sala Consiliare",
+   "z": "Castelfranci",
+   "c": "Concerti",
+   "im": "befanaharmoniacastelfranci",
+   "fonte": "https://sistemairpinia.provincia.avellino.it/it/nellattesa-del-natale-castelfranci",
+   "ar": 0.7999,
+   "x": "Martedì 5 gennaio alle 18:00, nella Sala Consiliare di Castelfranci, il concerto «Temi d’amore… temi d’autore» del sestetto Harmonia: Filippo Staiano al flauto, Vittorio Fusco e Antonio Fusco ai violini, Angelo Iollo alla viola, Silvano Maria Fusco al violoncello e Tetyana Sapeshko al pianoforte."
   }
  ]
 }
