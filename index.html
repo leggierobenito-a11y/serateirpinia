@@ -153,7 +153,8 @@ h2.sec,h1.sec{font:700 2rem/1.1 var(--head);margin:34px 0 10px}
 .vicw{position:relative}.vicw .vfr{position:absolute;top:38%;z-index:3;width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(245,197,24,.6);background:rgba(11,15,23,.85);color:#f5c518;font:800 1.5rem/1 system-ui;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.5);-webkit-tap-highlight-color:transparent}.vicw .vfr.s{left:-4px}.vicw .vfr.d{right:-4px;animation:vfrp 1.6s ease-in-out 3}@keyframes vfrp{0%,100%{transform:translateX(0)}50%{transform:translateX(5px);box-shadow:0 0 0 6px rgba(245,197,24,.18),0 4px 14px rgba(0,0,0,.5)}}.vicw .vfr[disabled]{opacity:0;pointer-events:none}.vich{display:inline-flex;align-items:center;gap:6px;margin:0 0 10px;padding:5px 12px;border-radius:99px;background:rgba(245,197,24,.12);border:1px solid rgba(245,197,24,.35);color:#f5c518;font-weight:700;font-size:.85em}.vich i{font-style:normal;display:inline-block;animation:vichi 1.2s ease-in-out infinite}@keyframes vichi{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}@media (prefers-reduced-motion:reduce){.vicw .vfr.d,.vich i{animation:none}}@media (hover:hover) and (pointer:fine){#vicl{cursor:grab}#vicl.drag{cursor:grabbing;scroll-snap-type:none}#vicl.drag a{pointer-events:none}}
 .rail,.chips{display:flex;gap:12px;overflow-x:auto;padding:4px 18px 10px;margin:0 -18px;scrollbar-width:none;scroll-snap-type:x proximity}
 .rail::-webkit-scrollbar,.chips::-webkit-scrollbar{display:none}
-.rail .card{flex:0 0 190px;scroll-snap-align:start}
+.rail .card{flex:0 0 190px;align-self:flex-start;scroll-snap-align:start}
+.card>.po{flex:none}
 #vic .km{display:block;font-size:.78em;font-weight:700;color:#f5c518;margin:0 0 2px}.vics{margin:-6px 0 8px;opacity:.75;font-size:.92em}
 .chips{gap:8px}
 .chip{flex:0 0 auto;font:600 .92rem var(--body);color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:99px;padding:8px 16px;cursor:pointer;white-space:nowrap}
@@ -177,7 +178,8 @@ h2.sec,h1.sec{font:700 2rem/1.1 var(--head);margin:34px 0 10px}
 .count{margin:14px 0 10px;color:var(--muted);font-size:.92rem}
 .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(165px,1fr))}
 .empty{grid-column:1/-1;padding:28px 16px;text-align:center;color:var(--muted);border:1.5px dashed var(--line);border-radius:16px;margin:0}
-.card{display:block;width:100%;padding:0;text-align:left;font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer}
+/* in colonna dall'alto: un pulsante allungato centrerebbe il contenuto lasciando un vuoto sopra la locandina */
+.card{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;width:100%;padding:0;text-align:left;font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer}
 @media (hover:hover) and (pointer:fine){.card:hover{border-color:var(--hot)}}
 .tgs{display:flex;flex-wrap:wrap;gap:6px}
 .tg{font:600 .72rem/1 var(--body);padding:4px 9px;border-radius:99px;background:rgba(0,0,0,.5);color:#fff}
