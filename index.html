@@ -153,8 +153,16 @@ h2.sec,h1.sec{font:700 2rem/1.1 var(--head);margin:34px 0 10px}
 .vicw{position:relative}.vicw .vfr{position:absolute;top:38%;z-index:3;width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(245,197,24,.6);background:rgba(11,15,23,.85);color:#f5c518;font:800 1.5rem/1 system-ui;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.5);-webkit-tap-highlight-color:transparent}.vicw .vfr.s{left:-4px}.vicw .vfr.d{right:-4px;animation:vfrp 1.6s ease-in-out 3}@keyframes vfrp{0%,100%{transform:translateX(0)}50%{transform:translateX(5px);box-shadow:0 0 0 6px rgba(245,197,24,.18),0 4px 14px rgba(0,0,0,.5)}}.vicw .vfr[disabled]{opacity:0;pointer-events:none}.vich{display:inline-flex;align-items:center;gap:6px;margin:0 0 10px;padding:5px 12px;border-radius:99px;background:rgba(245,197,24,.12);border:1px solid rgba(245,197,24,.35);color:#f5c518;font-weight:700;font-size:.85em}.vich i{font-style:normal;display:inline-block;animation:vichi 1.2s ease-in-out infinite}@keyframes vichi{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}@media (prefers-reduced-motion:reduce){.vicw .vfr.d,.vich i{animation:none}}@media (hover:hover) and (pointer:fine){#vicl{cursor:grab}#vicl.drag{cursor:grabbing;scroll-snap-type:none}#vicl.drag a{pointer-events:none}}
 .rail,.chips{display:flex;gap:12px;overflow-x:auto;padding:4px 18px 10px;margin:0 -18px;scrollbar-width:none;scroll-snap-type:x proximity}
 .rail::-webkit-scrollbar,.chips::-webkit-scrollbar{display:none}
-.rail .card{flex:0 0 190px;align-self:flex-start;scroll-snap-align:start}
+.rail .card{flex:0 0 190px;scroll-snap-align:start}
 .card>.po{flex:none}
+/* «Vicino a te»: schede tutte uguali. Riquadro fisso, locandina intera e ai lati la stessa locandina sfumata: niente vuoti sotto la fila */
+#vicl .po{aspect-ratio:3/4!important}
+#vicl .po::before{content:"";position:absolute;inset:-18px;background:var(--bg,none) center/cover;filter:blur(14px) brightness(.55)}
+#vicl .po img{position:relative;object-fit:contain}
+#vicl .po .tgs{z-index:1}
+#vicl .in{flex:1;display:flex;flex-direction:column}
+#vicl .in b,#vicl .in .dt{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;flex:none}
+#vicl .in span:last-child{margin-top:auto}
 #vic .km{display:block;font-size:.78em;font-weight:700;color:#f5c518;margin:0 0 2px}.vics{margin:-6px 0 8px;opacity:.75;font-size:.92em}
 .chips{gap:8px}
 .chip{flex:0 0 auto;font:600 .92rem var(--body);color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:99px;padding:8px 16px;cursor:pointer;white-space:nowrap}
@@ -912,6 +920,7 @@ window.siVicino=async pos=>{
   const qui=L.slice().sort((a,b)=>a.d-b.d)[0];
   $("vics").textContent=(qui.d>60?"Sei un po’ lontano dall’Irpinia: ecco gli eventi più vicini a te.":"Gli eventi dei prossimi 7 giorni più vicini a dove sei, dal più vicino.");
   $("vicl").innerHTML=V.slice(0,12).map(x=>card(x.e).replace('<div class="in">','<div class="in"><span class="km">📍 '+(x.d<1.5?"Qui vicino":"a "+Math.round(x.d)+" km")+'</span>')).join("");
+  $("vicl").querySelectorAll(".po img").forEach(i=>{const f=()=>i.parentNode.style.setProperty("--bg",'url("'+i.currentSrc+'")');i.complete&&i.naturalWidth?f():i.addEventListener("load",f);});
   const nv=Math.min(12,V.length);$("vich").innerHTML=nv>1?nv+" serate vicino a te · scorri <i>👉</i>":"";$("vich").hidden=nv<2;
   $("vic").hidden=false;vedi();vicVetrina();
 };
