@@ -3846,6 +3846,65 @@
    "fonte": "https://sistemairpinia.provincia.avellino.it/it/nellattesa-del-natale-castelfranci",
    "ar": 0.7999,
    "x": "Martedì 5 gennaio alle 18:00, nella Sala Consiliare di Castelfranci, il concerto «Temi d’amore… temi d’autore» del sestetto Harmonia: Filippo Staiano al flauto, Vittorio Fusco e Antonio Fusco ai violini, Angelo Iollo alla viola, Silvano Maria Fusco al violoncello e Tetyana Sapeshko al pianoforte."
+  },
+  {
+   "s": "2027-01-03",
+   "e": "2027-01-06",
+   "r": [
+    [
+     "2027-01-03",
+     "2027-01-03"
+    ],
+    [
+     "2027-01-06",
+     "2027-01-06"
+    ]
+   ],
+   "h": "Dom 3 dalle 18:00 · mer 6 dalle 18:00",
+   "n": "Giaku i kuq e la Befana a Greci",
+   "l": "Palazzo Caccese e Palestra comunale",
+   "z": "Greci",
+   "c": "Natale e mercatini",
+   "im": "giakukuqbefanagreci",
+   "fonte": "https://sistemairpinia.provincia.avellino.it/it/greci-un-calendario-di-appuntamenti-accompagna-le-festivita-natalizie",
+   "x": "Gli ultimi appuntamenti del calendario natalizio di Greci.\n• Dom 3 gennaio, 18:00-23:00: Giaku i kuq (Sangue Rosso), a cura dell’associazione culturale EMBRI (Palazzo Caccese)\n• Mer 6 gennaio dalle 18:00: La Befana in palestra, con il Comune di Greci (Palestra comunale)",
+   "ar": 0.75
+  },
+  {
+   "s": "2027-01-03",
+   "h": "Ore 20:30",
+   "n": "Tombolata della Misericordia e dei Fratres",
+   "l": "Sede della Misericordia",
+   "z": "Castelfranci",
+   "c": "Serate e feste",
+   "im": "tombolatamisericordiacastelfranci",
+   "fonte": "https://sistemairpinia.provincia.avellino.it/it/nellattesa-del-natale-castelfranci",
+   "x": "Domenica 3 gennaio alle 20:30, nella sede della Misericordia di Castelfranci, una tombolata con premi a sorpresa organizzata dalla Misericordia insieme al Gruppo Fratres.",
+   "ar": 0.7995
+  },
+  {
+   "s": "2027-01-06",
+   "h": "Ore 10:00",
+   "n": "Befana contadina a Sperone",
+   "l": "Piazza L. Lauro",
+   "z": "Sperone",
+   "c": "Tradizioni e cultura",
+   "im": "befanacontadinasperone",
+   "fonte": "https://sistemairpinia.provincia.avellino.it/it/sperone-sipario-sul-natale-2026",
+   "x": "Mercoledì 6 gennaio alle 10:00 in piazza L. Lauro arriva la Befana contadina, ultimo appuntamento del Natale 2026 del Comune di Sperone con le associazioni, la parrocchia e la scuola.",
+   "ar": 0.7071
+  },
+  {
+   "s": "2027-01-24",
+   "h": "Orario da confermare",
+   "n": "IV Raduno Piazzese",
+   "l": "Piazza di Pandola",
+   "z": "Montoro",
+   "c": "Tradizioni e cultura",
+   "im": "radunopiazzesemontoro",
+   "fonte": "https://lamiacampania.it/eventi/?event_slug=iv-raduno-piazzese-eZwyNcVyL",
+   "x": "Domenica 24 gennaio 2027 a Piazza di Pandola, a Montoro, il quarto Raduno Piazzese dell’APS ’A Mascarata di Piazza di Pandola. L’orario e il programma non sono ancora stati annunciati.",
+   "ar": 0.8031
   }
  ]
 }

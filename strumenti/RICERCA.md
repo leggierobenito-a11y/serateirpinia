@@ -8,7 +8,7 @@ Istruzioni per la sessione automatica che ogni mattina cerca in rete gli eventi 
 
 
 ## 0. Controllo Muse (prima di tutto)
-- Gli eventi della sezione A del «Controllo Muse» che hanno la locandina vanno messi TUTTI in attesa in `dati/candidati.json` (senza il limite di 12 al giorno), anche presentazioni, cinema, laboratori e aperitivi: decide la proprietaria dal pannello.
+- Gli eventi della sezione A del «Controllo Muse» che hanno la locandina vanno messi TUTTI in attesa in `dati/candidati.json`, anche presentazioni, cinema, laboratori e aperitivi: decide la proprietaria dal pannello.
 - Ogni locandina allegata da Muse va abbinata al suo evento (controlla che sia davvero il manifesto di QUELL’evento: niente copertine di reel con persone, niente locandine di altri eventi).
 - **Regola fissa della proprietaria: niente grafiche nostre senza una locandina o una foto ufficiale.** Se un evento non ha né locandina né foto ufficiale, NON metterlo in attesa: scrivilo nel rapporto tra gli «scartati» con motivo «senza locandina».
 - Salta solo i doppioni (già sul sito, nel pannello o in attesa) e gli eventi senza comune o fuori provincia.
@@ -91,7 +91,7 @@ Solo eventi:
 - non già presenti (stesso paese + stessa data + nome simile = doppione: salta);
 - confermati da almeno una fonte affidabile (giornale locale o sito ufficiale). Se due fonti danno orari diversi, non mettere l'orario oppure scrivi "orario da confermare".
 
-Massimo 12 eventi per mattina, i più rilevanti.
+Nessun limite al numero di eventi (deciso dalla proprietaria il 25/12/2026): metti in attesa tutti quelli validi, con locandina o foto ufficiale, partendo dai più vicini.
 
 ## 5. Locandina
 - Prima scelta, sempre: la locandina ufficiale, cioè il manifesto dell'evento pubblicato dall'organizzatore, dal Comune o dalla Pro Loco (anche ripreso da un giornale).
