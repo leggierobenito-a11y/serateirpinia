@@ -29,7 +29,18 @@ p.m{color:var(--muted);margin:0 0 14px;font-size:.95rem}
 .lst small{display:block;color:var(--muted);font-weight:400;margin-top:2px}
 .fld{display:block;margin:0 0 12px;font-size:.88rem;font-weight:600}
 .fld input{display:block;width:100%;margin-top:4px;font:inherit;font-weight:400;color:var(--ink);background:rgba(255,255,255,.05);border:1.5px solid rgba(255,255,255,.14);border-radius:10px;padding:8px 12px;min-height:42px}
-details.fld summary{cursor:pointer;padding:6px 0}
+.sceltaf{background:var(--card);border:1.5px dashed var(--y);border-radius:12px;padding:12px;margin:0 0 14px}
+.sceltaf .fld:last-child{margin:0}
+.vid{border-top:1px solid var(--line);margin-top:4px;padding-top:12px}
+.vid input[type=range]{padding:0;border:0;background:none}
+.vid select{display:block;width:100%;margin-top:4px;font:inherit;font-weight:400;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;min-height:44px}
+.vid .ck{display:flex;gap:10px;align-items:center;min-height:44px}
+.vid .ck input{width:22px;height:22px;min-height:0;margin:0;flex:none}
+#vst{flex:1 0 100%;margin:0;font-size:.92rem;font-weight:600}
+#vst:empty,[hidden]{display:none!important}
+#vst progress{display:block;width:100%;height:10px;margin-top:6px}
+.nascosto{position:fixed;left:0;top:0;width:2px;height:2px;opacity:.01;pointer-events:none}
+.acts .btn:disabled{opacity:.5;cursor:default}
 canvas{width:100%;height:auto;border-radius:18px;border:1px solid var(--line);display:block;position:sticky;top:12px}
 .acts{display:flex;flex-wrap:wrap;gap:8px;position:sticky;bottom:0;padding:12px 0 calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,var(--bg) 14px)}
 .acts .btn{flex:1 1 auto;min-height:48px}
@@ -45,19 +56,25 @@ canvas{width:100%;height:auto;border-radius:18px;border:1px solid var(--line);di
     <p class="m">Scegli il giorno e gli eventi (fino a 6): l’immagine 1080×1920 si crea da sola. Poi tocca <b>Scarica</b> o <b>Condividi</b> e pubblicala nelle storie. Le locandine fissate (sponsor) sono già selezionate per prime.</p>
     <div class="seg" id="giorno"><button type="button" data-g="oggi" class="on">Stasera</button><button type="button" data-g="domani">Domani</button><button type="button" data-g="weekend">Weekend</button><button type="button" data-g="sponsor">⭐ Sponsor</button></div>
     <div id="spbox" hidden>
-      <p class="m">Una sola locandina grande al centro, per chi paga la sponsorizzazione. Scegli l’evento qui sotto, oppure carica una locandina che non è sul sito.</p>
+      <p class="m">Una sola locandina o un video nella cornice al centro, per chi paga la sponsorizzazione. Scegli l’evento qui sotto, oppure carica una foto o un video.</p>
+      <div class="sceltaf">
+        <label class="fld">📤 Carica una foto o un video<input type="file" id="spfile" accept="image/*,video/*"></label>
+        <div class="vid" id="vid" hidden>
+          <label class="fld">Parti dal secondo <span id="vdat">0</span><input type="range" id="vda" min="0" max="0" step="0.5" value="0"></label>
+          <label class="fld">Durata<select id="vdur"><option value="15">15 secondi</option><option value="30">30 secondi</option><option value="60" selected>Fino a 60 secondi</option></select></label>
+          <label class="fld ck"><input type="checkbox" id="vaud" checked>Tieni l’audio del video</label>
+          <button class="btn o" type="button" id="vtogli">Togli il video</button>
+        </div>
+      </div>
       <label class="fld">Scritta in alto<input id="sptit" value="DA NON PERDERE" maxlength="22"></label>
       <label class="fld">Nome dell’evento<input id="spn" maxlength="80"></label>
       <label class="fld">Quando<input id="spq" maxlength="60" placeholder="Es. Sabato 19 dicembre · dalle 22:00"></label>
       <label class="fld">Dove<input id="spz" maxlength="60" placeholder="Es. Avellino"></label>
       <label class="fld">Scritta nel pulsante giallo<input id="spb" maxlength="40" value="Info e navigatore su serateirpinia.it"></label>
       <p class="m">Puoi cambiare tutte le scritte: quando scegli un evento si riempiono da sole.</p>
-      <details class="fld"><summary>📤 Carica una locandina che non è sul sito</summary>
-        <label class="fld">Locandina<input type="file" id="spfile" accept="image/*"></label>
-      </details>
     </div>
     <div class="lst" id="lst"></div>
-    <div class="acts"><button class="btn" type="button" id="scarica">Scarica l’immagine</button><button class="btn o" type="button" id="condividi">Condividi</button></div>
+    <div class="acts"><p id="vst" role="status"></p><button class="btn" type="button" id="scarica">Scarica l’immagine</button><button class="btn o" type="button" id="condividi">Condividi</button></div>
   </div>
   <canvas id="cv" width="1080" height="1920" aria-label="Anteprima della storia"></canvas>
 </div>
@@ -79,7 +96,7 @@ function periodo(){
   const a=dow===0||dow===6?oggi:piu(5-dow),b=dow===0?oggi:piu((7-dow)%7);
   return[a,b,"WEEKEND","in Irpinia",(a.getTime()===b.getTime()?"":a.getDate()+(a.getMonth()!==b.getMonth()?" "+MM[a.getMonth()]:"")+" – ")+b.getDate()+" "+MM[b.getMonth()]];
 }
-let SP="",SPIMG=null;
+let SP="",SPIMG=null,VID=null,VOUT=null,REC=false,BOX=null;
 const quandoE=e=>{const f=d=>d.getDate()+" "+MM[d.getMonth()];if(e.e&&e.e!==e.s)return"Dal "+f(iso(e.s))+" al "+f(iso(e.e));const d=iso(e.s);return GG[d.getDay()][0].toUpperCase()+GG[d.getDay()].slice(1)+" "+f(d);};
 function riempi(){const e=E.find(x=>x.im===SP);if(!e)return;$("spn").value=e.n;$("spq").value=quandoE(e)+(e.h&&e.h.length<=24?" · "+e.h:"");$("spz").value=e.z;}
 function listaSp(){
@@ -87,7 +104,7 @@ function listaSp(){
   if(!SP&&!SPIMG&&L.length)SP=L[0].im;
   riempi();
   $("lst").innerHTML=L.map(e=>'<label class="'+(SP===e.im&&!SPIMG?"on":"")+'"><input type="radio" name="sp" value="'+esc(e.im)+'"'+(SP===e.im&&!SPIMG?" checked":"")+'><img src="'+esc(src(e))+'" alt=""><span>'+(e.top?"📌 ":"")+esc(e.n)+'<small>'+esc(quandoE(e))+" · "+esc(e.z)+'</small></span></label>').join("");
-  $("lst").querySelectorAll("input").forEach(i=>i.onchange=()=>{SP=i.value;SPIMG=null;$("spfile").value="";riempi();$("lst").querySelectorAll("label").forEach(l=>l.classList.toggle("on",l.contains(i)));disegna();});
+  $("lst").querySelectorAll("input").forEach(i=>i.onchange=()=>{SP=i.value;SPIMG=null;if(!VID)$("spfile").value="";riempi();scaduto();$("lst").querySelectorAll("label").forEach(l=>l.classList.toggle("on",l.contains(i)));disegna();});
   disegna();
 }
 function lista(){
@@ -156,7 +173,7 @@ async function disegna(){
 async function disegnaSp(){
   const my=++gen;const c=$("cv").getContext("2d");const W=1080,H=1920;
   let e=E.find(x=>x.im===SP)||{};let im;
-  im=SPIMG||(e.im?await carica(src(e)):null);
+  im=VID?VID.foto:SPIMG||(e.im?await carica(src(e)):null);
   e={n:$("spn").value.trim(),q:$("spq").value.trim(),z:$("spz").value.trim()};
   const logo=await carica("/logo.webp");await FONT;if(my!==gen)return;
   c.fillStyle="#0B0F17";c.fillRect(0,0,W,H);
@@ -170,12 +187,12 @@ async function disegnaSp(){
   testo(c,"Eventi · Sagre · Concerti",226,204,700,"500 34px Barlow","#9AA0B0");
   testo(c,($("sptit").value.trim()||"DA NON PERDERE").toUpperCase(),W/2,375,W-120,"italic 800 120px 'Barlow Condensed'","#F5B82E","center");
   // locandina al centro
-  const top=420,bot=1385,maxW=900;
-  if(im){const k=Math.min(maxW/im.width,(bot-top)/im.height),w=im.width*k,h=im.height*k,x=(W-w)/2,y=top+((bot-top)-h)/2;
+  const top=420,bot=1385,maxW=900;BOX=null;
+  if(im){const k=Math.min(maxW/im.width,(bot-top)/im.height),w=im.width*k,h=im.height*k,x=(W-w)/2,y=top+((bot-top)-h)/2;BOX=[x,y,w,h];
     c.save();c.shadowColor="rgba(245,184,46,.45)";c.shadowBlur=60;rr(c,x,y,w,h,26);c.fillStyle="#000";c.fill();c.restore();
     c.save();rr(c,x,y,w,h,26);c.clip();c.drawImage(im,x,y,w,h);c.restore();
     c.strokeStyle="#F5B82E";c.lineWidth=7;rr(c,x,y,w,h,26);c.stroke();}
-  else testo(c,"Scegli un evento o carica una locandina",W/2,940,900,"700 44px Barlow","#9AA0B0","center");
+  else testo(c,"Scegli un evento o carica una foto o un video",W/2,940,900,"700 44px Barlow","#9AA0B0","center");
   // testo sotto
   const sp=e.n?testo2(c,e.n,1525,W-120,66,"#F4F1E8"):0;
   const riga=[e.q||(e.s?quandoE(e):""),e.z?"📍 "+e.z:""].filter(Boolean).join("  ·  ");
@@ -184,14 +201,106 @@ async function disegnaSp(){
   testo(c,$("spb").value.trim()||"Info e navigatore su serateirpinia.it",W/2,1762,W-200,"italic 800 58px 'Barlow Condensed'","#0B0F17","center");
   testo(c,"link in bio ↑",W/2,1814,W-200,"700 34px Barlow","#0B0F17","center");
 }
-["sptit","spn","spq","spz","spb"].forEach(id=>$(id).oninput=()=>disegna());
-$("spfile").onchange=async ev=>{const f=ev.target.files[0];if(!f)return;const u=URL.createObjectURL(f);SPIMG=await carica(u);SP="";$("lst").querySelectorAll("label").forEach(l=>{l.classList.remove("on");l.querySelector("input").checked=false;});disegna();};
+["sptit","spn","spq","spz","spb"].forEach(id=>$(id).oninput=()=>{scaduto();disegna();});
+/* video nella cornice: tutto succede sul telefono, il video non viene caricato da nessuna parte */
+const stato=t=>{$("vst").textContent=t||"";};
+const attesa=(v,ev,ms)=>new Promise(r=>{const f=()=>{clearTimeout(k);v.removeEventListener(ev,f);r();},k=setTimeout(f,ms);v.addEventListener(ev,f);});
+const fine=()=>VID?Math.min(VID.v.duration,+$("vda").value+(+$("vdur").value)):0;
+const inVideo=()=>G==="sponsor"&&!!VID;
+function bott(){
+  const v=inVideo();
+  $("vid").hidden=!VID;$("scarica").disabled=REC;
+  $("scarica").textContent=!v?"Scarica l’immagine":REC?"Sto creando il video…":VOUT?"Scarica il video":"Crea il video";
+  $("condividi").hidden=v&&!VOUT;$("condividi").textContent=v?"Condividi o salva":"Condividi";
+  document.querySelectorAll("#spbox input,#spbox select,#spbox button,#lst input,#giorno button").forEach(x=>x.disabled=REC);
+}
+function scaduto(){if(!VOUT)return;VOUT=null;stato("Hai cambiato qualcosa: ricrea il video.");bott();}
+function togliVideo(){if(!VID)return;const o=VID;VID=null;VOUT=null;o.v.pause();if(o.ac)o.ac.close().catch(()=>{});o.v.remove();URL.revokeObjectURL(o.u);$("spfile").value="";stato("");bott();}
+function fotogramma(){
+  if(!VID||!BOX||VID.v.readyState<2)return;
+  const c=$("cv").getContext("2d"),[x,y,w,h]=BOX;
+  c.save();rr(c,x,y,w,h,26);c.clip();c.drawImage(VID.v,x,y,w,h);c.restore();
+  c.strokeStyle="#F5B82E";c.lineWidth=7;rr(c,x,y,w,h,26);c.stroke();
+}
+function gira(mio){
+  if(VID!==mio)return;
+  if(inVideo()){if(!REC&&mio.v.currentTime>=fine()-.05&&!mio.v.seeking){mio.v.currentTime=+$("vda").value;mio.v.play().catch(()=>{});}fotogramma();}
+  requestAnimationFrame(()=>gira(mio));
+}
+async function caricaVideo(f){
+  togliVideo();stato("Apro il video…");
+  const v=document.createElement("video"),u=URL.createObjectURL(f);
+  v.muted=true;v.playsInline=true;v.setAttribute("playsinline","");v.setAttribute("muted","");v.preload="auto";v.className="nascosto";document.body.appendChild(v);
+  const mio={v,u,foto:null};
+  const pronto=new Promise((ok,no)=>{v.onloadeddata=ok;v.onerror=()=>no();setTimeout(no,20000);});
+  v.src=u;v.load();v.play().catch(()=>{});
+  try{await pronto;}catch(_){}
+  if(v.error||!v.videoWidth||!isFinite(v.duration)){v.remove();URL.revokeObjectURL(u);$("spfile").value="";stato("Questo video non si apre qui. Prova con un MP4 o un video girato col telefono.");return;}
+  v.pause();v.currentTime=Math.min(1,v.duration/3);await attesa(v,"seeked",3000);
+  const t=document.createElement("canvas"),k=Math.min(1,1080/v.videoWidth);t.width=Math.round(v.videoWidth*k);t.height=Math.round(v.videoHeight*k);t.getContext("2d").drawImage(v,0,0,t.width,t.height);
+  mio.foto=t;SPIMG=null;VID=mio;VOUT=null;
+  $("vda").max=Math.max(0,Math.floor((v.duration-1)*2)/2);$("vda").value=0;$("vdat").textContent="0";
+  stato("");bott();await disegna();
+  v.currentTime=0;v.play().catch(()=>stato("L’anteprima è ferma (forse è attivo il risparmio energetico), ma il video si crea lo stesso."));
+  gira(mio);
+}
+const FORMATI=["video/mp4;codecs=avc1.640028,mp4a.40.2","video/mp4;codecs=avc1.42E028,mp4a.40.2","video/mp4;codecs=avc1,mp4a.40.2","video/mp4","video/webm;codecs=vp9,opus","video/webm"];
+async function creaVideo(){
+  const mio=VID,v=mio.v,da=+$("vda").value,cv=$("cv");
+  const tipo=window.MediaRecorder&&cv.captureStream?FORMATI.find(t=>MediaRecorder.isTypeSupported(t)):null;
+  if(!tipo){stato("Questo browser non sa creare video. Aggiorna il telefono o apri il pannello con Safari o Chrome.");return;}
+  REC=true;VOUT=null;bott();let blocco=null,mr=null,via=()=>{},interrotto=false;
+  const nascosta=()=>{if(document.hidden){interrotto=true;via();}};document.addEventListener("visibilitychange",nascosta);
+  try{
+    const audio=$("vaud").checked;let dest=null;
+    v.muted=!audio;
+    if(audio){
+      if(!mio.ac){mio.ac=new (window.AudioContext||window.webkitAudioContext)();mio.src=mio.ac.createMediaElementSource(v);}
+      mio.ac.resume();dest=mio.ac.createMediaStreamDestination();mio.src.disconnect();mio.src.connect(dest);
+    }
+    /* play subito, dentro il tocco: iPhone altrimenti non fa partire l'audio */
+    await v.play();v.pause();v.currentTime=da;await attesa(v,"seeked",3000);
+    try{blocco=await navigator.wakeLock.request("screen");}catch(_){}
+    const st=cv.captureStream(30);if(dest)dest.stream.getAudioTracks().forEach(t=>st.addTrack(t));
+    mr=new MediaRecorder(st,{mimeType:tipo,videoBitsPerSecond:8e6,audioBitsPerSecond:128e3});
+    const pezzi=[];mr.ondataavailable=e=>{if(e.data&&e.data.size)pezzi.push(e.data);};
+    const chiuso=new Promise((ok,no)=>{mr.onstop=ok;mr.onerror=()=>no(new Error("registrazione"));});chiuso.catch(()=>{});
+    const a=fine();$("vst").innerHTML='<span></span><progress max="100" value="0" aria-label="Creazione del video"></progress>';
+    const sp=$("vst").firstChild,pr=$("vst").lastChild;
+    fotogramma();mr.start();await v.play();
+    await new Promise((ok,no)=>{
+      let ult=v.currentTime,quando=Date.now();via=ok;
+      const k=setInterval(()=>{
+        const t=v.currentTime;if(t!==ult){ult=t;quando=Date.now();}
+        const m=Math.max(0,Math.ceil(a-t));pr.value=100*(t-da)/(a-da);sp.textContent="Tieni aperta questa pagina: ancora "+m+" secondi";
+        if(interrotto||t>=a-.03||v.ended){clearInterval(k);ok();}
+        else if(Date.now()-quando>8000){clearInterval(k);no(new Error("fermo"));}
+      },50);
+    });
+    v.pause();if(mr.state!=="inactive")mr.stop();await chiuso;st.getTracks().forEach(t=>t.stop());
+    if(interrotto)throw new Error("interrotto");
+    const ty=tipo.split(";")[0];VOUT=new Blob(pezzi,{type:ty});if(VOUT.size<1000)throw new Error("vuoto");
+    const mb=(VOUT.size/1048576).toFixed(1).replace(".",",");
+    stato(ty==="video/mp4"&&!/vp0?[89]|av01|opus/i.test(mr.mimeType)?"✅ Video pronto ("+mb+" MB). Su iPhone tocca «Condividi o salva», poi «Salva video» o Instagram.":"⚠️ Video pronto ("+mb+" MB), ma in un formato che Instagram potrebbe non accettare. Aggiorna il browser o usa l’iPhone.");
+  }catch(e){
+    VOUT=null;if(mr&&mr.state!=="inactive")try{mr.stop();}catch(_){}
+    stato(interrotto?"Creazione interrotta: la pagina deve restare aperta sullo schermo. Riprova.":"Il video non si è creato. Riprova, oppure scegli una durata più corta.");
+  }
+  document.removeEventListener("visibilitychange",nascosta);if(blocco)blocco.release().catch(()=>{});
+  REC=false;v.muted=true;v.currentTime=da;v.play().catch(()=>{});bott();
+}
+$("vda").oninput=()=>{$("vdat").textContent=String(+$("vda").value).replace(".",",");if(VID)VID.v.currentTime=+$("vda").value;scaduto();};
+$("vdur").onchange=()=>scaduto();$("vaud").onchange=()=>scaduto();
+$("vtogli").onclick=()=>{togliVideo();lista();};
+$("spfile").onchange=async ev=>{const f=ev.target.files[0];if(!f)return;
+  if(f.type.startsWith("video/")||/\.(mp4|mov|m4v|webm)$/i.test(f.name))return caricaVideo(f);
+  togliVideo();const u=URL.createObjectURL(f);SPIMG=await carica(u);SP="";$("lst").querySelectorAll("label").forEach(l=>{l.classList.remove("on");l.querySelector("input").checked=false;});disegna();};
 const blob=()=>new Promise(r=>$("cv").toBlob(r,"image/png"));
-const nome=()=>"serate-irpinia-"+(G==="sponsor"?"sponsor-"+(SP||"locandina"):G)+"-"+oggi.toISOString().slice(0,10)+".png";
-$("scarica").onclick=async()=>{const b=await blob(),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=nome();a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);};
-$("condividi").onclick=async()=>{const f=new File([await blob()],nome(),{type:"image/png"});
+const nome=()=>"serate-irpinia-"+(G==="sponsor"?"sponsor-"+(SP||"locandina"):G)+"-"+oggi.toISOString().slice(0,10)+(inVideo()&&VOUT?VOUT.type==="video/mp4"?".mp4":".webm":".png");
+$("scarica").onclick=async()=>{if(inVideo()&&!VOUT)return creaVideo();const b=inVideo()?VOUT:await blob(),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=nome();a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);};
+$("condividi").onclick=async()=>{const b=inVideo()?VOUT:await blob(),f=new File([b],nome(),{type:b.type||"image/png"});
   if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f]}).catch(()=>{});else $("scarica").click();};
-document.querySelectorAll("#giorno button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#giorno button").forEach(x=>x.classList.toggle("on",x===b));G=b.dataset.g;lista();});
+document.querySelectorAll("#giorno button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#giorno button").forEach(x=>x.classList.toggle("on",x===b));G=b.dataset.g;if(VID)G==="sponsor"?VID.v.play().catch(()=>{}):VID.v.pause();stato("");bott();lista();});
 (async()=>{
   const get=async u=>{try{const r=await fetch(u,{cache:"no-cache"});return r.ok?await r.json():[];}catch(_){return[];}};
   const[a,b,R]=await Promise.all([get("/eventi.json"),get("/api/eventi"),get("/api/ritocchi")]);
