@@ -39,13 +39,14 @@ p.m{color:var(--muted);margin:0 0 14px;font-size:.95rem}
 #vst{flex:1 0 100%;margin:0;font-size:.92rem;font-weight:600}
 #vst:empty,[hidden]{display:none!important}
 #vst progress{display:block;width:100%;height:10px;margin-top:6px}
-.nascosto{position:fixed;left:0;top:0;width:2px;height:2px;opacity:.01;pointer-events:none}
 .acts .btn:disabled{opacity:.5;cursor:default}
-canvas{width:100%;height:auto;border-radius:18px;border:1px solid var(--line);display:block;position:sticky;top:12px}
+.ant{position:sticky;top:12px;min-width:0}
+canvas{width:100%;height:auto;border-radius:18px;display:block}
+.ant video{position:absolute;object-fit:fill;border-radius:7.5%/4.2%;pointer-events:none}
 .acts{display:flex;flex-wrap:wrap;gap:8px;position:sticky;bottom:0;padding:12px 0 calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,var(--bg) 14px)}
 .acts .btn{flex:1 1 auto;min-height:48px}
 /* sul telefono: prima l'anteprima, poi la scelta; i pulsanti restano sempre a portata di mano */
-@media (max-width:760px){.w{grid-template-columns:minmax(0,1fr);gap:16px;padding-top:calc(14px + env(safe-area-inset-top,0px));padding-bottom:0}canvas{order:-1;position:static;max-width:210px;margin:0 auto}}
+@media (max-width:760px){.w{grid-template-columns:minmax(0,1fr);gap:16px;padding-top:calc(14px + env(safe-area-inset-top,0px));padding-bottom:0}.ant{order:-1;position:relative;top:0;width:100%;max-width:210px;margin:0 auto}}
 </style>
 <script defer src="/zoom.js?v=2"></script>
 </head>
@@ -76,7 +77,7 @@ canvas{width:100%;height:auto;border-radius:18px;border:1px solid var(--line);di
     <div class="lst" id="lst"></div>
     <div class="acts"><p id="vst" role="status"></p><button class="btn" type="button" id="scarica">Scarica l’immagine</button><button class="btn o" type="button" id="condividi">Condividi</button></div>
   </div>
-  <canvas id="cv" width="1080" height="1920" aria-label="Anteprima della storia"></canvas>
+  <div class="ant" id="ant"><canvas id="cv" width="1080" height="1920" aria-label="Anteprima della storia"></canvas></div>
 </div>
 <script>
 const $=id=>document.getElementById(id);
@@ -201,6 +202,7 @@ async function disegnaSp(){
   if(e.n)testo2(c,e.n,righe===2?yn-34:yn,W-120,68,"#F4F1E8");
   if(riga){let z=42;do c.font="700 "+z+"px Barlow";while(c.measureText(riga).width>W-120&&(z-=2)>=28);testo(c,riga,W/2,yr,W-120,"700 "+z+"px Barlow","#F5B82E","center");}
   piede(c,logo,$("spb").value.trim()||"Info e navigatore su serateirpinia.it");
+  posa();
 }
 ["sptit","spn","spq","spz","spb"].forEach(id=>$(id).oninput=()=>{scaduto();disegna();});
 /* video nella cornice: tutto succede sul telefono, il video non viene caricato da nessuna parte */
@@ -216,23 +218,17 @@ function bott(){
   document.querySelectorAll("#spbox input,#spbox select,#spbox button,#lst input,#giorno button").forEach(x=>x.disabled=REC);
 }
 function scaduto(){if(!VOUT)return;VOUT=null;stato("Hai cambiato qualcosa: ricrea il video.");bott();}
-function togliVideo(){if(!VID)return;const o=VID;VID=null;VOUT=null;o.v.pause();if(o.ac)o.ac.close().catch(()=>{});o.v.remove();URL.revokeObjectURL(o.u);$("spfile").value="";stato("");bott();}
-function fotogramma(){
-  if(!VID||!BOX||VID.v.readyState<2)return;
-  const c=$("cv").getContext("2d"),[x,y,w,h]=BOX;
-  c.save();rr(c,x,y,w,h,26);c.clip();c.drawImage(VID.v,x,y,w,h);c.restore();
-  c.strokeStyle="#F5B82E";c.lineWidth=7;rr(c,x,y,w,h,26);c.stroke();
-}
-function gira(mio){
-  if(VID!==mio)return;
-  if(inVideo()){if(!REC&&mio.v.currentTime>=fine()-.05&&!mio.v.seeking){mio.v.currentTime=+$("vda").value;mio.v.play().catch(()=>{});}fotogramma();}
-  requestAnimationFrame(()=>gira(mio));
+function togliVideo(){if(!VID)return;const o=VID;VID=null;VOUT=null;o.v.pause();o.v.remove();URL.revokeObjectURL(o.u);$("spfile").value="";stato("");bott();}
+function posa(){
+  if(!VID||!BOX)return;const[x,y,w,h]=BOX,z=VID.v.style;
+  z.left=(x+3)/10.8+"%";z.top=(y+3)/19.2+"%";z.width=(w-6)/10.8+"%";z.height=(h-6)/19.2+"%";z.borderRadius=2300/w+"%/"+2300/h+"%";
+  z.display=G==="sponsor"?"":"none";
 }
 async function caricaVideo(f){
   togliVideo();stato("Apro il video…");
   const v=document.createElement("video"),u=URL.createObjectURL(f);
-  v.muted=true;v.playsInline=true;v.setAttribute("playsinline","");v.setAttribute("muted","");v.preload="auto";v.className="nascosto";document.body.appendChild(v);
-  const mio={v,u,foto:null};
+  v.muted=true;v.playsInline=true;v.setAttribute("playsinline","");v.setAttribute("muted","");v.preload="auto";v.style.display="none";$("ant").appendChild(v);
+  const mio={v,u,f,foto:null};
   const pronto=new Promise((ok,no)=>{v.onloadeddata=ok;v.onerror=()=>no();setTimeout(no,20000);});
   v.src=u;v.load();v.play().catch(()=>{});
   try{await pronto;}catch(_){}
@@ -243,52 +239,43 @@ async function caricaVideo(f){
   $("vda").max=Math.max(0,Math.floor((v.duration-1)*2)/2);$("vda").value=0;$("vdat").textContent="0";
   stato("");bott();await disegna();
   v.currentTime=0;v.play().catch(()=>stato("L’anteprima è ferma (forse è attivo il risparmio energetico), ma il video si crea lo stesso."));
-  gira(mio);
+  v.ontimeupdate=()=>{if(!REC&&v.currentTime>=fine()-.1&&!v.seeking)v.currentTime=+$("vda").value;};
+  v.onended=()=>{if(!REC){v.currentTime=+$("vda").value;v.play().catch(()=>{});}};
 }
-const FORMATI=["video/mp4;codecs=avc1.640028,mp4a.40.2","video/mp4;codecs=avc1.42E028,mp4a.40.2","video/mp4;codecs=avc1,mp4a.40.2","video/mp4","video/webm;codecs=vp9,opus","video/webm"];
+/* i fotogrammi passano uno alla volta: il telefono ci mette il tempo che serve e non ne perde nessuno */
 async function creaVideo(){
-  const mio=VID,v=mio.v,da=+$("vda").value,cv=$("cv");
-  const tipo=window.MediaRecorder&&cv.captureStream?FORMATI.find(t=>MediaRecorder.isTypeSupported(t)):null;
-  if(!tipo){stato("Questo browser non sa creare video. Aggiorna il telefono o apri il pannello con Safari o Chrome.");return;}
-  REC=true;VOUT=null;bott();let blocco=null,mr=null,via=()=>{},interrotto=false;
-  const nascosta=()=>{if(document.hidden){interrotto=true;via();}};document.addEventListener("visibilitychange",nascosta);
+  const mio=VID,v=mio.v;
+  if(!window.VideoEncoder||!window.VideoDecoder){stato("Per creare i video serve un telefono più aggiornato: iPhone con iOS 16.4 o successivo, oppure Chrome su Android.");return;}
+  REC=true;VOUT=null;bott();v.pause();stato("Preparo il video…");
+  let blocco=null,conv=null,ing=null,k=0,fermo=false;
   try{
-    const audio=$("vaud").checked;let dest=null;
-    v.muted=!audio;
-    if(audio){
-      if(!mio.ac){mio.ac=new (window.AudioContext||window.webkitAudioContext)();mio.src=mio.ac.createMediaElementSource(v);}
-      mio.ac.resume();dest=mio.ac.createMediaStreamDestination();mio.src.disconnect();mio.src.connect(dest);
-    }
-    /* play subito, dentro il tocco: iPhone altrimenti non fa partire l'audio */
-    await v.play();v.pause();v.currentTime=da;await attesa(v,"seeked",3000);
     try{blocco=await navigator.wakeLock.request("screen");}catch(_){}
-    const st=cv.captureStream(30);if(dest)dest.stream.getAudioTracks().forEach(t=>st.addTrack(t));
-    mr=new MediaRecorder(st,{mimeType:tipo,videoBitsPerSecond:8e6,audioBitsPerSecond:128e3});
-    const pezzi=[];mr.ondataavailable=e=>{if(e.data&&e.data.size)pezzi.push(e.data);};
-    const chiuso=new Promise((ok,no)=>{mr.onstop=ok;mr.onerror=()=>no(new Error("registrazione"));});chiuso.catch(()=>{});
-    const a=fine();$("vst").innerHTML='<span></span><progress max="100" value="0" aria-label="Creazione del video"></progress>';
-    const sp=$("vst").firstChild,pr=$("vst").lastChild;
-    fotogramma();mr.start();await v.play();
-    await new Promise((ok,no)=>{
-      let ult=v.currentTime,quando=Date.now();via=ok;
-      const k=setInterval(()=>{
-        const t=v.currentTime;if(t!==ult){ult=t;quando=Date.now();}
-        const m=Math.max(0,Math.ceil(a-t));pr.value=100*(t-da)/(a-da);sp.textContent="Tieni aperta questa pagina: ancora "+m+" secondi";
-        if(interrotto||t>=a-.03||v.ended){clearInterval(k);ok();}
-        else if(Date.now()-quando>8000){clearInterval(k);no(new Error("fermo"));}
-      },50);
-    });
-    v.pause();if(mr.state!=="inactive")mr.stop();await chiuso;st.getTracks().forEach(t=>t.stop());
-    if(interrotto)throw new Error("interrotto");
-    const ty=tipo.split(";")[0];VOUT=new Blob(pezzi,{type:ty});if(VOUT.size<1000)throw new Error("vuoto");
-    const mb=(VOUT.size/1048576).toFixed(1).replace(".",",");
-    stato(ty==="video/mp4"&&!/vp0?[89]|av01|opus/i.test(mr.mimeType)?"✅ Video pronto ("+mb+" MB). Su iPhone tocca «Condividi o salva», poi «Salva video» o Instagram.":"⚠️ Video pronto ("+mb+" MB), ma in un formato che Instagram potrebbe non accettare. Aggiorna il browser o usa l’iPhone.");
+    const M=await import("/vendor/mediabunny/mediabunny-1.66.8.js");
+    await disegnaSp();
+    const[x,y,w,h]=BOX,tela=document.createElement("canvas");tela.width=1080;tela.height=1920;
+    const c=tela.getContext("2d",{alpha:false});c.drawImage($("cv"),0,0);c.imageSmoothingQuality="high";
+    const audio=$("vaud").checked,da=+$("vda").value;
+    ing=new M.Input({source:new M.BlobSource(mio.f),formats:[M.MP4,M.QTFF,M.WEBM,M.MATROSKA]});
+    const ta=await ing.getPrimaryAudioTrack(),usc=new M.Output({format:new M.Mp4OutputFormat({fastStart:"in-memory"}),target:new M.BufferTarget()});
+    conv=await M.Conversion.init({input:ing,output:usc,tracks:"primary",trim:{start:da,end:fine()},
+      audio:audio?{codec:"aac"}:{discard:true},
+      video:{codec:"avc",bitrate:8e6,frameRate:30,keyFrameInterval:2,forceTranscode:true,allowTransformationMetadata:false,processedWidth:1080,processedHeight:1920,
+        process:q=>{c.save();rr(c,x,y,w,h,26);c.clip();q.draw(c,x,y,w,h);c.restore();c.strokeStyle="#F5B82E";c.lineWidth=7;rr(c,x,y,w,h,26);c.stroke();return tela;}}});
+    if(!conv.isValid||!conv.utilizedTracks.some(t=>t.type==="video"))throw new Error("formato");
+    const muto=audio&&ta&&!conv.utilizedTracks.some(t=>t.type==="audio");
+    $("vst").innerHTML='<span></span><progress max="100" value="0" aria-label="Creazione del video"></progress>';
+    const sp=$("vst").firstChild,pr=$("vst").lastChild;let quando=Date.now(),ult=-1;
+    conv.onProgress=t=>{quando=Date.now();const n=Math.min(99,Math.floor(t*100));if(n!==ult){ult=n;pr.value=n;sp.textContent="Creo il video: "+n+"%. Tieni aperta questa pagina.";}};
+    k=setInterval(()=>{if(!document.hidden&&Date.now()-quando>30000){fermo=true;clearInterval(k);conv.cancel().catch(()=>{});}},1000);
+    await conv.execute();
+    VOUT=new Blob([usc.target.buffer],{type:"video/mp4"});
+    stato("✅ Video pronto ("+(VOUT.size/1048576).toFixed(1).replace(".",",")+" MB)"+(muto?", ma senza audio: questo telefono non riesce a convertirlo":"")+". Su iPhone tocca «Condividi o salva», poi «Salva video» o Instagram.");
   }catch(e){
-    VOUT=null;if(mr&&mr.state!=="inactive")try{mr.stop();}catch(_){}
-    stato(interrotto?"Creazione interrotta: la pagina deve restare aperta sullo schermo. Riprova.":"Il video non si è creato. Riprova, oppure scegli una durata più corta.");
+    VOUT=null;console.warn("video:",e&&e.message);
+    stato(fermo?"Il telefono si è fermato durante la creazione. Riprova con una durata più corta.":"Il video non si è creato. Tieni aperta la pagina e riprova; se succede ancora, scegli una durata più corta.");
   }
-  document.removeEventListener("visibilitychange",nascosta);if(blocco)blocco.release().catch(()=>{});
-  REC=false;v.muted=true;v.currentTime=da;v.play().catch(()=>{});bott();
+  clearInterval(k);if(ing)try{ing.dispose();}catch(_){}if(blocco)blocco.release().catch(()=>{});
+  REC=false;v.play().catch(()=>{});bott();
 }
 $("vda").oninput=()=>{$("vdat").textContent=String(+$("vda").value).replace(".",",");if(VID)VID.v.currentTime=+$("vda").value;scaduto();};
 $("vdur").onchange=()=>scaduto();$("vaud").onchange=()=>scaduto();
@@ -297,11 +284,11 @@ $("spfile").onchange=async ev=>{const f=ev.target.files[0];if(!f)return;
   if(f.type.startsWith("video/")||/\.(mp4|mov|m4v|webm)$/i.test(f.name))return caricaVideo(f);
   togliVideo();const u=URL.createObjectURL(f);SPIMG=await carica(u);SP="";$("lst").querySelectorAll("label").forEach(l=>{l.classList.remove("on");l.querySelector("input").checked=false;});disegna();};
 const blob=()=>new Promise(r=>$("cv").toBlob(r,"image/png"));
-const nome=()=>"serate-irpinia-"+(G==="sponsor"?"sponsor-"+(SP||"locandina"):G)+"-"+oggi.toISOString().slice(0,10)+(inVideo()&&VOUT?VOUT.type==="video/mp4"?".mp4":".webm":".png");
+const nome=()=>"serate-irpinia-"+(G==="sponsor"?"sponsor-"+(SP||"locandina"):G)+"-"+oggi.toISOString().slice(0,10)+(inVideo()&&VOUT?".mp4":".png");
 $("scarica").onclick=async()=>{if(inVideo()&&!VOUT)return creaVideo();const b=inVideo()?VOUT:await blob(),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=nome();a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);};
 $("condividi").onclick=async()=>{const b=inVideo()?VOUT:await blob(),f=new File([b],nome(),{type:b.type||"image/png"});
   if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f]}).catch(()=>{});else $("scarica").click();};
-document.querySelectorAll("#giorno button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#giorno button").forEach(x=>x.classList.toggle("on",x===b));G=b.dataset.g;if(VID)G==="sponsor"?VID.v.play().catch(()=>{}):VID.v.pause();stato("");bott();lista();});
+document.querySelectorAll("#giorno button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#giorno button").forEach(x=>x.classList.toggle("on",x===b));G=b.dataset.g;if(VID)G==="sponsor"?VID.v.play().catch(()=>{}):VID.v.pause();posa();stato("");bott();lista();});
 (async()=>{
   const get=async u=>{try{const r=await fetch(u,{cache:"no-cache"});return r.ok?await r.json():[];}catch(_){return[];}};
   const[a,b,R]=await Promise.all([get("/eventi.json"),get("/api/eventi"),get("/api/ritocchi")]);
