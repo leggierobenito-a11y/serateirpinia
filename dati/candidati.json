@@ -500,7 +500,7 @@
   {
    "s": "2026-12-05",
    "e": "2027-01-06",
-   "h": "Sab 26 ore 16:30 · dom 27 ore 18:00 · mar 29 ore 20:00",
+   "h": "Sab 26 ore 16:30 e 20:00 · dom 27 ore 18:00 · mar 29 ore 20:00",
    "n": "Natale Volturarese 2026",
    "l": "Piazza Roma e luoghi del paese",
    "z": "Volturara Irpina",
@@ -508,7 +508,7 @@
    "im": "natalevolturarese",
    "ar": 0.75,
    "fonte": "https://lamiacampania.it/eventi/?event_slug=natale-volturarese-2026-fRiy76PC2",
-   "x": "Il programma di Natale di Volturara Irpina, a cura dell’Amministrazione comunale e della Pro Loco.\n• Sab 26 dicembre ore 16:30: film per bambini e tombola (Cinema Serrone)\n• Dom 27 dicembre ore 18:00: discesa di Babbo Natale dal campanile (Piazza Roma)\n• Mar 29 dicembre ore 20:00: tombola della Pro Loco (Cinema Serrone)\n• Dom 3 gennaio: ore 11:00 Festa della Natività nella Chiesa Madre; ore 18:00 rappresentazione teatrale e tombola (Cinema Serrone)\n• Mar 5 gennaio ore 16:00: incontro con i nonni della RSA Villa Clementina\n• Mer 6 gennaio ore 20:00: Tombola della Befana (Cinema Serrone)"
+   "x": "Il programma di Natale di Volturara Irpina, a cura dell’Amministrazione comunale e della Pro Loco.\n• Sab 26 dicembre: ore 16:30 film per bambini; dalle 20:00 tombola della Pro Loco (Cinema Serrone)\n• Dom 27 dicembre ore 18:00: discesa di Babbo Natale dal campanile (Piazza Roma)\n• Mar 29 dicembre ore 20:00: tombola della Pro Loco (Cinema Serrone)\n• Dom 3 gennaio: ore 11:00 Festa della Natività nella Chiesa Madre; ore 18:00 rappresentazione teatrale e tombola (Cinema Serrone)\n• Mar 5 gennaio ore 16:00: incontro con i nonni della RSA Villa Clementina\n• Mer 6 gennaio ore 20:00: Tombola della Befana (Cinema Serrone)"
   },
   {
    "s": "2026-12-12",
@@ -3906,6 +3906,156 @@
    "fonte": "https://lamiacampania.it/eventi/?event_slug=iv-raduno-piazzese-eZwyNcVyL",
    "x": "Domenica 24 gennaio 2027 a Piazza di Pandola, a Montoro, il quarto Raduno Piazzese dell’APS ’A Mascarata di Piazza di Pandola. L’orario e il programma non sono ancora stati annunciati.",
    "ar": 0.8031
+  },
+  {
+   "s": "2026-12-26",
+   "h": "Ore 20:00",
+   "n": "Sabato al Tappo con Luca Frisetti",
+   "l": "Il Tappo Brillo, vicolo Sapienza 11",
+   "z": "Avellino",
+   "c": "Serate e feste",
+   "im": "tappofrisetti",
+   "fonte": "https://www.instagram.com/p/DhYpirLR4aO/",
+   "x": "Sabato 26 dicembre dalle 20:00 al Tappo Brillo di Avellino cena cantata con Luca Frisetti e menù alla carta.\nConsumazione minima 25 € a persona. Prenotazioni: 344 679 7526.",
+   "ar": 0.8,
+   "via": "Controllo Muse"
+  },
+  {
+   "s": "2026-12-26",
+   "h": "Orario da confermare",
+   "n": "Karaoke con Iommy a La Dimora",
+   "l": "Ristorante Pizzeria La Dimora",
+   "z": "Flumeri",
+   "c": "Serate e feste",
+   "im": "karaokedimoraflumeri",
+   "fonte": "https://www.instagram.com/p/DhYkQ5mNng3/",
+   "x": "Sabato 26 dicembre serata karaoke con Iommy al ristorante pizzeria La Dimora di Flumeri. L’orario non è indicato sulla locandina: meglio chiedere al locale.",
+   "ar": 0.75,
+   "via": "Controllo Muse"
+  },
+  {
+   "s": "2026-12-27",
+   "h": "Ore 11:00",
+   "n": "Waithood, incontro con la regista Paola Piscitelli",
+   "l": "Cinema Multiplex",
+   "z": "Mercogliano",
+   "c": "Tradizioni e cultura",
+   "im": "waithoodzialidia",
+   "fonte": "https://www.instagram.com/p/DhXrxl3gaOs/",
+   "x": "Domenica 27 dicembre alle 11:00 al Cinema Multiplex lo Zia Lidia Social Club propone «Waithood» di Paola Piscitelli. Incontro con la regista e il produttore Antonio Borrelli.",
+   "ar": 0.7519,
+   "via": "Controllo Muse"
+  },
+  {
+   "s": "2026-12-27",
+   "h": "Ore 18:00",
+   "n": "Beer Pong del Forum Giovani",
+   "l": "Sede del Forum",
+   "z": "Luogosano",
+   "c": "Serate e feste",
+   "im": "beerpongluogosano",
+   "fonte": "https://www.instagram.com/p/DhYjJ2JiIzJ/",
+   "pt": "10 € a coppia",
+   "x": "Domenica 27 dicembre alle 18:00 torneo di beer pong nella sede del Forum Giovani di Luogosano. Prende il posto della tombolata natalizia, annullata.\nIscrizione 10 € a coppia.",
+   "ar": 0.7579,
+   "via": "Controllo Muse"
+  },
+  {
+   "s": "2026-12-27",
+   "h": "Ore 20:00",
+   "n": "Domenica al Tappo con Marcello Apicella",
+   "l": "Il Tappo Brillo, vicolo Sapienza 11",
+   "z": "Avellino",
+   "c": "Serate e feste",
+   "im": "tappoapicella",
+   "fonte": "https://www.instagram.com/p/DhYps5Ixe9F/",
+   "x": "Domenica 27 dicembre dalle 20:00 al Tappo Brillo di Avellino cena cantata con Marcello Apicella e menù alla carta.\nConsumazione minima 25 € a persona. Prenotazioni: 344 679 7526.",
+   "ar": 0.8,
+   "via": "Controllo Muse"
+  },
+  {
+   "s": "2026-12-27",
+   "h": "Ore 21:30",
+   "n": "Berlino 84 full band all’Agapè",
+   "l": "Agapè Lounge & Bistrot, via Aldo Pini 10",
+   "z": "Avellino",
+   "c": "Concerti",
+   "im": "berlinoagape",
+   "fonte": "https://www.instagram.com/p/DhX90_pqG74/",
+   "x": "Domenica 27 dicembre dalle 21:30 Berlino 84 dal vivo con la full band all’Agapè Lounge & Bistrot di Avellino. Per informazioni e prenotazioni contattare il locale.",
+   "ar": 1.0,
+   "via": "Controllo Muse"
+  },
+  {
+   "s": "2026-12-27",
+   "h": "Orario da confermare",
+   "n": "Rouge et Noir, Casinò Night anni ’20",
+   "l": "Il Conte e la Baronessa",
+   "z": "Avellino",
+   "c": "Serate e feste",
+   "im": "rougeetnoirconte",
+   "fonte": "https://www.instagram.com/p/DhYUbhjnI19/",
+   "x": "Domenica 27 dicembre a Il Conte e la Baronessa di Avellino una serata a tema casinò in stile anni ’20, tra tavoli da gioco ed eleganza. L’orario non è indicato sulla locandina.\nInfo e prenotazioni: 0825 466499 / 328 8170020.",
+   "ar": 1.0,
+   "via": "Controllo Muse"
+  },
+  {
+   "s": "2026-12-26",
+   "e": "2027-01-17",
+   "r": [
+    [
+     "2026-12-26",
+     "2026-12-26"
+    ],
+    [
+     "2026-12-28",
+     "2026-12-28"
+    ],
+    [
+     "2027-01-05",
+     "2027-01-05"
+    ],
+    [
+     "2027-01-17",
+     "2027-01-17"
+    ]
+   ],
+   "h": "Sab 26 dalle 18:00 · lun 28 dalle 20:00 · 5 e 17 gennaio",
+   "n": "Natale in Pro Loco a Torella",
+   "l": "Centro di Comunità",
+   "z": "Torella dei Lombardi",
+   "c": "Natale e mercatini",
+   "im": "nataleprolocotorella",
+   "fonte": "https://sistemairpinia.provincia.avellino.it/it/natale-pro-loco-torella-dei-lombardi-un-programma-tutto-da-scoprire",
+   "x": "Gli appuntamenti della Pro Loco Candriano di Torella dei Lombardi.\n• Sab 26 dicembre dalle 18:00: «Amici per sempre… in memoria di Giovanni e Fabio» (Palazzetto dello Sport e Centro di Comunità)\n• Lun 28 dicembre dalle 20:00: Pigiama Party (Centro di Comunità)\n• Mar 5 gennaio dalle 16:00: Aspettando la Befana e Tombolata delle Radici (Centro di Comunità)\n• Dom 17 gennaio dalle 17:00: Falò di Sant’Antuono (Centro di Comunità)",
+   "ar": 0.7077
+  },
+  {
+   "s": "2026-12-29",
+   "e": "2027-01-06",
+   "r": [
+    [
+     "2026-12-29",
+     "2026-12-29"
+    ],
+    [
+     "2027-01-01",
+     "2027-01-02"
+    ],
+    [
+     "2027-01-05",
+     "2027-01-06"
+    ]
+   ],
+   "h": "Mar 29 ore 16:30 · ven 1 gennaio ore 19:00 · 2, 5 e 6 gennaio",
+   "n": "Magic Christmas a Rotondi",
+   "l": "Auditorium comunale e piazza Vittorio Emanuele",
+   "z": "Rotondi",
+   "c": "Natale e mercatini",
+   "im": "magicchristmasrotondi",
+   "fonte": "https://sistemairpinia.provincia.avellino.it/it/rotondi-torna-magic-christmas",
+   "x": "Gli ultimi appuntamenti della seconda edizione di Magic Christmas, il Natale del Comune di Rotondi.\n• Mar 29 dicembre ore 16:30: quiz show «Il Cervellone» (Auditorium comunale)\n• Ven 1 gennaio ore 19:00: Aperitivo di Capodanno con DJ set Story (piazza Vittorio Emanuele)\n• Sab 2 e mar 5 gennaio: quiz show «Il Cervellone», gran finale (orario da confermare)\n• Mer 6 gennaio: arrivo dei Re Magi (chiesa della SS. Annunziata, orario da confermare)",
+   "ar": 0.8361
   }
  ]
 }

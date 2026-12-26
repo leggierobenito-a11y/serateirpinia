@@ -1,6 +1,155 @@
 {
  "rapporti": [
   {
+   "data": "2026-12-26",
+   "ora": "08:15",
+   "proposti": [
+    {
+     "n": "Sabato al Tappo con Luca Frisetti",
+     "z": "Avellino",
+     "s": "2026-12-26",
+     "im": "tappofrisetti",
+     "fonte": "https://www.instagram.com/p/DhYpirLR4aO/ (fonte: Controllo Muse)"
+    },
+    {
+     "n": "Karaoke con Iommy a La Dimora",
+     "z": "Flumeri",
+     "s": "2026-12-26",
+     "im": "karaokedimoraflumeri",
+     "fonte": "https://www.instagram.com/p/DhYkQ5mNng3/ (fonte: Controllo Muse)"
+    },
+    {
+     "n": "Waithood, incontro con la regista Paola Piscitelli",
+     "z": "Mercogliano",
+     "s": "2026-12-27",
+     "im": "waithoodzialidia",
+     "fonte": "https://www.instagram.com/p/DhXrxl3gaOs/ (fonte: Controllo Muse)"
+    },
+    {
+     "n": "Beer Pong del Forum Giovani",
+     "z": "Luogosano",
+     "s": "2026-12-27",
+     "im": "beerpongluogosano",
+     "fonte": "https://www.instagram.com/p/DhYjJ2JiIzJ/ (fonte: Controllo Muse)"
+    },
+    {
+     "n": "Domenica al Tappo con Marcello Apicella",
+     "z": "Avellino",
+     "s": "2026-12-27",
+     "im": "tappoapicella",
+     "fonte": "https://www.instagram.com/p/DhYps5Ixe9F/ (fonte: Controllo Muse)"
+    },
+    {
+     "n": "Berlino 84 full band all’Agapè",
+     "z": "Avellino",
+     "s": "2026-12-27",
+     "im": "berlinoagape",
+     "fonte": "https://www.instagram.com/p/DhX90_pqG74/ (fonte: Controllo Muse)"
+    },
+    {
+     "n": "Rouge et Noir, Casinò Night anni ’20",
+     "z": "Avellino",
+     "s": "2026-12-27",
+     "im": "rougeetnoirconte",
+     "fonte": "https://www.instagram.com/p/DhYUbhjnI19/ (fonte: Controllo Muse)"
+    },
+    {
+     "n": "Natale in Pro Loco a Torella",
+     "z": "Torella dei Lombardi",
+     "s": "2026-12-26",
+     "im": "nataleprolocotorella",
+     "fonte": "https://sistemairpinia.provincia.avellino.it/it/natale-pro-loco-torella-dei-lombardi-un-programma-tutto-da-scoprire"
+    },
+    {
+     "n": "Magic Christmas a Rotondi",
+     "z": "Rotondi",
+     "s": "2026-12-29",
+     "im": "magicchristmasrotondi",
+     "fonte": "https://sistemairpinia.provincia.avellino.it/it/rotondi-torna-magic-christmas"
+    }
+   ],
+   "aggiornati": [
+    {
+     "n": "Antico Rito e IV Sagra del Ciuccio di Fuoco",
+     "z": "Rotondi",
+     "im": "ciucciodifuoco",
+     "cosa": "nuova locandina ufficiale con il programma completo dei tre giorni; accensione alle 19:00 secondo la Pro Loco (il cartellone del Comune indicava le 18:00)",
+     "fonte": "https://sistemairpinia.provincia.avellino.it/it/rotondi-torna-magic-christmas"
+    },
+    {
+     "n": "Natale Volturarese 2026",
+     "z": "Volturara Irpina",
+     "im": "natalevolturarese",
+     "cosa": "la tombola del 26 dicembre è dalle 20:00, il film per bambini resta alle 16:30",
+     "fonte": "https://www.instagram.com/p/DhY63dwOnr0/ (fonte: Controllo Muse)"
+    }
+   ],
+   "tolti": [],
+   "scartati": [
+    {
+     "n": "Mercavini, Cantine Aperte",
+     "z": "Castelvenere",
+     "motivo": "è in provincia di Benevento: Muse l’aveva letta come Castelvetere sul Calore",
+     "fonte": "https://www.instagram.com/p/DhVftMbIZpT/"
+    },
+    {
+     "n": "Bingo del 10 gennaio",
+     "z": "Melito Irpino",
+     "motivo": "gli organizzatori chiedono di non pubblicarlo ancora",
+     "fonte": "Controllo Muse"
+    },
+    {
+     "n": "Joker Magician e Daniele Ronda, 26 dicembre",
+     "z": "Ariano Irpino",
+     "motivo": "senza locandina",
+     "fonte": "Controllo Muse"
+    },
+    {
+     "n": "Presepe Vivente (27-28 dicembre)",
+     "z": "Santa Lucia di Serino",
+     "motivo": "senza locandina",
+     "fonte": "https://www.irpinianews.it/"
+    },
+    {
+     "n": "Presepi viventi del 27 dicembre e 3 gennaio",
+     "z": "Senerchia, Ariano Irpino",
+     "motivo": "senza locandina; date solo su Irpinianews, da confermare",
+     "fonte": "https://www.irpinianews.it/"
+    },
+    {
+     "n": "Presepe Vivente (28-29 dicembre)",
+     "z": "Lioni",
+     "motivo": "senza locandina; date solo su Irpinianews, da confermare",
+     "fonte": "https://www.irpinianews.it/"
+    },
+    {
+     "n": "Visite Heraion, presepi della Casina di Vetro, Avellino Scalo, «Que ce soit Claire»",
+     "z": "Avellino",
+     "motivo": "senza locandina",
+     "fonte": "Controllo Muse"
+    },
+    {
+     "n": "Eventi vari della sezione B (Villanova del Battista, Villa Raiano, Gigione a Vallesaccarda, programma di Aiello)",
+     "z": "Villanova del Battista, Vallesaccarda, Aiello del Sabato",
+     "motivo": "senza locandina singola",
+     "fonte": "Controllo Muse"
+    },
+    {
+     "n": "Trekking Monte Calvello e Sorgenti del Sele",
+     "z": "Caposele",
+     "motivo": "escursione in bus, non una serata",
+     "fonte": "https://iltaccodibacco.it/campania/eventi/340253.html"
+    },
+    {
+     "n": "Teatro di Lacedonia, Gesualdo, Partenio e Asi Solofra (da Rubini a Carl Brave)",
+     "z": "Lacedonia, Avellino, Solofra",
+     "motivo": "senza locandina ufficiale di queste date; la maggior parte è oltre i 30 giorni",
+     "fonte": "https://iltaccodibacco.it/avellino"
+    }
+   ],
+   "articoli": []
+  },
+  {
    "data": "2026-12-25",
    "ora": "07:46",
    "proposti": [
