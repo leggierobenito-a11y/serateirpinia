@@ -131,6 +131,15 @@ function testo2(c,t,y,max,size,col){
   const p=t.split(" ");let a="",i=0;while(i<p.length&&c.measureText((a+" "+p[i]).trim()).width<=max)a=(a+" "+p[i++]).trim();
   const b=p.slice(i).join(" ");testo(c,a,540,y-size*.5,max,c.font,col,"center");testo(c,b,540,y+size*.5,max,c.font,col,"center");return size*.5;
 }
+/* Instagram copre circa 230 px in alto (profilo e musica) e 230 in basso (risposta): tutto quello che si legge sta tra Y0 e Y1 */
+const Y0=236,Y1=1690;
+function piede(c,logo,t){
+  const h=132,y=Y1-h,x=70,w=940;rr(c,x,y,w,h,h/2);c.fillStyle="#F5B82E";c.fill();
+  if(logo)c.drawImage(logo,x+13,y+13,h-26,h-26);
+  const m=x+h+(w-h-40)/2;
+  testo(c,t,m,y+68,w-h-50,"italic 800 56px 'Barlow Condensed'","#0B0F17","center");
+  testo(c,"link in bio ↑",m,y+111,w-h-50,"700 32px Barlow","#0B0F17","center");
+}
 async function disegna(){
   if(G==="sponsor")return disegnaSp();
   const my=++gen;const cv=$("cv"),c=cv.getContext("2d");const W=1080,H=1920;
@@ -142,14 +151,10 @@ async function disegna(){
   c.fillStyle="#0B0F17";c.fillRect(0,0,W,H);
   let g=c.createRadialGradient(W*.85,140,20,W*.85,140,900);g.addColorStop(0,"rgba(245,184,46,.28)");g.addColorStop(1,"rgba(245,184,46,0)");c.fillStyle=g;c.fillRect(0,0,W,H);
   g=c.createRadialGradient(80,H-120,20,80,H-120,800);g.addColorStop(0,"rgba(245,184,46,.16)");g.addColorStop(1,"rgba(245,184,46,0)");c.fillStyle=g;c.fillRect(0,0,W,H);
-  // intestazione
-  if(logo)c.drawImage(logo,70,96,130,130);
-  testo(c,"SERATE IRPINIA",224,152,700,"italic 800 50px 'Barlow Condensed'","#F4F1E8");
-  testo(c,"Eventi · Sagre · Concerti",226,204,700,"500 34px Barlow","#9AA0B0");
-  testo(c,T1,70,400,940,"italic 800 190px 'Barlow Condensed'","#F5B82E");
-  testo(c,T2+" · "+DT,74,470,940,"700 46px Barlow","#F4F1E8");
+  testo(c,T1,70,Y0+140,940,"italic 800 190px 'Barlow Condensed'","#F5B82E");
+  testo(c,T2+" · "+DT,74,Y0+206,940,"700 46px Barlow","#F4F1E8");
   // locandine
-  const n=es.length,top=530,bot=1640,cols=n<=1?1:n<=4?2:3,rows=Math.ceil(n/cols)||1,gap=26;
+  const n=es.length,top=Y0+246,bot=Y1-162,cols=n<=1?1:n<=4?2:3,rows=Math.ceil(n/cols)||1,gap=26;
   const cw=(W-140-gap*(cols-1))/cols,ch=(bot-top-gap*(rows-1))/rows,lab=n>4?96:110,ph=ch-lab;
   es.forEach((e,i)=>{
     const col=i%cols,row=Math.floor(i/cols);let x=70+col*(cw+gap);const y=top+row*(ch+gap);
@@ -166,9 +171,7 @@ async function disegna(){
   });
   if(!n){testo(c,"Nessun evento selezionato",W/2,1000,900,"700 50px Barlow","#9AA0B0","center");}
   // piede
-  rr(c,70,1700,W-140,150,75);c.fillStyle="#F5B82E";c.fill();
-  testo(c,"Tutti gli eventi su serateirpinia.it",W/2,1772,W-200,"italic 800 62px 'Barlow Condensed'","#0B0F17","center");
-  testo(c,"link in bio ↑",W/2,1824,W-200,"700 34px Barlow","#0B0F17","center");
+  piede(c,logo,"Tutti gli eventi su serateirpinia.it");
 }
 async function disegnaSp(){
   const my=++gen;const c=$("cv").getContext("2d");const W=1080,H=1920;
@@ -178,28 +181,26 @@ async function disegnaSp(){
   const logo=await carica("/logo.webp");await FONT;if(my!==gen)return;
   c.fillStyle="#0B0F17";c.fillRect(0,0,W,H);
   // sfondo: la locandina stessa, sfocata e scurita
-  if(im){const t=document.createElement("canvas");t.width=27;t.height=48;const tc=t.getContext("2d");const kb=Math.max(27/im.width,48/im.height);
-    tc.drawImage(im,(27-im.width*kb)/2,(48-im.height*kb)/2,im.width*kb,im.height*kb);c.imageSmoothingEnabled=true;c.imageSmoothingQuality="high";c.globalAlpha=.55;c.drawImage(t,0,0,W,H);c.globalAlpha=1;}
+  if(im){let da=im;c.imageSmoothingEnabled=true;c.imageSmoothingQuality="high";
+    for(const[w,h]of[[72,128],[18,32],[9,16],[36,64],[144,256]]){const t=document.createElement("canvas");t.width=w;t.height=h;const tc=t.getContext("2d");tc.imageSmoothingEnabled=true;tc.imageSmoothingQuality="high";
+      const k=Math.max(w/da.width,h/da.height);tc.drawImage(da,(w-da.width*k)/2,(h-da.height*k)/2,da.width*k,da.height*k);da=t;}
+    c.globalAlpha=.7;c.drawImage(da,0,0,W,H);c.globalAlpha=1;}
   let g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,"rgba(11,15,23,.92)");g.addColorStop(.3,"rgba(11,15,23,.55)");g.addColorStop(.7,"rgba(11,15,23,.6)");g.addColorStop(1,"rgba(11,15,23,.95)");c.fillStyle=g;c.fillRect(0,0,W,H);
   g=c.createRadialGradient(W*.85,140,20,W*.85,140,900);g.addColorStop(0,"rgba(245,184,46,.25)");g.addColorStop(1,"rgba(245,184,46,0)");c.fillStyle=g;c.fillRect(0,0,W,H);
-  if(logo)c.drawImage(logo,70,96,130,130);
-  testo(c,"SERATE IRPINIA",224,152,700,"italic 800 50px 'Barlow Condensed'","#F4F1E8");
-  testo(c,"Eventi · Sagre · Concerti",226,204,700,"500 34px Barlow","#9AA0B0");
-  testo(c,($("sptit").value.trim()||"DA NON PERDERE").toUpperCase(),W/2,375,W-120,"italic 800 120px 'Barlow Condensed'","#F5B82E","center");
+  testo(c,($("sptit").value.trim()||"DA NON PERDERE").toUpperCase(),W/2,Y0+86,W-120,"italic 800 116px 'Barlow Condensed'","#F5B82E","center");
   // locandina al centro
-  const top=420,bot=1385,maxW=900;BOX=null;
+  c.font="italic 800 68px 'Barlow Condensed'";
+  const righe=!e.n?0:c.measureText(e.n).width>W-120?2:1,riga=[e.q,e.z?"📍 "+e.z:""].filter(Boolean).join("  ·  ");
+  const yr=Y1-172,yn=yr-(riga?66:0),top=Y0+124,bot=yn-(righe===2?160:righe?76:0)-(riga||righe?0:-20),maxW=940;BOX=null;
   if(im){const k=Math.min(maxW/im.width,(bot-top)/im.height),w=im.width*k,h=im.height*k,x=(W-w)/2,y=top+((bot-top)-h)/2;BOX=[x,y,w,h];
     c.save();c.shadowColor="rgba(245,184,46,.45)";c.shadowBlur=60;rr(c,x,y,w,h,26);c.fillStyle="#000";c.fill();c.restore();
     c.save();rr(c,x,y,w,h,26);c.clip();c.drawImage(im,x,y,w,h);c.restore();
     c.strokeStyle="#F5B82E";c.lineWidth=7;rr(c,x,y,w,h,26);c.stroke();}
   else testo(c,"Scegli un evento o carica una foto o un video",W/2,940,900,"700 44px Barlow","#9AA0B0","center");
   // testo sotto
-  const sp=e.n?testo2(c,e.n,1525,W-120,66,"#F4F1E8"):0;
-  const riga=[e.q||(e.s?quandoE(e):""),e.z?"📍 "+e.z:""].filter(Boolean).join("  ·  ");
-  if(riga)testo(c,riga,W/2,1602+sp*.75,W-120,"700 40px Barlow","#F5B82E","center");
-  rr(c,70,1690,W-140,150,75);c.fillStyle="#F5B82E";c.fill();
-  testo(c,$("spb").value.trim()||"Info e navigatore su serateirpinia.it",W/2,1762,W-200,"italic 800 58px 'Barlow Condensed'","#0B0F17","center");
-  testo(c,"link in bio ↑",W/2,1814,W-200,"700 34px Barlow","#0B0F17","center");
+  if(e.n)testo2(c,e.n,righe===2?yn-34:yn,W-120,68,"#F4F1E8");
+  if(riga){let z=42;do c.font="700 "+z+"px Barlow";while(c.measureText(riga).width>W-120&&(z-=2)>=28);testo(c,riga,W/2,yr,W-120,"700 "+z+"px Barlow","#F5B82E","center");}
+  piede(c,logo,$("spb").value.trim()||"Info e navigatore su serateirpinia.it");
 }
 ["sptit","spn","spq","spz","spb"].forEach(id=>$(id).oninput=()=>{scaduto();disegna();});
 /* video nella cornice: tutto succede sul telefono, il video non viene caricato da nessuna parte */
